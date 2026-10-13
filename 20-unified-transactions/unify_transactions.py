@@ -15,11 +15,11 @@ Conventions
 - amount is signed from the account's point of view: negative = money leaving
   the account (purchases, payments made, transfers out), positive = money
   arriving (income, refunds, payments received by a card or loan).
-- direction is "out" or "in", derived from the sign of amount.
+- direction is "out" or "in", derived from the sign of amount; empty for zero amounts.
 - Only transactions dated inside TAX_YEAR are kept; the log reports what was
   dropped.
-- tx_id is a deterministic hash of the account, the raw source row and its
-  occurrence index, so re-running on the same files yields the same ids and
+- tx_id is a deterministic hash of the owner, the account, the raw source row
+  and its occurrence index, so re-running on the same files yields the same ids and
   genuinely identical rows (e.g. two equal charges on one day) stay distinct.
 - Deterministic processing only: unknown formats, bad dates or bad amounts
   stop the run with an error instead of being silently skipped.
@@ -29,11 +29,12 @@ Usage: python3 20-unified-transactions/unify_transactions.py
 
 import csv
 import hashlib
+import json
 import re
 import sys
 from collections import Counter
 from datetime import datetime
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from pathlib import Path
 
 TAX_YEAR = 2025
@@ -71,16 +72,20 @@ class SourceError(Exception):
 # --------------------------------------------------------------------------
 
 def parse_amount(text, where):
+    """Strict money parser: optional $, thousands commas, parentheses or minus for negatives, whole cents."""
     text = (text or "").strip()
     if text == "":
         return Decimal("0")
-    cleaned = re.sub(r"[$,\s]", "", text)
+    cleaned = text.replace("$", "")
     if cleaned.startswith("(") and cleaned.endswith(")"):
         cleaned = "-" + cleaned[1:-1]
-    try:
-        return Decimal(cleaned).quantize(Decimal("0.01"))
-    except InvalidOperation:
+    if not re.fullmatch(r"-?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?", cleaned):
         raise SourceError(f"{where}: cannot parse amount '{text}'")
+    value = Decimal(cleaned.replace(",", ""))
+    quantized = value.quantize(Decimal("0.01"))
+    if quantized != value:
+        raise SourceError(f"{where}: amount '{text}' is not a whole number of cents")
+    return quantized if quantized != 0 else Decimal("0.00")  # no negative zero
 
 
 def parse_date(text, where):
@@ -97,6 +102,12 @@ def parse_date(text, where):
         except ValueError:
             continue
     raise SourceError(f"{where}: cannot parse date '{text}'")
+
+
+def require_status(status, allowed, where):
+    """Pending or reversed rows must not slip in silently."""
+    if status.strip().lower() not in allowed:
+        raise SourceError(f"{where}: unexpected status '{status}', expected one of {sorted(allowed)}")
 
 
 def account_kind(account_name):
@@ -129,8 +140,8 @@ def read_csv_rows(path):
     return headers, rows
 
 
-def make_tx_id(account, raw_row, occurrence):
-    payload = "|".join([account, *raw_row, str(occurrence)])
+def make_tx_id(owner, account, raw_row, occurrence):
+    payload = json.dumps([owner, account, list(raw_row), occurrence], ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha1(payload.encode("utf-8")).hexdigest()[:12]
 
 
@@ -176,6 +187,7 @@ def parse_citi(get, kind, where):
         if debit < 0 or credit < 0:
             raise SourceError(f"{where}: negative Debit/Credit on a Citi bank row, check sign convention")
         amount = credit - debit
+    require_status(get("Status"), {"cleared"}, where)
     return {
         "date": parse_date(get("Date"), where),
         "description": get("Description"),
@@ -186,8 +198,11 @@ def parse_citi(get, kind, where):
 
 
 def parse_schwab(get, kind, where):
+    require_status(get("Status"), {"posted"}, where)
     withdrawal = parse_amount(get("Withdrawal"), where)
     deposit = parse_amount(get("Deposit"), where)
+    if withdrawal and deposit:
+        raise SourceError(f"{where}: both Withdrawal and Deposit populated")
     return {
         "date": parse_date(get("Date"), where),
         "description": get("Description"),
@@ -238,13 +253,14 @@ def parse_tower_fcu(get, kind, where):
         amount = -abs(raw)
     else:
         raise SourceError(f"{where}: unknown Tower FCU Transaction Type '{tx_type}'")
+    require_status(get("Posting Status"), {"posted"}, where)
     description = " ".join(get("Description").split())
     extended = get("Extended Description").strip()
     if extended and extended not in description:
         description = f"{description} ({extended})"
     return {
-        "date": parse_date(get("Posting Date"), where),
-        "post_date": parse_date(get("Effective Date"), where),
+        "date": parse_date(get("Effective Date"), where),
+        "post_date": parse_date(get("Posting Date"), where),
         "description": description,
         "amount": amount,
         "source_category": get("Transaction Category"),
@@ -293,7 +309,7 @@ def detect_format(headers, path):
 # --------------------------------------------------------------------------
 
 def normalized_row(tx_id, date, owner, account, kind, fields, source_kind, relative, line_number):
-    amount = fields["amount"]
+    amount = fields["amount"] if fields["amount"] != 0 else Decimal("0.00")  # parsers may negate a zero
     return {
         "tx_id": tx_id,
         "date": date,
@@ -302,7 +318,7 @@ def normalized_row(tx_id, date, owner, account, kind, fields, source_kind, relat
         "account_kind": kind,
         "description": " ".join(fields["description"].split()),
         "amount": f"{amount:.2f}",
-        "direction": "out" if amount < 0 else "in",
+        "direction": "out" if amount < 0 else "in" if amount > 0 else "",
         "source_category": fields.get("source_category", ""),
         "source_type": fields.get("source_type", ""),
         "post_date": fields.get("post_date", ""),
@@ -341,7 +357,7 @@ def load_account_file(path, owner, account, kind, source_kind, log):
             continue
         raw_key = tuple(cell.strip() for cell in row)
         occurrences[raw_key] += 1
-        tx_id = make_tx_id(account, raw_key, occurrences[raw_key])
+        tx_id = make_tx_id(owner, account, raw_key, occurrences[raw_key])
         kept.append(normalized_row(tx_id, fields["date"], owner, account, kind, fields, source_kind, relative, line_number))
 
     repeated = sum(count - 1 for count in occurrences.values() if count > 1)
@@ -376,7 +392,7 @@ def load_manual_file(path, owner, log):
         if get("note"):
             description = f"{description} [{get('note')}]"
         fields = {"description": description, "amount": amount, "source_type": get("evidence")}
-        tx_id = make_tx_id(account, raw_key, occurrences[raw_key])
+        tx_id = make_tx_id(owner, account, raw_key, occurrences[raw_key])
         kept.append(normalized_row(tx_id, date, owner, account, "manual", fields, "manual", relative, line_number))
     log.file_summary(relative, "manual", len(rows), kept, dropped, 0)
     return kept
@@ -439,8 +455,9 @@ class RunLog:
         })
 
     def write(self, transactions):
+        print(f"Run at {datetime.now():%Y-%m-%d %H:%M:%S}")
         self.say("=" * 100)
-        self.say(f"Unified transactions - tax year {TAX_YEAR} - {datetime.now():%Y-%m-%d %H:%M:%S}")
+        self.say(f"Unified transactions - tax year {TAX_YEAR}")
         self.say("=" * 100)
         self.say()
         self.say("Per source file:")
@@ -492,6 +509,9 @@ def main():
                 first, last = min(t["date"] for t in exports), max(t["date"] for t in exports)
                 inside = [t for t in statements if first <= t["date"] <= last]
                 if inside:
+                    # Deliberately a warning, not an error: overlap and near-boundary duplicates
+                    # (e.g. weekend-shifted loan payments) are validated by an agentic cross-check
+                    # of the log and the fill files, not by more code here.
                     log.warn(f"{owner}/{account}: {len(inside)} csv-from-statements rows fall inside the export's range "
                              f"{first}..{last}; the export should win, re-run the extraction tool")
                 log.note(f"{owner}/{account}: export covers {first} to {last}, {len(statements)} rows filled from statements")

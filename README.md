@@ -38,9 +38,15 @@ Under `10-sources/<owner>/accounts/<institution-kind-last4>/`:
   the PDFs, verifies every statement against its printed totals and running
   balances, compares the overlap with the export by date and amount, and writes
   only the tax-year rows the export does not cover. Review it, commit it, and
-  re-run the tool only if the statements or the export change (it refuses to
-  run while an older fill file is still in the folder). It needs `pdftotext`
-  from poppler (`brew install poppler`).
+  re-run the tool only if the statements or the export change (a fill file
+  with the same name is overwritten; one with a different name stops the run).
+  It needs `pdftotext` from poppler (`brew install poppler`).
+- Overlap validation is deliberately simple: the tool compares date and amount
+  and prints the differences, and the unify stage warns if a fill row falls
+  inside the export's range. Edge cases such as weekend-shifted loan payments
+  near the boundary are checked by an agentic cross-check (ask Claude to
+  compare the tool's printed comparison, the log and the fill files), not by
+  more code.
 
 Manual entries, used only when a transaction is in neither the export nor the
 statement fill:
@@ -63,17 +69,26 @@ list all later stages start from.
 
 - `amount` is signed from the account's point of view: negative = money leaving
   the account (purchases, payments made, transfers out), positive = money arriving
-  (income, refunds, payments received by a card or loan). `direction` is `out`/`in`.
+  (income, refunds, payments received by a card or loan). `direction` is `out`
+  or `in`, and empty for a zero amount.
 - `owner` and `account` come from the folder path under `10-sources/`;
   `account_kind` (checking, savings, credit-card, loan, manual) from the folder name.
 - `date` is the transaction date; `post_date` is kept where the bank exports it.
 - `source_kind` says where a row came from: `export`, `statement` or `manual`.
   `source_file` + `source_row` point at the exact line in that file; for
   statement rows the extracted CSV also names the PDF and its text line.
-- `tx_id` is a 12-hex SHA-1 of the account folder name, the raw cells of the
+- `source_category` and `source_type` carry whatever the source offers: the
+  bank's own category and type labels for exports; for statement rows the
+  merchant category Citi prints (BofA: the statement section) and the PDF file
+  name; for manual rows the evidence file.
+- `tx_id` is a 12-hex SHA-1 of owner, account folder name, the raw cells of the
   source row, and a counter for identical rows in the same file. It does not
   depend on file names, row order or other rows, so re-exporting the same data
-  keeps the ids; it changes only if the bank changes the row itself.
+  keeps the ids. It changes only if the bank changes the row itself; note that
+  Chase, Schwab, Capital One and Tower rows include a running balance, so a
+  backdated correction shifts the ids of every later row in that account.
+- Status columns are enforced where the bank exports one (Citi `Cleared`,
+  Schwab and Tower `Posted`); anything else stops the run.
 - Only transactions dated in the tax year are kept; the log lists what was dropped,
   per-file totals and date ranges for cross-checking against statements, and
   accounts with no data.

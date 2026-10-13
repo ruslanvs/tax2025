@@ -24,6 +24,11 @@ Do not use any memory directory outside the repository.
   is only for donations with a receipt but no bank line. The totals stage
   reconciles both.
 - Deterministic processing; scripts stop with an error instead of guessing.
+- Exception by design: overlap between statement fills and exports is not
+  policed by code beyond a date-range check and a printed date+amount
+  comparison. Validating it (including weekend-shifted loan payments near the
+  boundary) is an agentic cross-check: when fills or exports change, compare
+  the tool's printed comparison, the unify log and the fill files by hand.
 - Do not commit unless asked.
 
 ## Decisions log
@@ -44,6 +49,14 @@ Do not use any memory directory outside the repository.
   `20-work`, `30-scripts`, `40-interim`, `40-outputs` and the empty template
   folder `20-work/filing` are gone; top-level `Medical/` receipts moved to
   `10-sources/shared/receipts/medical/`; `.gitignore` ignores `.DS_Store`.
+
+- 2026-10-13: Review follow-up: strict money parsing (whole cents only),
+  status columns enforced, zero amounts get empty direction, Tower FCU uses the
+  effective date as `date`, `tx_id` now includes owner and hashes a JSON list
+  (all ids changed once; nothing referenced them yet), run timestamp kept out
+  of the tracked log, BofA parser requires a printed total per section and
+  accepts purchase dates before the cycle start. Overlap validation stays
+  manual by decision (see agreements).
 
 ## Facts for later stages
 

@@ -11,7 +11,13 @@ Downloaded exports always win; where statements and export overlap, the overlap
 is compared by date and amount and reported, but never written.
 
 The output is a source like any other: run once, review, commit, and do not
-regenerate unless the statements or the export change.
+regenerate unless the statements or the export change. A fill file with the
+same name is overwritten; one with a different name stops the run.
+
+Validation of the overlap between fills and exports is intentionally simple
+(date range plus a date+amount comparison that only prints a warning). Edge
+cases such as weekend-shifted loan payments near the boundary are checked by
+an agentic cross-check of the printed comparison, not by more code.
 
 Supported statement layouts (chosen from the account folder name):
 - citi-checking / citi-savings : Citibank combined deposit statement
@@ -32,7 +38,7 @@ from collections import Counter
 import shutil
 import subprocess
 import sys
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 
@@ -66,14 +72,22 @@ def pdf_text(path):
     return result.stdout
 
 
-def month_day_to_date(month, day, period_start, period_end, where):
-    """Resolve MM/DD to a full date inside the statement period."""
+EARLIEST_TRANSACTION_BEFORE_PERIOD = timedelta(days=90)
+
+
+def month_day_to_date(month, day, period_start, period_end, where, allow_before=False):
+    """Resolve MM/DD to a full date inside the statement period.
+
+    allow_before=True accepts dates up to 90 days before the period start (a card
+    purchase can predate the cycle it posts in); anything else still fails.
+    """
+    lower = period_start - EARLIEST_TRANSACTION_BEFORE_PERIOD if allow_before else period_start
     for year in (period_end.year, period_end.year - 1):
         try:
             candidate = date(year, month, day)
         except ValueError:
             continue
-        if period_start <= candidate <= period_end:
+        if lower <= candidate <= period_end:
             return candidate.isoformat()
     raise ExtractError(f"{where}: date {month:02d}/{day:02d} falls outside statement period {period_start}..{period_end}")
 
@@ -317,7 +331,7 @@ def parse_bofa_card(text, last4, statement_name):
             if amount == 0:
                 continue
             transactions.append({
-                "date": month_day_to_date(int(parts[0][:2]), int(parts[0][3:]), start, end, where),
+                "date": month_day_to_date(int(parts[0][:2]), int(parts[0][3:]), start, end, where, allow_before=True),
                 "post_date": month_day_to_date(int(parts[1][:2]), int(parts[1][3:]), start, end, where),
                 "description": collapse(" ".join(middle)),
                 "amount": -amount,  # statement: charges positive, payments negative; account view flips it
@@ -326,6 +340,9 @@ def parse_bofa_card(text, last4, statement_name):
                 "statement": statement_name,
                 "statement_line": i + 1,
             })
+    for name in section_sums:
+        if name not in printed:
+            raise ExtractError(f"{statement_name}: section '{name}' has transactions but no printed total was recognised")
     for name, total in printed.items():
         if section_sums.get(name, Decimal(0)) != total:
             raise ExtractError(f"{statement_name}: section '{name}' sums to {section_sums.get(name, 0)}, printed total {total}")
