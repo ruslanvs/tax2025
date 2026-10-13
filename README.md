@@ -1,3 +1,79 @@
 # 2025 Tax Return
 
 Prepare business and potentially deductible totals for Ruslan and Elisa’s 2025 TurboTax inputs through inspectable, reproducible transformations. Use account transactions as the foundation, receipts as supporting evidence, and manual entries for confirmed missing transactions. Preserve source traceability; TurboTax handles full return preparation.
+
+## Workflow
+
+The numbered folders are the pipeline, in order. Each stage folder holds its
+script, any hand-maintained input it needs, and what it produces. Each stage
+reads only `10-sources` and the stages before it.
+
+| Folder | Role |
+|---|---|
+| `00-inbox/` | files not yet sorted |
+| `10-sources/` | everything the pipeline reads: downloaded bank exports and statements, one-time statement fills, tax forms, receipts, manual entries. Written once, never generated |
+| `20-unified-transactions/` | stage 1: every account's transactions in one schema |
+| `30-classification/` | stage 2 (planned): rules and the tax-relevant subset of the unified list |
+| `40-totals/` | stage 3 (planned): the numbers for TurboTax, including donations reconciled with receipts |
+
+Naming rule: a file a human edits carries `manual-` in its name. Everything else
+inside a stage folder is written by that stage's script and can be deleted and
+rebuilt at any time. Scripts use only the Python standard library and stop with
+an error on anything unexpected instead of guessing.
+
+```bash
+python3 20-unified-transactions/unify_transactions.py
+```
+
+### Sources
+
+Under `10-sources/<owner>/accounts/<institution-kind-last4>/`:
+
+- `csv/` is the export downloaded from the bank and is always used as-is.
+- `statements/` holds the PDF statements as evidence.
+- `csv-from-statements/<account>__from-statements__<first>_<last>.csv` exists
+  only where the export has a gap (Citi exports only the last 18 months; the
+  BofA card has no export); the name states the dates it fills. It was produced
+  once by `10-sources/tools/extract_statement_transactions.py`, which extracts
+  the PDFs, verifies every statement against its printed totals and running
+  balances, compares the overlap with the export by date and amount, and writes
+  only the tax-year rows the export does not cover. Review it, commit it, and
+  re-run the tool only if the statements or the export change (it refuses to
+  run while an older fill file is still in the folder). It needs `pdftotext`
+  from poppler (`brew install poppler`).
+
+Manual entries, used only when a transaction is in neither the export nor the
+statement fill:
+
+- `10-sources/<owner>/manual-transactions.csv`, columns
+  `date,account,description,amount,evidence,note`. ISO dates, same sign
+  convention as the exports, and the supporting receipt named in `evidence`.
+- `10-sources/shared/manual-donations.csv`, columns
+  `date,charity,amount,evidence,note`, for donations with a receipt in
+  `donation-receipts/` but no matching bank line.
+
+Donations are otherwise taken from the transaction data like everything else;
+the receipts in `10-sources/shared/donation-receipts/` are support, and the
+totals stage reconciles the two.
+
+### unified-transactions.csv conventions
+
+One row per transaction across every account, in one schema. It is the single
+list all later stages start from.
+
+- `amount` is signed from the account's point of view: negative = money leaving
+  the account (purchases, payments made, transfers out), positive = money arriving
+  (income, refunds, payments received by a card or loan). `direction` is `out`/`in`.
+- `owner` and `account` come from the folder path under `10-sources/`;
+  `account_kind` (checking, savings, credit-card, loan, manual) from the folder name.
+- `date` is the transaction date; `post_date` is kept where the bank exports it.
+- `source_kind` says where a row came from: `export`, `statement` or `manual`.
+  `source_file` + `source_row` point at the exact line in that file; for
+  statement rows the extracted CSV also names the PDF and its text line.
+- `tx_id` is a 12-hex SHA-1 of the account folder name, the raw cells of the
+  source row, and a counter for identical rows in the same file. It does not
+  depend on file names, row order or other rows, so re-exporting the same data
+  keeps the ids; it changes only if the bank changes the row itself.
+- Only transactions dated in the tax year are kept; the log lists what was dropped,
+  per-file totals and date ranges for cross-checking against statements, and
+  accounts with no data.

@@ -1,0 +1,532 @@
+#!/usr/bin/env python3
+"""Unify all account transactions for the tax year into one interim list.
+
+Sources, per account folder 10-sources/<owner>/accounts/<account>/:
+- csv/                  downloaded bank exports (always used as-is)
+- csv-from-statements/  one-time fill for dates the export does not cover,
+                        produced by 10-sources/tools/extract_statement_transactions.py
+and 10-sources/<owner>/manual-transactions.csv for confirmed missing rows.
+All of them are read the same way; nothing is merged or de-duplicated here.
+
+Writes unified-transactions.csv and unified-transactions.log next to this script;
+that list is what the classification and totals stages build on.
+
+Conventions
+- amount is signed from the account's point of view: negative = money leaving
+  the account (purchases, payments made, transfers out), positive = money
+  arriving (income, refunds, payments received by a card or loan).
+- direction is "out" or "in", derived from the sign of amount.
+- Only transactions dated inside TAX_YEAR are kept; the log reports what was
+  dropped.
+- tx_id is a deterministic hash of the account, the raw source row and its
+  occurrence index, so re-running on the same files yields the same ids and
+  genuinely identical rows (e.g. two equal charges on one day) stay distinct.
+- Deterministic processing only: unknown formats, bad dates or bad amounts
+  stop the run with an error instead of being silently skipped.
+
+Usage: python3 20-unified-transactions/unify_transactions.py
+"""
+
+import csv
+import hashlib
+import re
+import sys
+from collections import Counter
+from datetime import datetime
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+TAX_YEAR = 2025
+
+STAGE_DIR = Path(__file__).resolve().parent
+ROOT = STAGE_DIR.parent
+SOURCES_DIR = ROOT / "10-sources"
+OUTPUT_FILE = STAGE_DIR / "unified-transactions.csv"
+LOG_FILE = STAGE_DIR / "unified-transactions.log"
+
+OUTPUT_COLUMNS = [
+    "tx_id", "date", "owner", "account", "account_kind", "description",
+    "amount", "direction", "source_category", "source_type", "post_date",
+    "member", "check_number", "balance", "source_kind", "source_file", "source_row",
+]
+
+MANUAL_COLUMNS = ["date", "account", "description", "amount", "evidence", "note"]
+
+# account_kind is derived from the account folder name, e.g. citi-cred-card-4226.
+KIND_MARKERS = [
+    ("cred-card", "credit-card"),
+    ("card", "credit-card"),
+    ("checking", "checking"),
+    ("savings", "savings"),
+    ("loan", "loan"),
+]
+
+
+class SourceError(Exception):
+    """Raised for any source file problem; the run stops."""
+
+
+# --------------------------------------------------------------------------
+# Small helpers
+# --------------------------------------------------------------------------
+
+def parse_amount(text, where):
+    text = (text or "").strip()
+    if text == "":
+        return Decimal("0")
+    cleaned = re.sub(r"[$,\s]", "", text)
+    if cleaned.startswith("(") and cleaned.endswith(")"):
+        cleaned = "-" + cleaned[1:-1]
+    try:
+        return Decimal(cleaned).quantize(Decimal("0.01"))
+    except InvalidOperation:
+        raise SourceError(f"{where}: cannot parse amount '{text}'")
+
+
+def parse_date(text, where):
+    text = (text or "").strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        try:
+            return datetime.strptime(text, "%Y-%m-%d").date().isoformat()
+        except ValueError:
+            raise SourceError(f"{where}: cannot parse date '{text}'")
+    normalized = text.replace("-", "/")
+    for fmt in ("%m/%d/%Y", "%m/%d/%y"):
+        try:
+            return datetime.strptime(normalized, fmt).date().isoformat()
+        except ValueError:
+            continue
+    raise SourceError(f"{where}: cannot parse date '{text}'")
+
+
+def account_kind(account_name):
+    lowered = account_name.lower()
+    for marker, kind in KIND_MARKERS:
+        if marker in lowered:
+            return kind
+    raise SourceError(f"account folder '{account_name}': cannot derive account kind from its name")
+
+
+def read_csv_rows(path):
+    """Return (headers, [(line_number, row)]) with trailing empty cells trimmed to header width."""
+    with open(path, newline="", encoding="utf-8-sig") as fh:
+        reader = csv.reader(fh)
+        try:
+            headers = [h.strip() for h in next(reader)]
+        except StopIteration:
+            raise SourceError(f"{path}: file is empty")
+        rows = []
+        for row in reader:
+            line_number = reader.line_num
+            if not any(cell.strip() for cell in row):
+                continue
+            while len(row) > len(headers) and row[-1].strip() == "":
+                row = row[:-1]
+            if len(row) != len(headers):
+                raise SourceError(
+                    f"{path} line {line_number}: expected {len(headers)} fields, got {len(row)}")
+            rows.append((line_number, row))
+    return headers, rows
+
+
+def make_tx_id(account, raw_row, occurrence):
+    payload = "|".join([account, *raw_row, str(occurrence)])
+    return hashlib.sha1(payload.encode("utf-8")).hexdigest()[:12]
+
+
+# --------------------------------------------------------------------------
+# Source formats. Each parser maps one raw row to the normalized fields.
+# `signature` is the set of headers that identifies the format.
+# --------------------------------------------------------------------------
+
+def parse_chase_bank(get, kind, where):
+    return {
+        "date": parse_date(get("Posting Date"), where),
+        "description": get("Description"),
+        "amount": parse_amount(get("Amount"), where),
+        "source_type": get("Type"),
+        "check_number": get("Check or Slip #"),
+        "balance": get("Balance"),
+    }
+
+
+def parse_chase_card(get, kind, where):
+    # Chase card exports are already signed from the account's view: charges negative.
+    return {
+        "date": parse_date(get("Transaction Date"), where),
+        "post_date": parse_date(get("Post Date"), where),
+        "description": get("Description"),
+        "amount": parse_amount(get("Amount"), where),
+        "source_category": get("Category"),
+        "source_type": get("Type"),
+    }
+
+
+def parse_citi(get, kind, where):
+    debit = parse_amount(get("Debit"), where)
+    credit = parse_amount(get("Credit"), where)
+    if debit and credit:
+        raise SourceError(f"{where}: both Debit and Credit populated")
+    if kind == "credit-card":
+        # Citi card exports put charges in Debit and payments/refunds in Credit as negative numbers.
+        if credit > 0:
+            raise SourceError(f"{where}: positive Credit on a Citi card row, check sign convention")
+        amount = -debit + abs(credit)
+    else:
+        if debit < 0 or credit < 0:
+            raise SourceError(f"{where}: negative Debit/Credit on a Citi bank row, check sign convention")
+        amount = credit - debit
+    return {
+        "date": parse_date(get("Date"), where),
+        "description": get("Description"),
+        "amount": amount,
+        "source_type": get("Status"),
+        "member": get("Member Name", ""),
+    }
+
+
+def parse_schwab(get, kind, where):
+    withdrawal = parse_amount(get("Withdrawal"), where)
+    deposit = parse_amount(get("Deposit"), where)
+    return {
+        "date": parse_date(get("Date"), where),
+        "description": get("Description"),
+        "amount": deposit - withdrawal,
+        "source_type": get("Type"),
+        "check_number": get("CheckNumber"),
+        "balance": get("RunningBalance"),
+    }
+
+
+def parse_capital_one(get, kind, where):
+    raw = parse_amount(get("Transaction Amount"), where)
+    tx_type = get("Transaction Type").strip().lower()
+    if tx_type == "debit":
+        amount = -abs(raw)
+    elif tx_type == "credit":
+        amount = abs(raw)
+    else:
+        raise SourceError(f"{where}: unknown Capital One Transaction Type '{tx_type}'")
+    return {
+        "date": parse_date(get("Transaction Date"), where),
+        "description": get("Transaction Description"),
+        "amount": amount,
+        "source_type": get("Transaction Type"),
+        "balance": get("Balance"),
+    }
+
+
+def parse_apple_card(get, kind, where):
+    # Apple Card exports purchases as positive and payments as negative; flip to account view.
+    return {
+        "date": parse_date(get("Transaction Date"), where),
+        "post_date": parse_date(get("Clearing Date"), where),
+        "description": get("Description"),
+        "amount": -parse_amount(get("Amount (USD)"), where),
+        "source_category": get("Category"),
+        "source_type": get("Type"),
+        "member": get("Purchased By"),
+    }
+
+
+def parse_tower_fcu(get, kind, where):
+    raw = parse_amount(get("Amount"), where)
+    tx_type = get("Transaction Type").strip().lower()
+    if tx_type == "credit":
+        amount = abs(raw)
+    elif tx_type == "debit":
+        amount = -abs(raw)
+    else:
+        raise SourceError(f"{where}: unknown Tower FCU Transaction Type '{tx_type}'")
+    description = " ".join(get("Description").split())
+    extended = get("Extended Description").strip()
+    if extended and extended not in description:
+        description = f"{description} ({extended})"
+    return {
+        "date": parse_date(get("Posting Date"), where),
+        "post_date": parse_date(get("Effective Date"), where),
+        "description": description,
+        "amount": amount,
+        "source_category": get("Transaction Category"),
+        "source_type": get("Type"),
+        "check_number": get("Check Number"),
+        "balance": get("Balance"),
+    }
+
+
+def parse_statement_extract(get, kind, where):
+    # Produced by extract_statement_transactions.py, already in account view and ISO dates.
+    post_date = get("post_date")
+    return {
+        "date": parse_date(get("date"), where),
+        "post_date": parse_date(post_date, where) if post_date else "",
+        "description": get("description"),
+        "amount": parse_amount(get("amount"), where),
+        "source_category": get("category"),
+        "source_type": get("statement"),
+        "balance": get("balance"),
+    }
+
+
+FORMATS = [
+    ("chase-bank", {"Details", "Posting Date", "Description", "Amount", "Type", "Balance", "Check or Slip #"}, parse_chase_bank),
+    ("chase-card", {"Transaction Date", "Post Date", "Description", "Category", "Type", "Amount", "Memo"}, parse_chase_card),
+    ("citi", {"Status", "Date", "Description", "Debit", "Credit"}, parse_citi),
+    ("schwab", {"Date", "Status", "Type", "CheckNumber", "Description", "Withdrawal", "Deposit", "RunningBalance"}, parse_schwab),
+    ("capital-one", {"Account Number", "Transaction Description", "Transaction Date", "Transaction Type", "Transaction Amount", "Balance"}, parse_capital_one),
+    ("apple-card", {"Transaction Date", "Clearing Date", "Description", "Merchant", "Category", "Type", "Amount (USD)", "Purchased By"}, parse_apple_card),
+    ("tower-fcu", {"Transaction ID", "Posting Date", "Effective Date", "Transaction Type", "Amount", "Description", "Extended Description"}, parse_tower_fcu),
+    ("statement", {"date", "post_date", "description", "amount", "category", "balance", "statement", "statement_line"}, parse_statement_extract),
+]
+
+
+def detect_format(headers, path):
+    header_set = set(headers)
+    matches = [(name, parser) for name, signature, parser in FORMATS if signature <= header_set]
+    if len(matches) != 1:
+        raise SourceError(f"{path}: cannot identify export format from headers {headers}")
+    return matches[0]
+
+
+# --------------------------------------------------------------------------
+# Loading
+# --------------------------------------------------------------------------
+
+def normalized_row(tx_id, date, owner, account, kind, fields, source_kind, relative, line_number):
+    amount = fields["amount"]
+    return {
+        "tx_id": tx_id,
+        "date": date,
+        "owner": owner,
+        "account": account,
+        "account_kind": kind,
+        "description": " ".join(fields["description"].split()),
+        "amount": f"{amount:.2f}",
+        "direction": "out" if amount < 0 else "in",
+        "source_category": fields.get("source_category", ""),
+        "source_type": fields.get("source_type", ""),
+        "post_date": fields.get("post_date", ""),
+        "member": fields.get("member", ""),
+        "check_number": fields.get("check_number", ""),
+        "balance": fields.get("balance", ""),
+        "source_kind": source_kind,
+        "source_file": relative,
+        "source_row": line_number,
+    }
+
+
+def load_account_file(path, owner, account, kind, source_kind, log):
+    headers, rows = read_csv_rows(path)
+    format_name, parser = detect_format(headers, path)
+    if (format_name == "statement") != (source_kind == "statement"):
+        raise SourceError(f"{path}: a '{format_name}' file does not belong in this folder")
+    index = {name: i for i, name in enumerate(headers)}
+    relative = path.relative_to(SOURCES_DIR).as_posix()
+
+    occurrences = Counter()
+    kept, dropped = [], Counter()
+    for line_number, row in rows:
+        where = f"{relative} line {line_number}"
+
+        def get(column, default=None):
+            if column not in index:
+                if default is not None:
+                    return default
+                raise SourceError(f"{where}: missing column '{column}'")
+            return row[index[column]].strip()
+
+        fields = parser(get, kind, where)
+        if not fields["date"].startswith(f"{TAX_YEAR}-"):
+            dropped[fields["date"][:4]] += 1
+            continue
+        raw_key = tuple(cell.strip() for cell in row)
+        occurrences[raw_key] += 1
+        tx_id = make_tx_id(account, raw_key, occurrences[raw_key])
+        kept.append(normalized_row(tx_id, fields["date"], owner, account, kind, fields, source_kind, relative, line_number))
+
+    repeated = sum(count - 1 for count in occurrences.values() if count > 1)
+    log.file_summary(relative, format_name, len(rows), kept, dropped, repeated)
+    return kept
+
+
+def load_manual_file(path, owner, log):
+    headers, rows = read_csv_rows(path)
+    missing = [c for c in MANUAL_COLUMNS if c not in headers]
+    if missing:
+        raise SourceError(f"{path}: manual file is missing columns {missing}")
+    index = {name: i for i, name in enumerate(headers)}
+    relative = path.relative_to(SOURCES_DIR).as_posix()
+
+    occurrences = Counter()
+    kept, dropped = [], Counter()
+    for line_number, row in rows:
+        where = f"{relative} line {line_number}"
+        get = lambda column: row[index[column]].strip()
+        date = parse_date(get("date"), where)
+        if not date.startswith(f"{TAX_YEAR}-"):
+            dropped[date[:4]] += 1
+            continue
+        amount = parse_amount(get("amount"), where)
+        if amount == 0:
+            raise SourceError(f"{where}: manual transaction has zero amount")
+        account = get("account") or "manual"
+        raw_key = tuple(cell.strip() for cell in row)
+        occurrences[raw_key] += 1
+        description = get("description")
+        if get("note"):
+            description = f"{description} [{get('note')}]"
+        fields = {"description": description, "amount": amount, "source_type": get("evidence")}
+        tx_id = make_tx_id(account, raw_key, occurrences[raw_key])
+        kept.append(normalized_row(tx_id, date, owner, account, "manual", fields, "manual", relative, line_number))
+    log.file_summary(relative, "manual", len(rows), kept, dropped, 0)
+    return kept
+
+
+def csv_files(folder):
+    if not folder.is_dir():
+        return []
+    return sorted(p for p in folder.glob("*") if p.is_file() and p.suffix.lower() == ".csv")
+
+
+def collect_sources():
+    """Return account folders (owner, account, kind, export files, statement files) and manual files."""
+    if not SOURCES_DIR.is_dir():
+        raise SourceError(f"sources directory not found: {SOURCES_DIR}")
+    owners = sorted(p for p in SOURCES_DIR.iterdir() if p.is_dir() and not p.name.startswith("."))
+    accounts, manual_files = [], []
+    for owner_dir in owners:
+        accounts_dir = owner_dir / "accounts"
+        if accounts_dir.is_dir():
+            for account_dir in sorted(p for p in accounts_dir.iterdir() if p.is_dir() and not p.name.startswith(".")):
+                accounts.append((owner_dir.name, account_dir.name, account_kind(account_dir.name),
+                                 csv_files(account_dir / "csv"), csv_files(account_dir / "csv-from-statements")))
+        manual = owner_dir / "manual-transactions.csv"
+        if manual.is_file():
+            manual_files.append((owner_dir.name, manual))
+    return accounts, manual_files
+
+
+# --------------------------------------------------------------------------
+# Logging
+# --------------------------------------------------------------------------
+
+class RunLog:
+    def __init__(self):
+        self.lines = []
+        self.file_rows = []
+        self.notes = []
+        self.warnings = []
+
+    def say(self, text=""):
+        self.lines.append(text)
+        print(text)
+
+    def note(self, text):
+        self.notes.append(text)
+
+    def warn(self, text):
+        self.warnings.append(text)
+
+    def file_summary(self, relative, format_name, rows_read, kept, dropped, repeated):
+        inflow = sum(Decimal(t["amount"]) for t in kept if t["direction"] == "in")
+        outflow = sum(Decimal(t["amount"]) for t in kept if t["direction"] == "out")
+        dates = sorted(t["date"] for t in kept)
+        self.file_rows.append({
+            "file": relative, "format": format_name, "read": rows_read, "kept": len(kept),
+            "dropped": dict(sorted(dropped.items())), "repeated": repeated,
+            "first": dates[0] if dates else "", "last": dates[-1] if dates else "",
+            "in": inflow, "out": outflow,
+        })
+
+    def write(self, transactions):
+        self.say("=" * 100)
+        self.say(f"Unified transactions - tax year {TAX_YEAR} - {datetime.now():%Y-%m-%d %H:%M:%S}")
+        self.say("=" * 100)
+        self.say()
+        self.say("Per source file:")
+        self.say(f"{'source file':<88} {'format':<12} {'read':>5} {'kept':>5} {'first':<10} {'last':<10} {'in':>12} {'out':>12}")
+        for r in self.file_rows:
+            self.say(f"{r['file']:<88} {r['format']:<12} {r['read']:>5} {r['kept']:>5} {r['first']:<10} {r['last']:<10} {r['in']:>12,.2f} {r['out']:>12,.2f}")
+            if r["dropped"]:
+                self.say(f"{'':<4}dropped as outside {TAX_YEAR}: {r['dropped']}")
+            if r["repeated"]:
+                self.say(f"{'':<4}identical source rows kept as separate transactions: {r['repeated']}")
+        self.say()
+        by_kind = Counter(t["source_kind"] for t in transactions)
+        self.say(f"Transactions written: {len(transactions)} ({', '.join(f'{k}: {n}' for k, n in sorted(by_kind.items()))})")
+        self.say(f"Total in:  {sum(Decimal(t['amount']) for t in transactions if t['direction'] == 'in'):,.2f}")
+        self.say(f"Total out: {sum(Decimal(t['amount']) for t in transactions if t['direction'] == 'out'):,.2f}")
+        if self.notes:
+            self.say()
+            self.say("NOTES")
+            for n in self.notes:
+                self.say(f"  - {n}")
+        if self.warnings:
+            self.say()
+            self.say("WARNINGS")
+            for w in self.warnings:
+                self.say(f"  - {w}")
+        LOG_FILE.write_text("\n".join(self.lines) + "\n", encoding="utf-8")
+
+
+# --------------------------------------------------------------------------
+# Main
+# --------------------------------------------------------------------------
+
+def main():
+    log = RunLog()
+    accounts, manual_files = collect_sources()
+    transactions = []
+
+    for owner, account, kind, export_files, statement_files in accounts:
+        exports, statements = [], []
+        for path in export_files:
+            exports.extend(load_account_file(path, owner, account, kind, "export", log))
+        for path in statement_files:
+            statements.extend(load_account_file(path, owner, account, kind, "statement", log))
+        if not exports and not statements:
+            log.warn(f"{owner}/{account}: no csv export and no csv-from-statements, this account is missing")
+            continue
+        if statements:
+            if exports:
+                first, last = min(t["date"] for t in exports), max(t["date"] for t in exports)
+                inside = [t for t in statements if first <= t["date"] <= last]
+                if inside:
+                    log.warn(f"{owner}/{account}: {len(inside)} csv-from-statements rows fall inside the export's range "
+                             f"{first}..{last}; the export should win, re-run the extraction tool")
+                log.note(f"{owner}/{account}: export covers {first} to {last}, {len(statements)} rows filled from statements")
+            else:
+                log.note(f"{owner}/{account}: no csv export, all {len(statements)} rows come from statements")
+        rows = exports + statements
+        dates = [t["date"] for t in rows]
+        first, last = min(dates), max(dates)
+        if first > f"{TAX_YEAR}-01-31" or last < f"{TAX_YEAR}-12-01":
+            log.warn(f"{owner}/{account}: transactions span {first} to {last}; compare with statements for the missing months")
+        transactions.extend(rows)
+
+    for owner, path in manual_files:
+        transactions.extend(load_manual_file(path, owner, log))
+
+    ids = Counter(t["tx_id"] for t in transactions)
+    collisions = [tx_id for tx_id, n in ids.items() if n > 1]
+    if collisions:
+        raise SourceError(f"duplicate tx_id values produced: {collisions[:5]}")
+
+    transactions.sort(key=lambda t: (t["date"], t["owner"], t["account"], t["source_file"], t["source_row"]))
+
+    with open(OUTPUT_FILE, "w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=OUTPUT_COLUMNS)
+        writer.writeheader()
+        writer.writerows(transactions)
+
+    log.write(transactions)
+    log.say()
+    log.say(f"Wrote {OUTPUT_FILE.relative_to(ROOT)} and {LOG_FILE.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except SourceError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        sys.exit(1)
