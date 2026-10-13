@@ -17,8 +17,8 @@ Do not use any memory directory outside the repository.
 - Downloaded bank CSVs always win. Statement-derived rows only fill dates the
   export does not cover, are generated once, named
   `<account>__from-statements__<first>_<last>.csv`, reviewed and committed.
-- Classify only transactions relevant to the tax return; leave personal lines
-  unclassified.
+- Classify transactions relevant to the tax return; everything else gets the
+  single class `not-relevant` (no personal taxonomy). Blank = not reviewed yet.
 - Donations come from the transaction data like everything else; receipts in
   `10-sources/shared/donation-receipts/` are support. `manual-donations.csv`
   is only for donations with a receipt but no bank line. The totals stage
@@ -30,6 +30,12 @@ Do not use any memory directory outside the repository.
   boundary) is an agentic cross-check: when fills or exports change, compare
   the tool's printed comparison, the unify log and the fill files by hand.
 - Do not commit unless asked.
+- When asked whether any classification is left: run the three stage scripts
+  and quote the last line of stage 3. `Classification OPEN` lists what remains
+  (unreviewed rows, unclear rows, TODO notes, warnings); `COMPLETE` means the
+  rules are depleted and stage 5 can be trusted. Also glance at the stage 1
+  log for accounts with no data or ranges that stop before year end. Details
+  in README "When is classification done?".
 
 ## Decisions log
 
@@ -68,6 +74,14 @@ Do not use any memory directory outside the repository.
   keyed case-insensitively per account,
   transfer and bucket naming conventions written into README.
 
+- 2026-10-13: Stage 3 `40-classification/` built: closed class list
+  (`manual-classes.csv`, 55 classes from 2024 with TurboTax names and form
+  lines, plus `not-relevant` / `unclear` review markers), rules keyed by exact
+  counterparty with optional pattern / account / direction refinements and
+  per-person business shares, overrides by `tx_id`. First cut of 329 rules
+  from 2024 intent: 964 tax-relevant rows, 1054 not relevant, 431 excluded,
+  292 unclear, 321 unreviewed.
+
 ## Facts for later stages
 
 - Citi loan 3314 statement of 2026-01-27 states $3,458.37 interest paid in 2025.
@@ -77,7 +91,11 @@ Do not use any memory directory outside the repository.
 
 1. Review counterparty names with the user; add rules for anything that
    matters from `unmatched-descriptions.csv`.
-2. `40-classification/`: rules keyed by counterparty in `manual-rules.csv`,
-   script writes the tax-relevant subset.
+2. Review `40-classification/classified-transactions.csv` with the user top
+   to bottom: unreviewed (321 rows, mostly unmatched descriptions and persons
+   paid by Zelle), then the `unclear` questions (international wires, Fullscript
+   and Dandelion payouts, Apex Energetics, foreign trips, Islamic Center,
+   T-Mobile shares), then confirm the 2024-derived business rules (hotels and
+   cafes 50/50, card interest as business).
 3. `50-totals/`: numbers for TurboTax, donations reconciled with receipts and
    `manual-donations.csv`.

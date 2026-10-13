@@ -14,7 +14,7 @@ reads only `10-sources` and the stages before it.
 | `10-sources/` | everything the pipeline reads: downloaded bank exports and statements, one-time statement fills, tax forms, receipts, manual entries. Written once, never generated |
 | `20-unified-transactions/` | stage 1: every account's transactions in one schema |
 | `30-counterparties/` | stage 2: a normalized `counterparty` name on every transaction, sorted for review |
-| `40-classification/` | stage 3 (planned): rules keyed by counterparty, the tax-relevant subset |
+| `40-classification/` | stage 3: a `class` on every transaction from rules keyed by counterparty, the single review file |
 | `50-totals/` | stage 4 (planned): the numbers for TurboTax, including donations reconciled with receipts |
 
 Naming rule: a file a human edits carries `manual-` in its name. Everything else
@@ -25,6 +25,7 @@ an error on anything unexpected instead of guessing.
 ```bash
 python3 20-unified-transactions/unify_transactions.py
 python3 30-counterparties/name_counterparties.py
+python3 40-classification/classify_transactions.py
 ```
 
 ### Sources
@@ -130,3 +131,74 @@ then by counterparty, then in unified order, so the sort is stable and only
 moves where names change.
 `unmatched-descriptions.csv` groups what still has no rule, most frequent first;
 rules are drafted from it in batches. Personal one-offs may stay unmatched.
+
+### Classification (stage 3)
+
+`40-classification/manual-classes.csv` is the closed list of classes a
+transaction may get, carried over from the 2024 return: `class` is the key the
+rules use, `kind` is business / business-income / income / payment / deduction
+/ exclude, `category` is the TurboTax category name, `subcategory` the
+description entered under it, `form` the line it feeds. Besides the
+tax-relevant classes there are three review markers: `exclude` for transfers
+and other non-events, `not-relevant` for lines evaluated as having no effect
+on the return (personal spending is personal only if it is not deductible;
+one rule per counterparty, no finer taxonomy), and `unclear` for lines
+evaluated but pending information, with the question in the rule note. A
+blank class means not yet reviewed, so the review is done when no blanks
+remain. The
+Ruslan/Elisa split and the business share belong to the rules, not to the
+class.
+
+`manual-classification-rules.csv` maps a counterparty (exact name from stage
+2) to a class, columns `counterparty,pattern,account,direction,class,
+ruslan_share,elisa_share,note`. A rule with no pattern, account or direction
+is the counterparty's default; a rule with any of them is a refinement that
+overrides the default for the rows it matches (e.g. Stripe deposits are
+income, Stripe debits unclear). Two refinements matching one row with
+different results stop the run. Business and business-income classes carry
+the business shares per person (0 to 1, together at most 1; the remainder is
+personal); other classes must leave them blank. `manual-overrides.csv` maps a
+`tx_id` to a class for single transactions and wins over rules; a `tx_id` no
+longer in the data is an error.
+
+`classified-transactions.csv` is the stage 2 review columns plus `class`,
+the shares and `class_source` (rule, the refinement that fired, or override),
+sorted for review: unreviewed rows first, then `unclear`, then the
+tax-relevant classes grouped by class, then `not-relevant`, then `exclude`;
+within a group by counterparty, then in stage 2 order. This is the one file
+to review; fix names in the stage 2 rules and classes in the stage 3 rules,
+then rerun both. `unreviewed-counterparties.csv` lists what still has no
+class, biggest first. The first cut of rules carries the 2024 decisions over
+(home office shares 12.61% / 7.66%, offsite-session cafes and domestic hotels
+50/50, Ruslan's software stack, 2024's personal categories as `not-relevant`)
+and marks everything 2024 cannot answer as `unclear` with the question in
+the note.
+
+#### When is classification done?
+
+Run the three stages and read the last line of stage 3:
+
+```bash
+python3 20-unified-transactions/unify_transactions.py
+python3 30-counterparties/name_counterparties.py
+python3 40-classification/classify_transactions.py
+```
+
+It prints `Classification COMPLETE` only when all of these are depleted:
+
+1. **Unreviewed rows: 0.** Every transaction has a class. Rows with no
+   counterparty can only get one through `manual-overrides.csv`, so either
+   name them in stage 2 or override them here. `unreviewed-counterparties.csv`
+   is then header-only.
+2. **Unclear rows: 0.** Every `unclear` rule has been replaced by a decision.
+3. **TODO notes: 0.** A rule or override whose note starts with `TODO` is a
+   provisional decision (for example the 2024-derived 50/50 hotel rule). Drop
+   the prefix once confirmed, or change the class.
+4. **Warnings: 0.** No rule names a counterparty that no longer exists and no
+   refinement matches nothing; stage 2 likewise reports no stale patterns.
+
+Until then it prints `Classification OPEN` with the four counts. Two more
+checks are outside stage 3 but gate copying numbers into TurboTax: the stage 1
+log shows every account covering the whole year (no "no data" accounts, no
+gap before the first export row), and stage 5 reconciles donations with the
+receipts and `manual-donations.csv`.

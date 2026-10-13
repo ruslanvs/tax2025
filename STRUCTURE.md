@@ -27,10 +27,13 @@
 │   ├── name_counterparties.py
 │   ├── transactions-by-counterparty.csv   generated: review columns + counterparty, sorted for review
 │   └── unmatched-descriptions.csv         generated: what still needs a rule
-├── 40-classification/             stage 3 (planned)
-│   ├── manual-rules.csv           hand-maintained classification rules keyed by counterparty
+├── 40-classification/             stage 3
+│   ├── manual-classes.csv         hand-maintained: allowed classes and the TurboTax line each feeds
+│   ├── manual-classification-rules.csv  hand-maintained: counterparty [+ pattern, account, direction] -> class, shares
+│   ├── manual-overrides.csv       hand-maintained: tx_id -> class for single transactions
 │   ├── classify_transactions.py
-│   └── classified-transactions.csv   generated: tax-relevant rows only
+│   ├── classified-transactions.csv   generated: the single review file, review columns + class + shares
+│   └── unreviewed-counterparties.csv generated: what still has no class
 └── 50-totals/                     stage 4 (planned)
     ├── totals.py
     └── ...                        generated numbers for TurboTax, donations reconciled with receipts
