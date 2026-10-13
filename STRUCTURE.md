@@ -22,11 +22,16 @@
 │   ├── unify_transactions.py      10-sources -> unified-transactions.csv
 │   ├── unified-transactions.csv   generated
 │   └── unified-transactions.log   generated
-├── 30-classification/             stage 2 (planned)
-│   ├── manual-rules.csv           hand-maintained classification rules
+├── 30-counterparties/             stage 2
+│   ├── manual-counterparty-rules.csv  hand-maintained: description pattern -> counterparty name
+│   ├── name_counterparties.py
+│   ├── transactions-by-counterparty.csv   generated: review columns + counterparty, sorted for review
+│   └── unmatched-descriptions.csv         generated: what still needs a rule
+├── 40-classification/             stage 3 (planned)
+│   ├── manual-rules.csv           hand-maintained classification rules keyed by counterparty
 │   ├── classify_transactions.py
 │   └── classified-transactions.csv   generated: tax-relevant rows only
-└── 40-totals/                     stage 3 (planned)
+└── 50-totals/                     stage 4 (planned)
     ├── totals.py
     └── ...                        generated numbers for TurboTax, donations reconciled with receipts
 ```

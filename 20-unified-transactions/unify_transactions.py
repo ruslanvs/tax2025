@@ -23,6 +23,10 @@ Conventions
   genuinely identical rows (e.g. two equal charges on one day) stay distinct.
 - Deterministic processing only: unknown formats, bad dates or bad amounts
   stop the run with an error instead of being silently skipped.
+- Sort order: date, owner, account, source file, then the bank's own intra-day
+  order read chronologically (newest-first exports are reversed; a file must be
+  sorted by date one way or the other). Re-exporting the same data keeps the
+  order; new rows slot in without reshuffling the rest.
 
 Usage: python3 20-unified-transactions/unify_transactions.py
 """
@@ -341,6 +345,7 @@ def load_account_file(path, owner, account, kind, source_kind, log):
 
     occurrences = Counter()
     kept, dropped = [], Counter()
+    parsed = []
     for line_number, row in rows:
         where = f"{relative} line {line_number}"
 
@@ -351,14 +356,26 @@ def load_account_file(path, owner, account, kind, source_kind, log):
                 raise SourceError(f"{where}: missing column '{column}'")
             return row[index[column]].strip()
 
-        fields = parser(get, kind, where)
+        parsed.append((line_number, row, parser(get, kind, where)))
+
+    # Banks list a day's rows in a meaningful order; newest-first files are read backwards
+    # so that intra-day order is chronological in the output. Exports are sorted by the
+    # posting date where the bank gives one; a file not sorted either way is an error.
+    dates = [fields.get("post_date") or fields["date"] for _, _, fields in parsed]
+    newest_first = len(dates) > 1 and dates[0] > dates[-1]
+    ordered = all(b <= a for a, b in zip(dates, dates[1:])) if newest_first else all(a <= b for a, b in zip(dates, dates[1:]))
+    if not ordered:
+        raise SourceError(f"{relative}: rows are not sorted by date, cannot determine intra-day order")
+    for line_number, row, fields in parsed:
         if not fields["date"].startswith(f"{TAX_YEAR}-"):
             dropped[fields["date"][:4]] += 1
             continue
         raw_key = tuple(cell.strip() for cell in row)
         occurrences[raw_key] += 1
         tx_id = make_tx_id(owner, account, raw_key, occurrences[raw_key])
-        kept.append(normalized_row(tx_id, fields["date"], owner, account, kind, fields, source_kind, relative, line_number))
+        out = normalized_row(tx_id, fields["date"], owner, account, kind, fields, source_kind, relative, line_number)
+        out["_order"] = -line_number if newest_first else line_number
+        kept.append(out)
 
     repeated = sum(count - 1 for count in occurrences.values() if count > 1)
     log.file_summary(relative, format_name, len(rows), kept, dropped, repeated)
@@ -393,7 +410,9 @@ def load_manual_file(path, owner, log):
             description = f"{description} [{get('note')}]"
         fields = {"description": description, "amount": amount, "source_type": get("evidence")}
         tx_id = make_tx_id(owner, account, raw_key, occurrences[raw_key])
-        kept.append(normalized_row(tx_id, date, owner, account, "manual", fields, "manual", relative, line_number))
+        out = normalized_row(tx_id, date, owner, account, "manual", fields, "manual", relative, line_number)
+        out["_order"] = line_number
+        kept.append(out)
     log.file_summary(relative, "manual", len(rows), kept, dropped, 0)
     return kept
 
@@ -532,10 +551,10 @@ def main():
     if collisions:
         raise SourceError(f"duplicate tx_id values produced: {collisions[:5]}")
 
-    transactions.sort(key=lambda t: (t["date"], t["owner"], t["account"], t["source_file"], t["source_row"]))
+    transactions.sort(key=lambda t: (t["date"], t["owner"], t["account"], t["source_file"], t["_order"]))
 
     with open(OUTPUT_FILE, "w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=OUTPUT_COLUMNS)
+        writer = csv.DictWriter(fh, fieldnames=OUTPUT_COLUMNS, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(transactions)
 

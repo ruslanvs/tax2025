@@ -13,8 +13,9 @@ reads only `10-sources` and the stages before it.
 | `00-inbox/` | files not yet sorted |
 | `10-sources/` | everything the pipeline reads: downloaded bank exports and statements, one-time statement fills, tax forms, receipts, manual entries. Written once, never generated |
 | `20-unified-transactions/` | stage 1: every account's transactions in one schema |
-| `30-classification/` | stage 2 (planned): rules and the tax-relevant subset of the unified list |
-| `40-totals/` | stage 3 (planned): the numbers for TurboTax, including donations reconciled with receipts |
+| `30-counterparties/` | stage 2: a normalized `counterparty` name on every transaction, sorted for review |
+| `40-classification/` | stage 3 (planned): rules keyed by counterparty, the tax-relevant subset |
+| `50-totals/` | stage 4 (planned): the numbers for TurboTax, including donations reconciled with receipts |
 
 Naming rule: a file a human edits carries `manual-` in its name. Everything else
 inside a stage folder is written by that stage's script and can be deleted and
@@ -23,6 +24,7 @@ an error on anything unexpected instead of guessing.
 
 ```bash
 python3 20-unified-transactions/unify_transactions.py
+python3 30-counterparties/name_counterparties.py
 ```
 
 ### Sources
@@ -92,3 +94,38 @@ list all later stages start from.
 - Only transactions dated in the tax year are kept; the log lists what was dropped,
   per-file totals and date ranges for cross-checking against statements, and
   accounts with no data.
+- Sort order: date, owner, account, source file, then the bank's own intra-day
+  order read chronologically (newest-first exports are reversed; an export that
+  is not sorted by date stops the run). Re-exporting the same data keeps the
+  order; new rows slot in without reshuffling the rest.
+
+### Counterparties (stage 2)
+
+`30-counterparties/manual-counterparty-rules.csv` maps description patterns to a
+normalized counterparty, the other side of the transaction: a merchant, an
+employer, a charity, a person, or one of our own accounts for transfers.
+Columns `pattern,account,counterparty,note`: `pattern` is a regular expression
+searched case-insensitively in the description, `account` an optional
+regular expression on the account folder name. Patterns are used verbatim
+(use `\b` for word breaks; surrounding whitespace is an error). Every rule
+that matches a row must agree on the name, otherwise the run fails; rule order
+only decides which agreeing rule is credited in `counterparty_rule`.
+Names are the business or person only, without city or store number, so one
+merchant sorts together; the description keeps the detail. Conventions:
+- Transfers between our own accounts name the account on the other side when
+  the description identifies it (`Citi Checking 7055`, `Schwab Checking 155`);
+  when it does not, a generic name says so (`Citi Card Payment`,
+  `Ruslan Suvorov (own transfers)`), to be paired by date and amount later.
+- A few deliberate buckets stand in for interchangeable one-off merchants
+  (`Gas stations`, `Parking and transit`) and for transaction types with no
+  counterparty in the description (`Cash deposit`, `Check`). Everything else
+  is a single business or person.
+
+`transactions-by-counterparty.csv` is the unified list reduced to the review
+columns (`tx_id`, date, owner, member, account, description, amount,
+direction, source category) plus `counterparty` and `counterparty_rule`; balance and provenance
+stay in the unified list, joinable on `tx_id`. Rows sort with unmatched first,
+then by counterparty, then in unified order, so the sort is stable and only
+moves where names change.
+`unmatched-descriptions.csv` groups what still has no rule, most frequent first;
+rules are drafted from it in batches. Personal one-offs may stay unmatched.

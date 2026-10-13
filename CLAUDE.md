@@ -9,8 +9,8 @@ Do not use any memory directory outside the repository.
 - `US_Taxes/2024/Data_Processing` is a reference for intent only, never for
   implementation. The 2025 project is built fresh and kept lean.
 - The numbered folders are the pipeline, one folder per stage: `10-sources`
-  (inputs, written once) -> `20-unified-transactions` -> `30-classification`
-  -> `40-totals`. A stage folder holds its script, its hand-maintained inputs
+  (inputs, written once) -> `20-unified-transactions` -> `30-counterparties`
+  -> `40-classification` -> `50-totals`. A stage folder holds its script, its hand-maintained inputs
   (named with `manual-`) and what it generates (everything else). Each stage
   reads only `10-sources` and earlier stages. Nothing writes into `10-sources`
   except you and the one-time tools in `10-sources/tools/`.
@@ -58,6 +58,16 @@ Do not use any memory directory outside the repository.
   accepts purchase dates before the cycle start. Overlap validation stays
   manual by decision (see agreements).
 
+- 2026-10-13: Stage 2 `30-counterparties/` added: regex rules in
+  `manual-counterparty-rules.csv` give each row a normalized `counterparty`
+  (business or person only, no city; our own accounts for transfers). Rules
+  must agree or the run fails; unmatched rows sort first. First batch of ~380
+  rules names 95% of rows; the rest are personal one-offs. Unified list now
+  sorted with chronological intra-day order (unsorted exports are an error).
+  Cold review follow-up: patterns used verbatim (whitespace rejected), dupes
+  keyed case-insensitively per account, review columns include `member`,
+  transfer and bucket naming conventions written into README.
+
 ## Facts for later stages
 
 - Citi loan 3314 statement of 2026-01-27 states $3,458.37 interest paid in 2025.
@@ -65,7 +75,9 @@ Do not use any memory directory outside the repository.
 
 ## Next steps
 
-1. `30-classification/`: rules in `manual-rules.csv`, script writes the
-   tax-relevant subset of the unified list.
-2. `40-totals/`: numbers for TurboTax, donations reconciled with receipts and
+1. Review counterparty names with the user; add rules for anything that
+   matters from `unmatched-descriptions.csv`.
+2. `40-classification/`: rules keyed by counterparty in `manual-rules.csv`,
+   script writes the tax-relevant subset.
+3. `50-totals/`: numbers for TurboTax, donations reconciled with receipts and
    `manual-donations.csv`.
