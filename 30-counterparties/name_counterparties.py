@@ -42,8 +42,8 @@ UNMATCHED_FILE = STAGE_DIR / "unmatched-descriptions.csv"
 
 RULE_COLUMNS = ["pattern", "account", "counterparty", "note"]
 # Review columns only; balance and provenance stay in the unified list (join on tx_id).
-OUTPUT_COLUMNS = ["counterparty", "counterparty_rule", "tx_id", "date", "owner", "member", "account",
-                  "description", "amount", "direction", "source_category"]
+OUTPUT_COLUMNS = ["counterparty", "description", "amount", "date", "account", "owner", "direction",
+                  "counterparty_rule", "tx_id"]  # what you judge first, what you look up last
 UNMATCHED_COLUMNS = ["key", "count", "total_out", "total_in", "accounts", "example"]
 
 
@@ -103,7 +103,7 @@ def unmatched_key(description):
 def main():
     rules = load_rules()
     columns, rows = load_unified()
-    missing = [c for c in OUTPUT_COLUMNS[2:] if c not in columns]
+    missing = [c for c in OUTPUT_COLUMNS if c not in columns and not c.startswith("counterparty")]
     if missing:
         raise StageError(f"unified list lacks columns {missing}")
     used = defaultdict(int)

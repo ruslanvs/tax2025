@@ -65,7 +65,7 @@ Do not use any memory directory outside the repository.
   rules names 95% of rows; the rest are personal one-offs. Unified list now
   sorted with chronological intra-day order (unsorted exports are an error).
   Cold review follow-up: patterns used verbatim (whitespace rejected), dupes
-  keyed case-insensitively per account, review columns include `member`,
+  keyed case-insensitively per account,
   transfer and bucket naming conventions written into README.
 
 ## Facts for later stages

@@ -122,9 +122,10 @@ merchant sorts together; the description keeps the detail. Conventions:
   is a single business or person.
 
 `transactions-by-counterparty.csv` is the unified list reduced to the review
-columns (`tx_id`, date, owner, member, account, description, amount,
-direction, source category) plus `counterparty` and `counterparty_rule`; balance and provenance
-stay in the unified list, joinable on `tx_id`. Rows sort with unmatched first,
+columns, ordered for scanning: `counterparty`, description, amount, date,
+account, owner, direction, then `counterparty_rule` and `tx_id` for lookup.
+Balance, bank categories and provenance stay in the unified list, joinable on
+`tx_id`. Rows sort with unmatched first,
 then by counterparty, then in unified order, so the sort is stable and only
 moves where names change.
 `unmatched-descriptions.csv` groups what still has no rule, most frequent first;
