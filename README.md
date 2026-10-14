@@ -81,6 +81,9 @@ stack, `elisa` for hers, `shared` for the household, trips and anything
 split between the two of them; a receipt that mixes one person's business
 item with personal items stays with that person and the rule's share does
 the split); donation receipts go to `10-sources/shared/donation-receipts/`.
+Receipts that are not emails (hotel folios, photographed paper receipts,
+tickets) sit beside them, one folder per trip under
+`receipts/trips/<yyyy-mm-place>/` or by topic such as `receipts/medical/`.
 A receipt whose owner is not decided yet would wait in `00-inbox/`.
 
 ### unified-transactions.csv conventions

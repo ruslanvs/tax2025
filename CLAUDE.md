@@ -151,6 +151,21 @@ Do not use any memory directory outside the repository.
   parses with the stdlib; a PDF is a render for humans. Extract attachments
   on demand instead of exporting PDFs by hand.
 
+- 2026-10-14: Trip receipts moved out of the inbox and paired: the July
+  California trip (24 files: Shashi and Hyatt folios, two Expedia receipts,
+  restaurant PDFs and photos, parking, a Lyft ride) is Elisa's by the
+  user's decision (the lines are on the shared Citi card and the hotel rules
+  still split 50/50, so the owner folder is not derived) at
+  `elisa/receipts/trips/2025-07-california/`; the Spain trip (Sofitel
+  Barcelona folio in EUR, the Citi screenshot of that charge, Turkish
+  Airlines e-ticket and booking pages) is shared at
+  `shared/receipts/trips/2025-07-spain/`. All 29 rows pair with a bank line
+  (the three identical $205.46 Shashi charges are assigned to the three
+  folios arbitrarily; Little Arabia's card charge is $4.20 above the
+  receipt). Four trip restaurants got stage 2 names on the way (Peasants
+  Feast, Yafa, Oz Korean BBQ, Little Arabia), still unclassified. The inbox
+  now holds only its README.
+
 ## Facts for later stages
 
 - Receipt thresholds for tax year 2025, verified 2026-10-14 against the
@@ -171,12 +186,12 @@ Do not use any memory directory outside the repository.
    bottom (24 unpaired rows first, then the pairs; the ones with a note are
    the judgment calls: T-Mobile July bill vs autopay, Mill Rose Inn quote vs
    charge, Hotel Caza OneKeyCash, Box declined attempt, Costco and Cursor
-   without an amount, Uber and flydubai AED). Then the non-email receipts
+   without an amount, Uber and flydubai AED; the trip folders' 29 rows are
+   paired too). Then the remaining non-email receipts
    (`shared/receipts/medical/*.pdf`, `elisa/receipts/*.pdf`,
-   `ruslan/receipts/*.pdf`, the two trip folders in `00-inbox/`) can join
-   the same table. `relevant-without-receipt.csv` (149 rows: 54 lodging, 80
-   medical, the rest home office and meals over $75) shows where evidence is
-   still missing; a receipt is optional.
+   `ruslan/receipts/*.pdf`) can join the same table.
+   `relevant-without-receipt.csv` (140 rows, mostly lodging and medical)
+   shows where evidence is still missing; a receipt is optional.
 2. Classification review with the user: run the three stages and read the
    stage 3 verdict (last run: 261 unreviewed, 291 unclear, 20 TODO). Order:
    unreviewed (mostly the 151 unnamed descriptions, many from the Istanbul,

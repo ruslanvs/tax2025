@@ -17,7 +17,8 @@
 │   │   ├── manual-transactions.csv   transactions found in neither export nor statement fill
 │   │   ├── tax-forms/             W-2, 1099, 1095, ...
 │   │   ├── receipts/              supporting evidence for specific transactions (e.g. receipts/medical/)
-│   │   │   └── email/             receipts exported from Mail, filed by whose expense they are
+│   │   │   ├── email/             receipts exported from Mail, filed by whose expense they are
+│   │   │   └── trips/<yyyy-mm-place>/  folios, paper receipts and tickets of one trip
 │   │   ├── donation-receipts/     (shared) support for donations found in the transaction data
 │   │   └── manual-donations.csv   (shared) donations with a receipt but no bank line
 ├── 20-unified-transactions/       stage 1
