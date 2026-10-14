@@ -65,6 +65,19 @@ Donations are otherwise taken from the transaction data like everything else;
 the receipts in `10-sources/shared/donation-receipts/` are support, and the
 totals stage reconciles the two.
 
+Email receipts are exported from Apple Mail with
+`10-sources/tools/export_mail_mailbox.js <account> <mailbox/path> <out-dir>`
+(run it as a command; it talks to Mail through Apple events, so Mail must be
+open and no Full Disk Access is needed). It writes every message of the
+mailbox and its sub-mailboxes as `YYYY-MM-DD__<subject>.eml` with Box-safe
+names, into a folder that must be empty. It checks the Subject and Date
+headers of each message against Mail's record and the body against the MIME
+boundary the headers declare, because Mail sometimes returns another
+message's body when a mailbox's index is stale; on a mismatch it stops and
+the mailbox needs Mailbox > Rebuild in Mail before a rerun. The 2025
+receipts from the Yahoo `Expenses/2025` box live in `00-inbox/email-receipts/`
+until they are sorted.
+
 ### unified-transactions.csv conventions
 
 One row per transaction across every account, in one schema. It is the single

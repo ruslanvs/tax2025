@@ -1,0 +1,547 @@
+Received: from 127.0.0.1
+ by atlas-production.v2-mail-prod1-gq1.omega.yahoo.com pod-id atlas--production-gq1-55885546cd-dchpz.gq1.yahoo.com with HTTP; Fri, 28 Mar 2025 12:39:01 +0000
+Return-Path: <bounces+25709143-f473-ruslanvs=yahoo.com@em9852.alorica.com>
+X-Originating-Ip: [167.89.100.33]
+Received-SPF: pass (domain of em9852.alorica.com designates 167.89.100.33 as permitted sender)
+Authentication-Results: atlas-production.v2-mail-prod1-gq1.omega.yahoo.com;
+ dkim=pass header.i=@alorica.com header.s=SST arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@sendgrid.info header.s=smtpapi arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=em9852.alorica.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=QUARANTINE) header.from=alorica.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Fri, 28 Mar 2025 12:39:01 +0000
+X-YMailISG: RXIa04QWLDszEgbKHqcU4Z.Zr5CXRgn0HAhUiqTB9WP.JR6Y
+ I_0r0wTfisazM6vcMJmI1oN2.0HM7fh7j2jrso30DAXq6m5R4UOp_DN59.Os
+ cBaFEjhmghyD9QMUyG6HQsXKDfEcDU6SpSn50eaIP6GHCT8V52msx_xaHo.r
+ LBhbo.W9cu3kiEUL4Lgmu_k0SdXRrn7pYly2y_6JMzYtkuhohph3fQRMn0jI
+ sSmuwpOIAaor7GFnM6GwGtHZG6oeBaLU2JtSqC2hZXHszUBGSpgSYsllDEya
+ BWOZ7ypkJrYFEJlNGmAbhvG0hebxKV9RqkhPKwKh2woCh9fY.dzBjcWIIfGg
+ 80zR3t_jCT_cTXloCc1TuuzfHpCsBPrhN0WWNpYoQUNBlaFu2KF8OYS1wA7V
+ hE4gg8OBxYEwBSNvT19jSWiumhrIxfrqETfT3f7EfXmSayrUgmRF6d2KCwQ8
+ 955iI_hxsJOnMt5jYoJyEjl4CPOTBzR.aBOwYbZdHLwywp2TjyQ2XrhDZtXs
+ wqVeA0tnvjpNbQHcuPoZQToPNakeJkJWN8.PMjtRoEs3xyz.LHNX0URUYVES
+ FuCVzyDN9sZ23taQCEg9rBom2BMen2tqrSbZmdp9S1LndIKkszBfMii3Fd1v
+ boIwzwvOmHTvWfEKkwSaLmVlfEnawWqYMX.BBkWnMpsbpGmHGAidwbEs8_zr
+ eB4S1lQx_5gEJ3yPstxt2zgepwWT_Xroz6OD1Ii2VcQIOUnjc.sBxd3bH.Ty
+ zMmTwD11STh7y.pI9evfLmCvqEZSN3LZ._3_gCpXDnILNam9l5YuwPdpsVNB
+ WXYqi7geydq3auT.7cw0Lpq2wIAtQSa6vsr5B6UJgo4dLouxtArIZhnJL3y5
+ MNwp4HwBN1FiXISRSHjWiD6zPZFF8GSIMBmdZSenGH5i2P2tmUuN8b5axJ9T
+ qveUWaxvVg3YCqxqPzrY50ImfUrxoEnatCmmnTemMXfz314Fa9PMnmoVz8bK
+ JllRzODHms.QFcIr3jRWNAMUkoYoCoVGaideOz8YenkWiK2o6BmIej_tKw2j
+ 6bvqBtknUFBSmR8H8AFBppCJnbKcj6YQynmPZGnDg6Xb4EfQVTGPaYUoWIYj
+ GjhHGGAZUbB__y0BJy8h4HD2gLMIsKemtOe8jWdjiyf635Zn3GG0Wc7kKpfr
+ X7Sn9HU_PugQR9HpAvPAabRLasOlLHyy24OOXYTx_r5Rw.nO9VQ-
+Received: from 167.89.100.33 (EHLO o12.enotice.revspringinc.com)
+ by 10.253.232.218 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Fri, 28 Mar 2025 12:39:01 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alorica.com;
+	h=content-type:from:mime-version:subject:to:list-unsubscribe:
+	list-unsubscribe-post:cc:content-type:from:subject:to;
+	s=SST; bh=sf7FLuvvnJA2P6aZy1X7KASxp51i2pKqh+B0T4hTqyc=;
+	b=Ubpm+Z2L66fTmVdgAgW6yGV3qqgDcKvR1c/PO0XxG1vZENLYdD2pRYZZ6Qn9F0Q2aVO0
+	/rvB47KmdjRx+VP5DwMlTrjfNkPZcmVVmNBssmbKBmc0mQk6aStLoLrX6AalRSgor0OFvO
+	lnvsdhNkXmwtmk5I+edwdfeJvNKSSaS1RhiSUzwnra3LcUw/D19nDpscw3mE6qM9aJNWWk
+	8JdfZvxbqpJrhrCKNS+5p2DIVTqJaNEYbFRNFi2XGOl0RjO+sdz+mdhkW0nL3aqSBwFLaa
+	z+SkvXBqYPgyj+El3mZh+XtG1WEY2wgpdta52ePz7uOjv6drqKwOGNl3WQ9FXfkA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:from:mime-version:subject:to:list-unsubscribe:
+	list-unsubscribe-post:cc:content-type:from:subject:to;
+	s=smtpapi; bh=sf7FLuvvnJA2P6aZy1X7KASxp51i2pKqh+B0T4hTqyc=;
+	b=fIyfEXgM4HW9Liluw0TYASzTe0x01dia++PeZjy4sWU6ta2cAvNqyPx7I0vbVyIbyyFb
+	A+q7Eu6YgNdI7f/tGA1vhTVT9it26w+GzYrF1LdPK0u2zdo8sCCzA1TFrIseyL+xouEf/u
+	e1X0fmF6UZk1/DpSciUyKMrNrOiR9jlK8=
+Received: by recvd-5d45dc6d9b-dtkt2 with SMTP id recvd-5d45dc6d9b-dtkt2-1-67E68BF7-1F
+	2025-03-28 11:45:59.221737738 +0000 UTC m=+5068398.921812389
+Received: from MjU3MDkxNDM (unknown)
+	by geopod-ismtpd-2 (SG) with HTTP
+	id Ga_eIP2cSl6__aE9Y4GsXw
+	Fri, 28 Mar 2025 11:45:59.152 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=1b5d9d7bb746c692d529d3f48ef3b441fcfdcd2f9a8ef626692a9eaca0fb
+Date: Fri, 28 Mar 2025 12:39:00 +0000 (UTC)
+From: SST <sstservicing@alorica.com>
+Mime-Version: 1.0
+Message-ID: <Ga_eIP2cSl6__aE9Y4GsXw@geopod-ismtpd-2>
+Subject: Please Read, Important Notice From SST
+X-SG-EID: 
+ =?us-ascii?Q?u001=2ESGkwedc8yUngg=2Fx3on01SlZriZwdTaJ0LkBftz2D2l6qlZYNhFfBCk4fY?=
+ =?us-ascii?Q?HgSxG1khvktWhHDw=2Fud3TPbhuq4DBMA20ZV1PTl?=
+ =?us-ascii?Q?EjFQbNeHGPfYF=2FdAwlhe4=2Fa3mL2qtoKksW4v02g?=
+ =?us-ascii?Q?T9K206hDZrjLjcAvRloqnhleLwpwD3VAk5Asxp7?=
+ =?us-ascii?Q?ipBWME=2Fg2GDJvWgPdJgXfCQvgIYvE578OH9=2F0ig?=
+ =?us-ascii?Q?3IjzjSEa7tjJQvlK6ZIF4k=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprDSVZdbaMdLQdVbk?=
+ =?us-ascii?Q?dg7oGIVJEieVM8GeFo9TocNtZ8DhH=2F9AhAMM2DP?=
+ =?us-ascii?Q?VS36wBe5mLUlljUTk+0nyK1f67D4zHIyft=2FvJ2f?=
+ =?us-ascii?Q?h5wHMFF0Nm69t2lRgnzFVnJBVAmNjNkmLC9PgE8?=
+ =?us-ascii?Q?aAyz7M4DuV7ynab7=2F5b3TzTCAlmqbMyK2dDcB3r?=
+ =?us-ascii?Q?iCZh4uo1MnmmhXG=2F+rlhtkSyniPzlWbRj0eygrn?=
+ =?us-ascii?Q?hgnM5JwETupaDpqYK3JDTtE1Y3NFrp0yJvT5heR?=
+ =?us-ascii?Q?5+Yp19dPvn7=2F6Gjtt1enks9QYWn4edBqaMf8KC5?=
+ =?us-ascii?Q?TkuCDeyASYsS3XU4w=2Fz5phJ6tm03b4BOthPKtGW?=
+ =?us-ascii?Q?uxmW9DMCDBeYpZwhB5iz39esEeK9P71Qiq26eLm?=
+ =?us-ascii?Q?C944Cw=2F+eBuJfkkkKB=2FwZrbYAIC4UsOEhDxuX1E?=
+ =?us-ascii?Q?cq9KfNuFCsYI=2FrfBpnfRwoghuFoRrgQv+inb0kx?=
+ =?us-ascii?Q?zvnfJQgrnpeyzCnNCuEAbDblgrM3F3b8bLQd080?=
+ =?us-ascii?Q?mAHArWex1uqoAJPveJZwIT47xblv22JZRpKt3Yr?=
+ =?us-ascii?Q?x+j8dsd7qLlWn8ekxUre02wyGL63fzqKXuWcRxV?=
+ =?us-ascii?Q?Kgz+kBmA1Ch1L8AnrAvmDryknEtEOPqd3XhYM?=
+To: RUSLAN SUVOROV <ruslanvs@yahoo.com>
+X-Entity-ID: u001.+RUKu949K3Q6mrCEZBS1tQ==
+List-Unsubscribe: 
+ =?us-ascii?Q?=3Chttps=3A=2F=2Fu25709143=2Ect=2Esendgrid=2Enet=2Flu=2Funsubscribe=3Foc=3Du001=2EBpwo?=
+ =?us-ascii?Q?V027FQFyycIcwjtPO5RhQxWwd=5FHPS8loNBjPvGI?=
+ =?us-ascii?Q?Zwhfn3yIbrUZxA-OnVy7Kh28oH1zF9yJ=5FScjMvN?=
+ =?us-ascii?Q?fy4BAJXbgX3vlk04AYIXKnIFLrhT8S14Pm0Cyol?=
+ =?us-ascii?Q?6BKHo8E-XHSL9vORjdT7Xxq9iuVGOn6nyQloLWt?=
+ =?us-ascii?Q?ujzxnkP2OW245d0UDS25CiEP8L61wk50vsc7ICS?=
+ =?us-ascii?Q?V2cb9izP8LKKjcF8vUzOWUFrb7qKVRRu59PbJXf?=
+ =?us-ascii?Q?i0UyyEajRe43D2f3Fz-0oBv88JQPU58yPMR=5FF2a?=
+ =?us-ascii?Q?7B5miH3jC0UuFz8f-F8LudnkqlUqFFcOW2Ys8pR?=
+ =?us-ascii?Q?3s2B20T0kZBtFpoKRwRPTQS-KR=5FICdkX8FZAZ4h?=
+ =?us-ascii?Q?9j28nkD4M=5F0B7sRzH8910A-KrbHBiCkU9ZCCmkN?=
+ =?us-ascii?Q?p40I1EttY6WvsCeBSByI7ZpGSYOTvFDU67GUngo?=
+ =?us-ascii?Q?GO3OgruQyNQG9d57vwuhOitJbajZIIgQW-1sf=5FR?=
+ =?us-ascii?Q?0bw3A6SFFXH14FVmg3b86uYcK8iPEP4xzmIQWTG?=
+ =?us-ascii?Q?LzqNGMqT7bsErobmioCdat6gg-i-MQyBPX1j1=5Fq?=
+ =?us-ascii?Q?0S4di5An0P7anPxJJuUGPjyVnSiVnonG8Z6qUGs?=
+ =?us-ascii?Q?OStW8RNq8H2WdkPqr3deY93fTBRlLcccJhXcusx?=
+ =?us-ascii?Q?loZPxkcwXHKVQbbnBYqd3Suv3lQSsUMpv1nvo5n?=
+ =?us-ascii?Q?FHEs5-xeAqbzpycb5XMM-OMLJONj3vRQTCmUx7Q?=
+ =?us-ascii?Q?8iqNnRCi88wjGxY0wdM-3Tm9EF5pvgHoq9ECeAz?=
+ =?us-ascii?Q?YwcXfwXz8kXFsMz8QaTgDDeKcHy=5FL-OStdnG-ro?=
+ =?us-ascii?Q?Wq3c-=5FAZ2EJ-zjeRDLc5fAk4ArQLWKMIq9lz=5F1s?=
+ =?us-ascii?Q?FN5=5Fzg5-Ph3--vL=5FklXfHZ1DcsD5bNFIgiCseBG?=
+ =?us-ascii?Q?UX2mr5QiOQvDFp52jhR0i2xhU9MxetBmL7a2Zgl?=
+ =?us-ascii?Q?URd4dD1KREIGq-91fqHWHjrhxQYbDMUW6D06FO=5F?=
+ =?us-ascii?Q?c4FLzlCQuxvXJMMUaSG=5FEPf9j9zMTTRx5Z=5FC4rk?=
+ =?us-ascii?Q?CtAUinvGmPtPbtyrbtol7qomvpV1YW2pvvzOv-I?=
+ =?us-ascii?Q?=5Fg5HjBf=5F5wAXcEDXA5xiISoPXIB1CjNov121R9I?=
+ =?us-ascii?Q?h3jwsUP3hulPWuEL5haoEyZH4VI0S-AgQQGQFZ3?=
+ =?us-ascii?Q?7H=5FO42M3RDncSIGtPtHkjjnAdv2qA8jViewoLaj?=
+ =?us-ascii?Q?YTyizdlPC-LUNvzZbvUdJIX0ty1IFQ0aORwJWNB?=
+ =?us-ascii?Q?=5FDeaZ95NRkD2vXnwcLD-xH-g=5FSIRJy4Uabvdss3?=
+ =?us-ascii?Q?O26KdzKTxJJwpopZSfhsAUjLQ=5FTUm6dCtfZ9b1d?=
+ =?us-ascii?Q?VR3UhGNHqkOap2ONPl8HRoj5MGMPhW-no=5F4Ed1b?=
+ =?us-ascii?Q?vPSZWPalFf7YujQ5wepuUAbTmhgGzsKlXvUOjVj?=
+ =?us-ascii?Q?awdDjD9BXZrmSLbgGmxhPbUa-m9Lg=5Fxq7WkAdjV?=
+ =?us-ascii?Q?U3X6tmAACLz4wQKe=5FODVaQWA112q=5FiDXyBoYmzu?=
+ =?us-ascii?Q?BzNzHuzpZGtrTvHQX7qySVi9XvWCKi8juQRQoH8?=
+ =?us-ascii?Q?M9ydWIm8qeLKLNBh3gf16efLtQTMWO3VBXhQUTt?=
+ =?us-ascii?Q?g5JwQV4A=3E=2C=3Cmailto=3Aunsubscribe=40em9852=2Eal?=
+ =?us-ascii?Q?orica=2Ecom=3Fsubject=3D25709143=2E2QCI9y26n984?=
+ =?us-ascii?Q?zIQnBrR1RViOAWoDy=5Fx89FeHWBgAUrloMDAwdTA?=
+ =?us-ascii?Q?wMF-1ljM7bEW42KscfmIaCVn942jFrYg0YFMYtf?=
+ =?us-ascii?Q?AWfWnQnvqfWB4v3zU8e9-Tv7N5zFZRA=5FwzZdUZd?=
+ =?us-ascii?Q?B2z2b7HIhYJyqCqKr4mz50mkyWJ7dXGvyobP59e?=
+ =?us-ascii?Q?SQcl4BXmPrqc-Q=3D=3D=2EksyZflgMI7e5nlsjZhPH93?=
+ =?us-ascii?Q?vHoeSgbAZJZCkRg7W7XRxoMDAwdTAwMLmfHo0CT?=
+ =?us-ascii?Q?MtWZpMGWsHEeumttyZcBmNp5xYIsIO5Rd73Fuf7?=
+ =?us-ascii?Q?k5chK0h7EHosa9dewY915oZvy0XBXrQUEgEcLwJ?=
+ =?us-ascii?Q?m9P-gKbypChMaxWn2Dl3A7AnhXKPgrFNsfctzuR?=
+ =?us-ascii?Q?LvHGpTogQG5nA1QzqAdw4SH-rcwNZrLhBDfCPOz?=
+ =?us-ascii?Q?A9Ig8BYVn7hyod0UGrzFVpmU7IZR7lTlQmYTFqp?=
+ =?us-ascii?Q?EoV7XUFjmsLk0lQr6WOvv=5FiOQpcQ0bZNw0gsgUo?=
+ =?us-ascii?Q?Qxc=5FLBLqRLwIo5Gtim8SBdENRV5s2yQ5XB11yCR?=
+ =?us-ascii?Q?38rulw-xfRnIXUSMfKhrKGx5OdSHiuEIBtftgZG?=
+ =?us-ascii?Q?G3sCXKKobm3yZ2nZ4=5Fi6ICb9lqDqYWR9o2MnHC0?=
+ =?us-ascii?Q?JwSlTFwdx2o=5FLxlAeBk=5FloY7ZUbLVsjXA-y40W1?=
+ =?us-ascii?Q?93IbRohq=5FJwizLU0l7KijqlgpSBGuuK-31EXJ7o?=
+ =?us-ascii?Q?XF40FltyMjg=5FF7oTLUUZxS6DcsvZhIzjRjb1it5?=
+ =?us-ascii?Q?1-g9dONxoJ7iTn84EVnwA9OR5qExVFcVo7=5FdmWh?=
+ =?us-ascii?Q?olOus9SV5P0DyZSZvnS9U8M8hom3t-Ef6AfGheS?=
+ =?us-ascii?Q?9a9s7hF70VuJuq5m64akfKFZBpmj0-Vdl76Vovy?=
+ =?us-ascii?Q?u6LyFC9CLDWrjW8nVikoN9dKRXALE=5FAvOSWBMw3?=
+ =?us-ascii?Q?5hH3Wz1SIXvRg8gofQehu5itNVxU6o74lZmrKm8?=
+ =?us-ascii?Q?bZDrzoj6Kk4SBcVx1dcUL4qel19uWXcT5onTPww?=
+ =?us-ascii?Q?2vxGKpIQECS=5FGbtt9oLmFV4=5FofzIpJEe170e=5FjV?=
+ =?us-ascii?Q?mh9glkHnODSc3bcUtPJwlEuBpSX3TS9LXhoueOz?=
+ =?us-ascii?Q?1Y7pFpdF03fqYS-8hH6D05G=3E?=
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Content-Length: 20108
+
+--1b5d9d7bb746c692d529d3f48ef3b441fcfdcd2f9a8ef626692a9eaca0fb
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=iso-8859-1
+Mime-Version: 1.0
+
+4315 Pickett Road
+P.O. Box 3999
+St. Joseph, MO 64503-0999
+Customer Inquiries:=A0(833) 870-0540
+
+March 28, 2025
+
+RUSLAN SUVOROV
+141 BALUSTER
+IRVINE, CA 92618-1468
+
+Dear RUSLAN SUVOROV:
+
+Your new statement is now available. To protect your privacy, the statement=
+ link found below is password protected. Please use the last four digits of=
+ your social security number to open the statement.
+
+Please click here ( https://u25709143.ct.sendgrid.net/ls/click?upn=3Du001.T=
+mhO9A7u-2FgKeWsH2iQSN1zVzSJqg1BNcWYojefTN4i8-3DTpaW_1op4oc6LZimqujS8hUAGO4U=
+exLC-2F7ZOqSAfMvSlq8h-2BRrAcJ8ItO3UCDuSlTOjoV5Mv0pXTluPr-2FZ5i9tJPlYpjNfO3O=
+l7rFvVLwyhrU69pR6ktOA9RpIqCQPf9x6FgCS-2F1DbIldLxZBrRGL0GZlAlIbsO9qlCobWpzlm=
+rPFzIhngQi7gUmWfEZauuVgf7feZk-2FaTLAxQDupQnn7D3jr0OYag-2Bip-2BS7oEfJgrw7-2F=
+XTXO2jIq2ong-2BlykE2Legmsb0YCEDMxD3TqOK0nNWXbWwiKxPVJfp-2FCQFFox82d9yT-2Bxk=
+p7NHHyTZOmZKUcDaekXj90KxMis1YYPJ-2BxPLMiA159S2LhDxq3PTls9rDGUPnUCZCoZmT1BX8=
+PMvAe8Ug4jFq75nPuzndKAeNbZqqFaAXbyTv78V00-2FOHZmSiE5cshfve2CEmD-2FGjzmMQIiq=
+Akct4Lo4iEUR5qQvSRTV5cVH1dRIJ4PC-2BpWDF6rGWS0b-2Fso4wqxnHMviKJVAQVhv8JKg65S=
+U4ojs-2FDQOiwbiNgQVSauA6vI8ei9ADgAgXn0KYE6Yz5P68CYStBeDQjbEpD3Eh-2B8PV0KlCV=
+-2BzxoQ2WRJfZvE1gpjiX1Y-2F2GOWjcK0Q6Cc6HtCmqeBMJgPIivT8n8IiWDiX9waM-2BDgCWv=
+xr6I0GgPOUmJ5jRU4sUBqM4I80qCxSttsG0Uj8PZ5UcP0b2qEHhW7u7udys922kf5mgpszV8Otq=
+lnZOV2Cax5-2BcBxR1BR6z9-2BmPu3bqoehllrD9m8qhWVLBj9uH0tOCgY5kJZbpclhCMeH-2BG=
+2syoNKL-2BwCawQ0JT9ZzemmkzO81W-2FYwa ) to view your statement.
+
+If you are unable to view the statement, please contact us at the phone num=
+ber listed below.
+
+*You may contact us at:*
+
+Systems & Services Technologies, Inc.
+4315 Pickett Road
+P.O. Box 3999
+St. Joseph, MO 64503-0999
+(833) 870-0540
+
+Please add sstservicing@alorica.com to your address book.
+
+*Unsubscribe Instructions*
+This email was sent to ruslanvs@yahoo.com. If=A0you do not wish to receive =
+these emails please unsubscribe ( https://u25709143.ct.sendgrid.net/asm/?us=
+er_id=3D25709143&data=3DFrBK5sfOe2gGc16so_5cCM8T-R5OGiJuu3V6I5blKvJoMDAwdTA=
+wMMCw6edtYyIWTrEWxNchuKP7ZXhyxg4vB-hVSG5Rzng1lcdxL5goUvMfVqIJjM-rK-mZ-9_nY3=
+U3VT59_APDwAo3cD_2lH6Cyf4WrhJmERrf9kyMkMLlwWP1BWIcybdhucKDGw9Xq2cNECFOUT-Wa=
+GejrMJ8Mjrhv2XZpCLutfiRqLvXAgOzajVqsIe9uGDYhJgxhG8zQ-dpDEyUh6raXAEaneDp1h0J=
+zNZO6vM35YqLxtL1QGrJcGy9UJ1WraxxEGPuop1oNMzdJQqdwrPSMCLOMJ_Uv1j4h9gZRXjkjag=
+iXvpkD7ZQV2a05_ve7lNRw0NDK0lDBcKHJ_rKi93eGwPJE8hFeFf4w7xgohfvXPNKDVgXNxWBUx=
+zxthTfhzL-fKVTLaK4zLUXQSG17R77TEND3wm05Q3-HQGzIqeWcu4RoP7k9kbEmmdEoeM2T4Myv=
+qOM9hoIAd9s7PVtKSk_HpIQF3nGI3IXRreaIPPDqpajrekZSdcM_LK7Ra8N3lYsdchURbW_kL1T=
+wRcKYfb3J5CL9fLdRapTVhwt7Y5TVDGh4TLpw_crh01brElQkuRd8zqb0ficw9SchoZ8hw5pK0H=
+kbkiYqNwK6FH01PL-Xqm3NnPIsjKUJHLBvf_lKhqmWvF-rYeG_GmQZQwmoQQV8UygGGyQGgTVvr=
+Hu5Fnoc39j4kNStHIAA58N7aQGJH3kjH9_tJ6aawMqwCv5KgAMYhKdK4pu0P8c5DP-QmD_Ofocv=
+8obcLGCBeN-VU0iSsOS6pgZITGemXYaQY3wqvD8o4X5ikcZsO8hCICFqhHsiJf0bcw0BS9xOR-3=
+9rUK5JYwXltLOhsZxXRJqSgnYMlnI3J5XoTXTdjqJS_1qs7_5AsgJrRuvGuAKw3rPZWYCbDyx7Y=
+en3RV3XZ-ANMKEgD76zdasnOeLXLKN-43SjWgn2A_jqAAdy8-JyhCJkKoPikkXw=3D=3D ).
+--1b5d9d7bb746c692d529d3f48ef3b441fcfdcd2f9a8ef626692a9eaca0fb
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=us-ascii
+Mime-Version: 1.0
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.=
+w3.org/TR/html4/loose.dtd">
+<html>
+  <head>
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1, maximum-scale=3D1, user-scalable=3D0" />
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8=
+" />
+    <style type=3D"text/css">
+      ReadMsgBody{ width: 100%;}
+      .ExternalClass {width: 100%;}
+      .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass=
+ font, .ExternalClass td, .ExternalClass div {line-height: 100%;}
+      body {-webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;margin=
+:0 !important;}
+      p { margin: 1em 0;}
+      table td { border-collapse: collapse;}
+      img {outline:0;}
+      a img {border:none;}
+      @-ms-viewport{ width: device-width;}
+    </style>
+    <style type=3D"text/css">
+      @media only screen and (max-width: 480px) {
+        .container {width: 100% !important;}
+        .footer { width:auto !important; margin-left:0; }
+        .mobile-hidden { display:none !important; }
+        .logo { display:block !important; padding:0 !important; }
+        img { max-width:100% !important; height:auto !important; max-height=
+:auto !important;}
+        .header img{max-width:100% !important;height:auto !important; max-h=
+eight:auto !important;}
+        .photo img { width:100% !important; max-width:100% !important; heig=
+ht:auto !important;}
+        .drop { display:block !important; width: 100% !important; float:lef=
+t; clear:both;}
+        .footerlogo { display:block !important; width: 100% !important; pad=
+ding-top:15px; float:left; clear:both;}
+        .nav4, .nav5, .nav6 { display: none !important; }
+        .tableBlock {width:100% !important;}
+        .responsive-td {width:100% !important; display:block !important; pa=
+dding:0 !important; }
+        .fluid, .fluid-centered {
+          width: 100% !important;
+          max-width: 100% !important;
+          height: auto !important;
+          margin-left: auto !important;
+          margin-right: auto !important;
+        }
+        .fluid-centered {
+          margin-left: auto !important;
+          margin-right: auto !important;
+        }
+        /* MOBILE GLOBAL STYLES - DO NOT CHANGE */
+        body { padding: 0px !important; font-size: 16px !important; line-he=
+ight: 150% !important;}
+        h1 { font-size: 22px !important; line-height: normal !important;}
+        h2 { font-size: 20px !important; line-height: normal !important;}
+        h3 { font-size: 18px !important; line-height: normal !important;}
+        .buttonstyles {
+          font-family:arial,helvetica,sans-serif !important;
+          font-size: 16px !important;
+          color: #FFFFFF !important;
+          padding: 10px !important;
+        }
+        /* END OF MOBILE GLOBAL STYLES - DO NOT CHANGE */
+      }
+      @media only screen and (max-width: 640px) {
+        .container { width:100% !important; }
+        .mobile-hidden { display:none !important; }
+        .logo { display:block !important; padding:0 !important; }
+        .photo img { width:100% !important; height:auto !important;}
+        .nav5, .nav6 { display: none !important;}
+        .fluid, .fluid-centered {
+          width: 100% !important;
+          max-width: 100% !important;
+          height: auto !important;
+          margin-left: auto !important;
+          margin-right: auto !important;
+        }
+        .fluid-centered {
+          margin-left: auto !important;
+          margin-right: auto !important;
+        }
+      }
+    </style>
+    <!--[if mso]>
+      <style type=3D"text/css">
+          /* Begin Outlook Font Fix */
+          body, table, td {
+              font-family: Arial, Helvetica, sans-serif ;
+              font-size:16px;
+              color:#000000;
+              line-height:1;
+          }
+          /* End Outlook Font Fix */
+      </style>
+    <![endif]-->
+  </head>
+  <body bgcolor=3D"#ffffff" text=3D"#000000" style=3D"background-color: #ff=
+ffff; color: #000000; padding: 0px; -webkit-text-size-adjust:none; font-siz=
+e: 16px; font-family:arial,helvetica,sans-serif;">
+    <div style=3D"font-size:0; line-height:0;"><custom name=3D"opencounter"=
+ type=3D"tracking"><custom name=3D"usermatch" type=3D"tracking" /></div>
+    <table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+align=3D"center">
+      <tr>
+        <td align=3D"center" valign=3D"top">
+          <custom type=3D"header"/>
+        </td>
+      </tr>
+      <tr>
+        <td align=3D"center">
+          <table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" width=3D"=
+600" class=3D"container" align=3D"center">
+            <tr>
+              <td>
+                <table class=3D"tb_properties border_style" style=3D"backgr=
+ound-color:#FFFFFF;" cellspacing=3D"0" cellpadding=3D"0" bgcolor=3D"#ffffff=
+" width=3D"100%">
+                  <tr>
+                    <td align=3D"center" valign=3D"top">
+                      <table align=3D"left" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" width=3D"100%">
+                        <tr>
+                          <!-- added padding here -->
+                          <td class=3D"content_padding" style=3D"">
+                            <!-- end of comment -->
+                            <table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" width=3D"100%">
+                              <tr> <!-- top slot -->
+                                <td align=3D"center" class=3D"header" valig=
+n=3D"top">
+                                  <table align=3D"left" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%">
+                                    <tbody>
+                                        <tr>
+                                          <td align=3D"left" valign=3D"top"=
+>
+                                            <table cellspacing=3D"0" cellpa=
+dding=3D"0" style=3D"width:100%">
+                                              <tbody>
+                                              <tr>
+                                                <td class=3D"responsive-td"=
+ valign=3D"top" style=3D"width: 100%;">
+                                                  <table cellpadding=3D"0" =
+cellspacing=3D"0" width=3D"100%" role=3D"presentation" style=3D"min-width: =
+100%; " class=3D"stylingblock-content-wrapper"><tr><td style=3D"padding: 10=
+px; " class=3D"stylingblock-content-wrapper camarker-inner"><table cellspac=
+ing=3D"0" cellpadding=3D"0" style=3D"width: 100%;"><tr><td><table cellspaci=
+ng=3D"0" cellpadding=3D"0" style=3D"width: 100%;"><tr><td valign=3D"top" cl=
+ass=3D"responsive-td" style=3D"width: 30%; padding-right: 3px;"><table cell=
+padding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" style=
+=3D"min-width: 100%; " class=3D"stylingblock-content-wrapper"><tr><td class=
+=3D"stylingblock-content-wrapper camarker-inner"><table width=3D"100%" cell=
+spacing=3D"0" cellpadding=3D"0"><tr><td align=3D"left"><img data-assetid=3D=
+"65841" src=3D"http://cdn.mcauto-images-production.sendgrid.net/89d90193b8c=
+fec72/1e5f2de3-b013-44cb-9bf3-afcd4144cc7e/390x180.jpg" alt=3D"" height=3D"=
+92" width=3D"200" style=3D"display: block; padding: 0px; text-align: left; =
+height: 92px; width: 200px; border: 0px;"></td></tr></table></td></tr></tab=
+le></td><td valign=3D"top" class=3D"responsive-td" style=3D"width: 70%; pad=
+ding-left: 3px;"><table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" =
+role=3D"presentation" style=3D"background-color: transparent; min-width: 10=
+0%; " class=3D"stylingblock-content-wrapper"><tr><td style=3D"padding: 16px=
+ 0px 0px; " class=3D"stylingblock-content-wrapper camarker-inner"><span sty=
+le=3D"font-size:13px;"><span style=3D"font-family:Arial,Helvetica,sans-seri=
+f;">4315 Pickett Road<br>
+<span style=3D"color:black">P.O. Box 3999<br>
+St. Joseph, MO 64503-0999</span><br>
+Customer Inquiries:&nbsp;(833) 870-0540</span></span></td></tr></table></td=
+></tr></table></td></tr></table></td></tr></table><table cellpadding=3D"0" =
+cellspacing=3D"0" width=3D"100%" role=3D"presentation" style=3D"background-=
+color: transparent; min-width: 100%; " class=3D"stylingblock-content-wrappe=
+r"><tr><td style=3D"padding: 10px; " class=3D"stylingblock-content-wrapper =
+camarker-inner"><div style=3D"text-align: right;">
+ <span style=3D"font-family:Arial,Helvetica,sans-serif;"><span style=3D"fon=
+t-size:13px;">March 28, 2025</span></span></div></td></tr></table><table ce=
+llpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" styl=
+e=3D"background-color: transparent; min-width: 100%; " class=3D"stylingbloc=
+k-content-wrapper"><tr><td style=3D"padding: 10px; " class=3D"stylingblock-=
+content-wrapper camarker-inner"><span style=3D"font-size:13px;"><span style=
+=3D"font-family:Arial,Helvetica,sans-serif;">RUSLAN SUVOROV<br>
+141 BALUSTER<br>
+IRVINE, CA 92618-1468</span></span></td></tr></table><table cellpadding=3D"=
+0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" style=3D"backgrou=
+nd-color: transparent; min-width: 100%; " class=3D"stylingblock-content-wra=
+pper"><tr><td style=3D"padding: 10px; " class=3D"stylingblock-content-wrapp=
+er camarker-inner"><span style=3D"font-size:13px;"><span style=3D"font-fami=
+ly:Arial,Helvetica,sans-serif;">Dear RUSLAN SUVOROV:<br>
+<br>
+Your new statement is now available. To protect your privacy, the statement=
+ link found below is password protected. Please use the last four digits of=
+ your social security number to open the statement.<br><br>
+Please click <a alt=3D"Statement image link" href=3D"https://u25709143.ct.s=
+endgrid.net/ls/click?upn=3Du001.TmhO9A7u-2FgKeWsH2iQSN1zVzSJqg1BNcWYojefTN4=
+i8-3DlBJP_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h-2BRrAcJ8ItO3UCDuSlTO=
+joV5Mv0pXTluPr-2FZ5i9tJPlYpjNfO3Ol7rFvVLwyhrU69pR6ktOA9RpIqCQPf9x6FgCS-2F1D=
+bIldLxZBrRGL0GZlAlIbsO9qlCobWpzlmrPFzIhngQi7gUmWfEZauuVgf7feZk-2FaTLAxQDupQ=
+nn7D3jr0OYag-2Bip-2BS7oEfJgrw7-2FXTXO2jIq2ong-2BlykE2Legmsb0YCEDMxD3TqOK0nN=
+WXbWwiKxPVJfp-2FCQFFox82d9yT-2Bxkp7NHHyTZOmZKUcDaekXj90KxMis1YYPJ-2BxPLMiA1=
+59S2LhDxq3PTls9rDGUPnUCZCoZmT1BX8PMvAe8Ug4jFq75nPuzndKAeNbZqqFaAXbyTv78V00-=
+2FOHZmSiE5cshfve2CEmD-2FGjzmMQIiqAkct4Lo4iEUR5qQvSRTV5cVH1dRIJ4PC-2BpWDF6rG=
+WS0b-2Fso4wqxnHMviKJVAQVhv8JKg65SU4ojs-2FDQOiwbiNgQVSauA6vI8ei9ADgAgXn0KYE6=
+Yz5P68CYStBeDQjbEpD3Eh-2B8PV0KlCV-2BzxoQ2WRJfZvE1gpjiX1Y-2F2GOWjcK0Q6Cc6HtC=
+mqeBMJgPIivT8n8IiWDiX9waM-2BDgCWvxr6I0H48mA8es3AUJy-2Bmt2CpL5hjQvNmc1hD-2Fr=
+7hbuyD3UVKbhmxgxOltLqv5JhpJ94rFvlkl7ht-2F3v-2B6hz27MVb9FKpT2-2Brzpmfd7KrEUp=
+WO08BiSPi34E0EPT3J2LA4iLLGLWkbZ-2BQoznlcIwtqfJxU4hzBqlnJe-2BT3Q7KoA2KFmlf" =
+style=3D" text-decoration: underline">here</a> to view your statement.
+<br>
+<br>
+If you are unable to view the statement, please contact us at the phone num=
+ber listed below.
+</span></span><br></td></tr></table><table cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" role=3D"presentation" style=3D"background-color: #0066FF=
+; min-width: 100%; " class=3D"stylingblock-content-wrapper"><tr><td style=
+=3D"padding: 5px 10px 6px; " class=3D"stylingblock-content-wrapper camarker=
+-inner"><span style=3D"color:#ffffff;"><b><span style=3D"font-size:13px;"><=
+span style=3D"font-family:Arial,Helvetica,sans-serif;">You may contact us a=
+t:</span></span></b></span></td></tr></table><table cellpadding=3D"0" cells=
+pacing=3D"0" width=3D"100%" role=3D"presentation" style=3D"min-width: 100%;=
+ " class=3D"stylingblock-content-wrapper"><tr><td style=3D"padding: 10px; "=
+ class=3D"stylingblock-content-wrapper camarker-inner"><table cellspacing=
+=3D"0" cellpadding=3D"0" style=3D"width: 100%;"><tr><td><table cellspacing=
+=3D"0" cellpadding=3D"0" style=3D"width: 100%;"><tr><td valign=3D"top" clas=
+s=3D"responsive-td" style=3D"width: 50%; padding-right: 3px;"><table cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" style=3D=
+"min-width: 100%; " class=3D"stylingblock-content-wrapper"><tr><td class=3D=
+"stylingblock-content-wrapper camarker-inner"><span style=3D"font-size:9.0p=
+t"><span style=3D"font-family:&quot;Times New Roman&quot;,serif"><span styl=
+e=3D"font-size:13px;"><span style=3D"font-family:Arial,Helvetica,sans-serif=
+;">Systems &amp; Services Technologies, Inc.<br>
+4315 Pickett Road<br>
+P.O. Box 3999<br>
+St. Joseph, MO 64503-0999<br>
+(833) 870-0540</span></span></span></span></td></tr></table></td><td valign=
+=3D"top" class=3D"responsive-td" style=3D"width: 50%; padding-left: 3px;"><=
+table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentati=
+on" style=3D"min-width: 100%; " class=3D"stylingblock-content-wrapper"><tr>=
+<td class=3D"stylingblock-content-wrapper camarker-inner"><span style=3D"fo=
+nt-size:13px;"><span style=3D"font-family:Arial,Helvetica,sans-serif;">Plea=
+se add <u>sstservicing@alorica.com</u> to your address book.<br>
+<br>
+<b>Unsubscribe Instructions</b></span></span><br>
+<span style=3D"font-size:9.0pt"><span style=3D"font-family:&quot;Times New =
+Roman&quot;,serif"><span style=3D"font-size:13px;"><span style=3D"font-fami=
+ly:Arial,Helvetica,sans-serif;">This email was sent to ruslanvs@yahoo.com. =
+If&nbsp;you do not wish to receive these emails please <a alias=3D"unsubscr=
+ibe" conversion=3D"false" data-linkto=3D"microsite" href=3D"https://u257091=
+43.ct.sendgrid.net/asm/?user_id=3D25709143&amp;data=3DFrBK5sfOe2gGc16so_5cC=
+M8T-R5OGiJuu3V6I5blKvJoMDAwdTAwMMCw6edtYyIWTrEWxNchuKP7ZXhyxg4vB-hVSG5Rzng1=
+lcdxL5goUvMfVqIJjM-rK-mZ-9_nY3U3VT59_APDwAo3cD_2lH6Cyf4WrhJmERrf9kyMkMLlwWP=
+1BWIcybdhucKDGw9Xq2cNECFOUT-WaGejrMJ8Mjrhv2XZpCLutfiRqLvXAgOzajVqsIe9uGDYhJ=
+gxhG8zQ-dpDEyUh6raXAEaneDp1h0JzNZO6vM35YqLxtL1QGrJcGy9UJ1WraxxEGPuop1oNMzdJ=
+QqdwrPSMCLOMJ_Uv1j4h9gZRXjkjagiXvpkD7ZQV2a05_ve7lNRw0NDK0lDBcKHJ_rKi93eGwPJ=
+E8hFeFf4w7xgohfvXPNKDVgXNxWBUxzxthTfhzL-fKVTLaK4zLUXQSG17R77TEND3wm05Q3-HQG=
+zIqeWcu4RoP7k9kbEmmdEoeM2T4MyvqOM9hoIAd9s7PVtKSk_HpIQF3nGI3IXRreaIPPDqpajre=
+kZSdcM_LK7Ra8N3lYsdchURbW_kL1TwRcKYfb3J5CL9fLdRapTVhwt7Y5TVDGh4TLpw_crh01br=
+ElQkuRd8zqb0ficw9SchoZ8hw5pK0HkbkiYqNwK6FH01PL-Xqm3NnPIsjKUJHLBvf_lKhqmWvF-=
+rYeG_GmQZQwmoQQV8UygGGyQGgTVvrHu5Fnoc39j4kNStHIAA58N7aQGJH3kjH9_tJ6aawMqwCv=
+5KgAMYhKdK4pu0P8c5DP-QmD_Ofocv8obcLGCBeN-VU0iSsOS6pgZITGemXYaQY3wqvD8o4X5ik=
+cZsO8hCICFqhHsiJf0bcw0BS9xOR-39rUK5JYwXltLOhsZxXRJqSgnYMlnI3J5XoTXTdjqJS_1q=
+s7_5AsgJrRuvGuAKw3rPZWYCbDyx7Yen3RV3XZ-ANMKEgD76zdasnOeLXLKN-43SjWgn2A_jqAA=
+dy8-JyhCJkKoPikkXw=3D=3D" style=3D"color:#1F1FDF;text-decoration:underline;=
+" title=3D"unsubscribe">unsubscribe</a>.</span></span></span></span></td></=
+tr></table></td></tr></table></td></tr></table></td></tr></table>
+                                                </td>
+                                              </tr>
+                                              </tbody>
+                                            </table>
+                                          </td>
+                                        </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td valign=3D"top">
+          <custom type=3D"footer" />
+        </td>
+      </tr>
+    </table>
+  <img src=3D"https://u25709143.ct.sendgrid.net/wf/open?upn=3Du001.nIBBknBz=
+1LAQdJ97rIm3qhsxFoLmCYLfG2DYm0uaVJI-2FxyWo5ghHn3szeWPBWJeUeISY86Hj5kXE3kRKC=
+WLAHcf7gQFEYd6wiDqRjtUk4gvstr5CLc1CD29MUAmMqGgicdJDvGQaLSEwk2MUZwo5mgp1SpCB=
+QqDHe1btiRNdB3vAuedxEI8aQ-2BL-2BXK2-2B2-2BX8sUJvrv-2BKvg92mYhYEFComEWzPqtyR=
+pHEqc-2Bb3czo6n6-2BJIUAzlUeHtneBeUJeqRIpP7yneTYjphGkzY3tQbIfk4wvQWvvyWGiEHN=
+qwmyLhhX-2BEm1RQW8m6ZDdrRA3OVqDbpZC70NrcrLeLamc2GZXnAIJGYZ5-2B-2BqDKczBXxZK=
+yosez-2Fr8nlZFKOylz2-2Blxs2KLh6V6pc6MbK9UxuyN8cgA2ZJ5zcutuBNq4b-2FoWKNtxhKc=
+YDEbg-2FGxx14bzntmbyhzAzirwgbJXlcryUoGC3qUCUKmliCbkMst-2FqiV9XMdOsVIRTfa2Nm=
+-2Blil4tnNoWkDfWsrz3EVny8KipPcDag4rw-2BJOwUhomsjd4ZwdOfZ-2FVKXKzlh7Gfr0M52o=
+tLhq0x3QHI6D58XLOnhuJYaUEEIqylCB32a8cEahyTKza-2F-2BAkHy3PCERp8k5hf6-2ByM6M-=
+2BVTKa5zbFRHjERPR-2FTTITzVCIbA-2FB0F2NcSizCTc0GHAXqaYVG-2FFQQKoPihUO052Mgry=
+Rez4m8J4MqZ8x-2BnyPFmz9qEYVdC6kaCcvwy0zeYLRKe6A1g3CeqL7s5-2BCVeRa62FYOL5xym=
+u9rhZpQOTolor8aQc2LyfH6FZ5itH2FbQAOXexR-2BiQpzpAPPHitydEx" alt=3D"" width=
+=3D"1" height=3D"1" border=3D"0" style=3D"height:1px !important;width:1px !=
+important;border-width:0 !important;margin-top:0 !important;margin-bottom:0=
+ !important;margin-right:0 !important;margin-left:0 !important;padding-top:=
+0 !important;padding-bottom:0 !important;padding-right:0 !important;padding=
+-left:0 !important;"/></body>
+</html>
+
+--1b5d9d7bb746c692d529d3f48ef3b441fcfdcd2f9a8ef626692a9eaca0fb--

@@ -1,0 +1,2983 @@
+Received: from 127.0.0.1
+ by atlas-production.v2-mail-prod1-bf1.omega.yahoo.com pod-id atlas--production-bf1-76ff96fbcd-csqd5.bf1.yahoo.com with HTTP; Sun, 28 Sep 2025 16:43:51 +0000
+Return-Path: <bounce@em.cox.com>
+X-Originating-Ip: [172.82.216.1]
+Received-SPF: pass (domain of em.cox.com designates 172.82.216.1 as permitted sender)
+Authentication-Results: atlas-production.v2-mail-prod1-bf1.omega.yahoo.com;
+ dkim=pass header.i=@em.cox.com header.s=coxcommunications arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=em.cox.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=REJECT) header.from=em.cox.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Sun, 28 Sep 2025 16:43:52 +0000
+X-YMailISG: 9RTIEnsWLDvLLbv9ienpXgBHJafI7QpfxjVlasQH.dn4TuLT
+ FDSPO6qvdalD11xweTtzvlZTMg9El2dOWXyGrENTPdJ_JLcWrurb1qx85xfN
+ Cl_IGLxVoSsdrk5kshH86PWKcg2YI7YaGMKkOyy_q7w7_JRt9zX9FzoDFbCX
+ S.4Vds_wGw9DZSNrNmvDKL8VUFby0WIEIvm.j_1KxUbcy.HVWuePr4qBb8G0
+ 9Yev6AqGPVcKrRd7gww_3Z2ObUtawhLeqi00ZRQIbYOcfMUamQKaNA5Svp6P
+ Vrn1BcvKxmu1sn52187wf9SLvWJ.nW27YhuExYMKlF3ZR5iifXyCYadiFYZE
+ DjZORHEcOAJ43Gke50Ps2pQseE2JvSPcfD5a2bnNO1qQoykCiTzPs2h7XPHN
+ t92EmpRpADyUwacsoesfYbf4LgjkiuNwBeMHVXTAhiV9TWiJmHi1TtMPHfvv
+ _aaOVxKzsCZ3VcoDOahopT7GCJLv.T64qyRvoavApAkKpAoq0Pi3GCF1PtWt
+ d1Xd3eEjWDclxo3NMGGmpSIPIdWyxLoXFnoTmrTVXyBxXAhKL5ijCS3GSz0I
+ 9OcIv8buIMfTRgWFH9BX8mtVW5AdENtMuwMVSd8drzUdONFdAPAZKLyVUUM_
+ xrpwr0kMzAEONCwtK_diLMeUkDK7VKWbVLnoQfyIlD6if0ntOLbZCIPlzV6M
+ de8btO3A6qjGubiF0QDOzhPGrvoj1lqEEQ1wvMNQX7yWHLfq6Po9TZIGFQ4E
+ SYaogOyj2nwlp2flRQjxRPXwD_68ywTfJPgcVeWat9vDAFpLl1txLolaBm5a
+ QY1SWViZaUenkSxakuhOMDoMQ4OXC37LT1oxvL5QxQBqUZ7txrcLv46GHOiE
+ 2wX1nTxUAYoABjUZORGdwDtczEs1HFHRX5P8FRBLT3.DlKaZJ12fbggRz43X
+ vc52ViGegEccBUzSkMDKboW3HlrVj7xNqU4AxhDDq9BSy2pIZM2CH.P0Aafg
+ I4GPRmCACGBR6WJB6SyOT.CT3cHwKYW5EYguEP7C24xohGT56zvGgxton4b_
+ Twr8qCtLyoWUBvw_lUXZ_n0hHlGja.YXXPQ7hAJmul2tlLqQval4rWRrlLWQ
+ rsZtGIfD7SDsm48hnLOIK1FH794Cb6C3Cfd8pQ--
+Received: from 172.82.216.1 (EHLO r1.em.cox.com)
+ by 10.197.32.9 with SMTPs
+ (version=TLS1_2 cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256);
+ Sun, 28 Sep 2025 16:43:51 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=em.cox.com;
+	s=coxcommunications; t=1759077829;
+	bh=lUSxjTNbN1VIUiD/UQ+v8Ml5Eh84PYW+v+PqnQWSbAw=;
+	h=From:Subject:Date:To:MIME-Version:Message-ID:Content-Type;
+	b=C/HkrwO7en5TdUnvGBresn1QJ8MuuPqrw+UK0SVTBqeSH9xileSwp/wkgYw0pT0Vq
+	 +6yNicFeKbtX5IR5zq4KKQ86T8PP/uOgwQiSX5dG2X68akA1vaEOJkl77kiWKt5Ptl
+	 Aai++JnFT3TAKd2Da90kw/KuaZRH1MRbCNF2Y2L4thnywZEMGn2ucF7A9bcJZuMy5L
+	 agCzdTDONXGv8oBHNUetmVftGjv1NhkgZ2dVf8oX8YSBOEfbu66w3buyvMwBESFvO9
+	 32gsNI/c1C4oJSIOzvdz4zl8WUGG2uC7x4Vn4lvgqS2era49yEaQYeWrbR87hmLQQs
+	 aughzEPPi3kIQ==
+X-MSFBL: BPyfDFlKZ5YzNOKenq/Iu9HL/YrgPZJMBBH1CzBhgJI=|eyJnIjoicHJvZC5kZWZ
+	hdWx0X2QwNDRlOTRjLTI2ZTAtNGM2MC04YzdhLWQxN2RhMDQyYzAzYyIsInIiOiJ
+	ydXNsYW52c0B5YWhvby5jb20iLCJyY3B0X21ldGEiOnsgImluIjogImNveGNvbW1
+	1bmljYXRpb25zX21pZF9wcm9kMTMiLCAiciI6ICJydXNsYW52c0B5YWhvby5jb20
+	iLCAibSI6ICJiOTNjODA5Yy1jNjE1LTQ4ZGYtOTc5Zi1iNjU2Y2I0ZmJlNzkiLCA
+	iZCI6ICI1ODI4NTA0IiwgImkiOiAiOEM2NzY3QzI1MjQ1QUQxQTBBNDkwRDRDQEF
+	kb2JlT3JnIiB9LCJiIjoiY294Y29tbXVuaWNhdGlvbnNfMTcyLjgyLjIxNi4xX3B
+	yb2QuZGVmYXVsdF9kMDQ0ZTk0Yy0yNmUwLTRjNjAtOGM3YS1kMTdkYTA0MmMwM2M
+	ifQ==
+Received: from [10.1.1.34] ([10.1.1.34:38735] helo=r4.em.cox.com) by or2-prod1-mta-i-04416ee4cfc824145 (envelope-from <bounce@em.cox.com>) (ecelerity 4.4.1.20033 r(msys-ecelerity:tags/4.4.1.0^0)) with ESMTP id 8F/3F-16601-5C569D86; Sun, 28 Sep 2025 16:43:49 +0000
+From: "Cox" <residential@em.cox.com>
+Subject: =?utf-8?B?8J+nviBZb3VyIENveCBIb21lIGJpbGwgaXMgcmVhZHksIFJ1cw==?=
+ =?utf-8?B?bGFu?=
+Date: Sun, 28 Sep 2025 09:43:49 -0700
+To: <ruslanvs@yahoo.com>
+Reply-To: "Cox" <residential@em.cox.com>
+MIME-Version: 1.0
+X-mailer: nlserver, Build 8.6.4
+Message-ID: <NMFFDAb93c809c-c615-48df-979f-b656cb4fbe790058EF98coxcommunications_mid_prod13@em.cox.com>
+X-MSYS-API: {"X- Client -ID" : "476370528|0:b93c809c-c615-48df-979f-b656cb4fbe79|333063940401|0|428ef5e4-67ce-4554-9546-23ed36fd42da"}
+Content-Type: multipart/alternative;
+	charset="windows-1252";
+	boundary="----=_NextPart_516_A22B154B.A22B154B"
+Content-Length: 117902
+
+This is a multi-part message in MIME format.
+
+------=_NextPart_516_A22B154B.A22B154B
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+
+
+  
+
+			
+	Payment due: October 15, 2025. 
+ https://t11.em.cox.com/r/?id=tb93c809c-c615-48df-979f-b656cb4fbe79,1c64d660,a998b0e&e=YWNzaWQ9QWxsX1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMjQyOCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZGYtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM2MzZjE2JnAxPSU0MG54cVA4N2lUaXpaNUt6TzZCWE15WTExbzdiZDZabGNmUURVSnQlMkJEQlAlMkJ4ZXFXTU9VbXluOG5SUTRGNkdTZURKZEV1ck9KUmpyelZWenVyR1R0MW50QSUzRCUzRA&s=aRVZzsrpuoDSjn3I0vs6HAYOo5-GscIxiJ69wVtTEVw View in browser 		
+			
+	
+	
+	
+
+
+	
+	
+	
+	
+	
+
+	
+Your September bill is now available 	
+		
+	
+	
+	
+
+	
+
+	
+ Here's a quick overview of your bill. Take a look below, or visit My Account for full details. 	
+	
+
+ https://t11.em.cox.com/r/?id=tb93c809c-c615-48df-979f-b656cb4fbe79,1c64d660,a998b0f&e=YWNzaWQ9QWxsX1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMjQyOCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZGYtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM2MzZjE2JnAxPT9zY19pZD1jcl9lbV96X0FDQ1RfQmlsbFBheVByaW1hcnlCaWxsRXZlbnQ2MjYzRU5HXzIzUTEmdXRtX2lkPWNyX2VtX3pfQUNDVF9CaWxsUGF5UHJpbWFyeUJpbGxFdmVudDYyNjNFTkdfMjNRMQ&s=Nv_BJxjh5ov7o1yDfGc1oPKJQh6jjTepoJ5UauSdo58  View your bill 	
+	
+		
+	
+	
+	
+
+	
+	
+	
+
+Services 	Home	
+	
+New Charges 	$ 64.99	
+	
+
+	
+	
+	
+Total Due 	$ 64.99	
+	
+	
+Auto Payment Scheduled	October 15, 2025	
+	
+	
+		
+		
+	
+	
+		
+	
+	
+	
+	
+
+	
+
+		
+	
+Need help? 
+ https://t11.em.cox.com/r/?id=tb93c809c-c615-48df-979f-b656cb4fbe79,1c64d660,a998b12&e=YWNzaWQ9QWxsX1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMjQyOCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZGYtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM2MzZjE2JnAxPT9zY19pZD1jcl9lbV96X0FDQ1RfQmlsbFBheVByaW1hcnlCaWxsRXZlbnQ2MjYzRU5HXzIzUTEmdXRtX2lkPWNyX2VtX3pfQUNDVF9CaWxsUGF5UHJpbWFyeUJpbGxFdmVudDYyNjNFTkdfMjNRMQ&s=U6TJwQwxfCEg970hZOGOc0S2GGlK1FVh7WtH8GxgEaE Chat online now 	
+	
+
+		
+ https://t11.em.cox.com/r/?id=tb93c809c-c615-48df-979f-b656cb4fbe79,1c64d660,a998b13&e=YWNzaWQ9QWxsX1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMjQyOCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZGYtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM2MzZjE2&s=DDq3nR8Pt1G5BFWJOaCQx85KgiQcYHhGV13gJjTPLs4 Email Preferences   |   https://t11.em.cox.com/r/?id=tb93c809c-c615-48df-979f-b656cb4fbe79,1c64d660,a998b14&e=YWNzaWQ9QWxsX1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMjQyOCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZGYtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM2MzZjE2&s=aaZmbgTLppnkaqG0TdXVg0k28Yk-WPvo2W8FUipf6QY Privacy 
+
+SUPP_CC_BP_BR_EM_ENG_0725 		
+
+	
+	
+
+	
+	
+	
+
+
+------=_NextPart_516_A22B154B.A22B154B
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:schemas-microso=
+ft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:office">
+  <head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8=
+" />
+    <meta http-equiv=3D"Content-Security-Policy" content=3D"script-src 'uns=
+afe-inline'" />
+
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width" />
+    <meta name=3D"format-detection" content=3D"telephone=3Dno" />
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge" />
+    <!--[if gte mso 9]>
+      <xml>
+        <o:OfficeDocumentSettings>
+          <o:AllowPNG />
+          <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+      </xml>
+    <![endif]-->
+
+    <!--
+        Colour guide:
+        Pale green:         #e0faea
+        Deep green (CTAs):  #43964a
+        Pale/baby blue:     #e3f3fc
+        Deep blue (CTAs):   #4498da
+        Pale greyish-blue:  #e1e8f2
+
+        Grey module colour (e.g. credit expires): #f5f5f5
+        Link colour:        #285a93        
+    -->
+
+    <!--prettier-ignore-->
+    
+    
+
+    <!--prettier-ignore-->
+    
+
+    <title>=F0=9F=A7=BE Your Cox Home bill is ready, Ruslan</title>
+
+    <style type=3D"text/css">
+      /* RESET STYLES */
+      body {
+        width: 100% !important;
+        -webkit-text-size-adjust: none !important;
+        -ms-text-size-adjust: none !important;
+        text-size-adjust: none !important;
+        font-size-adjust: none !important;
+        margin: 0;
+        padding: 0;
+      }
+      .ExternalClass {
+        width: 100%;
+      } /* Force Hotmail to display emails at full width */
+      .ExternalClass,
+      .ExternalClass p,
+      .ExternalClass span,
+      .ExternalClass font,
+      .ExternalClass td,
+      .ExternalClass div {
+        line-height: 100%;
+      }
+      #backgroundTable {
+        margin: 0;
+        padding: 0;
+        width: 100% !important;
+        line-height: 100% !important;
+      }
+      img {
+        display: block;
+        border: none;
+        outline: none;
+        text-decoration: none;
+        -ms-interpolation-mode: bicubic;
+      }
+      table td {
+        border-collapse: collapse;
+      }
+      table th {
+        font-weight: normal;
+      }
+      table {
+        border-collapse: collapse;
+        mso-table-lspace: 0pt;
+        mso-table-rspace: 0pt;
+      }
+      a[x-apple-data-detectors] {
+        color: inherit !important;
+        text-decoration: none !important;
+      }
+      .gmailLinks a {
+        color: inherit !important;
+        text-decoration: none !important;
+      }
+      .gmailLinksB a {
+        color: inherit !important;
+        text-decoration: underline !important;
+      }
+      /* MAIN CLASSES */
+      .deviceWidth {
+        width: 600px !important;
+        max-width: 600px !important;
+      }
+      .seventyFive {
+        width: 435px !important;
+        max-width: 435px !important;
+      }
+      .seventyCard {
+        width: 350px !important;
+        max-width: 350px !important;
+      }
+      .trueSixtySix {
+        width: 400px !important;
+        max-width: 400px !important;
+      }
+      .sixtyCard {
+        width: 300px !important;
+        max-width: 300px !important;
+      }
+      .fiftyFive {
+        width: 330px !important;
+        max-width: 330px !important;
+      }
+      .fiftyACPD {
+        width: 300px !important;
+        max-width: 300px !important;
+      }
+      .fifty {
+        width: 300px !important;
+        max-width: 300px !important;
+      }
+      .fiftyDataTable {
+        width: 230px !important;
+        max-width: 230px !important;
+      }
+      .fiftyDataTableFinalUnenrollKey {
+        width: 290px !important;
+        max-width: 290px !important;
+      }
+      .fiftyDataTableFinalUnenrollValue {
+        width: 170px !important;
+        max-width: 170px !important;
+      }
+      .fiftyB {
+        width: 300px !important;
+        max-width: 300px !important;
+      }
+      .fiftyC {
+        width: 300px !important;
+        max-width: 300px !important;
+      }
+      .fourtyFive {
+        width: 270px !important;
+        max-width: 270px !important;
+      }
+      .fourtyCard {
+        width: 200px !important;
+        max-width: 200px !important;
+      }
+      .thirtyThree {
+        width: 200px !important;
+        max-width: 200px !important;
+      }
+      .thirtyThreeB {
+        width: 200px !important;
+        max-width: 200px !important;
+      }
+      .trueThirtyThree {
+        width: 200px !important;
+        max-width: 200px !important;
+      }
+      .thirtyCard {
+        width: 150px !important;
+        max-width: 150px !important;
+      }
+      .twentyFive {
+        width: 165px !important;
+        max-width: 165px !important;
+      }
+      .twentyFiveAlt {
+        width: 150px !important;
+        max-width: 150px !important;
+      }
+      .force-gmail-desktop {
+        display: none !important;
+      }
+      .desktopLeftMobileCenter {
+        text-align: left;
+      }
+      .desktopRightMobileCenter {
+        text-align: right;
+      }
+      .desktopShowMobileHidden {
+        display: table !important;
+      }
+      .mobileShowDesktopHidden {
+        display: none !important;
+      }
+      @media only screen and (max-width: 600px) {
+        /* layout, columns*/
+        .deviceWidth {
+          width: 318px !important;
+          max-width: 318px !important;
+        }
+        .seventyFive {
+          width: 318px !important;
+          max-width: 318px !important;
+          display: block !important;
+        }
+        .seventyCard {
+          width: 188px !important;
+          max-width: 188px !important;
+        }
+        .trueSixtySix {
+          width: 212px !important;
+          max-width: 212px !important;
+        }
+        .sixtyCard {
+          width: 268px !important;
+          max-width: 268px !important;
+          display: block !important;
+        }
+        .fiftyFive {
+          width: 318px !important;
+          max-width: 318px !important;
+          display: block !important;
+        }
+        .fiftyACPM {
+          width: 200px !important;
+          max-width: 200px !important;
+          display: block !important;
+        }
+        .fifty {
+          width: 318px !important;
+          max-width: 318px !important;
+          display: block !important;
+        }
+        .fiftyDataTable {
+          width: 228px !important;
+          max-width: 228px !important;
+          display: block !important;
+        }
+        .fiftyDataTableFinalUnenrollKey {
+          width: 228px !important;
+          max-width: 228px !important;
+          display: block !important;
+        }
+        .fiftyDataTableFinalUnenrollValue {
+          width: 228px !important;
+          max-width: 228px !important;
+          display: block !important;
+        }
+        .fiftyB {
+          width: 300px !important;
+          max-width: 300px !important;
+          display: block !important;
+        }
+        .fiftyC {
+          width: 318px !important;
+          max-width: 318px !important;
+          display: block !important;
+        }
+        .fourtyFive {
+          width: 318px !important;
+          max-width: 318px !important;
+          display: block !important;
+        }
+        .fourtyCard {
+          width: 268px !important;
+          max-width: 268px !important;
+          display: block !important;
+        }
+        .thirtyThree {
+          width: 318px !important;
+          max-width: 318px !important;
+          display: block !important;
+        }
+        .thirtyThreeB {
+          width: 200px !important;
+          max-width: 200px !important;
+          display: block !important;
+        }
+        .trueThirtyThree {
+          width: 106px !important;
+          max-width: 106px !important;
+        }
+        .thirtyCard {
+          width: 80px !important;
+          max-width: 80px !important;
+        }
+        .twentyFive {
+          width: 318px !important;
+          max-width: 318px !important;
+          display: block !important;
+        }
+        /* widths of images*/
+        .w10 {
+          width: 10px !important;
+          max-width: 10px !important;
+          height: auto;
+        }
+        .w14 {
+          width: 14px !important;
+          max-width: 14px !important;
+          height: auto;
+        }
+        .w15 {
+          width: 15px !important;
+          max-width: 15px !important;
+          height: auto;
+        }
+        .w20 {
+          width: 20px !important;
+          max-width: 20px !important;
+          height: auto;
+        }
+        .w22 {
+          width: 22px !important;
+          max-width: 22px !important;
+          height: auto;
+        }
+        .w25 {
+          width: 25px !important;
+          max-width: 25px !important;
+          height: auto;
+        }
+        .w30 {
+          width: 30px !important;
+          max-width: 30px !important;
+          height: auto;
+        }
+        .w45 {
+          width: 45px !important;
+          max-width: 45px !important;
+          height: auto;
+        }
+        .w70 {
+          width: 70px !important;
+          max-width: 70px !important;
+          height: auto;
+        }
+        .w75 {
+          width: 75px !important;
+          max-width: 75px !important;
+          height: auto;
+        }
+        .w122 {
+          width: 122px !important;
+          max-width: 122px !important;
+          height: auto;
+        }
+        .w170 {
+          width: 170px !important;
+          max-width: 170px !important;
+          height: auto;
+        }
+        .w180 {
+          width: 180px !important;
+          max-width: 180px !important;
+          height: auto;
+        }
+
+        .w210 {
+          width: 210px !important;
+          max-width: 210px !important;
+          height: auto;
+        }
+        .w228 {
+          width: 228px !important;
+          max-width: 228px !important;
+          height: auto;
+        }
+        .w230 {
+          width: 230px !important;
+          max-width: 230px !important;
+          height: auto;
+        }
+        .w280 {
+          width: 280px !important;
+          max-width: 280px !important;
+          height: auto;
+        }
+        .w290 {
+          width: 290px !important;
+          max-width: 290px !important;
+          height: auto;
+        }
+        /* heights of images */
+        .h1 {
+          width: 5px !important;
+          max-width: 5px !important;
+          height: 1px !important;
+          max-height: 1px !important;
+        }
+        .h4 {
+          width: 5px !important;
+          max-width: 5px !important;
+          height: 4px !important;
+          max-height: 4px !important;
+        }
+        .h5 {
+          width: 5px !important;
+          max-width: 5px !important;
+          height: 5px !important;
+          max-height: 5px !important;
+        }
+        .h8 {
+          width: 5px !important;
+          max-width: 5px !important;
+          height: 8px !important;
+          max-height: 8px !important;
+        }
+        .h10 {
+          width: 5px !important;
+          max-width: 5px !important;
+          height: 10px !important;
+          max-height: 10px !important;
+        }
+        .h12 {
+          width: 5px !important;
+          max-width: 5px !important;
+          height: 12px !important;
+          max-height: 12px !important;
+        }
+        .h14 {
+          width: 5px !important;
+          max-width: 5px !important;
+          height: 14px !important;
+          max-height: 14px !important;
+        }
+        .h15 {
+          width: 5px !important;
+          max-width: 5px !important;
+          height: 15px !important;
+          max-height: 15px !important;
+        }
+        .h20 {
+          width: 5px !important;
+          max-width: 5px !important;
+          height: 20px !important;
+          max-height: 20px !important;
+        }
+        .h22 {
+          width: 5px !important;
+          max-width: 5px !important;
+          height: 22px !important;
+          max-height: 22px !important;
+        }
+        .h25 {
+          width: 5px !important;
+          max-width: 5px !important;
+          height: 25px !important;
+          max-height: 25px !important;
+        }
+        .h30 {
+          width: 5px !important;
+          max-width: 5px !important;
+          height: 30px !important;
+          max-height: 30px !important;
+        }
+        /* text */
+        .fs9 {
+          font-size: 9px !important;
+        }
+        .fs10 {
+          font-size: 10px !important;
+        }
+        .fs12 {
+          font-size: 12px !important;
+        }
+        .fs14 {
+          font-size: 14px !important;
+        }
+        .fs15 {
+          font-size: 15px !important;
+        }
+        .fs16 {
+          font-size: 16px !important;
+        }
+        .fs18 {
+          font-size: 18px !important;
+        }
+        .fs20 {
+          font-size: 20px !important;
+        }
+        .fs22 {
+          font-size: 22px !important;
+        }
+        .fs28 {
+          font-size: 28px !important;
+        }
+        .fs57 {
+          font-size: 57px !important;
+        }
+        .lh10 {
+          line-height: 10px !important;
+        }
+        .lh12 {
+          line-height: 12px !important;
+        }
+        .lh15 {
+          line-height: 15px !important;
+        }
+        .lh16 {
+          line-height: 16px !important;
+        }
+        .lh18 {
+          line-height: 18px !important;
+        }
+        .lh20 {
+          line-height: 20px !important;
+        }
+        .lh22 {
+          line-height: 22px !important;
+        }
+        .lh26 {
+          line-height: 26px !important;
+        }
+        .lh32 {
+          line-height: 32px !important;
+        }
+        .lh36 {
+          line-height: 36px !important;
+        }
+        .lh57 {
+          line-height: 57px !important;
+        }
+        .va30 {
+          vertical-align: 30px !important;
+        }
+        /* padding */
+        .pdt0 {
+          padding-top: 0px !important;
+        }
+        .pdt7 {
+          padding-top: 7px !important;
+        }
+        .pdl15 {
+          padding-left: 15px !important;
+        }
+        .pdr15 {
+          padding-right: 15px !important;
+        }
+        .padding30 {
+          padding: 0px 0px 0px 30px !important;
+        }
+        .mobilePadding {
+          padding: 0px 20px !important;
+        }
+        .mobilePaddingSP {
+          padding: 0px 30px !important;
+        }
+        /* alignment */
+        .alignCenter {
+          text-align: center !important;
+          margin: 0 auto !important;
+        }
+        .alignLeft {
+          text-align: left !important;
+        }
+        .floatRight {
+          float: right !important;
+        }
+        /* display */
+        .force-gmail-desktop {
+          display: none !important;
+        }
+        .hide {
+          display: none !important;
+        }
+        .desktopLeftMobileCenter {
+          text-align: center;
+        }
+        .desktopRightMobileCenter {
+          text-align: center;
+        }
+        .desktopShowMobileHidden {
+          display: none !important;
+        }
+        .mobileShowDesktopHidden {
+          display: table !important;
+        }
+      }
+    </style>
+    <!--[if gte mso 9]>
+      <style>
+        /* Target Outlook 2007 and 2010 */
+        /* MAIN CLASSES */
+        .deviceWidth {
+          width: 600px !important;
+          max-width: 600px !important;
+        }
+        .seventyFive {
+          width: 435px !important;
+          max-width: 435px !important;
+        }
+        .fifty {
+          width: 300px !important;
+          max-width: 300px !important;
+        }
+        .fiftyB {
+          width: 300px !important;
+          max-width: 300px !important;
+        }
+        .fiftyC {
+          width: 300px !important;
+          max-width: 300px !important;
+        }
+        .thirtyThree {
+          width: 200px !important;
+          max-width: 200px !important;
+        }
+        .thirtyThreeB {
+          width: 200px !important;
+          max-width: 200px !important;
+        }
+        .twentyFive {
+          width: 165px !important;
+          max-width: 165px !important;
+        }
+      </style>
+    <![endif]-->
+  </head>
+  <body yahoo=3D"fix" topmargin=3D"0" bottommargin=3D"0" leftmargin=3D"0" r=
+ightmargin=3D"0" style=3D"width: 100% !important" bgcolor=3D"#ebeff0">
+    <!-- Keep this at the top of the <body> for tracking purposes -->
+    <img height=3D'0' width=3D'0' alt=3D'' src=3D'https://t11.em.cox.com/r/=
+=3Fid=3Dhb93c809c-c615-48df-979f-b656cb4fbe79,1c64d660,1'/>
+    <table
+      cellpadding=3D"0"
+      cellspacing=3D"0"
+      border=3D"0"
+      bgcolor=3D"#ebeff0"
+      id=3D"backgroundTable"
+      style=3D"width: 100%; background: #ebeff0; font-family: Arial, Helvet=
+ica, sans-serif; -webkit-text-size-adjust: none; -ms-text-size-adjust: none=
+"
+    >
+      <tr>
+        <td align=3D"center">
+          <!--OPEN ENGLISH CONTAINER----->
+          <!--Simplified toggle logic to never show other language in mirro=
+r page due to data issue (it is only ever available in one language)-->
+          <!-- Formerly "if ( ( !isSpanish && document.mode !=3D=3D 'mirror=
+' ) || document.mode =3D=3D=3D 'mirror' )" -->
+          
+          <!-- MAIN TABLE WRAPPER START -->
+          <table
+            cellpadding=3D"0"
+            cellspacing=3D"0"
+            border=3D"0"
+            bgcolor=3D"#ebeff0"
+            class=3D"deviceWidth"
+            style=3D"width: 100%; background: #ebeff0; font-family: Arial, =
+Helvetica, sans-serif; -webkit-text-size-adjust: none; -ms-text-size-adjust=
+: none; display: block"
+            data-englishSL=3D"=F0=9F=A7=BE Your Cox Home bill is ready, Rus=
+lan"
+          >
+            <a name=3D"EN"></a>
+            <tr>
+              <td align=3D"center" width=3D"100%" style=3D"width: 100%">
+                <!-- MAIN DEVICE WIDTH TABLE START -->
+                <table
+                  cellpadding=3D"0"
+                  cellspacing=3D"0"
+                  border=3D"0"
+                  class=3D"deviceWidth"
+                  bgcolor=3D"#ffffff"
+                  align=3D"center"
+                  style=3D"font-family: Arial, Helvetica, sans-serif; width=
+: 600px; border-collapse: collapse; -webkit-text-size-adjust: none; -ms-tex=
+t-size-adjust: none"
+                >
+                  <!-- PREHEADER START -->
+                  <tr bgcolor=3D"ebeff0">
+                    <td width=3D"100%" valign=3D"top">
+                      <table cellpadding=3D"0" cellspacing=3D"0" border=3D"=
+0" class=3D"deviceWidth" style=3D"width: 600px">
+                        <tr>
+                          <td valign=3D"top">
+                            <table width=3D"100%" cellpadding=3D"0" cellspa=
+cing=3D"0" border=3D"0">
+                              <tr>
+                                <td>
+                                  <img
+                                    class=3D"h10"
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    width=3D"15"
+                                    height=3D"14"
+                                    alt=3D"#"
+                                    style=3D"display: block"
+                                    border=3D"0"
+                                  />
+                                </td>
+                                <td></td>
+                                <td></td>
+                              </tr>
+                              <tr>
+                                <td width=3D"15" style=3D"width: 15px; max-=
+width: 15px; overflow: hidden !important" valign=3D"top">
+                                  <img
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    width=3D"15"
+                                    height=3D"1"
+                                    style=3D"width: 15px; height: 1px; max-=
+height: 1px"
+                                  />
+                                </td>
+                                <td
+                                  class=3D"fs12 lh15"
+                                  align=3D"center"
+                                  style=3D"
+                                    font-family: Arial, Helvetica, sans-ser=
+if;
+                                    color: #4f5051;
+                                    font-size: 14px;
+                                    line-height: 17px;
+                                    -webkit-text-size-adjust: none;
+                                    -ms-text-size-adjust: none;
+                                  "
+                                >
+                                  Payment due: October 15, 2025. <br /><a h=
+ref=3D"https://t11.em.cox.com/r/=3Fid=3Dhb93c809c-c615-48df-979f-b656cb4fbe=
+79,1c64d660,a998ad8&e=3DYWNzaWQ9QWxsX1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN5UGF=
+5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMjQyOCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZGYtOT=
+c5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM2MzZ=
+jE2JnAxPSU0MG54cVA4N2lUaXpaNUt6TzZCWE15WTExbzdiZDZabGNmUURVSnQlMkJEQlAlMkJ4=
+ZXFXTU9VbXluOG5SUTRGNkdTZURKc3dORiUyQlRSd2hJQWRLb01UcVhQaGxnJTNEJTNE&s=3Dgg=
+5muCIBmkAR-Q-Ulj3uU6ZMlQLTzxdAS9sGi3pYcco" style=3D"font-family: Arial, Hel=
+vetica, sans-serif; text-decoration: underline; -webkit-text-size-adjust: n=
+one" target=3D"_blank"><span style=3D"color: #285a93 !important; text-decor=
+ation: underline !important"><font color=3D"#285a93">View&nbsp;in&nbsp;brow=
+ser</font></span></a
+                                  ><!-- Disabled cross-language mirror page=
+ due to data being only in the preferred language (e.g. bill transparency)
+                                  <br /><br />
+                                  <a
+                                    href=3D"https://m13.em.cox.com/nl/jsp/m=
+.jsp=3Fc=3D%40nxqP87iTizZ5KzO6BXMyY11o7bd6ZlcfQDUJt%2BDBP%2BxeqWMOUmyn8nRQ4=
+F6GSeDJh7q%2B6WQCKRPPCGKsahd9dg%3D%3D#SP"
+                                    style=3D"
+                                      -ms-text-size-adjust: 100%;
+                                      -webkit-text-size-adjust: 100%;
+                                      font-family: Arial, Helvetica, sans-s=
+erif;
+                                      font-size: 12px;
+                                      color: #285a93;
+                                      text-decoration: underline;
+                                    "
+                                  >
+                                    Haz clic aqu=C3=AD para espa=C3=B1ol<br=
+ />
+                                  </a>-->
+                                </td>
+                                <td width=3D"15" style=3D"width: 15px; max-=
+width: 15px; overflow: hidden !important" valign=3D"top">
+                                  <img
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    width=3D"15"
+                                    height=3D"1"
+                                    style=3D"width: 15px; height: 1px; max-=
+height: 1px"
+                                  />
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>
+                                  <img
+                                    class=3D"h10"
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    width=3D"15"
+                                    height=3D"14"
+                                    alt=3D"#"
+                                    style=3D"display: block"
+                                    border=3D"0"
+                                  />
+                                </td>
+                                <td></td>
+                                <td></td>
+                              </tr>
+                            </table>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                  <!-- PREHEADER END -->
+                </table>
+                <!-- MAIN DEVICE WIDTH TABLE END-->
+              </td>
+            </tr>
+            <tr>
+              <td align=3D"center" width=3D"100%" style=3D"width: 100%">
+                <!-- MAIN DEVICE WIDTH TABLE START -->
+                <table
+                  cellpadding=3D"0"
+                  cellspacing=3D"0"
+                  border=3D"0"
+                  bordercolor=3D"=E2=80=9D#c8c8c8=E2=80=9D"
+                  class=3D"deviceWidth"
+                  bgcolor=3D"#ffffff"
+                  align=3D"center"
+                  style=3D"
+                    font-family: Arial, Helvetica, sans-serif;
+                    width: 600px;
+                    border-collapse: collapse;
+                    -webkit-text-size-adjust: none;
+                    -ms-text-size-adjust: none;
+                    border: 1px solid #c8c8c8;
+                  "
+                >
+                  <!-- insert header, hero, and modules here -->
+                  <!-- NC HEADER WITH ACCOUNT INFO START -->
+<tr>
+  <td valign=3D"top">
+    <table align=3D"center" cellpadding=3D"0" cellspacing=3D"0" border=3D"0=
+" class=3D"deviceWidth" style=3D"width: 600px">
+      <tr>
+        <th dir=3D"ltr" class=3D"trueSixtySix" valign=3D"top" style=3D"widt=
+h: 400px; max-width: 400px">
+          <a href=3D"https://t11.em.cox.com/r/=3Fid=3Dhb93c809c-c615-48df-9=
+79f-b656cb4fbe79,1c64d660,a998ad9&e=3DYWNzaWQ9QWxsX1BhcGVybGVzc05vdGlmaWNhd=
+Glvbl9FYXN5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMjQyOCZhY2JpZD1iOTNjODA5Yy1j=
+NjE1LTQ4ZGYtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDA=
+tMDAwMDAzM2MzZjE2JnAxPT9zY19pZD1jcl9lbV96X0FDQ1RfQmlsbFBheVByaW1hcnlCaWxsRX=
+ZlbnQ2MjYzRU5HXzIzUTEmdXRtX2lkPWNyX2VtX3pfQUNDVF9CaWxsUGF5UHJpbWFyeUJpbGxFd=
+mVudDYyNjNFTkdfMjNRMQ&s=3D3YJfT1IO-Iqeo4G7XagiR2AQFXN3m1sqz_6rF_aMy-U" styl=
+e=3D"border: none; outline: none" target=3D"_blank"><table width=3D"100%" c=
+ellpadding=3D"0" cellspacing=3D"0" border=3D"0">
+              <tr>
+                <td>
+                  <img
+                    src=3D"https://res.em.cox.com/res/img/325472601571F31E1=
+BF00674C368D335.gif"
+                    width=3D"15"
+                    height=3D"20"
+                    alt=3D"#"
+                    style=3D"width: 15px; height: 20px; max-height: 20px; d=
+isplay: block"
+                    border=3D"0"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td class=3D"w122" width=3D"244" style=3D"width: 244px; max=
+-width: 244px; overflow: hidden !important">
+                  <img
+                    src=3D"https://res.em.cox.com/res/img/325472601571F31E1=
+BF00674C368D335.gif"
+                    class=3D"w122"
+                    width=3D"244"
+                    height=3D"1"
+                    style=3D"width: 244px; height: 1px; max-height: 1px"
+                  />
+                </td>
+                <td align=3D"left">
+                  <img
+                    class=3D"w75"
+                    src=3D"https://res.em.cox.com/res/img/578F219243BB5A209=
+39B220C1A046F23.png"
+                    alt=3D"Cox Logo"
+                    width=3D"112"
+                    height=3D"35"
+                    style=3D"width: 112px; max-width: 112px; display: block=
+ !important"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <img
+                    src=3D"https://res.em.cox.com/res/img/325472601571F31E1=
+BF00674C368D335.gif"
+                    width=3D"15"
+                    height=3D"20"
+                    alt=3D"#"
+                    style=3D"width: 15px; height: 20px; max-height: 20px; d=
+isplay: block"
+                    border=3D"0"
+                  />
+                </td>
+              </tr>
+            </table>
+          </a>
+        </th>
+        <th dir=3D"ltr" class=3D"trueThirtyThree" valign=3D"center" style=
+=3D"width: 200px; max-width: 200px">
+          <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0">
+            <tr>
+              <td
+                align=3D"right"
+                style=3D"
+                  font-family: Arial, Helvetica, sans-serif;
+                  color: #000000;
+                  font-size: 10px;
+                  line-height: 14px;
+                  -webkit-text-size-adjust: none;
+                  -ms-text-size-adjust: none;
+                "
+              >
+                 Customer Account
+                <br />
+                001-7601-063940401
+                <br />
+                 Service Address
+                <br />
+                141 BALUSTER 
+              </td>
+              <td width=3D"10" style=3D"width: 10px; max-width: 10px; overf=
+low: hidden !important">
+                <img
+                  src=3D"https://res.em.cox.com/res/img/325472601571F31E1BF=
+00674C368D335.gif"
+                  width=3D"10"
+                  height=3D"1"
+                  style=3D"width: 10px; height: 1px; max-height: 1px"
+                />
+              </td>
+            </tr>
+          </table>
+        </th>
+      </tr>
+    </table>
+  </td>
+</tr>
+<tr bgcolor=3D"#4ca7ee">
+  <td style=3D"line-height: 1px; font-size: 1px">
+    <img
+      src=3D"https://res.em.cox.com/res/img/325472601571F31E1BF00674C368D33=
+5.gif"
+      alt=3D""
+      border=3D"0"
+      width=3D"1"
+      height=3D"3"
+      style=3D"display: block"
+    />
+  </td>
+</tr>
+<!-- NC HEADER WITH ACCOUNT INFO END -->
+                  <!-- HERO | TALL IMAGE START -->
+                  <tr>
+                    <td bgcolor=3D"#e0faea">
+                      <table cellpadding=3D"0" cellspacing=3D"0" border=3D"=
+0" align=3D"center" class=3D"deviceWidth" style=3D"width: 600px">
+                        <tbody>
+                          <tr>
+                            <td class=3D"h20" width=3D"10" height=3D"30" st=
+yle=3D"width: 10px; height: 30px; max-height: 30px; overflow: hidden !impor=
+tant">
+                              <img
+                                class=3D"h20"
+                                src=3D"https://res.em.cox.com/res/img/32547=
+2601571F31E1BF00674C368D335.gif"
+                                alt=3D""
+                                border=3D"0"
+                                width=3D"10"
+                                height=3D"30"
+                                style=3D"width: 10px; height: 30px; max-hei=
+ght: 30px; display: block"
+                              />
+                            </td>
+                          </tr>
+                          <!--Conditional display for mobile and desktop ve=
+rsions--Outlook always displays desktop due to inconsistent support for "di=
+splay" property -->
+                          <tr class=3D"desktopShowMobileHidden">
+                            <!-- Desktop hero image ENG -->
+                            <td align=3D"center" class=3D"deviceWidth" styl=
+e=3D"width: 600px; display: block; max-width: 600px">
+                              <img
+                                width=3D"600"
+                                style=3D"border: currentColor; border-image=
+: none; width: 100%; height: auto; display: block; max-width: 600px"
+                                alt=3D""
+                                src=3D"https://res.em.cox.com/res/img/E994D=
+22C526E576B7C087145B2397796.jpg"
+                              />
+                            </td>
+                          </tr>
+                          <!--[if !(gte mso 9)]-->
+                          <tr class=3D"mobileShowDesktopHidden" style=3D"di=
+splay: none">
+                            <!-- Mobile hero image ENG -->
+                            <td align=3D"center" class=3D"deviceWidth" styl=
+e=3D"width: 318px; display: block; max-width: 318px">
+                              <img
+                                width=3D"318"
+                                style=3D"border: currentColor; border-image=
+: none; width: 100%; height: auto; display: block; max-width: 318px"
+                                alt=3D""
+                                src=3D"https://res.em.cox.com/res/img/2F9D3=
+F8DE5ABAE680858D30B7F59AED4.jpg"
+                              />
+                            </td>
+                          </tr>
+                          <!--[endif]-->
+                          <tr>
+                            <td class=3D"h20" width=3D"10" height=3D"30" st=
+yle=3D"width: 10px; height: 30px; max-height: 30px; overflow: hidden !impor=
+tant">
+                              <img
+                                class=3D"h20"
+                                src=3D"https://res.em.cox.com/res/img/32547=
+2601571F31E1BF00674C368D335.gif"
+                                alt=3D""
+                                border=3D"0"
+                                width=3D"10"
+                                height=3D"30"
+                                style=3D"width: 10px; height: 30px; max-hei=
+ght: 30px; display: block"
+                              />
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </td>
+                  </tr>
+                  <!-- HERO | TALL IMAGE END -->
+                  <!-- HERO | LIVE TEXT HEADLINE / SUBHEAD + CTA START -->
+
+                  <tr>
+                    <td bgcolor=3D"#e0faea" style=3D"border-radius: 0px 0px=
+ 50px 50px" valign=3D"top">
+                      <table align=3D"center" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" class=3D"deviceWidth" style=3D"width: 600px">
+                        <tr>
+                          <td>
+                            <table align=3D"center" width=3D"100%" cellpadd=
+ing=3D"0" cellspacing=3D"0" border=3D"0">
+                              <tr>
+                                <td class=3D"w30" width=3D"60" style=3D"wid=
+th: 60px; max-width: 60px; overflow: hidden !important">
+                                  <img
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    class=3D"w30"
+                                    width=3D"60"
+                                    height=3D"1"
+                                    style=3D"width: 60px; height: 1px; max-=
+height: 1px"
+                                  />
+                                </td>
+                                <td>
+                                  <table align=3D"center" cellpadding=3D"0"=
+ cellspacing=3D"0" border=3D"0" valign=3D"top">
+                                    <tr>
+                                      <!--Hero headline ENG-->
+                                      <td
+                                        class=3D"fs28 lh32"
+                                        align=3D"center"
+                                        style=3D"
+                                          font-family: Arial, Helvetica, sa=
+ns-serif;
+                                          color: #000000;
+                                          font-size: 38px;
+                                          line-height: 44px;
+                                          -webkit-text-size-adjust: none;
+                                          -ms-text-size-adjust: none;
+                                        "
+                                      >
+                                        <b>Your September bill is now avail=
+able</b>
+                                      </td>
+                                    </tr>
+                                  </table>
+                                </td>
+                                <td class=3D"w30" width=3D"60" style=3D"wid=
+th: 60px; max-width: 60px; overflow: hidden !important">
+                                  <img
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    class=3D"w30"
+                                    width=3D"60"
+                                    height=3D"1"
+                                    style=3D"width: 60px; height: 1px; max-=
+height: 1px"
+                                  />
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <img
+                              src=3D"https://res.em.cox.com/res/img/3254726=
+01571F31E1BF00674C368D335.gif"
+                              width=3D"10"
+                              height=3D"30"
+                              style=3D"width: 10px; height: 30px; max-heigh=
+t: 30px; display: block"
+                            />
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td valign=3D"top">
+                      <table align=3D"center" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" class=3D"deviceWidth" style=3D"width: 600px">
+                        <tr>
+                          <td>
+                            <img
+                              src=3D"https://res.em.cox.com/res/img/3254726=
+01571F31E1BF00674C368D335.gif"
+                              alt=3D""
+                              border=3D"0"
+                              width=3D"10"
+                              height=3D"30"
+                              style=3D"width: 10px; height: 30px; max-heigh=
+t: 30px; display: block"
+                            />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <table align=3D"center" width=3D"100%" cellpadd=
+ing=3D"0" cellspacing=3D"0" border=3D"0">
+                              <tr>
+                                <td class=3D"w30" width=3D"60" style=3D"wid=
+th: 60px; max-width: 60px; overflow: hidden !important">
+                                  <img
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    class=3D"w30"
+                                    width=3D"60"
+                                    height=3D"1"
+                                    style=3D"width: 60px; height: 1px; max-=
+height: 1px"
+                                  />
+                                </td>
+                                <td>
+                                  <table align=3D"center" cellpadding=3D"0"=
+ cellspacing=3D"0" border=3D"0" valign=3D"top">
+                                    <tr>
+                                      <!-- Hero body text ENG -->
+                                      <!--prettier-ignore-->
+                                      <td
+                                        align=3D"center"
+                                        style=3D"
+                                          font-family: Arial, Helvetica, sa=
+ns-serif;
+                                          color: #000000;
+                                          font-size: 18px;
+                                          line-height: 22px;
+                                          -webkit-text-size-adjust: none;
+                                          -ms-text-size-adjust: none;
+                                        "
+                                      >
+                                      
+                                        Here's a quick overview of your bil=
+l. Take a look below, or visit My&nbsp;Account for full details.
+                                      
+                                      </td>
+                                    </tr>
+                                    <tr>
+                                      <td>
+                                        <img
+                                          src=3D"https://res.em.cox.com/res=
+/img/325472601571F31E1BF00674C368D335.gif"
+                                          width=3D"10"
+                                          height=3D"30"
+                                          style=3D"width: 10px; height: 30p=
+x; max-height: 30px"
+                                        />
+                                      </td>
+                                    </tr>
+                                    <tr>
+                                      <td>
+                                        <table align=3D"center" role=3D"pre=
+sentation" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" style=3D"margin=
+: auto">
+                                          <tr>
+                                            <!-- Hero CTA ENG -->
+                                            <td style=3D"border-radius: 22p=
+x; background: #43964a; text-align: center">
+                                              <a href=3D"https://t11.em.cox=
+.com/r/=3Fid=3Dhb93c809c-c615-48df-979f-b656cb4fbe79,1c64d660,a998ada&e=3DY=
+WNzaWQ9QWxsX1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN5UGF5X05vT3ZlcmFnZV9FTiZhY2Np=
+ZD1ETTYxMjQyOCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZGYtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWN=
+yaWQ9MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM2MzZjE2JnAxPT9zY19pZD1jcl9lbV=
+96X0FDQ1RfQmlsbFBheVByaW1hcnlCaWxsRXZlbnQ2MjYzRU5HXzIzUTEmdXRtX2lkPWNyX2VtX=
+3pfQUNDVF9CaWxsUGF5UHJpbWFyeUJpbGxFdmVudDYyNjNFTkdfMjNRMQ&s=3DXBpo5J7jUL4YC=
+w522SF85DCdzbhRfYKP_hqQ6dGyU_M" style=3D" background: #43964a; border: 0px =
+solid #43964a; font-family: sans-serif; font-size: 18px; line-height: 22px;=
+ text-decoration: none; padding: 12px 0; color: #ffffff; display: block; bo=
+rder-radius: 22px; text-align: center; width: 200px;" target=3D"_blank"> Vi=
+ew your bill 
+                                              </a>
+                                            </td>
+                                          </tr>
+                                        </table>
+                                      </td>
+                                    </tr>
+                                  </table>
+                                </td>
+                                <td class=3D"w30" width=3D"60" style=3D"wid=
+th: 60px; max-width: 60px; overflow: hidden !important">
+                                  <img
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    class=3D"w30"
+                                    width=3D"60"
+                                    height=3D"1"
+                                    style=3D"width: 60px; height: 1px; max-=
+height: 1px"
+                                  />
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                  <!-- HERO | LIVE TEXT HEADLINE / SUBHEAD + CTA END -->
+                  <tr>
+                    <td>
+                      <img
+                        src=3D"https://res.em.cox.com/res/img/325472601571F=
+31E1BF00674C368D335.gif"
+                        alt=3D""
+                        border=3D"0"
+                        width=3D"10"
+                        height=3D"30"
+                        style=3D"width: 10px; height: 30px; max-height: 30p=
+x; display: block"
+                      />
+                    </td>
+                  </tr>
+                  <!-- Data Table module ENG START -->
+                  <tr>
+                    <td valign=3D"top">
+                      <table align=3D"center" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" class=3D"deviceWidth" style=3D"width: 600px">
+                        <tr>
+                          <td>
+                            <table align=3D"center" width=3D"100%" cellpadd=
+ing=3D"0" cellspacing=3D"0" border=3D"0">
+                              <tr>
+                                <td class=3D"w25" width=3D"50" style=3D"wid=
+th: 50px; max-width: 50px; overflow: hidden !important">
+                                  <img
+                                    class=3D"w25"
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    width=3D"50"
+                                    height=3D"1"
+                                    style=3D"width: 50px; height: 1px; max-=
+height: 1px"
+                                  />
+                                </td>
+                                <td bgcolor=3D"#e0faea" style=3D"border-rad=
+ius: 20px 20px 0px 0px" valign=3D"top">
+                                  <table align=3D"center" cellpadding=3D"0"=
+ cellspacing=3D"0" border=3D"0" valign=3D"top">
+                                    <tr>
+                                      <td>
+                                        <img
+                                          src=3D"https://res.em.cox.com/res=
+/img/325472601571F31E1BF00674C368D335.gif"
+                                          alt=3D""
+                                          border=3D"0"
+                                          width=3D"10"
+                                          height=3D"20"
+                                          style=3D"width: 10px; height: 20p=
+x; max-height: 20px; display: block"
+                                        />
+                                      </td>
+                                    </tr>
+                                    <tr>
+                                      <td width=3D"20" style=3D"width: 20px=
+; max-width: 20px; overflow: hidden !important">
+                                        <img
+                                          src=3D"https://res.em.cox.com/res=
+/img/325472601571F31E1BF00674C368D335.gif"
+                                          width=3D"20"
+                                          height=3D"1"
+                                          style=3D"width: 20px; height: 1px=
+; max-height: 1px"
+                                        />
+                                      </td>
+                                      <td>
+                                        <!-- Data table content ENG | Re-ar=
+range and delete/duplicate as needed-->
+                                        <table align=3D"center" width=3D"10=
+0%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0">
+                                          <tr>
+                                            <td>
+                                              <table align=3D"center" width=
+=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0">
+                                                <tr>
+                                                  <td
+                                                    align=3D"left"
+                                                    class=3D"fiftyDataTable=
+ desktopLeftMobileCenter"
+                                                    style=3D"
+                                                      font-family: Arial, H=
+elvetica, sans-serif;
+                                                      color: #000000;
+                                                      font-size: 15px;
+                                                      line-height: 18px;
+                                                      -webkit-text-size-adj=
+ust: none;
+                                                      -ms-text-size-adjust:=
+ none;
+                                                    "
+                                                  >
+                                                    <b>Services</b>
+                                                  </td>
+                                                  <td
+                                                    align=3D"right"
+                                                    class=3D"fiftyDataTable=
+ desktopRightMobileCenter"
+                                                    style=3D"
+                                                      font-family: Arial, H=
+elvetica, sans-serif;
+                                                      color: #000000;
+                                                      font-size: 15px;
+                                                      line-height: 18px;
+                                                      -webkit-text-size-adj=
+ust: none;
+                                                      -ms-text-size-adjust:=
+ none;
+                                                    "
+                                                  >
+                                                    Home
+                                                  </td>
+                                                </tr>
+                                                <tr>
+                                                  <td class=3D"h15">
+                                                    <img
+                                                      class=3D"h15"
+                                                      src=3D"https://res.em=
+.cox.com/res/img/325472601571F31E1BF00674C368D335.gif"
+                                                      alt=3D""
+                                                      border=3D"0"
+                                                      width=3D"10"
+                                                      height=3D"0"
+                                                      style=3D"width: 10px;=
+ height: 0px; max-height: 0px; display: block"
+                                                    />
+                                                  </td>
+                                                </tr>
+                                                 
+                                                <tr>
+                                                  <td
+                                                    align=3D"left"
+                                                    class=3D"fiftyDataTable=
+ desktopLeftMobileCenter"
+                                                    style=3D"
+                                                      font-family: Arial, H=
+elvetica, sans-serif;
+                                                      color: #000000;
+                                                      font-size: 15px;
+                                                      line-height: 18px;
+                                                      -webkit-text-size-adj=
+ust: none;
+                                                      -ms-text-size-adjust:=
+ none;
+                                                    "
+                                                  >
+                                                    <b>New Charges</b>
+                                                  </td>
+                                                  <td
+                                                    align=3D"right"
+                                                    class=3D"fiftyDataTable=
+ desktopRightMobileCenter"
+                                                    style=3D"
+                                                      font-family: Arial, H=
+elvetica, sans-serif;
+                                                      color: #000000;
+                                                      font-size: 15px;
+                                                      line-height: 18px;
+                                                      -webkit-text-size-adj=
+ust: none;
+                                                      -ms-text-size-adjust:=
+ none;
+                                                    "
+                                                  >
+                                                    $64.99
+                                                  </td>
+                                                </tr>
+                                                <tr>
+                                                  <td class=3D"h15">
+                                                    <img
+                                                      class=3D"h15"
+                                                      src=3D"https://res.em=
+.cox.com/res/img/325472601571F31E1BF00674C368D335.gif"
+                                                      alt=3D""
+                                                      border=3D"0"
+                                                      width=3D"10"
+                                                      height=3D"0"
+                                                      style=3D"width: 10px;=
+ height: 0px; max-height: 0px; display: block"
+                                                    />
+                                                  </td>
+                                                </tr>
+                                                
+                                                <!-- TABLE DIVIDER IMAGE --=
+>
+                                                <tr>
+                                                  <td colspan=3D"2">
+                                                    <table cellpadding=3D"0=
+" cellspacing=3D"0" border=3D"0" align=3D"center" style=3D"width: 100%">
+                                                      <tbody>
+                                                        <tr>
+                                                          <td align=3D"cent=
+er" style=3D"width: 100%; display: block">
+                                                            <img
+                                                              src=3D"https:=
+//res.em.cox.com/res/img/73006C9EF2207D4E141F5C58B44EB1A6.png"
+                                                              width=3D"100%=
+"
+                                                              height=3D"1"
+                                                              alt=3D""
+                                                              style=3D"disp=
+lay: block; width: 100%; height: 1px; border: none"
+                                                            />
+                                                          </td>
+                                                        </tr>
+                                                      </tbody>
+                                                    </table>
+                                                  </td>
+                                                </tr>
+                                                <tr>
+                                                  <td class=3D"h15">
+                                                    <img
+                                                      class=3D"h15"
+                                                      src=3D"https://res.em=
+.cox.com/res/img/325472601571F31E1BF00674C368D335.gif"
+                                                      alt=3D""
+                                                      border=3D"0"
+                                                      width=3D"10"
+                                                      height=3D"0"
+                                                      style=3D"width: 10px;=
+ height: 0px; max-height: 0px; display: block"
+                                                    />
+                                                  </td>
+                                                </tr>
+
+                                                <tr>
+                                                  <td
+                                                    align=3D"left"
+                                                    class=3D"fiftyDataTable=
+ desktopLeftMobileCenter"
+                                                    style=3D"
+                                                      font-family: Arial, H=
+elvetica, sans-serif;
+                                                      color: #000000;
+                                                      font-size: 15px;
+                                                      line-height: 18px;
+                                                      -webkit-text-size-adj=
+ust: none;
+                                                      -ms-text-size-adjust:=
+ none;
+                                                    "
+                                                  >
+                                                    <b>Total Due</b>
+                                                  </td>
+                                                  <td
+                                                    align=3D"right"
+                                                    class=3D"fiftyDataTable=
+ desktopRightMobileCenter"
+                                                    style=3D"
+                                                      font-family: Arial, H=
+elvetica, sans-serif;
+                                                      color: #000000;
+                                                      font-size: 15px;
+                                                      line-height: 18px;
+                                                      -webkit-text-size-adj=
+ust: none;
+                                                      -ms-text-size-adjust:=
+ none;
+                                                    "
+                                                  >
+                                                    $64.99
+                                                  </td>
+                                                </tr>
+                                                <tr>
+                                                  <td>
+                                                    <img
+                                                      src=3D"https://res.em=
+.cox.com/res/img/325472601571F31E1BF00674C368D335.gif"
+                                                      width=3D"10"
+                                                      height=3D"20"
+                                                      style=3D"width: 10px;=
+ height: 20px; max-height: 20px; display: block"
+                                                    />
+                                                  </td>
+                                                </tr>
+
+                                                <tr>
+                                                  <td>
+                                                    <img
+                                                      src=3D"https://res.em=
+.cox.com/res/img/325472601571F31E1BF00674C368D335.gif"
+                                                      width=3D"10"
+                                                      height=3D"20"
+                                                      style=3D"width: 10px;=
+ height: 20px; max-height: 20px; display: block"
+                                                    />
+                                                  </td>
+                                                </tr>
+                                                
+                                                <tr>
+                                                  <td
+                                                    align=3D"left"
+                                                    class=3D"fiftyDataTable=
+ desktopLeftMobileCenter"
+                                                    style=3D"
+                                                      font-family: Arial, H=
+elvetica, sans-serif;
+                                                      color: #000000;
+                                                      font-size: 15px;
+                                                      line-height: 18px;
+                                                      -webkit-text-size-adj=
+ust: none;
+                                                      -ms-text-size-adjust:=
+ none;
+                                                    "
+                                                  >
+                                                    <b>Auto Payment Schedul=
+ed</b>
+                                                  </td>
+                                                  <td
+                                                    align=3D"right"
+                                                    class=3D"fiftyDataTable=
+ desktopRightMobileCenter"
+                                                    style=3D"
+                                                      font-family: Arial, H=
+elvetica, sans-serif;
+                                                      color: #000000;
+                                                      font-size: 15px;
+                                                      line-height: 18px;
+                                                      -webkit-text-size-adj=
+ust: none;
+                                                      -ms-text-size-adjust:=
+ none;
+                                                    "
+                                                  >
+                                                    October 15, 2025
+                                                  </td>
+                                                </tr>
+                                              </table>
+                                            </td>
+                                          </tr>
+                                          <tr>
+                                            <td>
+                                              <img
+                                                class=3D"h30"
+                                                src=3D"https://res.em.cox.c=
+om/res/img/325472601571F31E1BF00674C368D335.gif"
+                                                width=3D"10"
+                                                height=3D"20"
+                                                style=3D"width: 10px; heigh=
+t: 20px; max-height: 20px; display: block"
+                                              />
+                                            </td>
+                                          </tr>
+                                          <!-- Liveclicker module workflow =
+ENG START -->
+<tr>
+  <td align=3D"center">
+    <!-- Start RealTime Email Embed - Patents Pending -->
+    <a href=3D"https://t11.em.cox.com/r/=3Fid=3Dhb93c809c-c615-48df-979f-b6=
+56cb4fbe79,1c64d660,a998adb&e=3DcDE9MzMzMDYzOTQwNDAxJnAyPTIwMjUvMTAvMTUgMDc=
+6NDU&s=3DVqDlVEo2tEyyxImzYoVMZEPqG_kKKv26mv9l3woPvOw"><img
+        src=3D"https://em.realtime.email/service/rte=3Fkind=3Dlivecalendar&=
+id=3D1523547271&esp_uid=3D333063940401&dim7=3Dval1,us1|val2,us2|val3,us3|va=
+l4,us4|val5,us5|val6,us6|val7,us7|val8,us8|val9,us9|val10,us10|val11,us11|v=
+al12,us12|val13,us13|val14,us14&dim8=3D|2025/10/15 07:45|||||"
+        border=3D"0"
+        alt=3D""
+    /></a>
+    <!-- End RealTime Email Embed - Patents Pending -->
+  </td>
+</tr>
+<!-- Liveclicker module workflow ENG END --> 
+                                        </table>
+                                        <!--Data table content ends here-->
+                                      </td>
+                                      <td width=3D"20" style=3D"width: 20px=
+; max-width: 20px; overflow: hidden !important">
+                                        <img
+                                          src=3D"https://res.em.cox.com/res=
+/img/325472601571F31E1BF00674C368D335.gif"
+                                          width=3D"20"
+                                          height=3D"1"
+                                          style=3D"width: 20px; height: 1px=
+; max-height: 1px"
+                                        />
+                                      </td>
+                                    </tr>
+                                  </table>
+                                </td>
+                                <td class=3D"w25" width=3D"50" style=3D"wid=
+th: 50px; max-width: 50px; overflow: hidden !important">
+                                  <img
+                                    class=3D"w25"
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    width=3D"50"
+                                    height=3D"1"
+                                    style=3D"width: 50px; height: 1px; max-=
+height: 1px"
+                                  />
+                                </td>
+                              </tr>
+                              <tr>
+                                <td class=3D"w25" width=3D"50" style=3D"wid=
+th: 50px; max-width: 50px; overflow: hidden !important">
+                                  <img
+                                    class=3D"w25"
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    width=3D"50"
+                                    height=3D"1"
+                                    style=3D"width: 50px; height: 1px; max-=
+height: 1px"
+                                  />
+                                </td>
+                                <td>
+                                  <!-- DT footer: Change background/bgcolor=
+ to #f5f5f5 if using Credit Expires module or #ffffff/remove otherwise -->
+
+                                  <table
+                                    align=3D"center"
+                                    width=3D"100%"
+                                    cellpadding=3D"0"
+                                    cellspacing=3D"0"
+                                    border=3D"0"
+                                    bgcolor=3D"#FFFFFF"
+                                  >
+                                    <tr>
+                                      <td bgcolor=3D"#e0faea" style=3D"bord=
+er-radius: 0px 0px 20px 20px">
+                                        <img
+                                          src=3D"https://res.em.cox.com/res=
+/img/325472601571F31E1BF00674C368D335.gif"
+                                          alt=3D""
+                                          border=3D"0"
+                                          width=3D"10"
+                                          height=3D"20"
+                                          style=3D"width: 10px; height: 20p=
+x; max-height: 20px; display: block"
+                                        />
+                                      </td>
+                                    </tr>
+                                  </table>
+                                </td>
+
+                                <td class=3D"w25" width=3D"50" style=3D"wid=
+th: 50px; max-width: 50px; overflow: hidden !important">
+                                  <img
+                                    class=3D"w25"
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    width=3D"50"
+                                    height=3D"1"
+                                    style=3D"width: 50px; height: 1px; max-=
+height: 1px"
+                                  />
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                  <!-- Bill Transparency Summary module ENG START -->
+                  <!-- Show list of changes, but only if 5 or fewer list it=
+ems -->
+                  
+
+                  <!-- Data Table module ENG END -->
+                  
+                  <tr>
+                    <td>
+                      <img
+                        src=3D"https://res.em.cox.com/res/img/325472601571F=
+31E1BF00674C368D335.gif"
+                        width=3D"10"
+                        height=3D"30"
+                        style=3D"width: 10px; height: 30px; max-height: 30p=
+x; display: block"
+                      />
+                    </td>
+                  </tr>
+                  <!-- Mobile Awareness module ENG START -->
+<tr>
+    <td valign=3D"top">
+      <table
+        dir=3D"rtl"
+        cellpadding=3D"0"
+        cellspacing=3D"0"
+        border=3D"0"
+        class=3D"deviceWidth"
+        style=3D"width:600px;"
+      >
+        <tr>
+          <th
+            align=3D"center"
+            class=3D"fifty"
+            valign=3D"top"
+            style=3D"width:300px; max-width:300px;"
+          >
+            <table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" valign=
+=3D"top">
+              <tr>
+                <td>
+                  <img
+                    class=3D"h30"
+                    src=3D"http://res.em.cox.com/res/img/325472601571F31E1B=
+F00674C368D335.gif"
+                    width=3D"10"
+                    height=3D"49"
+                    style=3D"width:10px;height:49px;max-height:49px;"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td align=3D"center">
+                  <table
+                    align=3D"center"
+                    width=3D"100%"
+                    cellpadding=3D"0"
+                    cellspacing=3D"0"
+                    border=3D"0"
+                  >
+                    <tr>
+                      <td
+                        width=3D"20"
+                        style=3D"width:20px;max-width:20px;overflow: hidden=
+ !important;"
+                      >
+                        <img
+                          src=3D"http://res.em.cox.com/res/img/325472601571=
+F31E1BF00674C368D335.gif"
+                          width=3D"20"
+                          height=3D"1"
+                          style=3D"width:20px; height:1px; max-height:1px;"
+                        />
+                      </td>
+                      <td>
+                        <a href=3D"https://t11.em.cox.com/r/=3Fid=3Dhb93c80=
+9c-c615-48df-979f-b656cb4fbe79,1c64d660,a998ae1&e=3DYWNzaWQ9QWxsX1BhcGVybGV=
+zc05vdGlmaWNhdGlvbl9FYXN5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMjQyOCZhY2JpZD=
+1iOTNjODA5Yy1jNjE1LTQ4ZGYtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwMDAwMDAtMDAwM=
+C0wMDAwLTAwMDAtMDAwMDAzM2MzZjE2JnAxPT9zY19pZD1jcl9lbV96X0FDQ1RfQmlsbFBheVBy=
+aW1hcnlCaWxsRXZlbnQ2MjYzRU5HXzIzUTEmdXRtX2lkPWNyX2VtX3pfQUNDVF9CaWxsUGF5UHJ=
+pbWFyeUJpbGxFdmVudDYyNjNFTkdfMjNRMQ&s=3DeeBPON8rEKXk9JNjms1s1yKmfH32RnVa06_=
+tO0S2Sl4" target=3D"_blank"><img
+                            src=3D"https://res11.em.cox.com/res/img/B6308B3=
+1106B3314C509DEB747B9C3B3.png"
+                            alt=3D"Cox Mobile is calling"
+                            width=3D"260"
+                            height=3D"220"
+                            style=3D"width:260px; max-width:260px;display: =
+block !important;"
+                          />
+                        </a>
+                      </td>
+                      <td
+                        width=3D"20"
+                        style=3D"width:20px;max-width:20px;overflow: hidden=
+ !important;"
+                      >
+                        <img
+                          src=3D"http://res.em.cox.com/res/img/325472601571=
+F31E1BF00674C368D335.gif"
+                          width=3D"20"
+                          height=3D"1"
+                          style=3D"width:20px; height:1px; max-height:1px;"
+                        />
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </th>
+          <th
+            dir=3D"ltr"
+            align=3D"left"
+            class=3D"fifty alignCenter"
+            valign=3D"top"
+            style=3D"width:300px; max-width:300px;"
+          >
+            <table
+              class=3D"alignCenter"
+              cellpadding=3D"0"
+              cellspacing=3D"0"
+              border=3D"0"
+              valign=3D"top"
+            >
+              <tr>
+                <td>
+                  <img
+                    class=3D"h30"
+                    src=3D"http://res.em.cox.com/res/img/325472601571F31E1B=
+F00674C368D335.gif"
+                    width=3D"10"
+                    height=3D"39"
+                    style=3D"width:10px;height:39px;max-height:39px;"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"=
+ border=3D"0">
+                    <tr>
+                      <td
+                        width=3D"30"
+                        style=3D"width:30px;max-width:30px;overflow: hidden=
+ !important;"
+                      >
+                        <img
+                          src=3D"http://res.em.cox.com/res/img/325472601571=
+F31E1BF00674C368D335.gif"
+                          width=3D"30"
+                          height=3D"1"
+                          style=3D"width:30px; height:1px; max-height:1px;"
+                        />
+                      </td>
+                      <td>
+                        <table
+                          bgcolor=3D"#ffffff"
+                          class=3D"alignCenter"
+                          cellpadding=3D"0"
+                          cellspacing=3D"0"
+                          border=3D"0"
+                          valign=3D"top"
+                        >
+                          <tr>
+                            <td
+                              class=3D"alignCenter fs22 lh26 pdt0"
+                              style=3D"font-family:Arial, Helvetica, sans-s=
+erif;color:#000000; font-size:22px; line-height:26px; padding-top: 25px; -w=
+ebkit-text-size-adjust:none; -ms-text-size-adjust:none;"
+                            >
+                              Discover the smart <br />
+                              way to mobile
+                            </td>
+                          </tr>
+                          <tr>
+                            <td style=3D"font-size:0px;line-height:0px;">
+                              <img
+                                class=3D"h15"
+                                src=3D"http://res.em.cox.com/res/img/325472=
+601571F31E1BF00674C368D335.gif"
+                                width=3D"10"
+                                height=3D"10"
+                                style=3D"width:10px; height:10px; max-heigh=
+t:10px;"
+                              />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td
+                              class=3D"alignCenter"
+                              style=3D"font-family:Arial, Helvetica, sans-s=
+erif;color:#000000; font-size:15px; line-height:18px;-webkit-text-size-adju=
+st:none; -ms-text-size-adjust:none;"
+                            >
+                              With Cox Mobile, you'll get reliable services=
+ at a
+                              price you'll love. Now that's smart.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <img
+                                src=3D"http://res.em.cox.com/res/img/325472=
+601571F31E1BF00674C368D335.gif"
+                                width=3D"10"
+                                height=3D"28"
+                                style=3D"width:10px; height:28px; max-heigh=
+t:28px;"
+                              />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <table
+                                cellspacing=3D"0"
+                                cellpadding=3D"0"
+                                border=3D"0"
+                                class=3D"alignCenter"
+                              >
+                                <tr>
+                                  <td style=3D"border-radius: 22px; backgro=
+und: #ffffff; color: #000000;text-align: center">
+                                    <a href=3D"https://t11.em.cox.com/r/=3F=
+id=3Dhb93c809c-c615-48df-979f-b656cb4fbe79,1c64d660,a998ae2&e=3DYWNzaWQ9QWx=
+sX1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMj=
+QyOCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZGYtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwM=
+DAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM2MzZjE2JnAxPT9zY19pZD1jcl9lbV96X0FDQ1Rf=
+QmlsbFBheVByaW1hcnlCaWxsRXZlbnQ2MjYzRU5HXzIzUTEmdXRtX2lkPWNyX2VtX3pfQUNDVF9=
+CaWxsUGF5UHJpbWFyeUJpbGxFdmVudDYyNjNFTkdfMjNRMQ&s=3DN2O1eA2-9itKpjLx_y3UN35=
+GjFGu0xAvAayRMP5ZLuY" style=3D"background: #ffffff; border: 2px solid #26b5=
+61; font-family: sans-serif; font-size: 18px; line-height: 18px; text-decor=
+ation: none; padding: 12px 0; color: #000000; display: block; border-radius=
+: 22px; text-align: center; width: 200px;" target=3D"_blank">              =
+                        Learn more
+                                    </a>
+                                  </td>
+                                </tr>
+                              </table>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                      <td
+                        class=3D"w30"
+                        width=3D"20"
+                        style=3D"width:20px;max-width:20px;overflow: hidden=
+ !important;"
+                      >
+                        <img
+                          src=3D"http://res.em.cox.com/res/img/325472601571=
+F31E1BF00674C368D335.gif"
+                          class=3D"w30"
+                          width=3D"20"
+                          height=3D"1"
+                          style=3D"width:20px; height:1px; max-height:1px;"
+                        />
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </th>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <img
+        class=3D"h30"
+        src=3D"http://res.em.cox.com/res/img/325472601571F31E1BF00674C368D3=
+35.gif"
+        width=3D"15"
+        height=3D"45"
+        alt=3D"#"
+        style=3D"width:15px; height:45px; max-height:45px;display:block;"
+        border=3D"0"
+      />
+    </td>
+  </tr>
+<!-- Mobile Awareness module ENG END -->  <!-- Notification Preferences mod=
+ule ENG START -->
+                  <tr>
+                    <td valign=3D"top">
+                      <table align=3D"center" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" class=3D"deviceWidth" style=3D"width: 600px">
+                        <tr>
+                          <td>
+                            <table align=3D"center" width=3D"100%" cellpadd=
+ing=3D"0" cellspacing=3D"0" border=3D"0">
+                              <tr>
+                                <td class=3D"w30" width=3D"60" style=3D"wid=
+th: 60px; max-width: 60px; overflow: hidden !important">
+                                  <img
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    class=3D"w30"
+                                    width=3D"60"
+                                    height=3D"1"
+                                    style=3D"width: 60px; height: 1px; max-=
+height: 1px"
+                                  />
+                                </td>
+                                <td>
+                                  <table align=3D"center" cellpadding=3D"0"=
+ cellspacing=3D"0" border=3D"0" valign=3D"top">
+                                    <tr>
+                                      <td
+                                        align=3D"center"
+                                        style=3D"
+                                          font-family: Arial, Helvetica, sa=
+ns-serif;
+                                          color: #000000;
+                                          font-size: 18px;
+                                          line-height: 22px;
+                                          -webkit-text-size-adjust: none;
+                                          -ms-text-size-adjust: none;
+                                        "
+                                      >
+                                        Don't miss a thing.
+                                        <a href=3D"https://t11.em.cox.com/r=
+/=3Fid=3Dhb93c809c-c615-48df-979f-b656cb4fbe79,1c64d660,a998ae3&e=3DYWNzaWQ=
+9QWxsX1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETT=
+YxMjQyOCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZGYtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9M=
+DAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM2MzZjE2JnAxPT9zY19pZD1jcl9lbV96X0FD=
+Q1RfQmlsbFBheVByaW1hcnlCaWxsRXZlbnQ2MjYzRU5HXzIzUTEmdXRtX2lkPWNyX2VtX3pfQUN=
+DVF9CaWxsUGF5UHJpbWFyeUJpbGxFdmVudDYyNjNFTkdfMjNRMQ&s=3DuE-5wyOwPuY6TAMftYX=
+G2dUmU0dfUcfJ79OtG3FcYyA" target=3D"_blank"><span style=3D"color: #285a93 !=
+important; text-decoration: underline !important"
+                                            ><font color=3D"#285a93">Manage=
+ your notification preferences</font></span
+                                          ></a
+                                        >.
+                                      </td>
+                                    </tr>
+                                  </table>
+                                </td>
+                                <td class=3D"w30" width=3D"60" style=3D"wid=
+th: 60px; max-width: 60px; overflow: hidden !important">
+                                  <img
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    class=3D"w30"
+                                    width=3D"60"
+                                    height=3D"1"
+                                    style=3D"width: 60px; height: 1px; max-=
+height: 1px"
+                                  />
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <img
+                              src=3D"https://res.em.cox.com/res/img/3254726=
+01571F31E1BF00674C368D335.gif"
+                              width=3D"10"
+                              height=3D"30"
+                              style=3D"width: 10px; height: 30px; max-heigh=
+t: 30px; display: block"
+                            />
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                  <!-- Notification Preferences module ENG END --> <!--Embe=
+dded Survey ENG start-->
+<!-- DIVIDER IMAGE -->
+<tr>
+  <td>
+    <table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=3D"center=
+" class=3D"deviceWidth" style=3D"width: 600px">
+      <tbody>
+        <tr>
+          <td align=3D"center" class=3D"deviceWidth" style=3D"width: 600px;=
+ max-width: 600px; display: block">
+            <img
+              src=3D"https://res.em.cox.com/res/img/A4675109F21FFE8D8D223D4=
+30AEDC518.png"
+              width=3D"600"
+              height=3D"1"
+              alt=3D""
+              style=3D"display: block; width: 100%; height: 1px; border: no=
+ne; max-width: 600px; max-height: 1px"
+            />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </td>
+</tr>
+<tr>
+  <td valign=3D"top">
+    <table align=3D"center" cellpadding=3D"0" cellspacing=3D"0" border=3D"0=
+" class=3D"deviceWidth" style=3D"width: 600px">
+      <tbody>
+        <tr>
+          <td>
+            <img
+              src=3D"https://res.em.cox.com/res/img/325472601571F31E1BF0067=
+4C368D335.gif"
+              width=3D"10"
+              height=3D"30"
+              style=3D"width: 10px; height: 30px; max-height: 30px"
+            />
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <table align=3D"center" width=3D"100%" cellpadding=3D"0" cellsp=
+acing=3D"0" border=3D"0">
+              <tbody>
+                <tr>
+                  <td class=3D"w30" width=3D"60" style=3D"width: 60px; max-=
+width: 60px; overflow: hidden !important">
+                    <img
+                      src=3D"https://res.em.cox.com/res/img/325472601571F31=
+E1BF00674C368D335.gif"
+                      class=3D"w30"
+                      width=3D"60"
+                      height=3D"1"
+                      style=3D"width: 60px; height: 1px; max-height: 1px"
+                    />
+                  </td>
+                  <td>
+                    <table align=3D"center" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" valign=3D"top">
+                      <tbody>
+                        <tr>
+                          <!--Survey text ENG-->
+                          <td
+                            align=3D"center"
+                            style=3D"
+                              color: #000000 !important;
+                              font-family: Arial, Helvetica, sans-serif;
+                              font-size: 18px;
+                              line-height: 26px;
+                              -webkit-text-size-adjust: none;
+                              -ms-text-size-adjust: none;
+                            "
+                          >
+                            Was this email helpful=3F
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                  <td class=3D"w30" width=3D"60" style=3D"width: 60px; max-=
+width: 60px; overflow: hidden !important">
+                    <img
+                      src=3D"https://res.em.cox.com/res/img/325472601571F31=
+E1BF00674C368D335.gif"
+                      class=3D"w30"
+                      width=3D"60"
+                      height=3D"1"
+                      style=3D"width: 60px; height: 1px; max-height: 1px"
+                    />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </td>
+</tr>
+<tr>
+  <td valign=3D"top">
+    <table align=3D"center" cellpadding=3D"0" cellspacing=3D"0" border=3D"0=
+" class=3D"deviceWidth" style=3D"width: 600px">
+      <tbody>
+        <tr>
+          <td>
+            <img
+              src=3D"https://res.em.cox.com/res/img/325472601571F31E1BF0067=
+4C368D335.gif"
+              width=3D"10"
+              height=3D"20"
+              style=3D"width: 10px; height: 20px; max-height: 20px"
+            />
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <table align=3D"center" width=3D"100%" cellpadding=3D"0" cellsp=
+acing=3D"0" border=3D"0">
+              <tbody>
+                <tr>
+                  <td class=3D"w15" width=3D"50" style=3D"width: 50px; max-=
+width: 50px; overflow: hidden !important">
+                    <img
+                      src=3D"https://res.em.cox.com/res/img/325472601571F31=
+E1BF00674C368D335.gif"
+                      class=3D"w15"
+                      width=3D"50"
+                      height=3D"1"
+                      style=3D"width: 50px; height: 1px; max-height: 1px"
+                    />
+                  </td>
+                  <td>
+                    <table align=3D"center" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" valign=3D"top">
+                      <tbody>
+                        <tr>
+                          <td>
+                            <table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" align=3D"center">
+                              <tbody>
+                                <tr>
+                                  <!--Survey button yes ENG-->
+                                  <td align=3D"center" valign=3D"middle">
+                                    <a href=3D"https://t11.em.cox.com/r/=3F=
+id=3Dhb93c809c-c615-48df-979f-b656cb4fbe79,1c64d660,a998ae4&e=3DcDE9P3VjYyZ=
+FTT1CaWxsaW5nUGF5bWVudHNSZUltJlNDPVByaW1hcnlCaWxsX1BhcGVyJkNJRD00MjhlZjVlNC=
+02N2NlLTQ1NTQtOTU0Ni0yM2VkMzZmZDQyZGEmUTI9MCZzY19pZD1jcl9lbV96X0FDQ1RfQmlsb=
+FBheVByaW1hcnlCaWxsRXZlbnQ2MjYzRU5HXzIzUTEmdXRtX2lkPWNyX2VtX3pfQUNDVF9CaWxs=
+UGF5UHJpbWFyeUJpbGxFdmVudDYyNjNFTkdfMjNRMQ&s=3DXj5qWgRFanCCSk8f--xxOFdDsjfX=
+0RaE1ZRYRbSPqdI" target=3D"_blank"><img
+                                        src=3D"https://res.em.cox.com/res/i=
+mg/F49C8BF99B8A582D152105F51D46783D.png"
+                                        alt=3D"Survey - Yes"
+                                        width=3D"100"
+                                        border=3D"0"
+                                        style=3D"display: block"
+                                    /></a>
+                                  </td>
+                                  <td width=3D"20" align=3D"center" valign=
+=3D"middle"></td>
+                                  <!--Survey button no ENG-->
+                                  <td align=3D"center" valign=3D"middle">
+                                    <a href=3D"https://t11.em.cox.com/r/=3F=
+id=3Dhb93c809c-c615-48df-979f-b656cb4fbe79,1c64d660,a998ae5&e=3DcDE9P3VjYyZ=
+FTT1CaWxsaW5nUGF5bWVudHNSZUltJlNDPVByaW1hcnlCaWxsX1BhcGVyJkNJRD00MjhlZjVlNC=
+02N2NlLTQ1NTQtOTU0Ni0yM2VkMzZmZDQyZGEmUTI9MSZzY19pZD1jcl9lbV96X0FDQ1RfQmlsb=
+FBheVByaW1hcnlCaWxsRXZlbnQ2MjYzRU5HXzIzUTEmdXRtX2lkPWNyX2VtX3pfQUNDVF9CaWxs=
+UGF5UHJpbWFyeUJpbGxFdmVudDYyNjNFTkdfMjNRMQ&s=3D8fifRRgrrbDAuejG5vmyTqNN3Beq=
+dtcA4akeJ1Q-Y1I" target=3D"_blank"><img
+                                        src=3D"https://res.em.cox.com/res/i=
+mg/D20B4729DD1009CAC292B8DA0DE1222E.png"
+                                        width=3D"100"
+                                        alt=3D"Survey - No"
+                                        border=3D"0"
+                                        style=3D"display: block"
+                                    /></a>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                  <td class=3D"w15" width=3D"50" style=3D"width: 50px; max-=
+width: 50px; overflow: hidden !important">
+                    <img
+                      src=3D"https://res.em.cox.com/res/img/325472601571F31=
+E1BF00674C368D335.gif"
+                      class=3D"w15"
+                      width=3D"50"
+                      height=3D"1"
+                      style=3D"width: 50px; height: 1px; max-height: 1px"
+                    />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <img
+              src=3D"https://res.em.cox.com/res/img/325472601571F31E1BF0067=
+4C368D335.gif"
+              width=3D"10"
+              height=3D"30"
+              style=3D"width: 10px; height: 30px; max-height: 30px"
+            />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </td>
+</tr>
+<!--Embedded Survey ENG end--> <!-- MODULE | BRAND FOOTER START -->
+                  <tr bgcolor=3D"#00d258">
+                    <td style=3D"line-height: 1px; font-size: 1px">
+                      <img
+                        src=3D"https://res.em.cox.com/res/img/325472601571F=
+31E1BF00674C368D335.gif"
+                        alt=3D""
+                        border=3D"0"
+                        width=3D"1"
+                        height=3D"3"
+                        style=3D"display: block"
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <img
+                        src=3D"https://res.em.cox.com/res/img/325472601571F=
+31E1BF00674C368D335.gif"
+                        width=3D"15"
+                        height=3D"30"
+                        alt=3D"#"
+                        style=3D"width: 15px; height: 30px; max-height: 30p=
+x; display: block"
+                        border=3D"0"
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td valign=3D"top">
+                      <table align=3D"center" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" class=3D"deviceWidth" style=3D"width: 600px">
+                        <tr>
+                          <td align=3D"center">
+                            <a href=3D"https://t11.em.cox.com/r/=3Fid=3Dhb9=
+3c809c-c615-48df-979f-b656cb4fbe79,1c64d660,a998ae6&e=3DYWNzaWQ9QWxsX1BhcGV=
+ybGVzc05vdGlmaWNhdGlvbl9FYXN5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMjQyOCZhY2=
+JpZD1iOTNjODA5Yy1jNjE1LTQ4ZGYtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwMDAwMDAtM=
+DAwMC0wMDAwLTAwMDAtMDAwMDAzM2MzZjE2JnAxPT9zY19pZD1jcl9lbV96X0FDQ1RfQmlsbFBh=
+eVByaW1hcnlCaWxsRXZlbnQ2MjYzRU5HXzIzUTEmdXRtX2lkPWNyX2VtX3pfQUNDVF9CaWxsUGF=
+5UHJpbWFyeUJpbGxFdmVudDYyNjNFTkdfMjNRMQ&s=3DpwFdJCyZZJUzAFdffI39tuL_3XD_JMq=
+lfWuZY7y6X6Q" style=3D"border: none; outline: none" target=3D"_blank"><img
+                                src=3D"https://res.em.cox.com/res/img/30AAD=
+E7A51CD074521BEDD5F41BB4595.png"
+                                alt=3D"Cox. Bringing us closer"
+                                width=3D"130"
+                                height=3D"50"
+                                style=3D"width: 130px; max-width: 130px; di=
+splay: block !important"
+                            /></a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <img
+                        src=3D"https://res.em.cox.com/res/img/325472601571F=
+31E1BF00674C368D335.gif"
+                        width=3D"15"
+                        height=3D"30"
+                        alt=3D"#"
+                        style=3D"width: 15px; height: 30px; max-height: 30p=
+x; display: block"
+                        border=3D"0"
+                      />
+                    </td>
+                  </tr>
+                  <!-- MODULE | BRAND FOOTER END -->
+                </table>
+                <!-- MAIN DEVICE WIDTH TABLE END-->
+              </td>
+            </tr>
+            <tr>
+              <td align=3D"center" width=3D"100%" style=3D"width: 100%">
+                <!-- MAIN DEVICE WIDTH TABLE START -->
+                <table
+                  cellpadding=3D"0"
+                  cellspacing=3D"0"
+                  border=3D"0"
+                  class=3D"deviceWidth"
+                  bgcolor=3D"#ffffff"
+                  align=3D"center"
+                  style=3D"font-family: Arial, Helvetica, sans-serif; width=
+: 600px; border-collapse: collapse; -webkit-text-size-adjust: none; -ms-tex=
+t-size-adjust: none"
+                >
+                  <!-- MODULE | LEGAL + CONTACT + SOCIAL START -->
+                  <tr bgcolor=3D"#ebeff0">
+                    <td>
+                      <img
+                        class=3D"h22"
+                        src=3D"https://res.em.cox.com/res/img/325472601571F=
+31E1BF00674C368D335.gif"
+                        width=3D"15"
+                        height=3D"19"
+                        alt=3D"#"
+                        style=3D"width: 15px; height: 19px; max-height: 19p=
+x; display: block"
+                        border=3D"0"
+                      />
+                    </td>
+                  </tr>
+                  <tr bgcolor=3D"#ebeff0">
+                    <td width=3D"100%" valign=3D"top">
+                      <table dir=3D"rtl" cellpadding=3D"0" cellspacing=3D"0=
+" border=3D"0" class=3D"deviceWidth" style=3D"width: 600px">
+                        <tr>
+                          <th dir=3D"ltr" class=3D"twentyFive" valign=3D"to=
+p" style=3D"width: 165px; max-width: 165px">
+                            <table width=3D"100%" cellpadding=3D"0" cellspa=
+cing=3D"0" border=3D"0">
+                              <tr>
+                                <td>
+                                  <img
+                                    class=3D"h8"
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    width=3D"5"
+                                    height=3D"11"
+                                    alt=3D"#"
+                                    style=3D"width: 5px; height: 11px; max-=
+height: 11px; display: block"
+                                    border=3D"0"
+                                  />
+                                </td>
+                                <td>
+                                  <img
+                                    class=3D"h8"
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    width=3D"5"
+                                    height=3D"11"
+                                    alt=3D"#"
+                                    style=3D"width: 5px; height: 11px; max-=
+height: 11px; display: block"
+                                    border=3D"0"
+                                  />
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>
+                                  <img src=3D"https://res.em.cox.com/res/im=
+g/325472601571F31E1BF00674C368D335.gif" width=3D"15" height=3D"11" alt=3D"#=
+" style=3D"display: block" border=3D"0" />
+                                </td>
+                                <td
+                                  class=3D"pdr15"
+                                  style=3D"
+                                    font-family: Arial, Helvetica, sans-ser=
+if;
+                                    color: #939598;
+                                    font-size: 9px;
+                                    line-height: 12px;
+                                    -webkit-text-size-adjust: none;
+                                    -ms-text-size-adjust: none;
+                                    padding-left: 0px;
+                                  "
+                                >
+                                  <table class=3D"w170" width=3D"150" cells=
+pacing=3D"0" cellpadding=3D"0" border=3D"0" style=3D"float: left; width: 15=
+0px; max-width: 150px">
+                                    <tr>
+                                      <td
+                                        class=3D"fs10 lh10"
+                                        align=3D"left"
+                                        style=3D"
+                                          font-family: Arial, Helvetica, sa=
+ns-serif;
+                                          color: #333333;
+                                          font-size: 11px;
+                                          line-height: 1.1;
+                                          -webkit-text-size-adjust: none;
+                                          -ms-text-size-adjust: none;
+                                          padding-left: 0px;
+                                        "
+                                      >
+                                        Need help=3F<br /><a href=3D"https:=
+//t11.em.cox.com/r/=3Fid=3Dhb93c809c-c615-48df-979f-b656cb4fbe79,1c64d660,a=
+998ae7&e=3DYWNzaWQ9QWxsX1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN5UGF5X05vT3ZlcmFn=
+ZV9FTiZhY2NpZD1ETTYxMjQyOCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZGYtOTc5Zi1iNjU2Y2I=
+0ZmJlNzkmYWNyaWQ9MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM2MzZjE2JnAxPT9zY1=
+9pZD1jcl9lbV96X0FDQ1RfQmlsbFBheVByaW1hcnlCaWxsRXZlbnQ2MjYzRU5HXzIzUTEmdXRtX=
+2lkPWNyX2VtX3pfQUNDVF9CaWxsUGF5UHJpbWFyeUJpbGxFdmVudDYyNjNFTkdfMjNRMQ&s=3DO=
+WO0vO4jCOB67D8j72R42qOcMNJyogLd1Vhh2mgoHbw" style=3D"font-family: Arial, He=
+lvetica, sans-serif; text-decoration: underline; -webkit-text-size-adjust: =
+none" target=3D"_blank"><span style=3D"color: #285a93 !important; text-deco=
+ration: underline !important"><font color=3D"#285a93">Chat online now</font=
+></span></a
+                                        >
+                                      </td>
+                                    </tr>
+                                  </table>
+                                  <table class=3D"floatRight" width=3D"118"=
+ cellspacing=3D"0" cellpadding=3D"0" border=3D"0" style=3D"float: left; wid=
+th: 118px; max-width: 118px">
+  <tr>
+    <td>
+      <img
+        class=3D"h12"
+        src=3D"https://res.em.cox.com/res/img/325472601571F31E1BF00674C368D=
+335.gif"
+        width=3D"5"
+        height=3D"14"
+        alt=3D"#"
+        style=3D"width: 5px; height: 14px; max-height: 14px; display: block=
+"
+        border=3D"0"
+      />
+    </td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>
+      <a href=3D"https://t11.em.cox.com/r/=3Fid=3Dhb93c809c-c615-48df-979f-=
+b656cb4fbe79,1c64d660,a998ae8" style=3D"border: none; outline: none" target=
+=3D"_blank"><img
+          src=3D"https://res11.em.cox.com/res/img/A51817799C837EA6EE94FC4F3=
+BE24E65.png"
+          width=3D"22"
+          height=3D"22"
+          alt=3D"X"
+          border=3D"0"
+          style=3D"width: 22px; max-width: 22px; display: block !important"
+      /></a>
+    </td>
+    <td>
+      <img
+        src=3D"https://res.em.cox.com/res/img/325472601571F31E1BF00674C368D=
+335.gif"
+        width=3D"10"
+        height=3D"5"
+        alt=3D"#"
+        style=3D"width: 10px; max-width: 10px; display: block !important"
+        border=3D"0"
+      />
+    </td>
+    <td>
+      <a href=3D"https://t11.em.cox.com/r/=3Fid=3Dhb93c809c-c615-48df-979f-=
+b656cb4fbe79,1c64d660,a998ae9" style=3D"border: none; outline: none" target=
+=3D"_blank"><img
+          src=3D"https://res.em.cox.com/res/img/5B2A885E11551DBDAD222583AAE=
+4FBBF.png"
+          width=3D"22"
+          height=3D"22"
+          alt=3D"Facebook"
+          border=3D"0"
+          style=3D"width: 22px; max-width: 22px; display: block !important"
+      /></a>
+    </td>
+    <td>
+      <img
+        src=3D"https://res.em.cox.com/res/img/325472601571F31E1BF00674C368D=
+335.gif"
+        width=3D"10"
+        height=3D"5"
+        alt=3D"#"
+        style=3D"width: 10px; max-width: 10px; display: block !important"
+        border=3D"0"
+      />
+    </td>
+    <td>
+      <a href=3D"https://t11.em.cox.com/r/=3Fid=3Dhb93c809c-c615-48df-979f-=
+b656cb4fbe79,1c64d660,a998aea" style=3D"border: none; outline: none" target=
+=3D"_blank"><img
+          src=3D"https://res.em.cox.com/res/img/5BF8347914D301575DA0DE8F6F6=
+8B3E3.png"
+          width=3D"22"
+          height=3D"22"
+          alt=3D"Instagram"
+          border=3D"0"
+          style=3D"width: 22px; max-width: 22px; display: block !important"
+      /></a>
+    </td>
+    <td>
+      <img
+        src=3D"https://res.em.cox.com/res/img/325472601571F31E1BF00674C368D=
+335.gif"
+        width=3D"10"
+        height=3D"5"
+        alt=3D"#"
+        style=3D"width: 10px; max-width: 10px; display: block !important"
+        border=3D"0"
+      />
+    </td>
+    <td>
+      <a href=3D"https://t11.em.cox.com/r/=3Fid=3Dhb93c809c-c615-48df-979f-=
+b656cb4fbe79,1c64d660,a998aeb" style=3D"border: none; outline: none" target=
+=3D"_blank"><img
+          src=3D"https://res.em.cox.com/res/img/6050365415956D47E5DFBCB0444=
+15923.png"
+          width=3D"22"
+          height=3D"22"
+          alt=3D"YouTube"
+          border=3D"0"
+          style=3D"width: 22px; max-width: 22px; display: block !important"
+      /></a>
+    </td>
+  </tr>
+</table>
+
+                                </td>
+                              </tr>
+                            </table>
+                          </th>
+                          <th dir=3D"ltr" class=3D"seventyFive" valign=3D"t=
+op" style=3D"width: 435px; max-width: 435px">
+                            <table width=3D"100%" align=3D"center" cellpadd=
+ing=3D"0" cellspacing=3D"0" border=3D"0">
+                              <tr>
+                                <td>
+                                  <img
+                                    class=3D"h8"
+                                    src=3D"https://res.em.cox.com/res/img/3=
+25472601571F31E1BF00674C368D335.gif"
+                                    width=3D"5"
+                                    height=3D"11"
+                                    alt=3D"#"
+                                    style=3D"width: 5px; height: 11px; max-=
+height: 11px; display: block"
+                                    border=3D"0"
+                                  />
+                                </td>
+                                <td>
+                                  <img src=3D"https://res.em.cox.com/res/im=
+g/325472601571F31E1BF00674C368D335.gif" width=3D"15" height=3D"8" alt=3D"#"=
+ style=3D"display: block" border=3D"0" />
+                                </td>
+                              </tr>
+                              <tr>
+                                <td
+                                  class=3D"fs10 lh12 pdl15"
+                                  align=3D"left"
+                                  style=3D"
+                                    font-family: Arial, Helvetica, sans-ser=
+if;
+                                    color: #333333;
+                                    font-size: 11px;
+                                    line-height: 1.4;
+                                    -webkit-text-size-adjust: none;
+                                    -ms-text-size-adjust: none;
+                                    padding-left: 0px;
+                                  "
+                                >
+                                  <!--Legal Text ENG-->
+                                  You are receiving this email message beca=
+use you are a Cox customer. Periodically, Cox sends emails concerning infor=
+mation about our service
+that may affect you. Please note that if you unsubscribe from a promotional=
+ email, we will continue to send you these important
+service-related messages. If you received this email in error, please conta=
+ct Cox at
+<a href=3D"tel:800-234-3993" target=3D"_blank"
+  ><span style=3D"color: #285a93 !important; text-decoration: underline !im=
+portant"><font color=3D"#285a93">800-234-3993</font></span></a
+>. <br /><br /> Services subject to
+<a href=3D"https://t11.em.cox.com/r/=3Fid=3Dhb93c809c-c615-48df-979f-b656cb=
+4fbe79,1c64d660,a998aec&e=3DYWNzaWQ9QWxsX1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN=
+5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMjQyOCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZG=
+YtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM=
+2MzZjE2&s=3DlAja6vrqpjdM9BM4W2e-oLouYy_eKxFFKJXUlDuCFk8" target=3D"_blank">=
+<span style=3D"color: #285a93 !important; text-decoration: underline !impor=
+tant"
+    ><font color=3D"#285a93">Cox Residential Customer Service Agreement</fo=
+nt></span
+  ></a
+>
+(including arbitration provisions),
+<a href=3D"https://t11.em.cox.com/r/=3Fid=3Dhb93c809c-c615-48df-979f-b656cb=
+4fbe79,1c64d660,a998aed&e=3DYWNzaWQ9QWxsX1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN=
+5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMjQyOCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZG=
+YtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM=
+2MzZjE2&s=3DmJZjAx-Z-IIcJUVTk7Jo1qNFsGFLz1HlcM8psMB7VMg" target=3D"_blank">=
+<span style=3D"color: #285a93 !important; text-decoration: underline !impor=
+tant"
+    ><font color=3D"#285a93">Acceptable Use Policy</font></span
+  ></a
+>
+(including Cox=E2=80=99s right to terminate service for abuse of network) a=
+nd other policies, found at
+<a href=3D"https://t11.em.cox.com/r/=3Fid=3Dhb93c809c-c615-48df-979f-b656cb=
+4fbe79,1c64d660,a998aee&e=3DYWNzaWQ9QWxsX1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN=
+5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMjQyOCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZG=
+YtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM=
+2MzZjE2&s=3DQaOf__7jSIyPHCLQ5elJxFo3D2yD2Lmofc4FwpBcJ4Q" target=3D"_blank">=
+<span style=3D"color: #285a93 !important; text-decoration: underline !impor=
+tant"><font color=3D"#285a93">cox.com/policies</font></span></a
+>. See Annual Notice Information for related information and your privacy r=
+ights as a Cox customer. Other restrictions may apply.
+<br /><br />  Automatic payments for the amount due will be processed each =
+month on your due date as noted on your bill. If you did not authorize this
+activity, please contact us by calling the number on your Cox bill. You can=
+ manage your EasyPay, including updating, changing and
+un-enrolling in
+<a href=3D"https://t11.em.cox.com/r/=3Fid=3Dhb93c809c-c615-48df-979f-b656cb=
+4fbe79,1c64d660,a998aef&e=3DYWNzaWQ9QWxsX1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN=
+5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMjQyOCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZG=
+YtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM=
+2MzZjE2&s=3DPDY-XGnehTgySNz7Wj55Vt3jL41-vxyEKz8SD1jRIPI" target=3D"_blank">=
+<span style=3D"color: #285a93 !important; text-decoration: underline !impor=
+tant"><font color=3D"#285a93">My Account</font></span></a
+>
+or the Cox app. Please review and print a copy of the EasyPay
+<a href=3D"https://t11.em.cox.com/r/=3Fid=3Dhb93c809c-c615-48df-979f-b656cb=
+4fbe79,1c64d660,a998af0&e=3DYWNzaWQ9QWxsX1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN=
+5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMjQyOCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZG=
+YtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM=
+2MzZjE2&s=3DWWnHy_bEz0wsN6HhHSC_FWFy8fYVHTSUcXg2d3T519Q" target=3D"_blank">=
+<span style=3D"color: #285a93 !important; text-decoration: underline !impor=
+tant"><font color=3D"#285a93">Terms of Service</font></span></a
+>
+for your records.
+<br /><br />  &copy;2025 Cox Communications, Inc. All rights reserved.<br /=
+>
+<br />
+ Communication sent by:<br />
+Cox Communications, Inc.<br />
+6205-B Peachtree Dunwoody Road<br />
+Atlanta GA 30328<br />
+<br />
+
+                                  <!--<a
+                                    href=3D"https://www.cox.com/myprofile/n=
+otifications.html"
+                                    style=3D"
+                                      font-family: Arial, Helvetica, sans-s=
+erif;
+                                      text-decoration: underline;
+                                      -webkit-text-size-adjust: none;
+                                    "
+                                    target=3D"_blank"
+                                    ><span style=3D"color: #285a93 !importa=
+nt; text-decoration: underline !important"
+                                      ><font color=3D"#285a93">Unsubscribe<=
+/font></span
+                                    ></a
+                                  >
+                                  &nbsp;|&nbsp;-->
+                                  <a href=3D"https://t11.em.cox.com/r/=3Fid=
+=3Dhb93c809c-c615-48df-979f-b656cb4fbe79,1c64d660,a998af1&e=3DYWNzaWQ9QWxsX=
+1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMjQy=
+OCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZGYtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwMDA=
+wMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM2MzZjE2&s=3DGuGUJBlOvco-9shiBF6L1hbje7sJG=
+7Cn1VkxBxERlCU" style=3D"font-family: Arial, Helvetica, sans-serif; text-de=
+coration: underline; -webkit-text-size-adjust: none" target=3D"_blank"><spa=
+n style=3D"color: #285a93 !important; text-decoration: underline !important=
+"><font color=3D"#285a93">Email Preferences</font></span></a
+                                  >
+                                  &nbsp;|&nbsp;
+                                  <a href=3D"https://t11.em.cox.com/r/=3Fid=
+=3Dhb93c809c-c615-48df-979f-b656cb4fbe79,1c64d660,a998af2&e=3DYWNzaWQ9QWxsX=
+1BhcGVybGVzc05vdGlmaWNhdGlvbl9FYXN5UGF5X05vT3ZlcmFnZV9FTiZhY2NpZD1ETTYxMjQy=
+OCZhY2JpZD1iOTNjODA5Yy1jNjE1LTQ4ZGYtOTc5Zi1iNjU2Y2I0ZmJlNzkmYWNyaWQ9MDAwMDA=
+wMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAzM2MzZjE2&s=3Dr4h7VO5RjKEC8eCozMKI5e_e45VuP=
+g7ogoqX8AuBLzA" style=3D"font-family: Arial, Helvetica, sans-serif; text-de=
+coration: underline; -webkit-text-size-adjust: none" target=3D"_blank"><spa=
+n style=3D"color: #285a93 !important; text-decoration: underline !important=
+"><font color=3D"#285a93">Privacy</font></span></a
+                                  >
+                                  <br /><br />
+                                  SUPP_CC_BP_BR_EM_ENG_0725
+                                </td>
+                                <td>
+                                  <img src=3D"https://res.em.cox.com/res/im=
+g/325472601571F31E1BF00674C368D335.gif" width=3D"15" height=3D"11" alt=3D"#=
+" style=3D"display: block" border=3D"0" />
+                                </td>
+                              </tr>
+                            </table>
+                          </th>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                  <tr bgcolor=3D"#ebeff0">
+                    <td>
+                      <img
+                        src=3D"https://res.em.cox.com/res/img/325472601571F=
+31E1BF00674C368D335.gif"
+                        width=3D"15"
+                        height=3D"30"
+                        alt=3D"#"
+                        style=3D"width: 15px; height: 30px; max-height: 30p=
+x; display: block"
+                        border=3D"0"
+                      />
+                    </td>
+                  </tr>
+                  <!-- MODULE | LEGAL + CONTACT + SOCIAL END -->
+                  <!-- FORCE GMAIL APP DESKTOP VIEW START -->
+                  <tr bgcolor=3D"#ebeff0">
+                    <td class=3D"force-gmail-desktop">
+                      <table cellpadding=3D"0" cellspacing=3D"0" border=3D"=
+0" align=3D"center" width=3D"600">
+                        <tr>
+                          <td cellpadding=3D"0" cellspacing=3D"0" border=3D=
+"0" height=3D"1" width=3D"600" style=3D"line-height: 1px; width: 600px; min=
+-width: 600px">
+                            <img
+                              src=3D"https://res.em.cox.com/res/img/3254726=
+01571F31E1BF00674C368D335.gif"
+                              height=3D"1"
+                              width=3D"600"
+                              style=3D"max-height: 1px; min-height: 1px; wi=
+dth: 600px; min-width: 600px; display: block"
+                            />
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                  <!-- FORCE GMAIL APP DESKTOP VIEW END -->
+                </table>
+                <!-- MAIN DEVICE WIDTH TABLE END-->
+              </td>
+            </tr>
+            
+          </table>
+          <!-- MAIN TABLE WRAPPER END -->
+          <!--CLOSE ENGLISH CONTAINER----->
+          
+          <!--OPEN SPANISH CONTAINER----->
+          <!--Simplified toggle logic to never show other language in mirro=
+r page due to data issue (it is only ever available in one language)-->
+          <!-- Formerly "if ( ( isSpanish && document.mode !=3D=3D 'mirror'=
+ ) || document.mode =3D=3D=3D 'mirror' )" -->
+          
+        </td>
+      </tr>
+    </table>
+  <img height=3D'0' width=3D'0' alt=3D'' src=3D'https://t11.em.cox.com/r/=
+=3Fid=3Dhb93c809c-c615-48df-979f-b656cb4fbe79,1c64d660,1'/></body>
+</html>
+
+------=_NextPart_516_A22B154B.A22B154B--
+

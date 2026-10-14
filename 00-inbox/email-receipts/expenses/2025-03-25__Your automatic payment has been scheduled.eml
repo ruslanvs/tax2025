@@ -1,0 +1,1869 @@
+Received: from 10.222.142.150
+ by atlas119.free.mail.ne1.yahoo.com pod-id NONE with HTTPS; Tue, 25 Mar 2025 17:18:12 +0000
+Return-Path: <bounce+894a51.ecd2dd-ruslanvs=yahoo.com@mgi5.wm.com>
+X-Originating-Ip: [159.135.231.205]
+Received-SPF: pass (domain of mgi5.wm.com designates 159.135.231.205 as permitted sender)
+Authentication-Results: atlas119.free.mail.ne1.yahoo.com;
+ dkim=pass header.i=@mgi5.wm.com header.s=krs arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@mailgun.org header.s=mg arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=mgi5.wm.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=NONE) header.from=wm.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Tue, 25 Mar 2025 17:18:12 +0000
+X-YMailISG: qLPPIycWLDsjFmNsLlscqU1DQDWZ6lj8Z7jfoxZeFQu53sZr
+ BATZGmRqeYFzn40.TLrFggbQ.LplfCSIz6uFwBhZkkM41W9pdieToT96Md0z
+ BCCJFpiOLwZET_FitiHVzIH.EO_cyK2ZnksGat1KciS3Mj_9YSHGnFdjA801
+ dfeUI8AA0Ej1LytqfvnXyk16pfR1pv_lsbjNHbTptH4e7aVRkIIez_gwLZ2o
+ wovvTKUvB19NQfmkhZm0V8VWdQOgbw_DEEgE1vdb3K.KrJXYn8.25fcYgv3G
+ gCvaOH11_wBPL9dV1keHu9Vq_rwRC5FfdEmyEj88a3DwqrW3EGJoWUT0e1TS
+ JRuwQoiCNUj9ZxUJYGD38UxEGoIM_8QZJX8rvhTD2XBQEd5jFefdah0yiJdf
+ .PGen_mPtJ7UuaMJn1pLtKgUkOf5pKDWpFk5KIVj1NwEHsuheKW_hFrKaOvs
+ ZXPrqoH6.sJ5MjTalJiceMrQfJqZwthynUKfBVnNjUJE9QuqUeCxhAycS9pe
+ wdzjD6mfBYVw46YqWYg6_883Rhjxxxn5CyGQ.1UqTyZ8AIf51GSIh9cp3ayG
+ PZcuHveDqDYORkIMgsarjSaJvVrlmFDoIhZU94u15.kaHUdSWZbOY75qxeQe
+ amhf1h6aIs7keZBxSziTfhfd8ocJXop__eGYAgfXpzyH4OQnJPrvLxBR6zd9
+ 0vCyGAGUKVqyX9UNrcWXhZB7Ld9xot0n_1v0jVR_pEaxB2pEffb8zasgOT1J
+ 6Cxv4RDw1GctbxKUoDigUY_H8ETRA1dyN8N_zDjCttgMuzI4GdE296wfyz31
+ ZJQkpVXxIo0ICaq4VM_tB3eKFRI2ldS6PWVCPM8UWxKqHvC45LCkek75ccqz
+ soXK9ncSPAq8tO149akNntxfYY.ErnaOHfitO7V6geNxqYrWV9wNuGwsjvej
+ hUNN5Udc7M7Ve.w_QO8CVnEh3QC0zm65QhP0ErzkTa_Rpt5O4jzRvgQsaL0Z
+ UwBPKdjhFpDbbpKvynBW3BoNxnX469DPySQEedBl7qTS3prJRuU0_m5NpM7V
+ FbXWH9FOP8z_2PT9S3B.FYdKxB1iLrFBF0vv0qkslQPy2tqC9mturYQlZzvO
+ 2qQbs1NCItpXyJLNRWFymwCHVm5TEw3H1zgFlvhZ4Z5a1QqnzF4tGKVXeAUl
+ PA--
+Received: from 159.135.231.205 (EHLO mg-231-205.paymentus.com)
+ by 10.222.142.150 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Tue, 25 Mar 2025 17:18:12 +0000
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=mgi5.wm.com; q=dns/txt; s=krs; t=1742923091; x=1742930291;
+ h=Content-Type: Content-Transfer-Encoding: Message-ID: Reply-To: Sender: Sender: To: To: From: From: Subject: Subject: Mime-Version: Date;
+ bh=rKAVL2Fo1djkawPE6FosggyTg98/PtbGlfHi3cSZ8yU=;
+ b=HvO9EJCHtErr6tNnP6GlZqihxcBmfLEz8qZ1CAm3jBSPK3mgVPMIeZTwkRG5WIyQL5sBJPGqx+tL8POKhUoYpSvGyxV/b6j2XY8df9m1qAS5eWA9VNkKKB+xecrJZMNWI/aPfsCy5QZTCwCiInqWDbuS/bnUJOf/d7sx9ND29nQ=
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=mailgun.org; q=dns/txt; s=mg; t=1742923091; x=1742930291;
+ h=Content-Type: Content-Transfer-Encoding: Message-ID: Reply-To: Sender: Sender: To: To: From: From: Subject: Subject: Mime-Version: Date;
+ bh=rKAVL2Fo1djkawPE6FosggyTg98/PtbGlfHi3cSZ8yU=;
+ b=nEF/LRD2mVm0TGsBark364PSAWMK430OyqPAFNQFpmweQj300RtUIeqFDT3BM1Qn2i9zuq3t0V8UsPiaI1YvnQCJJXHQ0tjrzIIM1CSaKJf9B1HzcC9GjxRBqsc5fhq/lKRgqp4HPyu+EHrD/8f6uxRdHPHXw/7Aw6GuaiGPNcU=
+X-Mailgun-Sending-Ip: 159.135.231.205
+X-Mailgun-Sending-Ip-Pool-Name: 
+X-Mailgun-Sending-Ip-Pool: 
+X-Mailgun-Sid: WyI4YzUzOSIsInJ1c2xhbnZzQHlhaG9vLmNvbSIsImVjZDJkZCJd
+Received: by e5277559a9bf with HTTP id 67e2dff047ace13339f4b983; Tue, 25 Mar 2025
+ 16:55:12 GMT
+Date: Tue, 25 Mar 2025 16:55:12 +0000
+Mime-Version: 1.0
+Subject: Your automatic payment has been scheduled
+From: noreply_paymentservices@wm.com
+To: ruslanvs@yahoo.com
+X-Mailgun-Deliver-By: Tue, 25 Mar 2025 17:18:11 +0000
+Sender: noreply_paymentservices@wm.com
+Reply-To: noreply_paymentservices@wm.com
+Message-ID: <261596128.902.1742921711639.JavaMail.appusr@cm-send-email-29048675-bxvb7>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="utf-8"
+Content-Length: 98674
+
+ <html>
+ <head>
+  <style type=3D"text/css">
+   #outlook a {
+   padding:0;
+   }
+   .ExternalClass {
+   width:100%;
+   }
+   .ExternalClass,
+   .ExternalClass p,
+   .ExternalClass span,
+   .ExternalClass font,
+   .ExternalClass td,
+   .ExternalClass div {
+   line-height:100%;
+   }
+   .es-button {
+   mso-style-priority:100!important;
+   text-decoration:none!important;
+   }
+   a[x-apple-data-detectors] {
+   color:inherit!important;
+   text-decoration:none!important;
+   font-size:inherit!important;
+   font-family:inherit!important;
+   font-weight:inherit!important;
+   line-height:inherit!important;
+   }
+   .es-desk-hidden {
+   display:none;
+   float:left;
+   overflow:hidden;
+   width:0;
+   max-height:0;
+   line-height:0;
+   mso-hide:all;
+   }
+   .view-bill-bt {
+   mso-style-priority:100 !important;text-decoration:none !important;
+   -webkit-text-size-adjust:none;
+   -ms-text-size-adjust:none;
+   mso-line-height-rule:exactly;
+   color:#ffffff !important;
+   font-size:16px;
+   background:#1c8200;border-radius:50px;
+   font-family:arial, 'helvetica neue', helvetica, sans-serif;
+   font-weight:bold;font-style:normal;line-height:19px;width:auto;
+   text-align:center;padding:17px 40px;mso-padding-alt:0;
+   mso-border-alt:10px solid #1c8200;
+   }
+   .dp {
+   display: inline-block !important;
+   }
+   .mob-view-login {
+   border-style: solid;
+   border-color: #1c8200;
+   background: #f8f8f2;
+   border-width: 2px;
+   display: inline-block;
+   border-radius: 40px;
+   }
+   .mob-login-bt {
+   padding: 12px 35px;
+   border-radius: 40px;
+   }
+   @media print {
+   .es-desk-hidden { display: none !important; }
+   }
+   .dp-none {
+   display: none !important;
+   }
+   .login-bt {
+   mso-style-priority:100 !important;
+   text-decoration:none !important;
+   -webkit-text-size-adjust:none;
+   -ms-text-size-adjust:none;
+   mso-line-height-rule:exactly;
+   color:#1c8200 !important;
+   font-size:16px;display:inline-block;
+   background:#f8f8f2;border-radius:40px;
+   font-family:arial, 'helvetica neue', helvetica, sans-serif;
+   font-weight:bold;
+   font-style:normal;
+   line-height:19px;width:auto;
+   text-align:center;
+   padding:17px 40px;
+   mso-padding-alt:0;
+   mso-border-alt:10px solid #f8f8f2
+   }
+  =20
+  =20
+   @media only screen and (max-width:600px) {p, ul li, ol li, a { line-heig=
+ht:150%!important } h1, h2, h3, h1 a, h2 a, h3 a { line-height:120%!importa=
+nt } h1 { font-size:36px!important; text-align:left } h2 { font-size:20px!i=
+mportant; text-align:left } h3 { font-size:20px!important; text-align:left =
+} h1 a { text-align:left } .es-header-body h1 a, .es-content-body h1 a, .es=
+-footer-body h1 a { font-size:36px!important } h2 a { text-align:left } .es=
+-header-body h2 a, .es-content-body h2 a, .es-footer-body h2 a { font-size:=
+20px!important } h3 a { text-align:left } .es-header-body h3 a, .es-content=
+-body h3 a, .es-footer-body h3 a { font-size:20px!important } .es-menu td a=
+ { font-size:14px!important } .es-header-body p, .es-header-body ul li, .es=
+-header-body ol li, .es-header-body a { font-size:16px!important } .es-cont=
+ent-body p, .es-content-body ul li, .es-content-body ol li, .es-content-bod=
+y a { font-size:14px!important } .es-footer-body p, .es-footer-body ul li, =
+=2Ees-footer-body ol li, .es-footer-bod=
+y a { font-size:10px!important } .es-i=
+nfoblock p, .es-infoblock ul li, .es-infoblock ol li, .es-infoblock a { fon=
+t-size:14px!important } *[class=3D"gmail-fix"] { display:none!important } .=
+es-m-txt-c, .es-m-txt-c h1, .es-m-txt-c h2, .es-m-txt-c h3 { text-align:cen=
+ter!important } .es-m-txt-r, .es-m-txt-r h1, .es-m-txt-r h2, .es-m-txt-r h3=
+ { text-align:right!important } .es-m-txt-l, .es-m-txt-l h1, .es-m-txt-l h2=
+, .es-m-txt-l h3 { text-align:left!important } .es-m-txt-r img, .es-m-txt-c=
+ img, .es-m-txt-l img { display:inline!important } .es-button-border { disp=
+lay:block!important } .es-button { font-size:16px!important; display:block!=
+important; border-left-width:0px!important; border-right-width:0px!importan=
+t } .es-btn-fw { border-width:10px 0px!important; text-align:center!importa=
+nt } .es-adaptive table, .es-btn-fw, .es-btn-fw-brdr, .es-left, .es-right {=
+ width:100%!important } .es-content table, .es-header table, .es-footer tab=
+le, .es-content, .es-footer, .es-header { width:100%!important; max-width:6=
+00px!important } .es-adapt-td { display:block!important; width:100%!importa=
+nt } .adapt-img { width:100%!important; height:auto!important } .es-m-p0 { =
+padding:0!important } .es-m-p0r { padding-right:0!important } .es-m-p0l { p=
+adding-left:0!important } .es-m-p0t { padding-top:0!important } .es-m-p0b {=
+ padding-bottom:0!important } .es-m-p20b { padding-bottom:20px!important } =
+=2Ees-mobile-hidden, .es-hidden { displ=
+ay:none!important } tr.es-desk-hidden,=
+ td.es-desk-hidden, table.es-desk-hidden { width:auto!important; overflow:v=
+isible!important; float:none!important; max-height:inherit!important; line-=
+height:inherit!important } tr.es-desk-hidden { display:table-row!important =
+} table.es-desk-hidden { display:table!important } td.es-desk-menu-hidden {=
+ display:table-cell!important } .es-menu td { width:1%!important } table.es=
+-table-not-adapt, .esd-block-html table { width:auto!important } table.es-s=
+ocial { display:inline-block!important } table.es-social td { display:inlin=
+e-block!important } a.es-button, button.es-button { font-size:16px } .es-m-=
+p5 { padding:5px!important } .es-m-p5t { padding-top:5px!important } .es-m-=
+p5b { padding-bottom:5px!important } .es-m-p5r { padding-right:5px!importan=
+t } .es-m-p5l { padding-left:5px!important } .es-m-p10 { padding:10px!impor=
+tant } .es-m-p10t { padding-top:10px!important } .es-m-p10b { padding-botto=
+m:10px!important } .es-m-p10r { padding-right:10px!important } .es-m-p10l {=
+ padding-left:10px!important } .es-m-p15 { padding:15px!important } .es-m-p=
+15t { padding-top:15px!important } .es-m-p15b { padding-bottom:15px!importa=
+nt } .es-m-p15r { padding-right:15px!important } .es-m-p15l { padding-left:=
+15px!important } .es-m-p20 { padding:20px!important } .es-m-p20t { padding-=
+top:20px!important } .es-m-p20r { padding-right:20px!important } .es-m-p20l=
+ { padding-left:20px!important } .es-m-p25 { padding:25px!important } .es-m=
+-p25t { padding-top:25px!important } .es-m-p25b { padding-bottom:25px!impor=
+tant } .es-m-p25r { padding-right:25px!important } .es-m-p25l { padding-lef=
+t:25px!important } .es-m-p30 { padding:30px!important } .es-m-p30t { paddin=
+g-top:30px!important } .es-m-p30b { padding-bottom:30px!important } .es-m-p=
+30r { padding-right:30px!important } .es-m-p30l { padding-left:30px!importa=
+nt } .es-m-p35 { padding:35px!important } .es-m-p35t { padding-top:35px!imp=
+ortant } .es-m-p35b { padding-bottom:35px!important } .es-m-p35r { padding-=
+right:35px!important } .es-m-p35l { padding-left:35px!important } .es-m-p40=
+ { padding:40px!important } .es-m-p40t { padding-top:40px!important } .es-m=
+-p40b { padding-bottom:40px!important } .es-m-p40r { padding-right:40px!imp=
+ortant } .es-m-p40l { padding-left:40px!important } .es-desk-hidden { displ=
+ay:table-row!important; width:auto!important; overflow:visible!important; m=
+ax-height:inherit!important } }
+   @media screen and (max-width:384px) {.mail-message-content { width:414px=
+!important } }
+</style>
+ </head>
+ <body>
+  <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"600">
+   <tbody>
+    <tr>
+     <td style=3D"padding: 0px 0px 0px 0px" id=3D"mainContentTD">=20
+      <div style=3D"font-family: &quot;arial&quot; , &quot;helvetica&quot; =
+, sans-serif ; font-size: 15px ; text-align: left ; margin: 0 0 18px 0 ; fo=
+nt-weight: normal">=20
+       <div style=3D"display:!important;font-size:0px;line-height:0;color:#=
+ffffff;height:0;width:0">
+         Log in to My WM for more details=20
+       </div>=20
+       <div class=3D"es-wrapper-color" style=3D"background-color:#efefe4">=
+=20
+        <table class=3D"es-wrapper" width=3D"100%" cellspacing=3D"0" cellpa=
+dding=3D"0" style=3D"border-collapse:collapse;border-spacing:0px;padding:0;=
+margin:0;width:100%;height:100%;background-repeat:repeat;background-positio=
+n:center top;background-color:#efefe4">=20
+         <tbody>=20
+          <tr style=3D"border-collapse:collapse">=20
+           <td valign=3D"top" style=3D"padding:0;margin:0">=20
+            <table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-header" =
+align=3D"center" style=3D"border-collapse:collapse;border-spacing:0px;table=
+-layout:fixed !important;width:100%;background-color:transparent;background=
+-repeat:repeat;background-position:center top">=20
+             <tbody>=20
+              <tr style=3D"border-collapse:collapse">=20
+               <td class=3D"es-adaptive" align=3D"center" style=3D"padding:=
+0;margin:0">=20
+                <table class=3D"es-header-body" cellspacing=3D"0" cellpaddi=
+ng=3D"0" align=3D"center" style=3D"border-collapse:collapse;border-spacing:=
+0px;background-color:transparent;width:600px">=20
+                 <tbody>=20
+                  <tr class=3D"es-mobile-hidden" style=3D"border-collapse:c=
+ollapse">=20
+                   <td align=3D"left" style=3D"margin:0;padding-top:20px;pa=
+dding-bottom:20px;padding-left:25px;padding-right:25px;background-color:#f8=
+f8f2">=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-=
+left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0px">=
+=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td class=3D"es-m-p20b" align=3D"left" style=3D"padd=
+ing:0;margin:0;width:275px">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td class=3D"es-m-txt-l" align=3D"left" style=3D=
+"padding:0;margin:0;padding-top:10px;padding-bottom:10px;font-size:0px"><a =
+href=3D"https://www.wm.com" style=3D"text-decoration:none;color:#1d890a;fon=
+t-size:16px"><img src=3D"https://twxqs.stripocdn.email/content/guids/CABINE=
+T_6f0b1b7b368bb1e0be163be8a295c3eb/images/94521611770886319.png" alt=3D"Was=
+te Management Logo" style=3D"border:0;outline:none;text-decoration:none" wi=
+dth=3D"100" height=3D"28"></a></td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table>=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-=
+right" align=3D"right" style=3D"border-collapse:collapse;border-spacing:0px=
+">=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td align=3D"left" style=3D"padding:0;margin:0;width=
+:275px">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"right" class=3D"es-m-txt-l es-hide-=
+icons" style=3D"padding:0;margin:0;padding-left:20px"><span class=3D"es-but=
+ton-border dp" style=3D"border-style:solid;border-color:#1c8200;background:=
+#f8f8f2;border-width:2px;border-radius:40px;width:auto"><a href=3D"https://=
+www.wm.com/us/en/user/login" class=3D"es-button es-button-1627340410630 dp =
+login-bt" style=3D"mso-style-priority:!important;text-decoration:none !impo=
+rtant;color:#1c8200 !important;font-size:16px;background:#f8f8f2;border-rad=
+ius:40px;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-serif;=
+font-weight:bold;font-style:normal;line-height:19px;width:auto;text-align:c=
+enter;padding:17px 40px">Log In</a></span></td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table> </td>=20
+                  </tr>=20
+                  <tr class=3D"es-desk-hidden" style=3D"width:0;max-height:=
+0;line-height:0;border-collapse:collapse">=20
+                   <td class=3D"esdev-adapt-off" align=3D"left" style=3D"ma=
+rgin:0;padding-top:20px;padding-bottom:20px;padding-left:25px;padding-right=
+:25px;background-color:#f8f8f2">=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" class=3D"esd=
+ev-mso-table" style=3D"border-collapse:collapse;border-spacing:0px;width:55=
+0px">=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:260px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td class=3D"es-m-txt-l" align=3D"left" styl=
+e=3D"padding:0;margin:0;padding-top:10px;padding-bottom:10px;font-size:0px"=
+><a href=3D"https://www.wm.com" style=3D"text-decoration:none;color:#1d890a=
+;font-size:16px"><img src=3D"https://twxqs.stripocdn.email/content/guids/CA=
+BINET_6f0b1b7b368bb1e0be163be8a295c3eb/images/94521611770886319.png" alt=3D=
+"Waste Management Logo" style=3D"border:0;outline:none;text-decoration:none=
+" width=3D"100" height=3D"28"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-right" align=3D"right" style=3D"border-collapse:collapse;border-spacing=
+:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:290px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr class=3D"es-hide-icons" style=3D"border-c=
+ollapse:collapse">=20
+                               <td align=3D"right" style=3D"padding:0;margi=
+n:0;padding-top:10px"> <p style=3D"margin:0;font-family:'arial' , 'helvetic=
+a neue' , 'helvetica' , sans-serif;line-height:24px;color:#1c8200;font-size=
+:16px" class=3D"mob-view-login"><strong><font style=3D"vertical-align:inher=
+it"><font style=3D"vertical-align:inherit"><font style=3D"vertical-align:in=
+herit"><font style=3D"vertical-align:inherit"><font style=3D"vertical-align=
+:inherit"><font style=3D"vertical-align:inherit"><a style=3D"text-decoratio=
+n:none;color:#1d890a !important;font-size:16px;vertical-align:inherit" href=
+=3D"https://www.wm.com/us/en/user/login" class=3D"login-bt mob-login-bt">Lo=
+g In</a></font></font></font></font></font></font></strong></p> </td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table> </td>=20
+                  </tr>=20
+                 </tbody>=20
+                </table> </td>=20
+              </tr>=20
+             </tbody>=20
+            </table>=20
+            <table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-content"=
+ align=3D"center" style=3D"border-collapse:collapse;border-spacing:0px;tabl=
+e-layout:fixed !important;width:100%">=20
+             <tbody>=20
+              <tr style=3D"border-collapse:collapse">=20
+               <td align=3D"center" style=3D"padding:0;margin:0">=20
+                <table class=3D"es-content-body" align=3D"center" cellpaddi=
+ng=3D"0" cellspacing=3D"0" style=3D"border-collapse:collapse;border-spacing=
+:0px;background-color:#f8f8f2;width:600px">=20
+                 <tbody>=20
+                  <tr style=3D"border-collapse:collapse">=20
+                   <td align=3D"left" style=3D"padding:0;margin:0">=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" width=3D"100=
+%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td class=3D"es-m-p20b" align=3D"center" valign=3D"t=
+op" style=3D"padding:0;margin:0;width:600px">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;p=
+adding-top:25px;padding-left:25px;padding-right:25px"> <h1 style=3D"margin:=
+0;line-height:50px;font-family:'arial black';font-size:50px;font-style:norm=
+al;font-weight:bold;color:#024731"><strong><span style=3D"line-height:100%"=
+><font style=3D"vertical-align:inherit"><font style=3D"vertical-align:inher=
+it"><font style=3D"vertical-align:inherit"><font style=3D"vertical-align:in=
+herit"><font style=3D"vertical-align:inherit"><font style=3D"vertical-align=
+:inherit">You're All Set</font></font></font></font></font></font></span></=
+strong></h1> </td>=20
+                          </tr>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"margin:0;padding-top=
+:20px;padding-bottom:20px;padding-left:25px;padding-right:25px"> <p style=
+=3D"margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-se=
+rif;line-height:24px;color:#333333;font-size:16px">Your upcoming automatic =
+payment has been scheduled =E2=80=93 we'll send you a payment confirmation =
+as soon as it is processed.</p> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table> </td>=20
+                  </tr>=20
+                 </tbody>=20
+                </table> </td>=20
+              </tr>=20
+             </tbody>=20
+            </table>=20
+            <table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-content =
+es-hide-icons" align=3D"center" style=3D"border-collapse:collapse;border-sp=
+acing:0px;table-layout:fixed !important;width:100%">=20
+             <tbody>=20
+              <tr style=3D"border-collapse:collapse">=20
+               <td align=3D"center" style=3D"padding:0;margin:0">=20
+                <table class=3D"es-content-body" align=3D"center" cellpaddi=
+ng=3D"0" cellspacing=3D"0" style=3D"border-collapse:collapse;border-spacing=
+:0px;background-color:#f8f8f2;width:600px">=20
+                 <tbody>=20
+                  <tr style=3D"border-collapse:collapse">=20
+                   <td align=3D"left" style=3D"padding:0;margin:0">=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" width=3D"100=
+%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td align=3D"center" valign=3D"top" style=3D"padding=
+:0;margin:0;width:600px">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" style=3D"border-collapse:collapse;border-spacing:0px;background-colo=
+r:#f8f8f2">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;p=
+adding-bottom:25px;padding-left:25px;padding-right:25px"><span class=3D"es-=
+button-border" style=3D"border-style:solid;border-color:#1c8200;background:=
+#1c8200;border-width:0px;border-radius:50px;width:auto"><a href=3D"https://=
+www.wm.com/us/en/mywm/user/my-payment/billing/overview" class=3D"es-button =
+es-button-1628268415347 dp view-bill-bt" style=3D"mso-style-priority:!impor=
+tant;text-decoration:none !important;color:#ffffff !important;font-size:16p=
+x;background:#1c8200;border-radius:50px;font-family:'arial' , 'helvetica ne=
+ue' , 'helvetica' , sans-serif;font-weight:bold;font-style:normal;line-heig=
+ht:19px;width:auto;text-align:center;padding:17px 40px">View Billing Detail=
+s</a></span></td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table> </td>=20
+                  </tr>=20
+                 </tbody>=20
+                </table> </td>=20
+              </tr>=20
+             </tbody>=20
+            </table>=20
+            <table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-content"=
+ align=3D"center" style=3D"border-collapse:collapse;border-spacing:0px;tabl=
+e-layout:fixed !important;width:100%">=20
+             <tbody>=20
+              <tr style=3D"border-collapse:collapse">=20
+               <td align=3D"center" style=3D"padding:0;margin:0">=20
+                <table class=3D"es-content-body" align=3D"center" cellpaddi=
+ng=3D"0" cellspacing=3D"0" style=3D"border-collapse:collapse;border-spacing=
+:0px;background-color:#ffffff;width:600px">=20
+                 <tbody>=20
+                  <tr style=3D"border-collapse:collapse">=20
+                   <td align=3D"left" style=3D"padding:0;margin:0">=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" width=3D"100=
+%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td align=3D"center" valign=3D"top" style=3D"padding=
+:0;margin:0;width:600px">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"center" style=3D"padding:0;margin:0=
+;font-size:0">=20
+                            <table border=3D"0" width=3D"100%" cellpadding=
+=3D"0" cellspacing=3D"0" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td style=3D"padding:0;margin:0;border-botto=
+m:24px solid #ffffff;background:none;height:1px;width:100%;margin:0px"></td=
+>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table> </td>=20
+                  </tr>=20
+                  <tr style=3D"border-collapse:collapse">=20
+                   <td align=3D"left" style=3D"padding:0;margin:0;padding-b=
+ottom:15px;padding-left:25px;padding-right:25px;background-color:#ffffff">=
+=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" width=3D"100=
+%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td align=3D"left" style=3D"padding:0;margin:0;width=
+:550px">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" style=3D"border-collapse:collapse;border-spacing:0px;background-colo=
+r:#f8f8f2">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"margin:0;padding-bot=
+tom:5px;padding-top:15px;padding-left:25px;padding-right:25px"> <h3 style=
+=3D"margin:0;line-height:24px;font-family:'arial black';font-size:20px;font=
+-style:normal;font-weight:bold;color:#024731">Payment Details</h3> </td>=20
+                           <td align=3D"left" style=3D"margin:0;padding-bot=
+tom:5px;padding-top:15px;padding-left:25px;padding-right:25px"><br></td>=20
+                          </tr>=20
+                          <tr class=3D"es-mobile-hidden" style=3D"border-co=
+llapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;p=
+adding-top:10px;padding-left:25px;padding-right:25px"> <p style=3D"margin:0=
+;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-serif;line-hei=
+ght:24px;color:#333333;font-size:16px"><strong>Customer ID</strong>&nbsp;00=
+0298533403007</p> </td>=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;p=
+adding-top:10px;padding-left:25px;padding-right:25px"><br></td>=20
+                          </tr>=20
+                          <tr class=3D"es-mobile-hidden" style=3D"border-co=
+llapse:collapse">=20
+                           <td align=3D"left" style=3D"margin:0;padding-bot=
+tom:5px;padding-top:10px;padding-left:25px;padding-right:25px"> <p style=3D=
+"margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-serif=
+;line-height:24px;color:#333333;font-size:16px"><font style=3D"vertical-ali=
+gn:inherit"><font style=3D"vertical-align:inherit"><font style=3D"vertical-=
+align:inherit"><font style=3D"vertical-align:inherit">Payment Date</font></=
+font></font></font></p> </td>=20
+                           <td align=3D"right" style=3D"margin:0;padding-bo=
+ttom:5px;padding-top:10px;padding-left:25px;padding-right:25px"> <p style=
+=3D"margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-se=
+rif;line-height:24px;color:#333333;font-size:16px"><font style=3D"vertical-=
+align:inherit"><font style=3D"vertical-align:inherit"><font style=3D"vertic=
+al-align:inherit"><font style=3D"vertical-align:inherit">Apr 21, 2025</font=
+></font></font></font></p> </td>=20
+                          </tr>=20
+                          <tr style=3D"border-collapse:collapse" class=3D"e=
+s-desk-hidden">=20
+                           <td align=3D"left" style=3D"margin:0;padding-bot=
+tom:5px;padding-top:10px;padding-left:25px;padding-right:25px"> <p style=3D=
+"margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-serif=
+;line-height:24px;color:#333333;font-size:16px"><strong>Customer ID</strong=
+>&nbsp;000298533403007</p> </td>=20
+                          </tr>=20
+                          <tr class=3D"es-desk-hidden" style=3D"width:0;max=
+-height:0;line-height:0;border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;p=
+adding-top:10px;padding-left:25px;padding-right:25px"> <p style=3D"margin:0=
+;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-serif;line-hei=
+ght:24px;color:#333333;font-size:16px"><font style=3D"vertical-align:inheri=
+t"><font style=3D"vertical-align:inherit"><font style=3D"vertical-align:inh=
+erit"><font style=3D"vertical-align:inherit">Payment Date<br>Apr 21, 2025&n=
+bsp;</font></font></font></font></p> </td>=20
+                           <td align=3D"right" style=3D"padding:0;margin:0;=
+padding-top:10px;padding-left:25px;padding-right:25px"><br></td>=20
+                          </tr>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;p=
+adding-left:25px;padding-right:25px;font-size:0" colspan=3D"2">=20
+                            <table border=3D"0" width=3D"100%" cellpadding=
+=3D"0" cellspacing=3D"0" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td style=3D"padding:0;margin:0;border-botto=
+m:1px solid #cccccc;background:none;height:1px;width:100%;margin:0px"></td>=
+=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                          <tr class=3D"es-mobile-hidden" style=3D"border-co=
+llapse:collapse">=20
+                           <td align=3D"left" style=3D"margin:0;padding-bot=
+tom:5px;padding-top:10px;padding-left:25px;padding-right:25px"> <p style=3D=
+"margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-serif=
+;line-height:24px;color:#333333;font-size:16px"><font style=3D"vertical-ali=
+gn:inherit"><font style=3D"vertical-align:inherit"><font style=3D"vertical-=
+align:inherit"><font style=3D"vertical-align:inherit">Confirmation Number</=
+font></font></font></font></p> </td>=20
+                           <td align=3D"right" style=3D"margin:0;padding-bo=
+ttom:5px;padding-top:10px;padding-left:25px;padding-right:25px"> <p style=
+=3D"margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-se=
+rif;line-height:24px;color:#333333;font-size:16px"><font style=3D"vertical-=
+align:inherit"><font style=3D"vertical-align:inherit"><font style=3D"vertic=
+al-align:inherit"><font style=3D"vertical-align:inherit">120009572588</font=
+></font></font></font></p> </td>=20
+                          </tr>=20
+                          <tr class=3D"es-desk-hidden" style=3D"width:0;max=
+-height:0;line-height:0;border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;p=
+adding-top:10px;padding-left:25px;padding-right:25px"> <p style=3D"margin:0=
+;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-serif;line-hei=
+ght:24px;color:#333333;font-size:16px">Confirmation Number</p> <p style=3D"=
+margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-serif;=
+line-height:24px;color:#333333;font-size:16px">120009572588</p> </td>=20
+                           <td align=3D"right" style=3D"padding:0;margin:0;=
+padding-top:10px;padding-left:25px;padding-right:25px"><br></td>=20
+                          </tr>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;p=
+adding-left:25px;padding-right:25px;font-size:0" colspan=3D"2">=20
+                            <table border=3D"0" width=3D"100%" cellpadding=
+=3D"0" cellspacing=3D"0" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td style=3D"padding:0;margin:0;border-botto=
+m:1px solid #cccccc;background:none;height:1px;width:100%;margin:0px"></td>=
+=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                          <tr class=3D"es-mobile-hidden es-hidden-invoice-n=
+umber" style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"margin:0;padding-bot=
+tom:5px;padding-top:10px;padding-left:25px;padding-right:25px"> <p style=3D=
+"margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-serif=
+;line-height:24px;color:#333333;font-size:16px"><font style=3D"vertical-ali=
+gn:inherit"><font style=3D"vertical-align:inherit"><font style=3D"vertical-=
+align:inherit"><font style=3D"vertical-align:inherit">Invoice Number</font>=
+</font></font></font></p> </td>=20
+                           <td class=3D"es-hidden-invoice-number" align=3D"=
+right" style=3D"margin:0;padding-bottom:5px;padding-top:10px;padding-left:2=
+5px;padding-right:25px"> <p style=3D"margin:0;font-family:'arial' , 'helvet=
+ica neue' , 'helvetica' , sans-serif;line-height:24px;color:#333333;font-si=
+ze:16px"><font style=3D"vertical-align:inherit"><font style=3D"vertical-ali=
+gn:inherit"><font style=3D"vertical-align:inherit"><font style=3D"vertical-=
+align:inherit">6191997</font></font></font></font></p> </td>=20
+                          </tr>=20
+                          <tr class=3D"es-desk-hidden es-hidden-invoice-num=
+ber" style=3D"width:0;max-height:0;line-height:0;border-collapse:collapse">=
+=20
+                           <td class=3D"es-hidden-invoice-number" align=3D"=
+left" style=3D"padding:0;margin:0;padding-top:10px;padding-left:25px;paddin=
+g-right:25px"> <p style=3D"margin:0;font-family:'arial' , 'helvetica neue' =
+, 'helvetica' , sans-serif;line-height:24px;color:#333333;font-size:16px"><=
+font style=3D"vertical-align:inherit"><font style=3D"vertical-align:inherit=
+"><font style=3D"vertical-align:inherit"><font style=3D"vertical-align:inhe=
+rit">Invoice Number<br>6191997&nbsp;</font></font></font></font></p> </td>=
+=20
+                           <td class=3D"es-hidden-invoice-number" align=3D"=
+right" style=3D"padding:0;margin:0;padding-top:10px;padding-left:25px;paddi=
+ng-right:25px"><br></td>=20
+                          </tr>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;p=
+adding-left:25px;padding-right:25px;font-size:0" colspan=3D"2">=20
+                            <table border=3D"0" width=3D"100%" cellpadding=
+=3D"0" cellspacing=3D"0" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                             <tbody>=20
+                              <tr class=3D"es-hidden-invoice-number" style=
+=3D"border-collapse:collapse">=20
+                               <td style=3D"padding:0;margin:0;border-botto=
+m:1px solid #cccccc;background:none;height:1px;width:100%;margin:0px"></td>=
+=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                          <tr class=3D"es-mobile-hidden" style=3D"border-co=
+llapse:collapse">=20
+                           <td align=3D"left" style=3D"margin:0;padding-bot=
+tom:5px;padding-top:10px;padding-left:25px;padding-right:25px"> <p style=3D=
+"margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-serif=
+;line-height:24px;color:#333333;font-size:16px">Payment Amount</p> </td>=20
+                           <td align=3D"right" style=3D"margin:0;padding-bo=
+ttom:5px;padding-top:10px;padding-left:25px;padding-right:25px"> <p style=
+=3D"margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-se=
+rif;line-height:24px;color:#333333;font-size:16px"><font style=3D"vertical-=
+align:inherit"><font style=3D"vertical-align:inherit"><font style=3D"vertic=
+al-align:inherit"><font style=3D"vertical-align:inherit">$ 67.47</font></fo=
+nt></font></font></p> </td>=20
+                          </tr>=20
+                          <tr class=3D"es-desk-hidden" style=3D"width:0;max=
+-height:0;line-height:0;border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;p=
+adding-top:10px;padding-left:25px;padding-right:25px"> <p style=3D"margin:0=
+;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-serif;line-hei=
+ght:24px;color:#333333;font-size:16px">Payment Amount</p> <p style=3D"margi=
+n:0;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-serif;line-=
+height:24px;color:#333333;font-size:16px">$ 67.47&nbsp;</p> </td>=20
+                           <td align=3D"right" style=3D"padding:0;margin:0;=
+padding-top:10px;padding-left:25px;padding-right:25px"><br></td>=20
+                          </tr>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;p=
+adding-left:25px;padding-right:25px;font-size:0" colspan=3D"2">=20
+                            <table border=3D"0" width=3D"100%" cellpadding=
+=3D"0" cellspacing=3D"0" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td style=3D"padding:0;margin:0;border-botto=
+m:1px solid #cccccc;background:none;height:1px;width:100%;margin:0px"></td>=
+=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                          <tr class=3D"es-mobile-hidden" style=3D"border-co=
+llapse:collapse">=20
+                           <td align=3D"left" style=3D"margin:0;padding-bot=
+tom:5px;padding-top:10px;padding-left:25px;padding-right:25px"> <p style=3D=
+"margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-serif=
+;line-height:24px;color:#333333;font-size:16px">Convenience Fee</p> </td>=
+=20
+                           <td align=3D"right" style=3D"margin:0;padding-bo=
+ttom:5px;padding-top:10px;padding-left:25px;padding-right:25px"> <p style=
+=3D"margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-se=
+rif;line-height:24px;color:#333333;font-size:16px"><font style=3D"vertical-=
+align:inherit"><font style=3D"vertical-align:inherit"><font style=3D"vertic=
+al-align:inherit"><font style=3D"vertical-align:inherit">$ 0.00</font></fon=
+t></font></font></p> </td>=20
+                          </tr>=20
+                          <tr class=3D"es-desk-hidden" style=3D"width:0;max=
+-height:0;line-height:0;border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;p=
+adding-top:10px;padding-left:25px;padding-right:25px"> <p style=3D"margin:0=
+;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-serif;line-hei=
+ght:24px;color:#333333;font-size:16px"><font style=3D"vertical-align:inheri=
+t"><font style=3D"vertical-align:inherit"><font style=3D"vertical-align:inh=
+erit"><font style=3D"vertical-align:inherit">Convenience Fee</font></font><=
+/font></font><br></p> <p style=3D"margin:0;font-family:'arial' , 'helvetica=
+ neue' , 'helvetica' , sans-serif;line-height:24px;color:#333333;font-size:=
+16px"><font style=3D"vertical-align:inherit"><font style=3D"vertical-align:=
+inherit"><font style=3D"vertical-align:inherit"><font style=3D"vertical-ali=
+gn:inherit"></font></font></font></font>$ 0.00<font style=3D"vertical-align=
+:inherit"><font style=3D"vertical-align:inherit"><font style=3D"vertical-al=
+ign:inherit"><font style=3D"vertical-align:inherit"></font></font></font></=
+font></p> </td>=20
+                           <td align=3D"right" style=3D"padding:0;margin:0;=
+padding-top:10px;padding-left:25px;padding-right:25px"><br></td>=20
+                          </tr>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;p=
+adding-left:25px;padding-right:25px;font-size:0" colspan=3D"2">=20
+                            <table border=3D"0" width=3D"100%" cellpadding=
+=3D"0" cellspacing=3D"0" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td style=3D"padding:0;margin:0;border-botto=
+m:1px solid #cccccc;background:none;height:1px;width:100%;margin:0px"></td>=
+=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                          <tr class=3D"es-mobile-hidden" style=3D"border-co=
+llapse:collapse">=20
+                           <td align=3D"left" style=3D"margin:0;padding-top=
+:10px;padding-bottom:10px;padding-left:25px;padding-right:25px" class=3D"dp=
+"> <p style=3D"margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica=
+' , sans-serif;line-height:24px;color:#333333;font-size:16px"><font style=
+=3D"vertical-align:inherit"><font style=3D"vertical-align:inherit"><font st=
+yle=3D"vertical-align:inherit"><font style=3D"vertical-align:inherit">Total=
+</font></font></font></font></p> </td>=20
+                           <td align=3D"right" style=3D"margin:0;padding-to=
+p:10px;padding-bottom:10px;padding-left:25px;padding-right:25px"> <p style=
+=3D"font-size:20px;line-height:24px;margin:0"><strong><font style=3D"vertic=
+al-align:inherit"><font style=3D"vertical-align:inherit"><font style=3D"ver=
+tical-align:inherit"><font style=3D"vertical-align:inherit"><a style=3D"tex=
+t-decoration:none;color:#024731;font-size:16px;vertical-align:inherit;font-=
+family:'arial black';line-height:24px" href=3D"">$ 67.47 </a></font></font>=
+</font></font></strong></p> </td>=20
+                          </tr>=20
+                          <tr class=3D"es-desk-hidden" style=3D"width:0;max=
+-height:0;line-height:0;border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"margin:0;padding-top=
+:10px;padding-bottom:10px;padding-left:25px;padding-right:25px" class=3D"dp=
+"> <p style=3D"margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica=
+' , sans-serif;line-height:24px;color:#333333;font-size:16px"><font style=
+=3D"vertical-align:inherit"><font style=3D"vertical-align:inherit"><font st=
+yle=3D"vertical-align:inherit"><font style=3D"vertical-align:inherit">Total=
+</font></font></font></font><br><span style=3D"font-size:20px;line-height:2=
+4px"><strong><font style=3D"vertical-align:inherit"><font style=3D"vertical=
+-align:inherit"><font style=3D"vertical-align:inherit"><font style=3D"verti=
+cal-align:inherit"><a style=3D"text-decoration:none;color:#024731;font-size=
+:24px;vertical-align:inherit;font-family:'arial black';line-height:24px" hr=
+ef=3D"">$ 67.47 </a></font></font></font></font></strong></span></p> </td>=
+=20
+                           <td align=3D"right" style=3D"margin:0;padding-to=
+p:10px;padding-bottom:20px;padding-left:25px;padding-right:25px"><br></td>=
+=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table> </td>=20
+                  </tr>=20
+                  <tr style=3D"border-collapse:collapse">=20
+                   <td align=3D"left" style=3D"padding:0;margin:0">=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" width=3D"100=
+%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td align=3D"center" valign=3D"top" style=3D"padding=
+:0;margin:0;width:600px">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;p=
+adding-bottom:20px;padding-left:25px;padding-right:25px"> <p style=3D"margi=
+n:0;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-serif;line-=
+height:18px;color:#333333;font-size:12px">The convenience fee will appear o=
+n your statement as part of the total paid for U.S. customers and as a sepa=
+rate transaction for Canadian customers. <span class=3D"es-hide-icons">Visi=
+t <b><a href=3D"https://www.wm.com/us/en/terms/paymentus" style=3D"text-dec=
+oration:none;color:#1d890a;font-size:12px">wm.com/payments</a></b> to learn=
+ more.</span></p> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table> </td>=20
+                  </tr>=20
+                 </tbody>=20
+                </table> </td>=20
+              </tr>=20
+             </tbody>=20
+            </table>=20
+            <table class=3D"es-hide-icons" cellpadding=3D"0" cellspacing=3D=
+"0" align=3D"center" style=3D"border-collapse:collapse;border-spacing:0px;t=
+able-layout:fixed !important;width:100%">=20
+             <tbody>=20
+              <tr style=3D"border-collapse:collapse">=20
+               <td align=3D"center" style=3D"padding:0;margin:0">=20
+                <table class=3D"es-content-body" align=3D"center" cellpaddi=
+ng=3D"0" cellspacing=3D"0" style=3D"border-collapse:collapse;border-spacing=
+:0px;background-color:#ffffff;width:600px">=20
+                 <tbody>=20
+                  <tr style=3D"border-collapse:collapse">=20
+                   <td align=3D"left" style=3D"margin:0;padding-top:20px;pa=
+dding-bottom:25px;padding-left:25px;padding-right:25px;background-color:#f8=
+f8f2">=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-=
+left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0px">=
+=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td class=3D"es-m-p0r es-m-p20b" align=3D"center" st=
+yle=3D"padding:0;margin:0;width:160px">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"center" style=3D"padding:0;margin:0=
+;font-size:0px"><img src=3D"https://twxqs.stripocdn.email/content/guids/CAB=
+INET_f43547bd2513bca12364feb1730bf248/images/29301625253231411.png" alt=3D"=
+" style=3D"border:0;outline:none;text-decoration:none" width=3D"85" height=
+=3D"85"></td>=20
+                          </tr>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"center" style=3D"padding:0;margin:0=
+;padding-top:10px"> <p style=3D"margin:0;font-family:'arial' , 'helvetica n=
+eue' , 'helvetica' , sans-serif;line-height:24px;color:#333333;font-size:16=
+px">Log in to <strong><a href=3D"https://www.wm.com/us/en/user/login" style=
+=3D"text-decoration:none;color:#1d890a;font-size:16px">My WM</a></strong> a=
+nytime to view invoices.</p> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td class=3D"es-hidden" style=3D"padding:0;margin:0;=
+width:15px"></td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table>=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-=
+left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0px">=
+=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td class=3D"es-m-p20b" align=3D"center" style=3D"pa=
+dding:0;margin:0;width:191px">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"center" style=3D"padding:0;margin:0=
+;font-size:0px"><img src=3D"https://twxqs.stripocdn.email/content/guids/CAB=
+INET_f43547bd2513bca12364feb1730bf248/images/75451625253231043.png" alt=3D"=
+" style=3D"border:0;outline:none;text-decoration:none" width=3D"85" height=
+=3D"85"></td>=20
+                          </tr>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"center" style=3D"padding:0;margin:0=
+;padding-top:10px"> <p style=3D"margin:0;font-family:'arial' , 'helvetica n=
+eue' , 'helvetica' , sans-serif;line-height:24px;color:#333333;font-size:16=
+px">Need help? Visit <strong><a style=3D"text-decoration:none;color:#1d890a=
+;font-size:16px;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans=
+-serif" href=3D"https://www.wm.com/us/en/support">wm.com/support</a></stron=
+g> for assistance.</p> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table>=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-=
+right" align=3D"right" style=3D"border-collapse:collapse;border-spacing:0px=
+">=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td align=3D"center" style=3D"padding:0;margin:0;wid=
+th:169px">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"center" style=3D"padding:0;margin:0=
+;font-size:0px"><img src=3D"https://twxqs.stripocdn.email/content/guids/CAB=
+INET_f43547bd2513bca12364feb1730bf248/images/3991625253231332.png" alt=3D""=
+ style=3D"border:0;outline:none;text-decoration:none" width=3D"85" height=
+=3D"85"></td>=20
+                          </tr>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"center" style=3D"padding:0;margin:0=
+;padding-top:10px"> <p style=3D"margin:0;font-family:'arial' , 'helvetica n=
+eue' , 'helvetica' , sans-serif;line-height:24px;color:#333333;font-size:16=
+px">Use direct debit from a bank account to skip the convenience fee.</p> <=
+/td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table> </td>=20
+                  </tr>=20
+                 </tbody>=20
+                </table> </td>=20
+              </tr>=20
+             </tbody>=20
+            </table>=20
+            <table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-content =
+es-mobile-hidden mobile-icon-tb" align=3D"center" style=3D"border-collapse:=
+collapse;border-spacing:0px;table-layout:fixed !important;width:100%">=20
+             <tbody>=20
+              <tr style=3D"border-collapse:collapse">=20
+               <td align=3D"center" style=3D"padding:0;margin:0">=20
+                <table class=3D"es-content-body" align=3D"center" cellpaddi=
+ng=3D"0" cellspacing=3D"0" style=3D"border-collapse:collapse;border-spacing=
+:0px;background-color:#ffffff;width:600px">=20
+                 <tbody>=20
+                  <tr style=3D"border-collapse:collapse" class=3D"es-hide-i=
+cons mob-row-1">=20
+                   <td class=3D"esdev-adapt-off" align=3D"left" style=3D"ma=
+rgin:0;padding-bottom:10px;padding-left:10px;padding-right:10px;padding-top=
+:25px;background-color:#024731">=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" class=3D"esd=
+ev-mso-table" style=3D"border-collapse:collapse;border-spacing:0px;width:58=
+0px">=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"center" style=3D"padding:0;margin:0=
+;width:47px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0"></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td style=3D"padding:0;margin:0;width:30px"></td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:47px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0;font-size:0px"><a href=3D"https://www.linkedin.com/company/waste-manag=
+ement/mycompany/" style=3D"text-decoration:none;color:#1d890a;font-size:16p=
+x"><img class=3D"adapt-img" src=3D"https://www.wm.com/content/dam/wm/value-=
+acceleration/icons/linkedin.png" alt=3D"" style=3D"border:0;outline:none;te=
+xt-decoration:none" width=3D"47"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td style=3D"padding:0;margin:0;width:30px"></td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"center" style=3D"padding:0;margin:0=
+;width:46px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0;font-size:0px"><a href=3D"https://www.tiktok.com/@official_wm" style=
+=3D"text-decoration:none;color:#1d890a;font-size:16px"><img class=3D"adapt-=
+img" src=3D"https://www.wm.com/content/dam/wm/value-acceleration/icons/tikt=
+ok.png" alt=3D"" style=3D"border:0;outline:none;text-decoration:none" width=
+=3D"46"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td style=3D"padding:0;margin:0;width:30px"></td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"center" style=3D"padding:0;margin:0=
+;width:46px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0;font-size:0px"><a href=3D"https://www.instagram.com/wastemanagement/" =
+style=3D"text-decoration:none;color:#1d890a;font-size:16px"><img class=3D"a=
+dapt-img" src=3D"https://www.wm.com/content/dam/wm/value-acceleration/icons=
+/instagram.png" alt=3D"" style=3D"border:0;outline:none;text-decoration:non=
+e" width=3D"46"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td style=3D"padding:0;margin:0;width:30px"></td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:46px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0;font-size:0px"><a href=3D"https://www.facebook.com/WasteManagement/" s=
+tyle=3D"text-decoration:none;color:#1d890a;font-size:16px"><img class=3D"ad=
+apt-img" src=3D"https://www.wm.com/content/dam/wm/value-acceleration/icons/=
+facebook.png" alt=3D"" style=3D"border:0;outline:none;text-decoration:none"=
+ width=3D"46"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td style=3D"padding:0;margin:0;width:30px"></td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:46px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0;font-size:0px"><a href=3D"https://www.youtube.com/@wastemanagement" st=
+yle=3D"text-decoration:none;color:#1d890a;font-size:16px"><img class=3D"ada=
+pt-img" src=3D"https://www.wm.com/content/dam/wm/value-acceleration/icons/y=
+outube.png" alt=3D"" style=3D"border:0;outline:none;text-decoration:none" w=
+idth=3D"46"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td style=3D"padding:0;margin:0;width:30px"></td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:46px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0;font-size:0px"><a href=3D"https://twitter.com/WasteManagement" style=
+=3D"text-decoration:none;color:#1d890a;font-size:16px"><img class=3D"adapt-=
+img" src=3D"https://www.wm.com/content/dam/wm/value-acceleration/icons/x.pn=
+g" alt=3D"" style=3D"border:0;outline:none;text-decoration:none" width=3D"4=
+6"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td style=3D"padding:0;margin:0;width:30px"></td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-right" align=3D"right" style=3D"border-collapse:collapse;border-spacing=
+:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:46px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0"></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table> </td>=20
+                  </tr>=20
+                  <tr style=3D"border-collapse:collapse" class=3D"es-hide-i=
+cons mob-row-2">=20
+                   <td class=3D"esdev-adapt-off" align=3D"left" style=3D"ma=
+rgin:0;padding-top:15px;padding-bottom:15px;padding-left:25px;padding-right=
+:25px;background-color:#024731">=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" class=3D"esd=
+ev-mso-table" style=3D"border-collapse:collapse;border-spacing:0px;width:55=
+0px">=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:90px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"left" style=3D"padding:0;margin=
+:0"> <p style=3D"margin:0;font-family:'arial' , 'helvetica neue' , 'helveti=
+ca' , sans-serif;line-height:24px;color:#333333;font-size:16px"><br></p> </=
+td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:100px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"right" style=3D"padding:0;margi=
+n:0"> <p style=3D"margin:0;font-family:'arial' , 'helvetica neue' , 'helvet=
+ica' , sans-serif;line-height:15px;color:#ffffff;font-size:10px"><font styl=
+e=3D"vertical-align:inherit"><font style=3D"vertical-align:inherit"><font s=
+tyle=3D"vertical-align:inherit"><font style=3D"vertical-align:inherit">Down=
+load the&nbsp;</font></font></font></font></p> <p style=3D"margin:0;font-fa=
+mily:'arial' , 'helvetica neue' , 'helvetica' , sans-serif;line-height:15px=
+;color:#ffffff;font-size:10px"><font style=3D"vertical-align:inherit"><font=
+ style=3D"vertical-align:inherit"><font style=3D"vertical-align:inherit"><f=
+ont style=3D"vertical-align:inherit">My WM App</font></font></font></font><=
+/p> </td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:30px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"left" style=3D"padding:0;margin=
+:0"> <p style=3D"margin:0;font-family:'arial' , 'helvetica neue' , 'helveti=
+ca' , sans-serif;line-height:24px;color:#333333;font-size:16px"><br></p> </=
+td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:100px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0;font-size:0px"><a href=3D"https://play.google.com/store/apps/details?i=
+d=3Dcom.eBusiness" style=3D"text-decoration:none;color:#1d890a;font-size:16=
+px"><img class=3D"adapt-img" src=3D"https://www.wm.com/content/dam/wm/value=
+-acceleration/icons/googleplay.png" alt=3D"" style=3D"border:0;outline:none=
+;text-decoration:none" width=3D"100"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:100px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0;font-size:0px"><a href=3D"https://itunes.apple.com/us/app/wm-mobile/id=
+714263094?mt=3D8" style=3D"text-decoration:none;color:#1d890a;font-size:16p=
+x"><img class=3D"adapt-img" src=3D"https://www.wm.com/content/dam/wm/value-=
+acceleration/icons/apppleapp.png" alt=3D"" style=3D"border:0;outline:none;t=
+ext-decoration:none" width=3D"100"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-right" align=3D"right" style=3D"border-collapse:collapse;border-spacing=
+:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:130px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"left" style=3D"padding:0;margin=
+:0"> <p style=3D"margin:0;font-family:'arial' , 'helvetica neue' , 'helveti=
+ca' , sans-serif;line-height:24px;color:#333333;font-size:16px"><br></p> </=
+td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table> </td>=20
+                  </tr>=20
+                  <tr style=3D"border-collapse:collapse">=20
+                   <td align=3D"left" style=3D"margin:0;padding-top:15px;pa=
+dding-bottom:25px;padding-left:25px;padding-right:25px;background-color:#02=
+4731">=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-=
+left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0px">=
+=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td class=3D"es-m-p20b" align=3D"left" style=3D"padd=
+ing:0;margin:0;width:242px">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0">=
+ <p style=3D"margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica' =
+, sans-serif;line-height:15px;color:#ffffff;font-size:10px"><font style=3D"=
+vertical-align:inherit"><font style=3D"vertical-align:inherit"><font style=
+=3D"vertical-align:inherit"><font style=3D"vertical-align:inherit">=C2=A9 2=
+024 WM Intellectual Property Holdings, L.L.C.</font></font></font></font><b=
+r><font style=3D"vertical-align:inherit"><font style=3D"vertical-align:inhe=
+rit"><font style=3D"vertical-align:inherit"><font style=3D"vertical-align:i=
+nherit">800 Capitol Street, Suite 3000, Houston, TX 77002</font></font></fo=
+nt></font></p> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table>=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-=
+right es-hide-icons" align=3D"right" style=3D"border-collapse:collapse;bord=
+er-spacing:0px">=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td align=3D"left" style=3D"padding:0;margin:0;width=
+:288px">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"right" style=3D"padding:0;margin:0;=
+padding-top:10px"> <p style=3D"margin:0;font-family:'arial' , 'helvetica ne=
+ue' , 'helvetica' , sans-serif;line-height:15px;color:#ffffff;font-size:10p=
+x"><strong><a style=3D"text-decoration:none;color:#e8f733;font-size:10px" h=
+ref=3D"https://www.wm.com/us/en/mywm/user/preferences/search"><font style=
+=3D"vertical-align:inherit"><font style=3D"vertical-align:inherit"><font st=
+yle=3D"vertical-align:inherit"><font style=3D"vertical-align:inherit">Manag=
+e Preferences</font></font></font></font></a></strong><font style=3D"vertic=
+al-align:inherit"><font style=3D"vertical-align:inherit"><font style=3D"ver=
+tical-align:inherit"><font style=3D"vertical-align:inherit"> | </font></fon=
+t></font></font><strong><a style=3D"text-decoration:none;color:#e8f733;font=
+-size:10px" href=3D"https://www.wm.com/us/en/privacy"><font style=3D"vertic=
+al-align:inherit"><font style=3D"vertical-align:inherit"><font style=3D"ver=
+tical-align:inherit"><font style=3D"vertical-align:inherit">Privacy Policy<=
+/font></font></font></font></a></strong></p> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table> </td>=20
+                  </tr>=20
+                 </tbody>=20
+                </table> </td>=20
+              </tr>=20
+             </tbody>=20
+            </table>=20
+            <table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-content =
+es-desk-hidden desk-icon-tb" align=3D"center" style=3D"width:100%;max-heigh=
+t:0;line-height:0;border-collapse:collapse;border-spacing:0px;table-layout:=
+fixed !important">=20
+             <tbody>=20
+              <tr style=3D"border-collapse:collapse">=20
+               <td align=3D"center" style=3D"padding:0;margin:0">=20
+                <table class=3D"es-content-body" align=3D"center" cellpaddi=
+ng=3D"0" cellspacing=3D"0" style=3D"border-collapse:collapse;border-spacing=
+:0px;background-color:#ffffff;width:600px">=20
+                 <tbody>=20
+                  <tr style=3D"border-collapse:collapse" class=3D"es-hide-i=
+cons desk-row-1">=20
+                   <td class=3D"esdev-adapt-off" align=3D"left" style=3D"pa=
+dding:0;margin:0;padding-bottom:15px;padding-top:25px;background-color:#024=
+731">=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" class=3D"esd=
+ev-mso-table" style=3D"border-collapse:collapse;border-spacing:0px;width:60=
+0px">=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"center" style=3D"padding:0;margin:0=
+;width:66px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0"></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td style=3D"padding:0;margin:0;width:10px"></td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:66px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0;font-size:0px"><a href=3D"https://www.linkedin.com/company/waste-manag=
+ement/mycompany/" style=3D"text-decoration:none;color:#1d890a;font-size:16p=
+x"><img class=3D"adapt-img" src=3D"https://www.wm.com/content/dam/wm/value-=
+acceleration/icons/linkedin.png" alt=3D"" style=3D"border:0;outline:none;te=
+xt-decoration:none" width=3D"66"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td style=3D"padding:0;margin:0;width:10px"></td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"center" style=3D"padding:0;margin:0=
+;width:66px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0;font-size:0px"><a href=3D"https://www.tiktok.com/@official_wm" style=
+=3D"text-decoration:none;color:#1d890a;font-size:16px"><img class=3D"adapt-=
+img" src=3D"https://www.wm.com/content/dam/wm/value-acceleration/icons/tikt=
+ok.png" alt=3D"" style=3D"border:0;outline:none;text-decoration:none" width=
+=3D"66"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td style=3D"padding:0;margin:0;width:10px"></td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"center" style=3D"padding:0;margin:0=
+;width:66px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0;font-size:0px"><a href=3D"https://www.instagram.com/wastemanagement/" =
+style=3D"text-decoration:none;color:#1d890a;font-size:16px"><img class=3D"a=
+dapt-img" src=3D"https://www.wm.com/content/dam/wm/value-acceleration/icons=
+/instagram.png" alt=3D"" style=3D"border:0;outline:none;text-decoration:non=
+e" width=3D"66"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td style=3D"padding:0;margin:0;width:10px"></td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:66px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0;font-size:0px"><a href=3D"https://www.facebook.com/WasteManagement/" s=
+tyle=3D"text-decoration:none;color:#1d890a;font-size:16px"><img class=3D"ad=
+apt-img" src=3D"https://www.wm.com/content/dam/wm/value-acceleration/icons/=
+facebook.png" alt=3D"" style=3D"border:0;outline:none;text-decoration:none"=
+ width=3D"66"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td style=3D"padding:0;margin:0;width:10px"></td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:67px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0;font-size:0px"><a href=3D"https://www.youtube.com/@wastemanagement" st=
+yle=3D"text-decoration:none;color:#1d890a;font-size:16px"><img class=3D"ada=
+pt-img" src=3D"https://www.wm.com/content/dam/wm/value-acceleration/icons/y=
+outube.png" alt=3D"" style=3D"border:0;outline:none;text-decoration:none" w=
+idth=3D"67"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td style=3D"padding:0;margin:0;width:10px"></td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:67px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0;font-size:0px"><a href=3D"https://twitter.com/WasteManagement" style=
+=3D"text-decoration:none;color:#1d890a;font-size:16px"><img class=3D"adapt-=
+img" src=3D"https://www.wm.com/content/dam/wm/value-acceleration/icons/x.pn=
+g" alt=3D"" style=3D"border:0;outline:none;text-decoration:none" width=3D"6=
+7"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td style=3D"padding:0;margin:0;width:10px"></td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-right es-hide-icons" align=3D"right" style=3D"border-collapse:collapse;=
+border-spacing:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:66px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0"></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table> </td>=20
+                  </tr>=20
+                  <tr style=3D"border-collapse:collapse">=20
+                   <td align=3D"left" style=3D"padding:0;margin:0">=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" width=3D"100=
+%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td align=3D"center" valign=3D"top" style=3D"padding=
+:0;margin:0;width:600px">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"center" style=3D"margin:0;padding-l=
+eft:5px;padding-right:5px;padding-top:10px;padding-bottom:10px"> <p style=
+=3D"margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica' , sans-se=
+rif;line-height:15px;color:#ffffff;font-size:10px"><font style=3D"vertical-=
+align:inherit"><font style=3D"vertical-align:inherit"><font style=3D"vertic=
+al-align:inherit"><font style=3D"vertical-align:inherit">Download the My WM=
+ App</font></font></font></font></p> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table> </td>=20
+                  </tr>=20
+                  <tr style=3D"border-collapse:collapse" class=3D"es-hide-i=
+cons desk-row-3">=20
+                   <td class=3D"esdev-adapt-off" align=3D"left" style=3D"pa=
+dding:0;margin:0;padding-top:15px;padding-left:25px;padding-right:25px;back=
+ground-color:#024731">=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" class=3D"esd=
+ev-mso-table" style=3D"border-collapse:collapse;border-spacing:0px;width:55=
+0px">=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:34px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"left" style=3D"padding:0;margin=
+:0"> <p style=3D"margin:0;font-family:'arial' , 'helvetica neue' , 'helveti=
+ca' , sans-serif;line-height:24px;color:#333333;font-size:16px"><br></p> </=
+td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:246px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0;font-size:0px"><a href=3D"https://play.google.com/store/apps/details?i=
+d=3Dcom.eBusiness" style=3D"text-decoration:none;color:#1d890a;font-size:16=
+px"><img class=3D"adapt-img" src=3D"https://www.wm.com/content/dam/wm/value=
+-acceleration/icons/googleplay.png" alt=3D"" style=3D"border:0;outline:none=
+;text-decoration:none" width=3D"246"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" align=3D"left" style=3D"border-collapse:collapse;border-spacing:0=
+px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:236px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"center" style=3D"padding:0;marg=
+in:0;font-size:0px"><a href=3D"https://itunes.apple.com/us/app/wm-mobile/id=
+714263094?mt=3D8" style=3D"text-decoration:none;color:#1d890a;font-size:16p=
+x"><img class=3D"adapt-img" src=3D"https://www.wm.com/content/dam/wm/value-=
+acceleration/icons/apppleapp.png" alt=3D"" style=3D"border:0;outline:none;t=
+ext-decoration:none" width=3D"236"></a></td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                       <td class=3D"esdev-mso-td" valign=3D"top" style=3D"p=
+adding:0;margin:0">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-right es-hide-icons" align=3D"right" style=3D"border-collapse:collapse;=
+border-spacing:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;w=
+idth:34px">=20
+                            <table cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                             <tbody>=20
+                              <tr style=3D"border-collapse:collapse">=20
+                               <td align=3D"left" style=3D"padding:0;margin=
+:0"> <p style=3D"margin:0;font-family:'arial' , 'helvetica neue' , 'helveti=
+ca' , sans-serif;line-height:24px;color:#333333;font-size:16px"><br></p> </=
+td>=20
+                              </tr>=20
+                             </tbody>=20
+                            </table> </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table> </td>=20
+                  </tr>=20
+                  <tr style=3D"border-collapse:collapse">=20
+                   <td align=3D"left" style=3D"margin:0;padding-top:20px;pa=
+dding-bottom:25px;padding-left:25px;padding-right:25px;background-color:#02=
+4731">=20
+                    <table cellpadding=3D"0" cellspacing=3D"0" width=3D"100=
+%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                     <tbody>=20
+                      <tr style=3D"border-collapse:collapse">=20
+                       <td align=3D"left" style=3D"padding:0;margin:0;width=
+:550px">=20
+                        <table cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" style=3D"border-collapse:collapse;border-spacing:0px">=20
+                         <tbody>=20
+                          <tr style=3D"border-collapse:collapse">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0;p=
+adding-bottom:10px"> <p style=3D"margin:0;font-family:'arial' , 'helvetica =
+neue' , 'helvetica' , sans-serif;line-height:15px;color:#ffffff;font-size:1=
+0px"><font style=3D"vertical-align:inherit"><font style=3D"vertical-align:i=
+nherit"><font style=3D"vertical-align:inherit"><font style=3D"vertical-alig=
+n:inherit"><font style=3D"vertical-align:inherit"><font style=3D"vertical-a=
+lign:inherit">=C2=A9 2024 WM Intellectual Property Holdings, L.L.C.</font><=
+/font></font></font></font></font><br><font style=3D"vertical-align:inherit=
+"><font style=3D"vertical-align:inherit"><font style=3D"vertical-align:inhe=
+rit"><font style=3D"vertical-align:inherit"><font style=3D"vertical-align:i=
+nherit"><font style=3D"vertical-align:inherit">800 Capitol Street, Suite 30=
+00, Houston, TX 77002</font></font></font></font></font></font></p> </td>=
+=20
+                          </tr>=20
+                          <tr style=3D"border-collapse:collapse" class=3D"e=
+s-hide-icons desk-privacy">=20
+                           <td align=3D"left" style=3D"padding:0;margin:0">=
+ <p style=3D"margin:0;font-family:'arial' , 'helvetica neue' , 'helvetica' =
+, sans-serif;line-height:15px;color:#ffffff;font-size:10px"><strong><a styl=
+e=3D"text-decoration:none;color:#e8f733;font-size:10px" href=3D"https://www=
+=2Ewm.com/us/en/mywm/user/preferences/=
+search"><font style=3D"vertical-align:i=
+nherit"><font style=3D"vertical-align:inherit"><font style=3D"vertical-alig=
+n:inherit"><font style=3D"vertical-align:inherit"><font style=3D"vertical-a=
+lign:inherit"><font style=3D"vertical-align:inherit">Manage Preferences</fo=
+nt></font></font></font></font></font></a></strong><font style=3D"vertical-=
+align:inherit"><font style=3D"vertical-align:inherit"><font style=3D"vertic=
+al-align:inherit"><font style=3D"vertical-align:inherit"><font style=3D"ver=
+tical-align:inherit"><font style=3D"vertical-align:inherit"> | </font></fon=
+t></font></font></font></font><strong><a style=3D"text-decoration:none;colo=
+r:#e8f733;font-size:10px" href=3D"https://www.wm.com/us/en/privacy"><font s=
+tyle=3D"vertical-align:inherit"><font style=3D"vertical-align:inherit"><fon=
+t style=3D"vertical-align:inherit"><font style=3D"vertical-align:inherit"><=
+font style=3D"vertical-align:inherit"><font style=3D"vertical-align:inherit=
+">Privacy Policy</font></font></font></font></font></font></a></strong></p>=
+ </td>=20
+                          </tr>=20
+                         </tbody>=20
+                        </table> </td>=20
+                      </tr>=20
+                     </tbody>=20
+                    </table> </td>=20
+                  </tr>=20
+                 </tbody>=20
+                </table> </td>=20
+              </tr>=20
+             </tbody>=20
+            </table> </td>=20
+          </tr>=20
+         </tbody>=20
+        </table>=20
+       </div>=20
+      </div> </td>=20
+    </tr>=20
+   </tbody>=20
+  </table>
+ </body>
+</html>

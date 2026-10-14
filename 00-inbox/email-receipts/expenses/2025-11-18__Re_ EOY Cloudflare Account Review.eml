@@ -1,0 +1,317 @@
+Received: from 127.0.0.1
+ by atlas-production.v2-mail-prod1-gq1.omega.yahoo.com pod-id atlas--production-gq1-5dd664c876-l4txm.gq1.yahoo.com with HTTP; Tue, 18 Nov 2025 15:04:51 +0000
+Return-Path: <ssadhu@cloudflare.com>
+X-Originating-Ip: [209.85.216.42]
+Received-SPF: pass (domain of cloudflare.com designates 209.85.216.42 as permitted sender)
+Authentication-Results: atlas-production.v2-mail-prod1-gq1.omega.yahoo.com;
+ dkim=pass header.i=@cloudflare.com header.s=google09082023 arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=cloudflare.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=REJECT) header.from=cloudflare.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Tue, 18 Nov 2025 15:04:51 +0000
+X-YMailISG: LIBXEJwWLDtCkendZFsfMF_drI2e_vvU1kBXyzKqW9KqQdY.
+ q6Z3zPkDOFQVz5qr4sLrU8.gaWzF3F8Y09l_tx68HE8Y7vcvlAMxQDIaZGGM
+ qdh5hfgsQFqX8ujJQxXUOL8_g2BWXcQtqbxpAB0xbf.Ft1bKCskdinm1l7Td
+ 0py0nPHFp8fn5EpDvTJqRnR1p5tbE16b_fKYseJ3.q_bzIrYajhvXgt5BUM7
+ nxo.E2HuibaDNyc1OR6rkhfZkX2Q9MohIbuTlNFG_dgHAHljb0g7C8h0y3hN
+ d_VkkFTf_dtRBzXTBkKD6iQQQxMX2T5o2DPaz5XQTC3NHs4AAoOWVcrwlCAy
+ BEGJ_0kYYMqxekNunXU5F5.cC0gMaaS6IyDK84zL1mcNuZYvMPsZqLURFHRs
+ s5yFzS1KjPLbHgwVVpXfOjdxLbwfy8ESoq.bR4x.yKwaWvx.88VaSAl__g1G
+ ptum.38aKdKPP2iDk7plWEeiaXIwVNs8SUqFIPFX3t7JFQu8Kh8GjYyjVHUK
+ 3Vk2XUYK0DGIWz6k3y1QZ9JrGQUS2OJpQKusFFsar6SViju0vDDHvYo8SRFS
+ S0PrUybYJPZYbmhD_i0f3N1jvU9YiZ67.iRYFmr65YHaxZzujtIjbzRSwW0G
+ kCyBP99KSvxAw.BSfGlkzOfyJP5DBonw5c7n95UBID0jZzqGLSyW9hjAYb6j
+ SUPWTRkiqlCQ5XFrlA.nzyNfAKYOTuv0T7BoQk03okDZRGcKhOjtkmabzdLo
+ Vb0YmlEAeLMpDmCiNtpD7dtWRcv7ASsjqSztypdIrOWg4XkNKBtW52v_4CWA
+ 3QolVMfxj3lM7xUuXAwr_UxpbXLFvURyX8owKttvwcdu5Nrpv1iWIdLIqdIp
+ Mwvh5SoxzAvMTz9dDDj22zeoZS35CWH.1NsTZ8oNoAiVlHuIVkIa54EKF.Vn
+ mYawNJwa44.0PivBnb0TFmoeSu4I.3vE6AQvZcPUavZeidu4GM9JIt7R2_OP
+ XMdp7RlP.fWYTY6KLfr5whweWpAIz.vrdycFbgEYUJ9oJQt3hbCllK2rya6B
+ 8xfvvNWdLH56oBNQX5feR.YREv3zIMll1D3LIYLN3zPUiK8g1IXyDWGMnC_M
+ f8yElq2yznqRm3BB6tzU4Sc6xolDDRGwPDEvTqsUusAMzXwZYI0l80sYKiwz
+ ke3Q9uMs6At5mlVyckGD2WeOWOcqt2eZyD2U5F.LgwtcrnTha_ZaJyazS4ai
+ XJ9wBDh5KHQFYMa_uHr4Xby4_zO1xIhDYjQiYUh8TQW60fXGXQgrBLYhV8.o
+ LxKc2BBhO_tswZh5OyO1Y5ZiEZD.KqLSWRNoKkiuB_xQyMx7sn33KPwbaAOI
+ KiTsI1KklJDGAnH2a8x1RnrLfKWieel29Di5Te6Cxx82hZEdiJfySnZh7gRh
+ Jk2SiJ_adMkx5UvGjNOk5WsAWLrMrmtZisppVZHihCIn3kv9cLXSbkgnKA4n
+ 9tEP
+Received: from 209.85.216.42 (EHLO mail-pj1-f42.google.com)
+ by 10.253.230.155 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Tue, 18 Nov 2025 15:04:51 +0000
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3414de5b27eso4551215a91.0
+        for <ruslanvs@yahoo.com>; Tue, 18 Nov 2025 07:04:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudflare.com; s=google09082023; t=1763478290; x=1764083090; darn=yahoo.com;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=isKdNdKfyiH/aOElJ8q77bpwpBxs0kzSvJwoFdpADWA=;
+        b=eFVO647XQFFU0Rg7Ugzj0/pfveHWCEbgs6nUhjdMsXraMXMME/9fCm8fZbHeVoXNuN
+         pnCQYFPbPn3opuEZf3Dcn236/nZk29RgYjEvgqNeK/6B+ajU5lOsOhnr8V6+3RXKWS8t
+         sxt0YaOlVGmpP35vRQYx3Zua0b11VhA8fsZnNrs4gU3K129GRvMg71dMSYhPXE0PypCC
+         t96IQaD4VlSR2zbJexQqZKdSunJTc5hUoL4EdaHzZ3fg/b9p0g7PhKtljqeZu0Xe+9e2
+         JXgpNMtICaZvZyk+M8iMhp9X2sHZvadyh3fSDIRSHtTAIzbqCOOdivUse2i35kNl6796
+         5NAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1763478290; x=1764083090;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=isKdNdKfyiH/aOElJ8q77bpwpBxs0kzSvJwoFdpADWA=;
+        b=r72MX4JQUMxoCXCr+1j30QEcv1WmMReVSvX3ANc9oxi1M+yJgKyzEf89h7KozEksIh
+         xBCHUnENsO4Z/o0gRRG9HGvRN3JAq3DHBqyoURZpsxngqi1+fn0W7iYwKE2erFlxbrRo
+         fLF7dAv6eNVE+r3ygFQ6k8nu2XnO+pLCJRN/EDxWpj/Sw6D5Qg7Qnmq9DuV6HvAgRHWe
+         yGszVSY7P9codapEZsaxIlkFjP1iajyV2JeKpFyciCOm+Y3Sf74cii5yXK4MZBowY2BK
+         JZbiR2o5F5ZhYqSRVnHSN0airAUWwIfq8Bq0K3tguI2ARnguYTWPXIwAadbw4t+iT6az
+         esYQ==
+X-Gm-Message-State: AOJu0YxRIUtWNavj58WzRBdPFNn57MoKFsQ1YCyquRCVGA36Tvh+cBIx
+	yyBMvyMvLs3Q7IrQFM+m86ndHg49m6Z0joAunMJ3qwen3nesljfslPDRpx+Wsont2OQpZOAGZoS
+	NS+wNrs+S6LPI1MvGX+KDt8ZjowGyS1HoDToI+9R+J7DA2BSWJtLruEs=
+X-Gm-Gg: ASbGnctPb2kC5CMJNycikyakvcd+Nh1kvdp2TWFqQEH79wgjgvOc0uc1+LP/v/WXq4B
+	DakensRAwjZfwoe/THWQC4kLts0+hU8UA+xc6Vw8RpXgzSNsz/dymnqjMml4xuKSaqhFZeTxWOH
+	3Urf8WBH5jaajkwzUYswFvqjG+Cejs5TdWIvSj7iQfVzeLPahwywCAAR+QRjjIAKgNa5cyF/vwP
+	7DwC9gZSsRatzPVXemn4N3uhBB5PXzlw+o9tbfufg+htJKpTaPczRKWeG95J4HKjfaAnn1PTy2q
+	6guQpZP2Ydg=
+X-Google-Smtp-Source: AGHT+IGjSvdCerzuDgWahsFyabwPpP08Li4o10alDimD8ObI4eCKmnwYpHduoEOFbrUYGd0yML1847hYkVciRgeAQFQ=
+X-Received: by 2002:a17:90b:17cc:b0:340:cb39:74cd with SMTP id
+ 98e67ed59e1d1-343fa74d17amr17819726a91.32.1763478290124; Tue, 18 Nov 2025
+ 07:04:50 -0800 (PST)
+MIME-Version: 1.0
+References: <CAN9Hu+bPiYerymOBuOGs0nYVz5uR0gS-HPpLV1QV=sG89=BB2A@mail.gmail.com>
+ <BFC267A7-B8CA-468C-AB25-37E53DF18556@yahoo.com>
+In-Reply-To: <BFC267A7-B8CA-468C-AB25-37E53DF18556@yahoo.com>
+From: Sid Sadhu <ssadhu@cloudflare.com>
+Date: Tue, 18 Nov 2025 09:04:39 -0600
+X-Gm-Features: AWmQ_bn_xqAxeidZjg9KQeYNpYmKKOiSpqErmpaZR606a69mRoVZ8mmfCDL3hvU
+Message-ID: <CAN9Hu+bVXGko2V-b2LPeLZGXahOLgH55QcSOLYWJ+8K0P=XuxQ@mail.gmail.com>
+Subject: Re: EOY Cloudflare Account Review
+To: Ruslan Suvorov <ruslanvs@yahoo.com>
+Content-Type: multipart/alternative; boundary="0000000000000d75150643dfc978"
+Content-Length: 11622
+
+--0000000000000d75150643dfc978
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Ruslan, thank you for your email, it's a pleasure to connect. Yes let's
+stay in touch, feel free to use me as a resource as you grow and scale!
+
+Thank you for being a valued customer.
+
+Cheers,
+
+Sid
+
+*Sid's Meeting Link <https://calendar.app.google/w8tmkJQ5yG3f837f6>*
+
+Sid Sadhu |Cloudflare Security and Performance|
+
+cell: +1 (214-701-6563) | work: 415-217-1248
+
+I am a real person =E2=86=92 LinkedIn!
+<https://www.linkedin.com/in/sid-sadhu-50729b138>
+
+*Helping Build a Better Internet*
+
+[image: Cloudflare]
+
+
+I'd prefer to not be contacted
+<https://cloudflare.my.site.com/UnsubscribedPage/s/>
+
+
+On Mon, Nov 17, 2025 at 8:37=E2=80=AFPM Ruslan Suvorov <ruslanvs@yahoo.com>=
+ wrote:
+
+> Hi Sid, thanks for the note. I am yet a very small customer on a free
+> tier, but I am working really hard to become a really large one. Let=E2=
+=80=99s stay
+> in touch.
+>
+> Ruslan
+>
+> On Nov 17, 2025, at 12:20=E2=80=AFPM, Sid Sadhu <ssadhu@cloudflare.com> w=
+rote:
+>
+> Hello Ruslan,
+>
+> My name is Sid with your Cloudflare Account Team. Wanted to reach out to
+> set up a space to ask any questions, discuss optimizing Cloudflare usage,
+> and unlock the ability to test other capabilities. We currently have open
+> betas for containers, AI scraper pay per crawl, and many other customer
+> requested features/capabilities.
+>
+> Historically we offer our most aggressive discounts at year end, so now i=
+s
+> the best time to talk all things Cloudflare. Wanted to reach out and make
+> sure everything was going well and to see if there's anything you else yo=
+u
+> need from us.
+>
+> Feel free to drop a reply here with whatever you need. Let us know how th=
+e
+> team can lean in to deepen the partnership.
+>
+> Thank you for being great Cloudflare customers,
+>
+> *Click this to book meeting*
+> <https://apiq-apiv1-c01.apiq.sfdc-lywfpd.svc.sfdcfc.net/r?target=3D691b83=
+7d04fcb74e083da939&t=3DV2_eyJwX2l2IjoiVVY3MTZiMXNmdGkwY3g1b3dxbzRFUVx1MDAzZ=
+Fx1MDAzZCIsInBfZW5jcnlwdGVkX2RhdGEiOiJMR0o1ZHhxSzY4RzVwRlI5a2NTOHdIbG5KcTlq=
+L0c4Ny9aVnFOUENsNmhJXHUwMDNkIiwicF9vcmQiOiIxIiwicF9pZCI6IjQifXx7InBfaXYiOiJ=
+SZ00wZG8xVm1hdUZmRkpjMU5kMHhRXHUwMDNkXHUwMDNkIiwicF9lbmNyeXB0ZWRfZGF0YSI6Ij=
+BxeFlVRnd2dVZtazhwR0VNZDl0ZzJ2YzZjNlBFa2VraFl2UmJFOVdBM2l3b21TYkZrSzY5SzF4c=
+jJOZzZoWmVkdHppNkswRGR2dm5lQnJHUEs3UVZRXHUwMDNkXHUwMDNkIiwicF9vcmQiOiIxIiwi=
+cF9pZCI6IjExMjQ1MiJ9&url=3Dhttps%3A%2F%2Fcalendar.app.google%2Fw8tmkJQ5yG3f=
+837f6>
+>
+> Sid Sadhu |Cloudflare Cyber and Performance|
+>
+> cell: +1 (214-701-6563) | work: 415-217-1248
+>
+> I am a real person =E2=86=92 LinkedIn!
+> <https://apiq-apiv1-c01.apiq.sfdc-lywfpd.svc.sfdcfc.net/r?target=3D691b83=
+7d04fcb74e083da93a&t=3DV2_eyJwX2l2IjoiVVY3MTZiMXNmdGkwY3g1b3dxbzRFUVx1MDAzZ=
+Fx1MDAzZCIsInBfZW5jcnlwdGVkX2RhdGEiOiJMR0o1ZHhxSzY4RzVwRlI5a2NTOHdIbG5KcTlq=
+L0c4Ny9aVnFOUENsNmhJXHUwMDNkIiwicF9vcmQiOiIxIiwicF9pZCI6IjQifXx7InBfaXYiOiJ=
+SZ00wZG8xVm1hdUZmRkpjMU5kMHhRXHUwMDNkXHUwMDNkIiwicF9lbmNyeXB0ZWRfZGF0YSI6Ij=
+BxeFlVRnd2dVZtazhwR0VNZDl0ZzJ2YzZjNlBFa2VraFl2UmJFOVdBM2l3b21TYkZrSzY5SzF4c=
+jJOZzZoWmVkdHppNkswRGR2dm5lQnJHUEs3UVZRXHUwMDNkXHUwMDNkIiwicF9vcmQiOiIxIiwi=
+cF9pZCI6IjExMjQ1MiJ9&url=3Dhttps%3A%2F%2Fwww.linkedin.com%2Fin%2Fsid-sadhu-=
+50729b138>
+>
+> *Helping Build a Better Internet*
+>
+> [image: Cloudflare]
+>
+>
+>
+>
+>
+> I'd prefer to not be contacted
+> <https://apiq-apiv1-c01.apiq.sfdc-lywfpd.svc.sfdcfc.net/r?target=3D691b83=
+7d04fcb74e083da938&t=3DV2_eyJwX2l2IjoiVVY3MTZiMXNmdGkwY3g1b3dxbzRFUVx1MDAzZ=
+Fx1MDAzZCIsInBfZW5jcnlwdGVkX2RhdGEiOiJMR0o1ZHhxSzY4RzVwRlI5a2NTOHdIbG5KcTlq=
+L0c4Ny9aVnFOUENsNmhJXHUwMDNkIiwicF9vcmQiOiIxIiwicF9pZCI6IjQifXx7InBfaXYiOiJ=
+SZ00wZG8xVm1hdUZmRkpjMU5kMHhRXHUwMDNkXHUwMDNkIiwicF9lbmNyeXB0ZWRfZGF0YSI6Ij=
+BxeFlVRnd2dVZtazhwR0VNZDl0ZzJ2YzZjNlBFa2VraFl2UmJFOVdBM2l3b21TYkZrSzY5SzF4c=
+jJOZzZoWmVkdHppNkswRGR2dm5lQnJHUEs3UVZRXHUwMDNkXHUwMDNkIiwicF9vcmQiOiIxIiwi=
+cF9pZCI6IjExMjQ1MiJ9&url=3Dhttps%3A%2F%2Fcloudflare.my.site.com%2FUnsubscri=
+bedPage%2Fs%2F>
+>
+>
+>
+
+--0000000000000d75150643dfc978
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>Hi Ruslan, thank you for your email, it&#39;s a pleas=
+ure to connect. Yes let&#39;s stay in touch, feel free to use me as a resou=
+rce as you grow and scale!=C2=A0</div><div><br></div><div>Thank you for bei=
+ng a valued customer.</div><div><br></div><div>Cheers,</div><div><br></div>=
+<div>Sid=C2=A0</div><div><div dir=3D"ltr" class=3D"gmail_signature" data-sm=
+artmail=3D"gmail_signature"><div dir=3D"ltr"><p><font color=3D"#e67e23"><b>=
+<a href=3D"https://calendar.app.google/w8tmkJQ5yG3f837f6" target=3D"_blank"=
+>Sid&#39;s Meeting Link </a></b></font></p><p><span>Sid Sadhu</span> |Cloud=
+flare Security and Performance|</p><p>cell: +1 (214-701-6563) | work: 415-2=
+17-1248</p><p>I am a real person =E2=86=92 <a href=3D"https://www.linkedin.=
+com/in/sid-sadhu-50729b138" rel=3D"noopener" target=3D"_blank">LinkedIn!=C2=
+=A0</a></p><p><strong><span style=3D"color:rgb(230,126,35)">Helping Build a=
+ Better Internet</span></strong></p><p style=3D"margin-top:0px;margin-botto=
+m:1rem;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:rgb(64,6=
+4,64)">
+
+
+
+
+<img src=3D"https://sig.piper.ctm-demo.com/logos/cloudflare.png" alt=3D"Clo=
+udflare">=C2=A0</p><p style=3D"margin-top:0px;margin-bottom:1rem;font-famil=
+y:Helvetica,Arial,sans-serif;font-size:12px;color:rgb(64,64,64)"><br></p><p=
+ style=3D"margin-top:0px;margin-bottom:1rem;font-family:Helvetica,Arial,san=
+s-serif;font-size:12px"><font color=3D"#eeeeee"><a href=3D"https://cloudfla=
+re.my.site.com/UnsubscribedPage/s/" target=3D"_blank">I&#39;d prefer to not=
+ be contacted </a></font></p></div></div></div><br></div><br><div class=3D"=
+gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On=
+ Mon, Nov 17, 2025 at 8:37=E2=80=AFPM Ruslan Suvorov &lt;<a href=3D"mailto:=
+ruslanvs@yahoo.com">ruslanvs@yahoo.com</a>&gt; wrote:<br></div><blockquote =
+class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px sol=
+id rgb(204,204,204);padding-left:1ex"><div>Hi Sid, thanks for the note. I a=
+m yet a very small customer on a free tier, but I am working really hard to=
+ become a really large one. Let=E2=80=99s stay in touch.<div><br></div><div=
+>Ruslan<br id=3D"m_949290578495307031lineBreakAtBeginningOfMessage"><div><b=
+r><blockquote type=3D"cite"><div>On Nov 17, 2025, at 12:20=E2=80=AFPM, Sid =
+Sadhu &lt;<a href=3D"mailto:ssadhu@cloudflare.com" target=3D"_blank">ssadhu=
+@cloudflare.com</a>&gt; wrote:</div><br><div>
+=20
+ =20
+=20
+ <div style=3D"height:auto;min-height:auto">
+  <span style=3D"font-size:14px"><span style=3D"font-family:Arial,Helvetica=
+,sans-serif">Hello Ruslan,<br> <br> My name is=C2=A0Sid with your Cloudflar=
+e Account Team. Wanted to reach out to set up a space to ask any questions,=
+ discuss optimizing Cloudflare usage, and unlock the ability to test other =
+capabilities. We currently have open betas for containers, AI scraper pay p=
+er crawl, and many other customer requested features/capabilities.=C2=A0<br=
+> <br> Historically we offer our most aggressive discounts at year end, so =
+now is the best time to talk all things Cloudflare. Wanted to reach out and=
+ make sure everything was going well and to see if there&#39;s anything you=
+ else you need from us.=C2=A0<br> <br> Feel free to drop a reply here with =
+whatever you need. Let us know how the team can lean in to deepen the partn=
+ership.=C2=A0<br> <br> Thank you for being great Cloudflare customers,<br><=
+p><a href=3D"https://apiq-apiv1-c01.apiq.sfdc-lywfpd.svc.sfdcfc.net/r?targe=
+t=3D691b837d04fcb74e083da939&amp;t=3DV2_eyJwX2l2IjoiVVY3MTZiMXNmdGkwY3g1b3d=
+xbzRFUVx1MDAzZFx1MDAzZCIsInBfZW5jcnlwdGVkX2RhdGEiOiJMR0o1ZHhxSzY4RzVwRlI5a2=
+NTOHdIbG5KcTlqL0c4Ny9aVnFOUENsNmhJXHUwMDNkIiwicF9vcmQiOiIxIiwicF9pZCI6IjQif=
+Xx7InBfaXYiOiJSZ00wZG8xVm1hdUZmRkpjMU5kMHhRXHUwMDNkXHUwMDNkIiwicF9lbmNyeXB0=
+ZWRfZGF0YSI6IjBxeFlVRnd2dVZtazhwR0VNZDl0ZzJ2YzZjNlBFa2VraFl2UmJFOVdBM2l3b21=
+TYkZrSzY5SzF4cjJOZzZoWmVkdHppNkswRGR2dm5lQnJHUEs3UVZRXHUwMDNkXHUwMDNkIiwicF=
+9vcmQiOiIxIiwicF9pZCI6IjExMjQ1MiJ9&amp;url=3Dhttps%3A%2F%2Fcalendar.app.goo=
+gle%2Fw8tmkJQ5yG3f837f6" style=3D"font-size:small;font-family:Arial,Helveti=
+ca,sans-serif;color:rgb(17,85,204)" title=3D"https://calendar.app.google/w8=
+tmkJQ5yG3f837f6" target=3D"_blank"><strong>Click this to book meeting</stro=
+ng></a></p><p><span style=3D"color:rgb(11,11,11);font-size:12px;font-family=
+:sans-serif">Sid Sadhu=C2=A0|Cloudflare Cyber and Performance|</span></p><p=
+><span style=3D"color:rgb(11,11,11);font-size:12px;font-family:sans-serif">=
+cell: +1 (214-701-6563) | work: 415-217-1248</span></p><p><span style=3D"co=
+lor:rgb(11,11,11);font-size:12px;font-family:sans-serif">I am a real person=
+ =E2=86=92</span><span style=3D"color:rgb(80,0,80);font-size:12px;font-fami=
+ly:sans-serif">=C2=A0</span><a href=3D"https://apiq-apiv1-c01.apiq.sfdc-lyw=
+fpd.svc.sfdcfc.net/r?target=3D691b837d04fcb74e083da93a&amp;t=3DV2_eyJwX2l2I=
+joiVVY3MTZiMXNmdGkwY3g1b3dxbzRFUVx1MDAzZFx1MDAzZCIsInBfZW5jcnlwdGVkX2RhdGEi=
+OiJMR0o1ZHhxSzY4RzVwRlI5a2NTOHdIbG5KcTlqL0c4Ny9aVnFOUENsNmhJXHUwMDNkIiwicF9=
+vcmQiOiIxIiwicF9pZCI6IjQifXx7InBfaXYiOiJSZ00wZG8xVm1hdUZmRkpjMU5kMHhRXHUwMD=
+NkXHUwMDNkIiwicF9lbmNyeXB0ZWRfZGF0YSI6IjBxeFlVRnd2dVZtazhwR0VNZDl0ZzJ2YzZjN=
+lBFa2VraFl2UmJFOVdBM2l3b21TYkZrSzY5SzF4cjJOZzZoWmVkdHppNkswRGR2dm5lQnJHUEs3=
+UVZRXHUwMDNkXHUwMDNkIiwicF9vcmQiOiIxIiwicF9pZCI6IjExMjQ1MiJ9&amp;url=3Dhttp=
+s%3A%2F%2Fwww.linkedin.com%2Fin%2Fsid-sadhu-50729b138" style=3D"color:rgb(1=
+7,85,204);font-size:12px;font-family:sans-serif" title=3D"https://www.linke=
+din.com/in/sid-sadhu-50729b138" target=3D"_blank">LinkedIn!=C2=A0</a></p><p=
+><strong style=3D"color:rgb(230,126,35);font-size:12px;font-family:sans-ser=
+if">Helping Build a Better Internet</strong></p><p><span style=3D"color:rgb=
+(80,0,80);font-size:12px;font-family:sans-serif"><img src=3D"https://sig.pi=
+per.ctm-demo.com/logos/cloudflare.png" alt=3D"Cloudflare">=C2=A0</span></p>=
+<p><br></p><p><br></p><p><br></p><p><br></p><p><a href=3D"https://apiq-apiv=
+1-c01.apiq.sfdc-lywfpd.svc.sfdcfc.net/r?target=3D691b837d04fcb74e083da938&a=
+mp;t=3DV2_eyJwX2l2IjoiVVY3MTZiMXNmdGkwY3g1b3dxbzRFUVx1MDAzZFx1MDAzZCIsInBfZ=
+W5jcnlwdGVkX2RhdGEiOiJMR0o1ZHhxSzY4RzVwRlI5a2NTOHdIbG5KcTlqL0c4Ny9aVnFOUENs=
+NmhJXHUwMDNkIiwicF9vcmQiOiIxIiwicF9pZCI6IjQifXx7InBfaXYiOiJSZ00wZG8xVm1hdUZ=
+mRkpjMU5kMHhRXHUwMDNkXHUwMDNkIiwicF9lbmNyeXB0ZWRfZGF0YSI6IjBxeFlVRnd2dVZtaz=
+hwR0VNZDl0ZzJ2YzZjNlBFa2VraFl2UmJFOVdBM2l3b21TYkZrSzY5SzF4cjJOZzZoWmVkdHppN=
+kswRGR2dm5lQnJHUEs3UVZRXHUwMDNkXHUwMDNkIiwicF9vcmQiOiIxIiwicF9pZCI6IjExMjQ1=
+MiJ9&amp;url=3Dhttps%3A%2F%2Fcloudflare.my.site.com%2FUnsubscribedPage%2Fs%=
+2F" style=3D"color:rgb(238,238,238)" title=3D"https://cloudflare.my.site.co=
+m/UnsubscribedPage/s/" target=3D"_blank">I&#39;d prefer to not be contacted=
+</a></p></span></span>
+ <img alt=3D"" style=3D"display: none;" height=3D"1" width=3D"1" src=3D"htt=
+ps://apiq-apiv1-c01.apiq.sfdc-lywfpd.svc.sfdcfc.net/t.png?c=3Dlex&amp;t=3DV=
+2_eyJwX2l2IjoiVVY3MTZiMXNmdGkwY3g1b3dxbzRFUVx1MDAzZFx1MDAzZCIsInBfZW5jcnlwd=
+GVkX2RhdGEiOiJMR0o1ZHhxSzY4RzVwRlI5a2NTOHdIbG5KcTlqL0c4Ny9aVnFOUENsNmhJXHUw=
+MDNkIiwicF9vcmQiOiIxIiwicF9pZCI6IjQifXx7InBfaXYiOiJSZ00wZG8xVm1hdUZmRkpjMU5=
+kMHhRXHUwMDNkXHUwMDNkIiwicF9lbmNyeXB0ZWRfZGF0YSI6IjBxeFlVRnd2dVZtazhwR0VNZD=
+l0ZzJ2YzZjNlBFa2VraFl2UmJFOVdBM2l3b21TYkZrSzY5SzF4cjJOZzZoWmVkdHppNkswRGR2d=
+m5lQnJHUEs3UVZRXHUwMDNkXHUwMDNkIiwicF9vcmQiOiIxIiwicF9pZCI6IjExMjQ1MiJ9"></=
+div>
+
+</div></blockquote></div><br></div></div></blockquote></div>
+
+--0000000000000d75150643dfc978--

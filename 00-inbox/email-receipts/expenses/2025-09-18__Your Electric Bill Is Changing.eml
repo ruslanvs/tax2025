@@ -1,0 +1,873 @@
+Received: from 127.0.0.1
+ by atlas-production.v2-mail-prod1-gq1.omega.yahoo.com pod-id atlas--production-gq1-7f565f688-mtwj7.gq1.yahoo.com with HTTP; Thu, 18 Sep 2025 15:07:01 +0000
+Return-Path: <bounce-266_HTML-685057571-2257268-6242182-5517@bounce.email.sce.com>
+X-Originating-Ip: [198.245.85.112]
+Received-SPF: pass (domain of bounce.email.sce.com designates 198.245.85.112 as permitted sender)
+Authentication-Results: atlas-production.v2-mail-prod1-gq1.omega.yahoo.com;
+ dkim=pass header.i=@email.sce.com header.s=200608 arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@s6.y.mc.salesforce.com header.s=fbldkim6 arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=bounce.email.sce.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=QUARANTINE) header.from=email.sce.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Thu, 18 Sep 2025 15:07:02 +0000
+X-YMailISG: SJao1t4WLDvIeMETsYTo8jS5NWHo19lD819pOrzTRMFan_cq
+ jwKmFEEIAx5O6vhTaXgeDQp2bRU4AUv1VxtLJIGBGHYpA2xPahROw8LbTj1W
+ 9.JSYytBOVHfyPnDJKMkEdgxLXJT7kPl9MGojyLunJSymw_xKwmcJpHAkfAO
+ _KAfu5du1BaU4ofxc.7ePozeNRMAaOIYB3vHdh1Oe6mU.QnISFke9xCdXuqw
+ PvPQ8VxzntLbWpGjF6hBnEDEboZz9xBpGH0ZfcuvPHrN0hBphOIznsiJDQ6q
+ Mu0v46NypGRnUAN4nR2xtdlCaDZ.Ublt99.wPvDs85D21D5iNmW7hDcfZI.w
+ K.ReJ0xaURxsRAtdbUKjnrC3DDg1_lBEZHm_LIg5okqXoMlye8P_nXN0bGgy
+ bfpThRICrGPRQ.R8SB9wN.5t6s.sL93H6cEL00v70ce7rGXdL9XF_EYHjHvx
+ cJMtvwZgP62N899zrXLTAlHP6YIxcQ.Cox.WoBu9Dsuv67OWN3RlHSD4PD.s
+ 24qRlF5hABBydqgA1W3yCIFX9IDoo2pW2FYkIvlk9JgJx7hDI94o5RZKhleV
+ 2u9_768D_nB8eo2r5pOiEL_PO8N4amTb.6UApUCQjXH8oeoSvAJ8vCTn_ZjB
+ av5E5UXDOGImgNgftWrp2EDMrP8MOI6SwwCuR7rsRWD.LkeiOnemUIxSAh53
+ JFiOnNGorkp.lHKkWLAUS6yjwJpoZaAQCJNUBoWi8TRknJaSrY.cbVgdEJrx
+ Iri2lRh7ODIp0jmT.bhIeNAdWShWCOjoIo9rGRVO7jPW8IP0q7lGY075cp0K
+ ao1lF8Wwr5apy_secoi33yTSEf.OP3N8qdGlGNLBf6NBun4.C07OZGj4y_NP
+ lze3IchhnHHNS_Z9mgGA_L72C03KU.WqSSkZ8PX5HHdafnxjVvqss.KXPZH8
+ kxai7F16yf9pJvYX9sVt6Rfg1imMn1JtW4cAFIPI9aEPgnE58qE1gLVzJFP3
+ 8bU8FqPJkizv3Jh.rKfE4wG1FKVsf.o2iwz059WkqC7tPxrpWMZ5HHIYxDmH
+ gFk2nGAHgk_oB.xmH9j6lUUVINIAJVoZFz83pYSANVNuNKcu1hCpGLFP9fix
+ 01mX8sxA2mtEtZSZdvbdyNArVp1SghYji4fcnUdGm2Rw5u7im5FI8jCmtb0D
+ rclPmR3g5KxVTCOTsECRLjqugaaYuOzm1qkFAWr_fN1437EA16YF_RA1lbgK
+ XwGlblfm5mhFaQT.m0rxFA--
+Received: from 198.245.85.112 (EHLO mta.email.sce.com)
+ by 10.253.62.180 with SMTPs
+ (version=TLS1_2 cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256);
+ Thu, 18 Sep 2025 15:07:01 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=200608; d=email.sce.com;
+ h=From:To:Subject:Date:List-Help:MIME-Version:Reply-To:Message-ID:Content-Type;
+ i=donotreply@email.sce.com;
+ bh=OVu/73q9BgvOfi2ZN9bFZxS/ssTqHH+8dGDrGZ9Hcxg=;
+ b=JU5NT14TMlG4YxkzXxxi8XM8sGnU7Rj4BmFhP2POVitQR60vKWcWB4AOdlZ7Z6yk8YMXxto2uUhx
+   7s2hnjlB42pZq7kJWdp/xhqcL0/tZrLOB3KkiDZG2RzRsY2yzqvGslzz2U6HuQrwxbSpA1OUTo1U
+   X3LhE8FCVsT6sZvX3Tw=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=fbldkim6; d=s6.y.mc.salesforce.com;
+ h=From:To:Subject:Date:List-Help:MIME-Version:Reply-To:Message-ID:Content-Type;
+ bh=OVu/73q9BgvOfi2ZN9bFZxS/ssTqHH+8dGDrGZ9Hcxg=;
+ b=lfMedxuLqt6k1HwSXDGC5RqtVATwlHScHLEgpeK15mQELEYB9JkNGuEURk4WmaiRcXek+oTdaa+l
+   1Vs4M8NpPcn23FSYkiEommKgNIuwzOspZkfE+g7/013ZbaN+oOtcaCGzRmOJq5K8PSzmEpq5k9QO
+   JRPLqfZ2SR8qiy7sJdt6kbDCni0Dop02yRtZXVEjXvSFmoZNmO/08TZoZXEnRm2DTzjaghbtgZ6p
+   ZP69UUOCrzSlFTen22xnvOT3PtffEjGztX0FZIe5GGce04EIeVnk3Mvz9P0vlLdWCDjOynhmX3wW
+   r655VakmwCZR0+w1j5L4ObmSjCmqEWbPgip77A==
+Received: by mta.email.sce.com id hpgg1a2fmd4h for <RUSLANVS@YAHOO.COM>; Thu, 18 Sep 2025 15:02:27 +0000 (envelope-from <bounce-266_HTML-685057571-2257268-6242182-5517@bounce.email.sce.com>)
+From: "SCE" <donotreply@email.sce.com>
+To: <RUSLANVS@YAHOO.COM>
+Subject: Your Electric Bill Is Changing
+Date: Thu, 18 Sep 2025 09:02:27 -0600
+List-Help: <https://click.email.sce.com/subscription_center.aspx?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtaWQiOiI2MjQyMTgyIiwicyI6IjY4NTA1NzU3MSIsImxpZCI6IjI2NiIsImoiOiIyMjU3MjY4IiwiamIiOiI1NTE3IiwiZCI6IjYwMjUxIn0.hLXQd38ZGm7UAXCLn3hszQnJvG2wd2eFKg8-PMGYyYU>
+MIME-Version: 1.0
+Reply-To: "Edison" <reply-fe8f16727063067b7d-266_HTML-685057571-6242182-5517@email.sce.com>
+X-SFMC-Stack: 6
+x-job: 6242182_2257268
+Message-ID: <8da8eddc-a537-4845-b703-3e65ddce74dd@ind1s06mta1517.xt.local>
+Content-Type: multipart/alternative;
+	boundary="0xgdboBEp1v0=_?:"
+Content-Length: 59953
+
+This is a multi-part message in MIME format.
+
+--0xgdboBEp1v0=_?:
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+
+ 
+
+ 
+Southern California Edison
+ 
+To view this email as a web page, clickÂ here
+https://view.email.sce.com/?qs=60dc9302cb4dc9962b4c8ebc783c075cd8d69fd1433e60f1358441d21eddea249de8047165b8da868d2bf1c565043ed2dda1501901ac3fdf0e418d821eb3d068f8d3c99c4056fd31d5e4d8fb9b2bd533.
+ 
+Ver este mensaje enÂ espaÃ±ol.
+https://cloud.sce.com/dmg_bsc_baseservicescharge_solar-non-care-fera_res_tr_v2506?qs=9e3fc43cfc3f38516595ba87ff3534ceb1b8ea8e4d3b18f4bd71288bd55574e3b00c071653e7147e6d1e9c9112489d9e
+
+ 
+https://click.email.sce.com/?qs=0c387c2ac2c6ec6b53a4f2fbac91a885427fca9581e9553dbb4264e4215b2633cc1376aa617edbb4fb5b7e9b37085be5304c618c8367226d4779bcc6760b12a8
+ 
+Your Electric Bill isÂ Changing
+
+Learn What'sÂ New
+ 
+Beginning in November 2025, electricity bills will be restructured for residential customers, including those withÂ solar.
+ 
+Why This IsÂ Happening
+ 
+California Assembly Bill 205
+https://click.email.sce.com/?qs=0c387c2ac2c6ec6bcde0b04b02d6bb9b0dbd48ab00c31af811a0551d315414d554827c2b56b1af0d0ea55b2c122a3b97830a96b17d9ad244775bd162539a5abc
+ requires electric utilities to adjust the way residential customers are billed. The goal of the change is to make it more affordable to use electric technologies and more clean, sustainable energy. SCE does not earn more profit because of this change.
+ 
+What's Changing
+ 
+The electric delivery section of the bill will include a Base Services Charge as a separate line item, replacing the current Basic Charge. The following changes will automatically be applied to yourÂ bill:
+ 
+Base Services Charge: Your charge will be approximately $24[1] per month, covering essential costs to maintain the infrastructure which keeps your home connected to the electricÂ grid.
+ 
+Lower Electricity Costs for Energy Delivery: You may see total electricity prices lowered by approximately 10% per kilowatt-hourÂ (kWh)[2].
+ 
+Your current rate plan and participation in programs like Medical Baseline will not beÂ affected.
+ 
+As a solar customer, you will be required to pay your Base Services Charge each month. The solar energy you generate and export cannot reduce this charge. However, if you receive Net Surplus Compensation (NSC) or Energy Export Bonus Credits (EEBC), those credits can help cover the Base ServicesÂ Charge.
+ 
+How Bills WillÂ Change
+ 
+To help you understand what to expect, the examples below show average monthly bills based on different energy usage amounts2. The generation charges on your bill will notÂ change.
+ 
+How to Save
+ 
+â¢ To maximize savings, consider installing a battery storage system for your solar setup at sce.com/sgip
+https://click.email.sce.com/?qs=0c387c2ac2c6ec6bd0d12e65ff5f032e6d3ffc25e478d150c8fec8403e4e0215a35ba769555a5b8a5b14475d5fb2bf23dbaedeafb05e5e52e9bb99f7d8db2f4c
+ 
+â¢ Explore available rate plans for potential savings by using our Rate Plan Comparison Tool at sce.com/rateplantool[3]
+https://click.email.sce.com/?qs=0c387c2ac2c6ec6bade048f3c9477fa0ea3ac1daa2e12445039a23e336f580336a4f7423739d0169456db8faac99a5ad30df7523185b140815355f8bde778604 
+Solar Billing Plan customers must remain on their current TOU-PRIME rate plan and are not eligible to use the Rate Plan Comparison Tool.
+ 
+â¢ Find out if you are eligible for a discounted Base Services Charge through one of our income-qualified programs at sce.com/assistance
+https://click.email.sce.com/?qs=c31dc6de10d6a27aa4dd3fc9bcd7d181faae59433e57b2c31d357eb60ced4c445613edac9a32a64d0ff0074eeaf47799010d83dd0cef0aa808e62616b649d37d
+ 
+To learn more, visit sce.com/BaseServicesCharge
+https://click.email.sce.com/?qs=c31dc6de10d6a27a293057e9e0e7280145c4c5091dce305d0cd3ffd150c7569a8e9c55cbde8115fb4be07e117e20f93b64535172c8f993766f739d6f9bd3b26e
+ or callÂ 1-800-253-8123
+tel:1-800-253-8123.
+ 
+
+   
+ 
+
+https://click.email.sce.com/?qs=c31dc6de10d6a27a07e22a78b1f4ae8cdf649645d5de4c79593e25964f1bc925a7e74b5c451352c4d35e43aa15ed791b9a3c62e71e35d97609e6cb590ffd7c21 
+Pay Your Bill 
+
+https://click.email.sce.com/?qs=c31dc6de10d6a27ad6cc53065b483bcb7c711b0d9926c3c21f54444c52c04066bff24311bc19f139fb66dbe2a6f58ac9cded40976229e8aa425598fc40999331 
+Go Paperless 
+
+https://click.email.sce.com/?qs=c31dc6de10d6a27a85c04c1c491401c1f0df6389719cbc5792892c7416593f0dff1566533b9d2a7c90b6c8a6af9740332dfda8cbe48b025b5d708adb69dc155c 
+Start / Stop Service 
+
+https://click.email.sce.com/?qs=c31dc6de10d6a27ae1733736f777259372b61fd63530ffdff09d24935e8fe1ec9aa1081813527010cacb8a85d82e8bfa61be01d86cc945522db0ad8280aaab8c 
+View / Report Outages 
+
+https://click.email.sce.com/?qs=c31dc6de10d6a27ac74d08f6cb13e15608b61e795e5fbf3c73ab5b648e65d7d6ef127853e49bda4b5b2b88345606c13b90a5b39727cb1e2e968a1a564717a0ed 
+Outage Alerts 
+
+https://click.email.sce.com/?qs=c31dc6de10d6a27a343b1e82a2f40ac99d2459ceebded7eddf474dd74cdfc41c83d677b13cef34625e7eac8a2e1e3c6fdbd01451cda19ebf361bdc2b9b6f959e 
+Stay Safe 
+
+
+   
+ 
+
+https://click.email.sce.com/?qs=c31dc6de10d6a27a3cfbee0ac98d0539e891171dc6beb18563bd66d2f81fedda01e274f5003eec3063af02eccfb6c0a9655eb1bb84f06e06f6a32ea1608fab36 
+Privacy Notice 
+https://click.email.sce.com/?qs=c31dc6de10d6a27ad80e7d8ef4e3097e4f8f36e7898a9f29f596a08c8523c8ec3affab45486d8e06b891d32427941e687193d6149a7705e11fb463f9cb3139f2 
+Terms and Conditions 
+https://click.email.sce.com/?qs=c31dc6de10d6a27a0c1a8ec8367cb0e6f72e2ff0b2172acd51b2498ae4d34131f460125a4573d44f9704d416929d123a1a5ffad0dbd67104ca37f8259dbdd72d 
+Contact Us 
+
+https://click.email.sce.com/?qs=c31dc6de10d6a27a09fd6dc887d7febcbe2b12911507185c36672b6a52936ae8ca23918f11e4c5fbe47ad72dc8d3f71962322a81b250db96a6e9dcbd4e47399b 
+
+https://click.email.sce.com/?qs=c31dc6de10d6a27a7ef9d7d00c23dde6c90267989ce03819dc27f56abd7cbe25869e286778cee3c5ad189903f9a5fa00126c43ddf9a90d5e27f63e0bd0175dd6 
+
+https://click.email.sce.com/?qs=c31dc6de10d6a27a4038a9c2039df4b9c7b7745182cba1ea844f824dd50cdf4d883750aba678122b265de7d66908271867117cb764c8c11690d7f9553c12d096 
+
+
+ 
+[1] Your exact Base Services Charge amount will vary based on the number of days in your billingÂ cycle.
+ 
+[2] Estimate is based on current electricity rates as of June 1, 2025, and does not assume future rateÂ changes.
+ 
+[3] Customers with less than five months of continuous usage are not eligible to use the Rate Plan ComparisonÂ Tool.
+ 
+Please do not reply to this email; this is not a monitored emailÂ address.
+ 
+(C) 2025 Southern California Edison, 2244 Walnut Grove Ave., Rosemead, CAÂ 91770
+ 
+
+
+--0xgdboBEp1v0=_?:
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"       xmlns:v="urn:schemas-microsoft-com:vml"       xmlns:o="urn:schemas-microsoft-com:office:office" lang="en">
+  <!--[if gte mso 9]><xml> <o:OfficeDocumentSettings> <o:AllowPNG/> <o:PixelsPerInch>96</o:PixelsPerInch> </o:OfficeDocumentSettings> </xml><![endif]-->
+  <head>
+    
+    
+    <title>Southern California Edison
+    </title>
+    <meta http-equiv="Content-Type" content="text/html;" charset="utf-8" />
+    <!-- Render width of page at width of screen -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- set default appearance for dark mode -->
+    <meta name="color-scheme" content="light">
+    <meta name="supported-color-schemes" content="light">
+    <!-- Specify legacy doctype in IE -->
+    <!--[if !mso]><!-->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!--<![endif]-->
+    <!--Google Fonts Import-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans+Condensed:wght@700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!--END Google Fonts Import-->
+    <style type="text/css">
+      /* GOOGLE FONT IMPORT */
+      @import url(https://fonts.googleapis.com/css?family=Open+Sans:400,300,700);
+      [style*="OpenSans"] {
+        /* MUST BE ONE WORD FOR SFMC  */
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans+Condensed:wght@700&family=Open+Sans:wght@400;600;700&display=swap');
+      }
+    </style>
+    <!-- Template CSS -->
+    <style type="text/css">
+  .ReadMsgBody { width: 100%; }
+  .ExternalClass { /* Forces Hotmail to display emails at full width */ width: 100%; }
+  .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div { /* Hotmail table centering fix */ line-height: 100%; }
+  .ExternalClass * { /* Forces Hotmail to display normal line spacing */ line-height: 100% }
+  p { margin: 1em 0; }
+  table td { /* Yahoo paragraph fix */ border-collapse: collapse; }
+  body {
+    width: 100% !important;
+    -webkit-text-size-adjust: none;
+    -ms-text-size-adjust: none;
+    margin: 0;
+    padding: 0;
+  }
+  table td { border-collapse: collapse; }
+  table {
+    border-collapse: collapse;
+    mso-table-lspace: 0pt;
+    mso-table-rspace: 0pt;
+  }
+  sup { line-height: 0; vertical-align: super; font-size: 90%; -ms-text-size-adjust:none; mso-line-height-rule:exactly; }
+  u + #body a { /* REMOVES Gmail BLUE LINK */
+    color: inherit;
+    text-decoration: none;
+    font-size: inherit;
+    font-family: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+  a[x-apple-data-detectors] {
+    color: inherit !important;
+    text-decoration: none !important;
+    font-size: inherit !important;
+    font-family: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+  }
+  .appleLinksWhite a { color: #ffffff; text-decoration: none; }
+  .appleLinksGray a { color: #1f326f; text-decoration: none; }
+  .appleLinksBlack a { color: #000000; text-decoration: none; }
+  a:active { color: inherit; }
+  a { color: inherit; }
+  #MessageViewBody a { /* SAMSUNG AUTOLINK FIX */
+    color: inherit;
+    text-decoration: none;
+    font-size: inherit;
+    font-family: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+  .mobile-show , .mobile-show-inline {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+    border: none !important;
+    max-height: 0px !important;
+    mso-hide: all !important;
+  }
+  .mobile-show-ib { display: none !important; overflow: hidden !important; visibility: hidden !important; }
+  @media only screen and (max-width: 600px) {
+    .paperless-bg {
+      background: url(https://image.email.sce.com/lib/fe9612727166057577/m/5/ab8e284f-fe19-4b8e-83d6-83ab858c2242.png) center no-repeat !important;
+      background-image: url(https://image.email.sce.com/lib/fe9612727166057577/m/5/ab8e284f-fe19-4b8e-83d6-83ab858c2242.png) center no-repeat !important;
+      background-size: cover !important;
+    }
+    .show-me { display: block !important }
+    .container, .tableBlock { width: 100% !important; min-width: 100% !important; margin: 0 auto !important; }
+    .drop, .block { width: 100% !important; display: block !important; }
+    .drop-center { width: 100% !important; display: block !important; text-align: center !important; }
+    .tile { width: 100% !important; display: block !important; }
+    .tile-center { width: 100% !important; display: block !important; text-align: center !important; }
+    .responsive-td { width:100% !important; display:block !important; padding:0 !important; }
+    .responsive-table { width: 100% !important; }
+    .responsive-92 { width: 92.5% !important; }
+    .responsive-92-b { width: 92.5% !important; border-bottom: 13px solid #d3df44 !important; }
+    .responsive-95 { width: 95% !important; }
+    .responsive-85 { width: 85% !important; }
+    .responsive-80 { width: 80% !important; }
+    .responsive-70 { width: 70% !important; }
+    .width-270 { width: 270px !important; min-width: 270px !important; }
+    .table-50 { width: 50px !important; }
+    .table-75 { width: 75px !important; }
+    .fluid-img { height: auto !important; width: 100% !important; }
+    .fluid-img-50 { height: auto !important; width: 50% !important; }
+    .img-max { max-width: 100% !important; height: auto !important; }
+    .img-100{ width: 100% !important; }
+    .img-150 { width: 150px !important; }
+    .img-center { display: block !important; margin: 0 auto !important; }
+    .hide { display: none !important; }
+    .mobile-show {
+      display: block !important;
+      width: auto !important;
+      height: auto !important;
+      overflow: visible !important;
+      visibility: visible !important;
+      border: none !important;
+      max-height: 200% !important;
+      vertical-align: top !important;
+    }
+    .mobile-show-inline {
+      display: inline !important;
+      width: 100% !important;
+      height: auto !important;
+      overflow: visible !important;
+      visibility: visible !important;
+      border: none !important;
+      max-height: 200% !important;
+      vertical-align: top !important;
+    }
+    .img-mobile {
+      width: 100% !important;
+      height:auto !important;
+      display: block !important;
+      overflow:visible !important;
+      visibility:visible !important;
+      border:none !important;
+      max-height: 200% !important;
+    }
+    .mobile-show-ib {
+      display: inline-block !important;
+      overflow: visible !important;
+      visibility: visible !important;
+    }
+    .two-column-fix { height: auto !important; padding-bottom: 30px !important; }
+    .text-center { text-align: center !important; }
+    .text-left { text-align: left !important; }
+    .text-right { text-align: right !important; }
+    .no-padding { padding: 0 0 0 0 !important; vertical-align: bottom; }
+    .no-padding-2, .pad-0 { padding: 0 0 0 0 !important;  }
+    .pad-top-0, .pad-T-0 { padding-top: 0px !important; }
+    .pad-top-5, .pad-T-5 { padding-top: 5px !important; }
+    .pad-top-10, .pad-T-10 { padding-top: 10px !important; }
+    .pad-top-15, .pad-T-15 { padding-top: 15px !important; }
+    .pad-top-16, .pad-T-16 { padding-top: 16px !important; }
+    .pad-top-20, .pad-T-20 { padding-top: 20px !important; }
+    .pad-top-24, .pad-T-24 { padding-top: 24px !important; }
+    .pad-top-25, .pad-T-25 { padding-top: 25px !important; }
+    .pad-top-30, .pad-T-30 { padding-top: 30px !important; }
+    .pad-top-35, .pad-T-35 { padding-top: 35px !important; }
+    .pad-top-40, .pad-T-40 { padding-top: 40px !important; }
+    .pad-top-45, .pad-T-45 { padding-top: 45px !important; }
+    .pad-top-50, .pad-T-50 { padding-top: 50px !important; }
+    .pad-right-0, .pad-R-0 { padding-right: 0px !important; }
+    .pad-right-5, .pad-R-5 { padding-right: 5px !important; }
+    .pad-right-10, .pad-R-10 { padding-right: 10px !important; }
+    .pad-right-15, .pad-R-15 { padding-right: 15px !important; }
+    .pad-right-16, .pad-R-16 { padding-right: 16px !important; }
+    .pad-right-20, .pad-R-20 { padding-right: 20px !important; }
+    .pad-right-24, .pad-R-24 { padding-right: 24px !important; }
+    .pad-right-25, .pad-R-25 { padding-right: 25px !important; }
+    .pad-right-30, .pad-R-30 { padding-right: 30px !important; }
+    .pad-right-35, .pad-R-35 { padding-right: 35px !important; }
+    .pad-right-40, .pad-R-40 { padding-right: 40px !important; }
+    .pad-right-45, .pad-R-45 { padding-right: 45px !important; }
+    .pad-right-50, .pad-R-50 { padding-right: 50px !important; }
+    .pad-bottom-0, .pad-B-0 { padding-bottom: 0px !important; }
+    .pad-bottom-5, .pad-B-5 { padding-bottom: 5px !important; }
+    .pad-bottom-10, .pad-B-10 { padding-bottom: 10px !important; }
+    .pad-bottom-15, .pad-B-15 { padding-bottom: 15px !important; }
+    .pad-bottom-16, .pad-B-16 { padding-bottom: 16px !important; }
+    .pad-bottom-20, .pad-B-20 { padding-bottom: 20px !important; }
+    .pad-bottom-24, .pad-B-24 { padding-bottom: 24px !important; }
+    .pad-bottom-25, .pad-B-25 { padding-bottom: 25px !important; }
+    .pad-bottom-30, .pad-B-30 { padding-bottom: 30px !important; }
+    .pad-bottom-35, .pad-B-35 { padding-bottom: 35px !important; }
+    .pad-bottom-40, .pad-B-40 { padding-bottom: 40px !important; }
+    .pad-bottom-43, .pad-B-43 { padding-bottom: 43px !important; }
+    .pad-bottom-45, .pad-B-45 { padding-bottom: 45px !important; }
+    .pad-bottom-50, .pad-B-50 { padding-bottom: 50px !important; }
+    .pad-left-0, .pad-L-0 { padding-left: 0px !important; }
+    .pad-left-5, .pad-L-5 { padding-left: 5px !important; }
+    .pad-left-10, .pad-L-10 { padding-left: 10px !important; }
+    .pad-left-15, .pad-L-15 { padding-left: 15px !important; }
+    .pad-left-16, .pad-L-16 { padding-left: 16px !important; }
+    .pad-left-20, .pad-L-20 { padding-left: 20px !important; }
+    .pad-left-24, .pad-L-24 { padding-left: 24px !important; }
+    .pad-left-25, .pad-L-25 { padding-left: 25px !important; }
+    .pad-left-30, .pad-L-30 { padding-left: 30px !important; }
+    .pad-left-35, .pad-L-35 { padding-left: 35px !important; }
+    .pad-left-40, .pad-L-40 { padding-left: 40px !important; }
+    .pad-left-45, .pad-L-45 { padding-left: 45px !important; }
+    .pad-left-50, .pad-L-50 { padding-left: 50px !important; }
+    .pad-0-60-15 { padding: 0 60px 15px 60px !important;  }
+    .pad-30-15 { padding: 30px 15px 30px 15px !important; }
+    .pad-header { padding: 10px 3% 0 3% !important; }
+    .pad-img-tile { padding: 20px 0 15px 0 !important; }
+    .pad-TB-5 { padding-top: 5px !important; padding-bottom: 5px !important; }
+    .pad-TB-10 { padding-top: 10px !important; padding-bottom: 10px !important; }
+    .pad-TB-15 { padding-top: 15px !important; padding-bottom: 15px !important; }
+    .pad-TB-16 { padding-top: 16px !important; padding-bottom: 16px !important; }
+    .pad-TB-20 { padding-top: 20px !important; padding-bottom: 20px !important; }
+    .pad-TB-24 { padding-top: 24px !important; padding-bottom: 24px !important; }
+    .pad-TB-25 { padding-top: 25px !important; padding-bottom: 25px !important; }
+    .pad-TB-30 { padding-top: 30px !important; padding-bottom: 30px !important; }
+    .pad-TB-35 { padding-top: 35px !important; padding-bottom: 35px !important; }
+    .pad-TB-40 { padding-top: 40px !important; padding-bottom: 40px !important; }
+    .pad-TB-45 { padding-top: 45px !important; padding-bottom: 45px !important; }
+    .pad-TB-50 { padding-top: 50px !important; padding-bottom: 50px !important; }
+    .pad-TB-25-15 { padding-top: 25px !important; padding-bottom: 15px !important; }
+    .pad-RL-0 { padding-right: 0 !important; padding-left: 0 !important; }
+    .pad-RL-5 { padding-right: 5px !important; padding-left: 5px !important; }
+    .pad-RL-10 { padding-right: 10px !important; padding-left: 10px !important; }
+    .pad-RL-15 { padding-right: 15px !important; padding-left: 15px !important; }
+    .pad-RL-16 { padding-right: 16px !important; padding-left: 16px !important; }
+    .pad-RL-20 { padding-right: 20px !important; padding-left: 20px !important; }
+    .pad-RL-24 { padding-right: 24px !important; padding-left: 24px !important; }
+    .pad-RL-25 { padding-right: 25px !important; padding-left: 25px !important; }
+    .pad-RL-30 { padding-right: 30px !important; padding-left: 30px !important; }
+    .pad-RL-35 { padding-right: 35px !important; padding-left: 35px !important; }
+    .pad-RL-40 { padding-right: 40px !important; padding-left: 40px !important; }
+    .pad-RL-45 { padding-right: 45px !important; padding-left: 45px !important; }
+    .pad-RL-50 { padding-right: 50px !important; padding-left: 50px !important; }
+    .pad-RL-55 { padding-right: 55px !important; padding-left: 55px !important; }
+    .pad-RL-3p { padding-right: 3% !important; padding-left: 3% !important; }
+    .pad-RL-5p { padding-right: 5% !important; padding-left: 5% !important; }
+    /* Padding Classes - END */
+    .bg-img  {
+      background-repeat: no-repeat !important;
+      background-position: center center !important;
+      -webkit-background-size: cover !important;
+      -moz-background-size: cover !important;
+      -o-background-size: cover !important;
+      background-size: cover  !important;
+      background-image: url();
+    }
+    .small-float-center { margin: 0 auto !important; float: none !important; text-align: center !important; }
+    .small-12 { display: inline-block !important; width: 100% !important; }
+    table.menu { width: 100% !important; }
+    table.menu td,
+    table.menu.small-vertical td { display: block !important; }
+    .footer .footer-inner .menu .menu-item { padding: 10px 0 10px 0 !important; text-align: center !important; }
+    .connect .terms .menu .menu-item {
+      display: block !important;
+      padding: 8px 0 !important;
+      line-height: 13px !important;
+      border: 0 !important;
+      text-align: center !important;
+      width: 100% !important;
+    }
+    .connect .social .menu .menu-item .tw { padding: 0 20px 0 20px !important; }
+    .connect .social { padding: 20px 0px 30px !important; float: none !important; }
+    .connect .social .social-icon { width: 24px !important; height: 24px !important; }
+    .connect .social .social-icon img { width: 24px !important; height: 24px !important; }
+    .connect .social .social-icon.tw { padding: 0 13px !important; }
+    .app-store-icon { width: 113px !important; }
+    .google-play-icon { width: 127px !important; }
+    .lb { border: none !important; }
+    .height-85 { height: 85px !important; }
+    .font-11 { font-size: 11px !important; line-height: 14px !important; }
+    .font-12 { font-size: 12px !important; line-height: 15px !important; }
+    .font-13 { font-size: 13px !important; line-height: 17px !important; }
+    .font-14 { font-size: 14px !important; line-height: 19px !important; }
+    .font-16 { font-size: 16px !important; line-height: 24px !important; }
+    .font-24 { font-size: 24px !important; line-height: 28px !important; }
+    .font-28 { font-size: 28px !important; line-height: 34px !important; }
+    table.mobile-hidden,
+    tr.mobile-hidden,
+    td.mobile-hidden,
+    span.mobile-hidden,
+    img.mobile-hidden,
+    br.mobile-hidden { display:none !important; }
+    u + .body .gwfw { /* GMAIL APP FIX */
+      width: 100% !important;
+      width: 100vw !important;
+    }
+    #MessageViewBody, #MessageWebViewDiv { /* SAMSUNG APP FIX */
+      min-width: 100vw;
+      margin: 0 !important;
+      zoom: 1 !important;
+    }
+  }
+</style>
+    <!-- END Template CSS -->
+    <style type="text/css">
+  @media only screen and (max-width: 600px) {
+    .font-22 { font-size: 22px !important; line-height: 26px !important; }
+  }
+</style>
+  </head>
+  <body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" style="width:100% !important; -webkit-text-size-adjust:none; -ms-text-size-adjust:none; margin-top:0; margin-bottom:0; margin-right:0; margin-left:0; padding-top:0; padding-bottom:0; padding-right:0; padding-left:0; background-color:#ffffff; background-image:none; background-repeat:repeat; background-position:top left; background-attachment:scroll; min-width:100%;" class="body"><style type="text/css">
+div.preheader 
+{ display: none !important; } 
+</style>
+<div class="preheader" style="font-size: 1px; display: none !important;">Learn Whatâs New</div>
+    <!-- Tracking Pixel Start -->
+    <img src="https://click.email.sce.com/open.aspx?ffcb10-fe8f16727063067b7d-fdf5157571610c7d7410757c-fe9612727166057577-ff61167673-fe2312787064017a701371-ff2d11757463&d=60251&bmt=0" width="1" height="1" alt="">
+    <!-- END Tracking Pixel -->
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: collapse;">
+      <tr>
+        <td align="center">
+          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tr>
+              <td bgcolor="#ffffff" align="center">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="640" align="center" class="responsive-table" style="font-family: 'OpenSans', 'Arial', sans-serif; width:640px;margin: 0 auto;" >
+                  <tr>
+                    <td valign="top" style="padding: 0px; mso-padding-alt: 0;" align="center">
+                      <table role="presentation" bgcolor="#ffffff" cellpadding="0" cellspacing="0" border="0" width="640" class="responsive-95">
+                        <tr>
+                          <td>
+                            <!-- Template Header -->
+                            <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table class="gwfw" style="background-color:#ffffff;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" role="presentation">
+  <tr>
+    <td class="pad-RL-15" align="center">
+      <table class="responsive-table" width="640" cellspacing="0" cellpadding="0" border="0" align="center" role="presentation">
+
+        <tr>
+          <td style="color:#666666;font-family:Helvetica,Arial,sans-serif;font-size:11px;font-weight:400;line-height:13px; padding:15px 20px 10px;" align="center">
+            To view this email as a web page, click&nbsp;<a  href="https://view.email.sce.com/?qs=60dc9302cb4dc9962b4c8ebc783c075cd8d69fd1433e60f1358441d21eddea249de8047165b8da868d2bf1c565043ed2dda1501901ac3fdf0e418d821eb3d068e752b5fff03408ee57258fa5afc8d8d2" style="color:#1A6CA7;font-weight:600;text-decoration:underline;" target="_blank">here</a>.
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 0px 20px 15px;" bgcolor="#FFFFFF">
+            <p class="lead" style="Margin:0;Margin-bottom:5px;color:#666;font-family:Helvetica,Arial,sans-serif;font-size:11px;font-weight:400;line-height:13px;margin:0;margin-bottom:0px;padding:0;text-align:center">
+              <a alias="header-link|non-kpi|bsc|view-in-spanish" href="https://cloud.sce.com/dmg_bsc_baseservicescharge_solar-non-care-fera_res_tr_v2506?qs=9e3fc43cfc3f38516595ba87ff3534ceb1b8ea8e4d3b18f4bd71288bd55574e3b00c071653e7147e6d1e9c9112489d9e" style="text-decoration:underline; Margin:0;color:#1A6CA7;font-family:Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;line-height:13px;margin:0;padding:0;text-align:left;" target="_blank">Ver este mensaje enÂ espaÃ±ol.</a>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td style="background-color:#ffffff;">
+            <table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation">
+              <tr>
+                <td style="padding-top: 30px; padding-bottom: 30px; background: #ffd140;" align="center">
+                  <a href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6bc775edcafc6d7220af8fb45b58e4c5a00d0f7712da983a00f516a6ab57319e49ca959ea28f1830832a74291677dec1fd10fbd8cbb287e112" target="_blank" ><img src="https://image.email.sce.com/lib/fe9612727166057577/m/1/f9e4250c-232e-4e1e-85bc-a4878c204d7c.png" alt="Southern California Edison" style="color: #0e0e0e; text-decoration: none; width:170px; height: 46px;" width="170" height="46" border="0"></a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table></td></tr></table>
+                            
+                            <!-- END Template Header -->
+                            <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table border="0" cellpadding="0" cellspacing="0" class="gwfw" role="presentation" style="background-color:#ffffff;" width="100%">
+ 
+  <tr>
+   <td class="pad-RL-16 font-22 pad-B-0" style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 24px; line-height: 28px; text-align: center; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 700; padding: 20px 30px 8px 30px;">
+    Your Electric Bill is&nbsp;Changing</td></tr><tr>
+   <td class="pad-RL-16 font-22" style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 24px; line-height: 28px; text-align: center; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 400; padding: 0px 30px 20px 30px;">
+    <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="auto">
+     
+      <tr>
+       <td style="border-bottom: 5px solid #ffd140; padding-bottom: 5px;">
+        Learn What's&nbsp;New</td></tr></table></td></tr><tr>
+   <td class="pad-RL-16" style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 400; padding: 0px 30px 20px 30px;">
+    Beginning in <b>November 2025</b>, electricity bills will be restructured for residential customers, including those with&nbsp;solar.</td></tr><tr>
+   <td style="padding: 0px 16px 12px 16px;">
+    <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+     
+      <tr>
+       <td style="padding: 0px 7px 0px 0px; width: 7px;" valign="middle">
+        <img alt="" height="7" src="https://image.email.sce.com/lib/fe9612727166057577/m/1/72dd3f6f-bf27-4aae-b51f-e5dd567e0515.png" style="width: 7px; display: block; padding: 0px; text-align: center; height: 7px;" width="7"></td><td style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 700; padding: 0px 0px 0px 0px;" valign="middle">
+        Why This Is&nbsp;Happening</td></tr></table></td></tr><tr>
+   <td class="pad-RL-16" style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 400; padding: 0px 30px 20px 30px;">
+    <a  href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6b0738fb38179c9cfc09792d7b0211f3e35ba6f9f73a3c5b4e77bbd7f8255fd4a8bfae87054314e49a1e1ac5b2ac1e6c8dae3b0f3d59f25ee8" style="color:#1A6CA7; font-family:'Open Sans',Arial,sans-serif; font-size:16px; line-height: 24px; text-decoration:none; font-weight: 700; text-decoration: underline; -ms-text-size-adjust:none;mso-line-height-rule:exactly;" target="_blank"><b>California Assembly Bill 205</b></a> requires electric utilities to adjust the way residential customers are billed. The goal of the change is to make it more affordable to use electric technologies and more clean, sustainable energy. SCE does not earn more profit because of this change.</td></tr><tr>
+   <td style="padding: 0px 16px 12px 16px;">
+    <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+     
+      <tr>
+       <td style="padding: 0px 7px 0px 0px; width: 7px;" valign="middle">
+        <img alt="" height="7" src="https://image.email.sce.com/lib/fe9612727166057577/m/1/72dd3f6f-bf27-4aae-b51f-e5dd567e0515.png" style="width: 7px; display: block; padding: 0px; text-align: center; height: 7px;" width="7"></td><td style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 700; padding: 0px 0px 0px 0px;" valign="middle">
+        What's Changing</td></tr></table></td></tr><tr>
+   <td class="pad-RL-16" style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 400; padding: 0px 30px 20px 30px;">
+    The electric delivery section of the bill will include a Base Services Charge as a separate line item, replacing the current Basic Charge. The following changes will automatically be applied to your&nbsp;bill:</td></tr><tr>
+   <td class="pad-RL-16" style="padding: 0px 30px 10px 30px;">
+    <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+     
+      <tr>
+       <td style="padding: 0px 10px 0px 0px; width: 38px;" valign="top">
+        <img alt="1" height="38" src="https://image.email.sce.com/lib/fe9612727166057577/m/1/d8de481f-b010-44b9-a420-cdb714a305fe.png" style="width: 38px; display: block; padding: 0px; text-align: center; height: 38px;" width="38"></td><td style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 400; padding: 0px 0px 0px 0px;" valign="middle">
+        <b>Base Services Charge:</b> Your charge will be approximately <b style="color: #1A6CA7;">$24</b><sup style="font-size: 12px; line-height: 12px;">1</sup> per month, covering essential costs to maintain the infrastructure which keeps your home connected to the electric&nbsp;grid.</td></tr></table></td></tr><tr>
+   <td class="pad-RL-16" style="padding: 0px 30px 16px 30px;">
+    <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+     
+      <tr>
+       <td style="padding: 0px 10px 0px 0px; width: 38px;" valign="top">
+        <img alt="2" height="38" src="https://image.email.sce.com/lib/fe9612727166057577/m/1/48a6f870-29c1-4f87-9368-246ae3f6d61f.png" style="width: 38px; display: block; padding: 0px; text-align: center; height: 38px;" width="38"></td><td style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 400; padding: 0px 0px 0px 0px;" valign="middle">
+        <b><span style="color: #006451;">Lower</span> Electricity Costs for Energy Delivery:</b> You may see total electricity prices lowered by approximately <b style="color: #006451;">10%</b> per kilowatt-hour&nbsp;(kWh)<sup style="font-size: 12px; line-height: 12px;">2</sup>.</td></tr></table></td></tr><tr>
+   <td class="pad-RL-16" style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 400; padding: 0px 30px 20px 30px;">
+    Your current rate plan and participation in programs like Medical Baseline will not be&nbsp;affected.</td></tr><tr>
+   <td class="pad-RL-16" style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 400; padding: 0px 30px 20px 30px;">
+    As a solar customer, you will be required to pay your Base Services Charge each month. The solar energy you generate and export cannot reduce this charge. However, if you receive Net Surplus Compensation (NSC) or Energy Export Bonus Credits (EEBC), those credits can help cover the Base Services&nbsp;Charge.</td></tr><tr>
+   <td style="padding: 0px 16px 12px 16px;">
+    <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+     
+      <tr>
+       <td style="padding: 0px 7px 0px 0px; width: 7px;" valign="middle">
+        <img alt="" height="7" src="https://image.email.sce.com/lib/fe9612727166057577/m/1/72dd3f6f-bf27-4aae-b51f-e5dd567e0515.png" style="width: 7px; display: block; padding: 0px; text-align: center; height: 7px;" width="7"></td><td style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 700; padding: 0px 0px 0px 0px;" valign="middle">
+        How Bills Will&nbsp;Change</td></tr></table></td></tr><tr>
+   <td class="pad-RL-16" style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 400; padding: 0px 30px 20px 30px;">
+    To help you understand what to expect, the examples below show average monthly bills based on different energy usage amounts<sup style="font-size: 12px; line-height: 12px;">2</sup>. The generation charges on your bill will not&nbsp;change.</td></tr></table></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+  <tr>
+    <td align="center" style="text-align:center;" valign="middle">
+      <!-- Desktop Hero Gif -->
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+        <tr>
+          <td align="center" class="hide">
+            <img alt="Three charts show examples of how Base Services Charge may affect Low, Medium and High usage bills, and the savings that may be achieved with the lower per Kilowatt Hour rate." src="https://image.email.sce.com/lib/fe9612727166057577/m/1/f42eebdb-4c85-4f53-b651-5b119b9a72f0.png" style="width: 592px; display: block; padding: 0px; text-align: center; height: 298px;" width="592" height="298">
+          </td>
+        </tr>
+      </table>
+      <!-- END Desktop Hero -->
+      <!-- Mobile Hero -->
+      <!--[if !mso]><!-- -->
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+        <tr>
+          <td class="pad-RL-10" align="left" style="font-size: 1px; line-height: 1px; padding:0;">
+            <div class="mobile-show" style="font-size: 0; max-height: 0; overflow: hidden; display: none;">
+              <table border="0" cellpadding="0" cellspacing="0" role="presentation">
+                <tr>
+                  <td align="left" valign="top">
+                    <img align="middle" alt="Three charts show examples of how Base Services Charge may affect Low, Medium and High usage bills, and the savings that may be achieved with the lower per Kilowatt Hour rate." class="fluid-img" src="https://image.email.sce.com/lib/fe9612727166057577/m/1/bdb74692-2371-40dc-a27e-69b54e1420b8.png" style="width: 400px; display:block;" width="400">
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <!--<![endif]-->
+      <!-- END Mobile Hero -->
+    </td>
+  </tr>
+</table></td></tr></table>
+                            
+                            <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table border="0" cellpadding="0" cellspacing="0" class="gwfw" role="presentation" style="background-color:#ffffff;" width="100%">
+ 
+  <tr>
+   <td style="padding: 20px 16px 12px 16px;">
+    <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+     
+      <tr>
+       <td style="padding: 9px 7px 0px 0px; width: 7px;" valign="top">
+        <img alt="" height="7" src="https://image.email.sce.com/lib/fe9612727166057577/m/1/72dd3f6f-bf27-4aae-b51f-e5dd567e0515.png" style="width: 7px; display: block; padding: 0px; text-align: center; height: 7px;" width="7"></td><td style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 700; padding: 0px 0px 0px 0px;" valign="middle">
+        How to Save</td></tr></table></td></tr><tr>
+   <td style="padding: 0px 16px 16px 16px;">
+    <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+     
+      <tr>
+       <td style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 400; padding: 0px 7px 0px 0px; width: 7px;" valign="top">
+        &bull;</td><td style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 400; padding: 0px 0px 0px 0px;" valign="middle">
+        To maximize savings, consider installing a battery storage system for your solar setup at <a  href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6bec79ada346a6bb2725997cd8b1ce536a1bcf86f88b318945bdcd6d705ad1316de96ff03a23e270ab4a3f8c93c923c663cb925160c8ec8ded" style="color:#1A6CA7; font-family:'Open Sans',Arial,sans-serif; font-size:16px; line-height: 24px; text-decoration:none; font-weight: 700; text-decoration: underline; -ms-text-size-adjust:none;mso-line-height-rule:exactly;" target="_blank">sce.com/sgip</a>.</td></tr></table></td></tr><tr>
+   <td style="padding: 0px 16px 16px 16px;">
+    <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+     
+      <tr>
+       <td style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 400; padding: 0px 7px 0px 0px; width: 7px;" valign="top">
+        &bull;</td><td style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 400; padding: 0px 0px 0px 0px;" valign="middle">
+        Explore available rate plans for potential savings by using our Rate Plan Comparison Tool at <a  href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6bb20818ce617f6410c3b9478217cdaa5bd2552ca6916a268cb61559b16dc1a5f54231e5c433684238cb30e11aaacfd11b7f66883a0041d598" style="color:#1A6CA7; font-family:'Open Sans',Arial,sans-serif; font-size:16px; line-height: 24px; text-decoration:none; font-weight: 700; text-decoration: underline; -ms-text-size-adjust:none;mso-line-height-rule:exactly;" target="_blank">sce.com/rateplantool</a><sup style="font-size: 12px; line-height: 12px;">3</sup>. Solar Billing Plan customers must remain on their current TOU-PRIME rate plan and are not eligible to use the Rate Plan Comparison Tool.</td></tr></table></td></tr><tr>
+   <td style="padding: 0px 16px 0px 16px;">
+    <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+     
+      <tr>
+       <td style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 400; padding: 0px 7px 0px 0px; width: 7px;" valign="top">
+        &bull;</td><td style="font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 16px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 400; padding: 0px 0px 0px 0px;" valign="middle">
+        Find out if you are eligible for a discounted Base Services Charge through one of our income-qualified programs at <a  href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6bbf4ce92dc1ded335a14bf30d967e725ce208efdc392f130b44a305507fd1c55524500e8154042792e7df33dd03142903faf03d2c8b06f831" style="color:#1A6CA7; font-family:'Open Sans',Arial,sans-serif; font-size:16px; line-height: 24px; text-decoration:none; font-weight: 700; text-decoration: underline; -ms-text-size-adjust:none;mso-line-height-rule:exactly;" target="_blank">sce.com/assistance</a>.</td></tr></table></td></tr></table></td></tr></table>
+                            
+                            <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table border="0" cellpadding="0" cellspacing="0" class="gwfw" role="presentation" style="background-color:#ffffff;" width="100%">
+ 
+  <tr>
+   <td style="padding: 35px 30px 38px 30px;">
+    <table border="0" cellpadding="0" cellspacing="0" class="gwfw" role="presentation" style="background-color:#FED141;" width="100%">
+     
+      <tr>
+       <td style="padding: 8px 20px; font-family:'Open Sans', arial, 'helvetica neue', helvetica, sans-serif; font-size: 15px; line-height: 24px; color:#343F52; -ms-text-size-adjust:none;mso-line-height-rule:exactly; font-weight: 400; text-align: center;">
+        To learn more, visit <a  href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6bb4f31c4ec71c03ca46020f24cd5b31a6ab9e63735c56833690dad9faab866f25d4d4b64d382a0801ff548215fe7b63fe0d3718d9e58bc0ae" style="color:#000000; font-family:'Open Sans',Arial,sans-serif; font-size:15px; line-height: 24px; text-decoration:none; font-weight: 700; text-decoration: underline; -ms-text-size-adjust:none;mso-line-height-rule:exactly;" target="_blank"><b>sce.com/BaseServicesCharge</b></a> or call&nbsp;<a alias="body-link|kpi|bsc|phone-number" href="tel:1-800-253-8123" style="color:#000000; font-family:'Open Sans',Arial,sans-serif; font-size:15px; line-height: 24px; text-decoration:none; font-weight: 700; text-decoration: none; white-space: nowrap; -ms-text-size-adjust:none;mso-line-height-rule:exactly;" target="_blank"><b>1-800-253-8123</b></a>.</td></tr></table></td></tr></table></td></tr></table>
+                            
+                            <!-- Template Footer --> 
+                            <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation">
+  <tr>
+    <td class="pad-RL-16" style="background-color:#F8F8F9; padding: 24px 24px 0 24px;">
+      <table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation">
+        <tr class="row-footer-menu">
+          <td>
+            <table class="footer-menu" width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation">
+              <tr>
+                <td style="width: 100%; line-height: 0; padding: 0 0 24px 0">
+                  <table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation">
+                    <tr>
+                      <td class="divider" style="width: 100%; border-top: 1px solid #000000; line-height: 0;">
+                        &nbsp;           
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td class="text-center" style="padding: 0; text-align: left;">
+                  <img class="img-center" src="https://image.email.sce.com/lib/fe9612727166057577/m/1/664130ae-274a-413e-a157-a87f88c00e55.png" width="225" style="display: inline-block; width: 225px; height: auto; vertical-align: top; padding: 0;" alt="Do More at sce.com">
+                </td>
+              </tr>
+              <tr>
+                <td class="footer" style="width: 100%; padding-top: 24px;">
+                  <table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation">
+                    <tr>
+                      <td class="block pad-B-16" style="width: 33.33333%; vertical-align: top;">
+                        <table class="text-center" width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation" style="text-align: left;">
+                          <tr>
+                            <td class="pad-B-16" style="padding-bottom: 8px;">
+                              <a  class="font-13" href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6b3488e46ba938599d9d6238f2dc376b546de1ee82a52959fec681e26d269a0caca83c36fbaeca83e49c3362eada29ee7c1667b56d5ac6734f" style="color:#1A6CA7; font-family:'Open Sans',Arial,sans-serif; font-size:13px; text-decoration:none; font-weight: 700;" target="_blank">Pay Your Bill</a> 
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <a  class="font-13" href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6bc52469accb5768f4517ed8d7e8eca444ca8ed771ac36eaa74425b1f3e6a2a06149e83a6f26892133510098628b997f9d5de2c2f50e3b9b31" style="color:#1A6CA7; font-family:'Open Sans',Arial,sans-serif; font-size:13px; text-decoration:none; font-weight: 700;" target="_blank">Go Paperless</a>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                      <td class="block pad-B-16" style="width: 33.33333%; vertical-align: top;">
+                        <table class="text-center" width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation" style="text-align: left;">
+                          <tr>
+                            <td class="pad-B-16" style="padding-bottom: 8px;">
+                              <a  class="font-13" href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6ba0a1da43d7aef498b9edf887d4408b79150bb9d037292375d26905f8c2232c7aed959d6c6a7a12edb7b52ece65f146c9c6765f21914a0ad6" style="color:#1A6CA7; font-family:'Open Sans',Arial,sans-serif; font-size:13px; text-decoration:none; font-weight: 700;" target="_blank">Start / Stop Service</a>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <a  class="font-13" href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6b1e858e23ca83078c6b45de8b40145cb77967f86b0a3d33d9d15a342f635f525ea9e2c5a7ef0919be0a4081ecf8241984fcb4a6c907034045" style="color:#1A6CA7; font-family:'Open Sans',Arial,sans-serif; font-size:13px; text-decoration:none; font-weight: 700;" target="_blank">View / Report Outages</a>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                      <td class="block pad-B-10" style="width: 33.33333%; vertical-align: top;">
+                        <table class="text-center" width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation" style="text-align: left;">
+                          <tr>
+                            <td class="pad-B-16" style="padding-bottom: 8px;">
+                              <a  class="font-13" href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6b2735c66bbbb3a906b5f05d16e4454bc76cd9a7e696fc364cf2324c3d32b73b395b64c2dd58180a9858b40dce803ddbdd9dd3b1c2a222288f" style="color:#1A6CA7; font-family:'Open Sans',Arial,sans-serif; font-size:13px;  text-decoration:none; font-weight: 700;" target="_blank">Outage Alerts</a>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <a  class="font-13" href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6b87c7d8813be4d9b1d347fb2d053ad44f01028b320a2a20fa4671bb00ea4315cf600fb5b5b15ca91e55569a135730c5f6a93d703223733e8a" style="color:#1A6CA7; font-family:'Open Sans',Arial,sans-serif; font-size:13px; text-decoration:none; font-weight: 700;" target="_blank">Stay Safe</a>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td> 
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr class="row-connect">
+          <td>
+            <table class="connect" width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation">
+              <tr>
+                <td colspan="2" style="width: 100%; line-height: 0; padding: 24px 0">
+                  <table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation">
+                    <tr>
+                      <td class="divider" style="width: 100%; border-top: 1px solid #000000; line-height: 0;">
+                        &nbsp;           
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td class="terms small-12 responsive-table no-padding" style="padding: 0 0 16px 0; width:460px;">
+                  <table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation">
+                    <tr>
+                      <td class="responsive-table">
+                        <table class="menu responsive-table" cellspacing="0" border="0" align="left" role="presentation">
+                          <tr>
+                            <td class="menu-item rb pn float-center" style="border-right:1px solid #454545;color:#257b68;font-family:'Open Sans',Arial,sans-serif;font-size:11px;font-weight:700;line-height:20px;margin:0;padding:0 10px 0 0;text-align:center" align="center">
+                              <a  href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6bcaef27f7532c262502d58bdf895c1bf410a0b6e1255fdfa65bc66af29e48d960fadb2dc211d01afb39b01874eb64e6c44231b04c68b05070" style="color:#53565A;text-decoration:none;" target="_blank">Privacy Notice</a>
+                            </td>
+                            <td class="menu-item rb tac float-center" style="border-right:1px solid #454545;color:#257b68;text-decoration:none;font-family:'Open Sans',Arial,sans-serif;font-size:11px;font-weight:700;line-height:20px;margin:0;padding:0 10px;text-align:center" align="center">
+                              <a  href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6b2aa4e22cb256457b6298d05ae8288c2e97cb3051f74871d723e9dcf6371de0909c9e7b0129b30386055e1ef6f9fc1bd8995af0c2b7b2d790" style="color:#53565A;text-decoration:none;" target="_blank">Terms and Conditions</a>
+                            </td>
+                            <td class="menu-item lb cu float-center" style="text-decoration:none;font-family:'Open Sans',Arial,sans-serif;font-size:11px;font-weight:700;line-height:20px;padding:0 6px 0 10px;text-align:center">
+                              <a  href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6be0906740b2f88e9a2837a150d0dce5c00f79d2c031b16431b1a34a3ca8ae71f1ad1e22c61bfb0652672c98b5ab5dd0624485b35229f5c9a4" style="color:#53565A;text-decoration:none;" target="_blank">Contact Us</a>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <td class="social small-12" style="padding: 0 20px 16px 73.33px; width:86.67px">
+                  <table cellspacing="0" cellpadding="0" border="0" align="center" role="presentation">
+                    <tr>
+                      <td class="menu-item fb float-center social-icon" style="text-align:center;width:24px">
+                        <a  href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6b3f40ccca64bbe42769cff6c41546fe328a4caa4e0a9d98e8425f61f77405a98753ffd207a577ce42fb039e4208febc5434ec7f70778524de" style="color:#00664F;font-family:'Open Sans',Arial,sans-serif;font-weight:400;line-height:1.3;text-align:left;font-size:9px;" target="_blank"><img alt="Facebook" class="img-auto" src="https://image.email.sce.com/lib/fe9612727166057577/m/1/89da2f62-13cd-4ddd-a3a1-7f9d4c674263.png" style="text-decoration:none;width:24px; height: 24px;" width="24"></a>
+                      </td>
+                      <td class="menu-item tw float-center social-icon" style="text-align:center;width:24px; padding:0 8px 0 8px;">
+                        <a  href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6b818f0cc2715e7b27c441b7f0bd56f244b612aa8a27b0973927317f417faf41d031eb173a001900c0f8a8644c9e8e1edddc6ac869ebe73cb5" style="margin:0;color:#00664F;font-family:'Open Sans',Arial,sans-serif;font-weight:400;line-height:1.3;text-align:left;text-decoration:none; font-size:9px;" target="_blank"><img alt="X" class="img-auto" src="https://image.email.sce.com/lib/fe9612727166057577/m/1/2717c211-ac39-4d8e-af13-d80da3a4a25b.png" style="text-decoration:none;width:24px; height: 24px;" width="24"></a>
+                      </td>
+                      <td class="menu-item ig float-center social-icon" style="text-align:center;width:24px">
+                        <a  href="https://click.email.sce.com/?qs=0c387c2ac2c6ec6b5cf1b16b631d555ce558bf23f6ba4d120e2e7bda1c9d33abb943ce74f56cddca1e3975ac7fedd46e107340af775e7329c6a73bc85f90fb7a" style="margin:0;color:#00664F;font-family:'Open Sans',Arial,sans-serif;font-weight:400;line-height:1.3;text-align:left;text-decoration:none; font-size:9px;" target="_blank"><img alt="Instagram" class="img-auto" src="https://image.email.sce.com/lib/fe9612727166057577/m/1/c595472c-2181-41ca-9020-1d10e439c4f7.png" style="text-decoration:none;width:24px; height: 24px;" width="24"></a>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+ 
+  <tr>
+   <td class="pad-RL-16" style="background-color: #F8F8F9; padding: 0 24px 20px 24px;">
+    <table border="0" cellpadding="0" cellspacing="0" class="legal" role="presentation" width="100%">
+     
+      <tr>
+       <td style="padding: 0; text-align: left; width: 100%; color: #595959; font-family: 'OpenSans', Arial, sans-serif; font-size: 11px; font-weight: 400; line-height: 20px; -ms-text-size-adjust:none;mso-line-height-rule:exactly;">
+        <sup style="font-size: 11px; line-height: 11px;">1</sup> Your exact Base Services Charge amount will vary based on the number of days in your billing&nbsp;cycle.<br>
+        <br>
+        <sup style="font-size: 11px; line-height: 11px;">2</sup> Estimate is based on current electricity rates as of June 1, 2025, and does not assume future rate&nbsp;changes.<br>
+        <br>
+        <sup style="font-size: 11px; line-height: 11px;">3</sup> Customers with less than five months of continuous usage are not eligible to use the Rate Plan Comparison&nbsp;Tool.</td></tr></table></td></tr></table></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><!--    --><table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+ 
+  <tr>
+   <td class="pad-RL-16" style="background-color: #F8F8F9; padding: 0 24px 24px 24px;">
+    <table border="0" cellpadding="0" cellspacing="0" class="legal" role="presentation" width="100%">
+     
+      <tr>
+       <td style="padding: 0; text-align: left; width: 100%; color: #595959; font-family: 'OpenSans', Arial, sans-serif; font-size: 11px; font-weight: 400; line-height: 20px;">
+        Please do not reply to this email; this is not a monitored email&nbsp;address.<br>
+        <br>
+        &copy; 2025 <span style="color:#595959; text-decoration:none;">Southern California Edison, 2244 Walnut Grove Ave., Rosemead, CA&nbsp;91770</span></td></tr></table></td></tr></table></td></tr></table>
+                            
+                            <!-- END Template Footer -->
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
+
+--0xgdboBEp1v0=_?:--
+

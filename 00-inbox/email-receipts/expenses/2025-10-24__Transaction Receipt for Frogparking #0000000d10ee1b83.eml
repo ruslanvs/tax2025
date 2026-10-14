@@ -1,0 +1,381 @@
+Received: from 127.0.0.1
+ by atlas-production.v2-mail-prod1-gq1.omega.yahoo.com pod-id atlas--production-gq1-5969988d8f-cfskm.gq1.yahoo.com with HTTP; Fri, 24 Oct 2025 20:14:09 +0000
+Return-Path: <pm_bounces@pm-bounces.frogparking.com>
+X-Originating-Ip: [104.245.209.196]
+Received-SPF: pass (domain of pm-bounces.frogparking.com designates 104.245.209.196 as permitted sender)
+Authentication-Results: atlas-production.v2-mail-prod1-gq1.omega.yahoo.com;
+ dkim=pass header.i=@pm.mtasv.net header.s=pm20250324 arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@frogparking.com header.s=20230430234704pm arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=pm-bounces.frogparking.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=unknown header.from=frogparking.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Fri, 24 Oct 2025 20:14:10 +0000
+X-YMailISG: .4QzSnoWLDvQVBVMU7NxPgrirbXn4aUQbAVHNleU7qHKnFON
+ 7ejyb4_FIyjwyBhlY0ImHqF4QBZOW7uPWcYWGLaGGntXSK2Ziwdpg7QKmlON
+ nRGAmNPp7SfHtGrn24U4g.Ex1Iq43xbTiIWKZaywrme0ID6wm9WYEavShUPA
+ J8snh2_DtDmEFWwsSWPIWT7OvEm.tlhTNaBBasPiJ.RVAQvQlBUShdqlpYmK
+ _k0RNUvE.OXBaC4mAgJUY3Esuw2rRQUd0BWepkCMhS0IxEacXmhFjtcvJUa1
+ 93KKHbBgQMUWE9CLRvtn2MWd0TDjDncZRnrrgZRCErFHOK1ZGgS206vl24rS
+ uXRVfjphBtSevpzVi0JHAVFX7ySVTqYJbAVoXVmjs0YYZ2NCBhc2O9BFEhuz
+ AhRCXsBxADgjcupCcIZDN4hCJNlXngSkeD66XS8QC3ItuVvWtFzL7._1ezWH
+ n8ENnk_WLfOYEh4kG7B.Ble_XhqjXkioDteKVs3f7Jg8soUA2RAYDYiIEuSK
+ ig37yXuqw81l6q9ReBZyxzJ7MT2HJclqdSsUbWKb8K9tz1RMJR9qNRqyZ8VL
+ BeWkjMaq9MZDqOzbBZ3EfXPEFAzWs8E6lKcjvUxC0V5y1lnUnUvEE6LYnjeR
+ wEe60r0LW27Xpm1hk3uLUyn73mNnGUNOn2X1DaSy9jouvM2OA0SIi3lMcf4f
+ tTr_SHnP1D8J0qwzYhQ_5HFwUt3cliYXa_Fu6DS1olmnmjNM7E1yIS83nyFV
+ KzqEOVnDnOGJON.H2_TgbyK3xoM7D7gHpi4R8g0zI1p.XAJCTcd_oV1nbK5z
+ 70_DbuJM01RURN5be5vFjy20TwkG_PFGbyI2er8gp5eqnsRyp7AAnKPFVqEx
+ .tJsL1B3XUEAtcRmVKSBaA8Qrw9NlALVnY4UFwbRnvxnYVAH67W3kavT.vdD
+ aRj5OJbjg_XMaSlZQUV9xzV4qK2pFliqYBhX9ZAeXAdSrGHMG7CgWI3rHpFS
+ sW8ydZvF_13jnHeQioIoLJdvF7Z5jY93bVCFpbKkXtyyE0ITN94YouosoAgW
+ vbB6CrS35SnzSm8bBwTDqct7OhHwc7oeC26CPHHkt28LVTfhWJqJKd4.YsuP
+ MoHSOfOZobkRp7V7puk7H4abhYgnOUhQfZkZk_.7_8UGh7A4mxE9Y0JTq8Fm
+ WHkulQ--
+Received: from 104.245.209.196 (EHLO mta196a-ord.mtasv.net)
+ by 10.213.170.250 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Fri, 24 Oct 2025 20:14:09 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=pm20250324; d=pm.mtasv.net;
+ h=From:Date:Subject:Message-Id:To:MIME-Version:Content-Type:
+ Content-Transfer-Encoding:Date:From:Message-ID:Reply-To:Sender:Subject:To:CC;
+ t=1761336849; x=1761423249;
+ bh=h+Qw23nI9M57axp/Cm9lh7IbyAUGIJpMbpdnr/VUEhk=;
+ b=P9x69Kd3BEeHF3WIKX28JmwkIOp+3CVmP/kTqljSoDli/G2m4ZywcPkmv/+sA/rMiZAE2HyqD/cp
+   Rh7J2cysUAITa+rTrDQuA8EKKO42L1JfqHiyVkb57SCuk3oP3SyHiG+c65cfhVmn5Rz2wXjpS6Cy
+   dyUbOp5YE/n1ETVhXDHC4ZKB6k/lQZh0ksqUsvF2R8SyaYDe7eNHe25V2dGJHr1SV5/2aBQcLOBJ
+   4qs8myRMmc/PQwpQcYuVnDTpxknMvSzR+dqrYh3B2U+nYrlzj1q4EoxRnKZg/fxKBH1noUkl8z7r
+   773VhqYTRSdcqBVFofID9dvPoaek8NxQNQkA5A==
+Received: by mta196a-ord.mtasv.net id hvff123b84kt for <ruslanvs@yahoo.com>; Fri, 24 Oct 2025 16:14:08 -0400 (envelope-from <pm_bounces@pm-bounces.frogparking.com>)
+X-PM-IP: 104.245.209.196
+X-IADB-IP: 104.245.209.196
+X-IADB-IP-REVERSE: 196.209.245.104
+DKIM-Signature: v=1; a=rsa-sha256; d=frogparking.com; s=20230430234704pm;
+	c=relaxed/relaxed; i=noreply@frogparking.com; t=1761336848; x=1761509648;
+	h=date:date:from:from:message-id:reply-to:sender:subject:subject:to:to:cc:
+	feedback-id:mime-version:content-type:content-transfer-encoding;
+	bh=h+Qw23nI9M57axp/Cm9lh7IbyAUGIJpMbpdnr/VUEhk=;
+	b=IABRt1ZvoPNoWTTFc/fbMLFK5uhTr2QE1R0XJly5Gu3TaKv3qjgKHfK99P+/EK67OumgcIDmksq
+	JJfp7A374jQATQkj2x0RStpVnnNeAhn5mUXJ1Bgpxn4YsqZJpnjZN7RD6gQkcb8mooC7ptdOZH8VY
+	vOb5bzEyk14xaPIusM0=
+From: noreply@frogparking.com
+Date: Fri, 24 Oct 2025 20:14:08 +0000
+Subject: Transaction Receipt for Frogparking #0000000d10ee1b83
+Message-Id: <023fb26d-2f52-4ccd-9f70-c49cac7627f2@mtasv.net>
+To: ruslanvs@yahoo.com
+Feedback-ID: s10784587-_:s10784587:a272983:postmark
+X-Complaints-To: abuse@postmarkapp.com
+X-PM-Message-Id: 023fb26d-2f52-4ccd-9f70-c49cac7627f2
+X-PM-RCPT: |bTB8MjcyOTgzfDEwNzg0NTg3fHJ1c2xhbnZzQHlhaG9vLmNvbQ==|
+X-PM-Message-Options: v1;1.MCBe3ZFYE6cP-1Q459_xuQ.4-WABiGHnn-t34VDpwHtnpH6bt7mwrdZKHNgx8PygnAEioMANwrDTU1qPqdyS8U8EUIDQ_0fN_mE5gBtDXa2s4QPzfQ7dEE-KpEZmgUytOkoBmHmrlRebgmvPKpvkzDq4YfTZBkrila8v1SbroPvBk7xo9NMfnsHwPRtGs0dGQpmZwN3wUBOh1oToiqJ-F8_
+MIME-Version: 1.0
+X-PM-MTA-Pool: transactional-2
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Content-Length: 22617
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">  <html xmlns=3D"http://www.w=
+3.org/1999/xhtml" xmlns:o=3D"urn:schemas-microsoft-com:office:office" style=
+=3D"font-family:arial, 'helvetica neue', helvetica, sans-serif">   <head>  =
+  <meta charset=3D"UTF-8">    <meta content=3D"width=3Ddevice-width, initia=
+l-scale=3D1" name=3D"viewport">    <meta name=3D"x-apple-disable-message-re=
+formatting">    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">=
+    <meta content=3D"telephone=3Dno" name=3D"format-detection">    <title>F=
+rogparking</title><!--[if (mso 16)]>      <style type=3D"text/css">      a =
+{text-decoration: none;}      </style>      <![endif]--><!--[if gte mso 9]>=
+<style>sup { font-size: 100% !important; }</style><![endif]--><!--[if gte m=
+so 9]>  <xml>      <o:OfficeDocumentSettings>      <o:AllowPNG></o:AllowPNG=
+>      <o:PixelsPerInch>96</o:PixelsPerInch>      </o:OfficeDocumentSetting=
+s>  </xml>  <![endif]--><!--[if !mso]><!-- -->    <link href=3D"https://fon=
+ts.googleapis.com/css2?family=3DJosefin+Sans&display=3Dswap" rel=3D"stylesh=
+eet"><!--<![endif]-->    <style type=3D"text/css">  #outlook a {   padding:=
+0;  }  .es-button {   mso-style-priority:100!important;   text-decoration:n=
+one!important;  }  a[x-apple-data-detectors] {   color:inherit!important;  =
+ text-decoration:none!important;   font-size:inherit!important;   font-fami=
+ly:inherit!important;   font-weight:inherit!important;   line-height:inheri=
+t!important;  }  .es-desk-hidden {   display:none;   float:left;   overflow=
+:hidden;   width:0;   max-height:0;   line-height:0;   mso-hide:all;  }  @m=
+edia only screen and (max-width:600px) {p, ul li, ol li, a { line-height:15=
+0%!important } h1, h2, h3, h1 a, h2 a, h3 a { line-height:120% } h1 { font-=
+size:30px!important; text-align:center } h2 { font-size:24px!important; tex=
+t-align:left } h3 { font-size:20px!important; text-align:left } .es-header-=
+body h1 a, .es-content-body h1 a, .es-footer-body h1 a { font-size:30px!imp=
+ortant; text-align:center } .es-header-body h2 a, .es-content-body h2 a, .e=
+s-footer-body h2 a { font-size:24px!important; text-align:left } .es-header=
+-body h3 a, .es-content-body h3 a, .es-footer-body h3 a { font-size:20px!im=
+portant; text-align:left } .es-menu td a { font-size:14px!important } .es-h=
+eader-body p, .es-header-body ul li, .es-header-body ol li, .es-header-body=
+ a { font-size:14px!important } .es-content-body p, .es-content-body ul li,=
+ .es-content-body ol li, .es-content-body a { font-size:14px!important } .e=
+s-footer-body p, .es-footer-body ul li, .es-footer-body ol li, .es-footer-b=
+ody a { font-size:12px!important } .es-infoblock p, .es-infoblock ul li, .e=
+s-infoblock ol li, .es-infoblock a { font-size:12px!important } *[class=3D"=
+gmail-fix"] { display:none!important } .es-m-txt-c, .es-m-txt-c h1, .es-m-t=
+xt-c h2, .es-m-txt-c h3 { text-align:center!important } .es-m-txt-r, .es-m-=
+txt-r h1, .es-m-txt-r h2, .es-m-txt-r h3 { text-align:right!important } .es=
+-m-txt-l, .es-m-txt-l h1, .es-m-txt-l h2, .es-m-txt-l h3 { text-align:left!=
+important } .es-m-txt-r img, .es-m-txt-c img, .es-m-txt-l img { display:inl=
+ine!important } .es-button-border { display:inline-block!important } a.es-b=
+utton, button.es-button { font-size:18px!important; display:inline-block!im=
+portant } .es-adaptive table, .es-left, .es-right { width:100%!important } =
+.es-content table, .es-header table, .es-footer table, .es-content, .es-foo=
+ter, .es-header { width:100%!important; max-width:600px!important } .es-ada=
+pt-td { display:block!important; width:100%!important } .adapt-img { width:=
+100%!important; height:auto!important } .es-m-p0 { padding:0!important } .e=
+s-m-p0r { padding-right:0!important } .es-m-p0l { padding-left:0!important =
+} .es-m-p0t { padding-top:0!important } .es-m-p0b { padding-bottom:0!import=
+ant } .es-m-p20b { padding-bottom:20px!important } .es-mobile-hidden, .es-h=
+idden { display:none!important } tr.es-desk-hidden, td.es-desk-hidden, tabl=
+e.es-desk-hidden { width:auto!important; overflow:visible!important; float:=
+none!important; max-height:inherit!important; line-height:inherit!important=
+ } tr.es-desk-hidden { display:table-row!important } table.es-desk-hidden {=
+ display:table!important } td.es-desk-menu-hidden { display:table-cell!impo=
+rtant } .es-menu td { width:1%!important } table.es-table-not-adapt, .esd-b=
+lock-html table { width:auto!important } table.es-social { display:inline-b=
+lock!important } table.es-social td { display:inline-block!important } .es-=
+desk-hidden { display:table-row!important; width:auto!important; overflow:v=
+isible!important; max-height:inherit!important } .es-m-p5 { padding:5px!imp=
+ortant } .es-m-p5t { padding-top:5px!important } .es-m-p5b { padding-bottom=
+:5px!important } .es-m-p5r { padding-right:5px!important } .es-m-p5l { padd=
+ing-left:5px!important } .es-m-p10 { padding:10px!important } .es-m-p10t { =
+padding-top:10px!important } .es-m-p10b { padding-bottom:10px!important } .=
+es-m-p10r { padding-right:10px!important } .es-m-p10l { padding-left:10px!i=
+mportant } .es-m-p15 { padding:15px!important } .es-m-p15t { padding-top:15=
+px!important } .es-m-p15b { padding-bottom:15px!important } .es-m-p15r { pa=
+dding-right:15px!important } .es-m-p15l { padding-left:15px!important } .es=
+-m-p20 { padding:20px!important } .es-m-p20t { padding-top:20px!important }=
+ .es-m-p20r { padding-right:20px!important } .es-m-p20l { padding-left:20px=
+!important } .es-m-p25 { padding:25px!important } .es-m-p25t { padding-top:=
+25px!important } .es-m-p25b { padding-bottom:25px!important } .es-m-p25r { =
+padding-right:25px!important } .es-m-p25l { padding-left:25px!important } .=
+es-m-p30 { padding:30px!important } .es-m-p30t { padding-top:30px!important=
+ } .es-m-p30b { padding-bottom:30px!important } .es-m-p30r { padding-right:=
+30px!important } .es-m-p30l { padding-left:30px!important } .es-m-p35 { pad=
+ding:35px!important } .es-m-p35t { padding-top:35px!important } .es-m-p35b =
+{ padding-bottom:35px!important } .es-m-p35r { padding-right:35px!important=
+ } .es-m-p35l { padding-left:35px!important } .es-m-p40 { padding:40px!impo=
+rtant } .es-m-p40t { padding-top:40px!important } .es-m-p40b { padding-bott=
+om:40px!important } .es-m-p40r { padding-right:40px!important } .es-m-p40l =
+{ padding-left:40px!important } }  </style>   </head>   <body style=3D"widt=
+h:100%;font-family:arial, 'helvetica neue', helvetica, sans-serif;-webkit-t=
+ext-size-adjust:100%;-ms-text-size-adjust:100%;padding:0;Margin:0">    <div=
+ class=3D"es-wrapper-color" style=3D"background-color:#0E6206"><!--[if gte =
+mso 9]>     <v:background xmlns:v=3D"urn:schemas-microsoft-com:vml" fill=3D=
+"t">      <v:fill type=3D"tile" color=3D"#0e6206" origin=3D"0.5, 0" positio=
+n=3D"0.5, 0"></v:fill>     </v:background>    <![endif]-->     <table class=
+=3D"es-wrapper" width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" style=3D=
+"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-=
+spacing:0px;padding:0;Margin:0;width:100%;height:100%;background-repeat:rep=
+eat;background-position:center top;background-color:black">       <tr>     =
+   <td valign=3D"top" style=3D"padding:0;Margin:0">         <table cellpadd=
+ing=3D"0" cellspacing=3D"0" class=3D"es-header" align=3D"center" style=3D"m=
+so-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-sp=
+acing:0px;table-layout:fixed !important;width:100%;background-color:transpa=
+rent;background-repeat:repeat;background-position:center top">           <t=
+r>            <td align=3D"center" style=3D"padding:0;Margin:0">           =
+  <table bgcolor=3D"#ffffff" class=3D"es-header-body" align=3D"center" cell=
+padding=3D"0" cellspacing=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rsp=
+ace:0pt;border-collapse:collapse;border-spacing:0px;background-color:#FFFFF=
+F;width:600px">               <tr>                <td align=3D"left" style=3D=
+"padding:20px;Margin:0"><!--[if mso]><table style=3D"width:560px" cellpaddi=
+ng=3D"0"                              cellspacing=3D"0"><tr><td style=3D"wi=
+dth:241px" valign=3D"top"><![endif]-->                 <table cellpadding=3D=
+"0" cellspacing=3D"0" class=3D"es-left" align=3D"left" style=3D"mso-table-l=
+space:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;=
+float:left">                   <tr>                    <td class=3D"es-m-p0=
+r es-m-p20b" valign=3D"top" align=3D"center" style=3D"padding:0;Margin:0;wi=
+dth:241px">                     <table cellpadding=3D"0" cellspacing=3D"0" =
+width=3D"100%" role=3D"presentation" style=3D"mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;border-collapse:collapse;border-spacing:0px">                 =
+      <tr>                        <td align=3D"left" class=3D"es-m-txt-c" s=
+tyle=3D"padding:0;Margin:0;font-size:0px"><a target=3D"_blank" href=3D"http=
+s://www.frogparking.com" style=3D"-webkit-text-size-adjust:none;-ms-text-si=
+ze-adjust:none;mso-line-height-rule:exactly;text-decoration:none;color:#3B8=
+026;font-size:14px"><img src=3D"https://staticfrogparking.blob.core.windows=
+.net/images/City_Of_Laguna.PNG" alt=3D"Logo" style=3D"display:block;border:=
+0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" title=3D=
+"Logo" width=3D"550"></a></td>                       </tr>                 =
+    </table></td>                   </tr>                 </table><!--[if m=
+so]></td><td style=3D"width:20px"></td><td style=3D"width:299px" valign=3D"=
+top"><![endif]-->                 <table cellpadding=3D"0" cellspacing=3D"0=
+" align=3D"right" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border=
+-collapse:collapse;border-spacing:0px">                   <tr>             =
+       <td align=3D"left" style=3D"padding:0;Margin:0;width:299px">        =
+             <table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" styl=
+e=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bor=
+der-spacing:0px">                       <tr>                        <td ali=
+gn=3D"center" style=3D"padding:0;Margin:0;display:none"></td>              =
+         </tr>                     </table></td>                   </tr>   =
+              </table><!--[if mso]></td></tr></table><![endif]--></td>     =
+          </tr>             </table></td>           </tr>         </table> =
+        <table class=3D"es-content" cellspacing=3D"0" cellpadding=3D"0" ali=
+gn=3D"center" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-col=
+lapse:collapse;border-spacing:0px;table-layout:fixed !important;width:100%"=
+>           <tr>            <td align=3D"center" style=3D"padding:0;Margin:=
+0">             <table class=3D"es-content-body" style=3D"mso-table-lspace:=
+0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;backgr=
+ound-color:#ffffff;width:600px" cellspacing=3D"0" cellpadding=3D"0" bgcolor=
+=3D"#ffffff" align=3D"center">               <tr>                <td align=3D=
+"left" style=3D"padding:0;Margin:0;padding-bottom:40px;padding-left:40px;pa=
+dding-right:40px">                 <table cellpadding=3D"0" cellspacing=3D"=
+0" width=3D"100%" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border=
+-collapse:collapse;border-spacing:0px">                   <tr>             =
+       <td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;widt=
+h:520px">                     <table cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%" role=3D"presentation" style=3D"mso-table-lspace:0pt;mso-table-=
+rspace:0pt;border-collapse:collapse;border-spacing:0px">                   =
+    <tr>                        <td align=3D"left" style=3D"padding:0;Margi=
+n:0;padding-top:5px;padding-bottom:5px"><p style=3D"font-family:arial; font=
+-size:30px; font-weight:bold; margin-bottom:-15px">Parking receipt</p>
+<p style=3D"font-family:arial; font-size:20px">Your payment has been proces=
+sed successfully.</p>
+
+
+<p style=3D"font-family:arial; font-size:70px; margin:0px; margin-bottom:15=
+px; font-weight: bold; color: #3591a0">$2.50</p>
+
+<table>
+<tr>
+	<td style=3D"font-weight:bold;width:50%">TRANSACTION ID:</td>
+	<td>0000000d10ee1b83</td>
+</tr>
+<tr>
+	<td style=3D"font-weight:bold;">DATE & TIME: </td>
+	<td>10/24/2025 1:14 PM (PST)</td>
+</tr>
+<tr>
+	<td style=3D"font-weight:bold;">DESCRIPTION: </td>
+	<td>8ENB583 Paid Parking Area B - Downtown North, N Ocean Ave, , 82</td>
+</tr>
+</table></td>                       </tr>                     </table></td>=
+                   </tr>                 </table></td>               </tr> =
+            </table></td>           </tr>         </table>         <table c=
+ellpadding=3D"0" cellspacing=3D"0" class=3D"es-content" align=3D"center" st=
+yle=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;b=
+order-spacing:0px;table-layout:fixed !important;width:100%">           <tr>=
+            <td align=3D"center" style=3D"padding:0;Margin:0">             =
+<table bgcolor=3D"#ffffff" class=3D"es-content-body" align=3D"center" cellp=
+adding=3D"0" cellspacing=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspa=
+ce:0pt;border-collapse:collapse;border-spacing:0px;background-color:#FFFFFF=
+;width:600px">               <tr>                <td align=3D"left" bgcolor=
+=3D"#10950b" style=3D"Margin:0;padding-left:20px;padding-right:20px;padding=
+-top:30px;padding-bottom:30px;background-color:#3591a0"><!--[if mso]><table=
+ dir=3D"ltr" cellpadding=3D"0" cellspacing=3D"0"><tr><td><table dir=3D"rtl"=
+ style=3D"width:560px" cellpadding=3D"0" cellspacing=3D"0"><tr><td dir=3D"l=
+tr" style=3D"width:257px" valign=3D"top"><![endif]-->                 <tabl=
+e cellpadding=3D"0" cellspacing=3D"0" class=3D"es-right" align=3D"right" st=
+yle=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;b=
+order-spacing:0px;float:right">                   <tr>                    <=
+td class=3D"es-m-p20b" align=3D"center" valign=3D"top" style=3D"padding:0;M=
+argin:0;width:257px">                     <table cellpadding=3D"0" cellspac=
+ing=3D"0" width=3D"100%" role=3D"presentation" style=3D"mso-table-lspace:0p=
+t;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">       =
+                 <td align=3D"center" style=3D"padding:0;Margin:0;font-size=
+:0px;"><a target=3D"_blank" href=3D"https://www.frogparking.com" style=3D"-=
+webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule=
+:exactly;text-decoration:none;color:#3B8026;font-size:14px"><img class=3D"a=
+dapt-img" src=3D"https://staticfrogparking.blob.core.windows.net/images/pow=
+ered_by_frog_white.png" alt style=3D"display:block;border:0;outline:none;te=
+xt-decoration:none;-ms-interpolation-mode:bicubic;border-radius:10px; paddi=
+ng-top:30px;" width=3D"180"></a></td>                     </table></td>    =
+               </tr>                 </table><!--[if mso]></td><td dir=3D"l=
+tr" style=3D"width:5px"></td><td dir=3D"ltr" style=3D"width:298px" valign=3D=
+"top"><![endif]-->                 <table cellpadding=3D"0" cellspacing=3D"=
+0" align=3D"left" class=3D"es-left" style=3D"mso-table-lspace:0pt;mso-table=
+-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:left">       =
+            <tr>                    <td align=3D"left" style=3D"padding:0;M=
+argin:0;width:298px">                     <table cellpadding=3D"0" cellspac=
+ing=3D"0" width=3D"100%" role=3D"presentation" style=3D"mso-table-lspace:0p=
+t;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">       =
+                <tr>                        <td align=3D"center" style=3D"p=
+adding:0;Margin:0;padding-left:10px;padding-right:10px;padding-top:15px"><p=
+ style=3D"Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;=
+mso-line-height-rule:exactly;font-family:'Josefin Sans', helvetica, arial, =
+sans-serif;line-height:21px;color:#ffffff;font-size:14px">Download Our&nbsp=
+;App</p></td>                       </tr>                       <tr>       =
+                 <td style=3D"padding:0;Margin:0">                         =
+<table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" class=3D"es-menu"=
+ role=3D"presentation" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;b=
+order-collapse:collapse;border-spacing:0px">                           <tr =
+class=3D"images">                            <td align=3D"center" valign=3D=
+"top" width=3D"50%" id=3D"esd-menu-id-1" style=3D"Margin:0;padding-left:5px=
+;padding-right:5px;padding-top:10px;padding-bottom:10px;border:0"><a target=
+=3D"_blank" href=3D"https://www.frogparking.com" style=3D"-webkit-text-size=
+-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-de=
+coration:none;display:block;font-family:'Josefin Sans, helvetica, arial, sa=
+ns-serif;color:#3B8026;font-size:14px"><img src=3D"https://staticfrogparkin=
+g.blob.core.windows.net/images/appstore.png" alt=3D"Item2" title=3D"Item2" =
+height=3D"40" style=3D"display:inline-block !important;border:0;outline:non=
+e;text-decoration:none;-ms-interpolation-mode:bicubic;vertical-align:middle=
+"></a></td>                            <td align=3D"center" valign=3D"top" =
+width=3D"50%" id=3D"esd-menu-id-2" style=3D"Margin:0;padding-left:5px;paddi=
+ng-right:5px;padding-top:10px;padding-bottom:10px;border:0"><a target=3D"_b=
+lank" href=3D"https://www.frogparking.com" style=3D"-webkit-text-size-adjus=
+t:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decorati=
+on:none;display:block;font-family:'Josefin Sans', helvetica, arial, sans-se=
+rif;color:#3B8026;font-size:14px"><img src=3D"https://staticfrogparking.blo=
+b.core.windows.net/images/playstore.png" alt=3D"Item3" title=3D"Item3" heig=
+ht=3D"40" style=3D"display:inline-block !important;border:0;outline:none;te=
+xt-decoration:none;-ms-interpolation-mode:bicubic;vertical-align:middle"></=
+a></td>                           </tr>                         </table></t=
+d>                       </tr>                     </table></td>           =
+        </tr>                 </table><!--[if mso]></td></tr></table></td><=
+/tr></table><![endif]--></td>               </tr>             </table></td>=
+           </tr>         </table>         <table cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"es-footer" align=3D"center" style=3D"mso-table-lspace:0p=
+t;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;table-la=
+yout:fixed !important;width:100%;background-color:transparent;background-re=
+peat:repeat;background-position:center top">           <tr>            <td =
+align=3D"center" style=3D"padding:0;Margin:0">             <table class=3D"=
+es-footer-body" align=3D"center" cellpadding=3D"0" cellspacing=3D"0" style=3D=
+"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-=
+spacing:0px;background-color:transparent;width:600px">               <tr>  =
+              <td align=3D"left" style=3D"Margin:0;padding-top:20px;padding=
+-bottom:20px;padding-left:20px;padding-right:20px">                 <table =
+cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"mso-table-lspac=
+e:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">   =
+                <tr>                    <td align=3D"left" style=3D"padding=
+:0;Margin:0;width:560px">                     <table cellpadding=3D"0" cell=
+spacing=3D"0" width=3D"100%" role=3D"presentation" style=3D"mso-table-lspac=
+e:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">   =
+                    <tr>                        <td align=3D"center" style=3D=
+"padding:0;Margin:0;padding-top:10px;padding-bottom:10px"><p style=3D"Margi=
+n:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height=
+-rule:exactly;font-family:sans-serif;line-height:18px;color:#FFFFFF;font-si=
+ze:12px">You are receiving this email because you have used frogparking mob=
+ile app, web,&nbsp; or parking terminals. Make sure our messages get to you=
+r Inbox (and not your bulk or junk folders).<br><strong><a target=3D"_blank=
+" href=3D"https://www.frogparking.com" style=3D"-webkit-text-size-adjust:no=
+ne;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:n=
+one;color:#FFFFFF;font-size:12px">Privacy policy</a></strong></p></td>     =
+                  </tr>                     </table></td>                  =
+ </tr>                 </table></td>               </tr>             </tabl=
+e></td>           </tr>         </table>         <table cellpadding=3D"0" c=
+ellspacing=3D"0" class=3D"es-footer" align=3D"center" style=3D"mso-table-ls=
+pace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;t=
+able-layout:fixed !important;width:100%;background-color:transparent;backgr=
+ound-repeat:repeat;background-position:center top">           <tr>         =
+   <td align=3D"center" style=3D"padding:0;Margin:0">             <table cl=
+ass=3D"es-footer-body" align=3D"center" cellpadding=3D"0" cellspacing=3D"0"=
+ style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collaps=
+e;border-spacing:0px;background-color:transparent;width:600px">            =
+   <tr>                <td align=3D"left" style=3D"padding:20px;Margin:0"> =
+                <table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" s=
+tyle=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;=
+border-spacing:0px">                   <tr>                    <td align=3D=
+"left" style=3D"padding:0;Margin:0;width:560px">                     <table=
+ cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" s=
+tyle=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;=
+border-spacing:0px">                         <tr>                        <t=
+d align=3D"center" class=3D"es-infoblock made_with" style=3D"padding:0;Marg=
+in:0;line-height:0px;font-size:0px;color:#CCCCCC"><a target=3D"_blank" href=
+=3D"https://www.frogparking.com/privacy?utm_source=3Dtemplates&utm_medium=3D=
+email&utm_campaign=3Ddelivery_1&utm_content=3Dthank_you_for_choosing_us" st=
+yle=3D"-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-hei=
+ght-rule:exactly;text-decoration:none;color:#CCCCCC;font-size:12px"><img sr=
+c=3D"https://staticfrogparking.blob.core.windows.net/images/powered_by_frog=
+_white.png" alt width=3D"130" style=3D"display:block;border:0;outline:none;=
+text-decoration:none;-ms-interpolation-mode:bicubic"></a></td>             =
+          </tr>                     </table></td>                   </tr>  =
+               </table></td>               </tr>             </table></td> =
+          </tr>         </table></td>       </tr>     </table>    </div>   =
+</body>  </html>

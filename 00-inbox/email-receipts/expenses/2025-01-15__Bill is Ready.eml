@@ -1,0 +1,926 @@
+Received: from 127.0.0.1
+ by atlas-production.v2-mail-prod1-gq1.omega.yahoo.com pod-id atlas--production-gq1-5475dd46b-ngrmg.gq1.yahoo.com with HTTP; Wed, 15 Jan 2025 23:19:24 +0000
+Return-Path: <b-301-A9AAF29832215112DD3E90D4ACB5E9F2FF53EDBB@entnotification.sce.com>
+X-Originating-Ip: [208.92.178.15]
+Received-SPF: pass (domain of entnotification.sce.com designates 208.92.178.15 as permitted sender)
+Authentication-Results: atlas-production.v2-mail-prod1-gq1.omega.yahoo.com;
+ dkim=pass header.i=@entnotification.sce.com header.s=vii arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=entnotification.sce.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=QUARANTINE) header.from=entnotification.sce.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Wed, 15 Jan 2025 23:19:25 +0000
+X-YMailISG: ae_NNfEWLDvE9WV3yOp6MbJJsYCwkxj1GXd36YfBa.UoBC42
+ HDONN03wUGQxzIk1zbjz7J.D0InyKm0rpPjah6eyMPcZ28n4.wiT6mDsnWsG
+ zn7WFtwM3nG7ervFuy1NYd0gvkjBa9O.xbBzPBowSxn4vwPDDi5pSu8q9Wl7
+ z2LTas8YUQVYJ57lkONnibDzapM.cKIx1wKqmjKJ2w5FirCI9KAAkLeeFqlD
+ 3kqlDONDZuIKD78m2gl3zvJQdZ9WGhcdtlAKOZPwzNGKk7AZfFjaUW5eNlyy
+ JWBsUCL7ISENZQPQYSBBaFVlBN4dzGtRakdWb8tA0syFqYyYQ40fQcUSa1vm
+ QxPwt.V8MKwqmUZUyuC5l6Y_T6ppfnVQXnmhNxIcavE91lRdBYO20_iYvCbE
+ DtqORdzYY7bXTbe0INMg3EO3RKr.TnPIzMGl2O2DlT4X11UF_42Coj5Ulu85
+ 0KRScWRYRvxRvPnQQqscli891K3XWy9Y2Az9yr_HHkqVgAdqnLBh8G3qg17m
+ bqg_5jiqQ6Ffzz8BIb7uPcJuXJjMuwKSYh1wEHcHEVGB9lKzPJKmV3jFB2rY
+ rkzEcBvAD2383K4E.HcXh3jK4SZEHI1Kzc9.IpKPHKV0vflIOFTyy7Q_BN8E
+ IzfVID8X4ArdnfVALGC3KQpjA3hXsZs795dZfnoRxeTmqCPdboq1BJWw7VgQ
+ WQm36poHejH9UhYq.7PU5Y603d0Aqev3euSD9_B2m2cviyX6SmmlED1.ogYg
+ s3_wgBtCFKBbfihoZHo3qUKXifjnqLJfWI.6TKW8fniZ9pci06W9Ug0kB..6
+ 3018L3bmdZv4OrPEo2riFu6md.n2cnYOfWn2JUjbGGRv1f73yrBfZud_SftB
+ IVOKHFcn8TEc7WbZuo7ycsCysDX5TNvJh.mpI.4AmkXIkx4R8Eng.yZT_1VP
+ vvO1Yf8FC5TqF5XrHBD8iWJBFyhrOFjRcH.S0TFaTbebOGfBmwy32f.rfg0b
+ ZHa7_DZasAD_eUfGWZKpVNN5GR6XKzyP2hM9WqK7ZubHkF9UBhuBos0Sy53V
+ PBljd8xq72v7t.bG1oiXT2GU7a8eOJwTq5kG7wz_YP40hokhS3jyrG_gRRou
+ 73ud5ZmaQGND.vsI.qskZL9RfoNVPwjhAr608VmOF41jJpdpRME3XFYmfoK.
+ dNtVX7Km4_eujUJlgWXA86eVCG56vtcURwfGdp0GDyt74LnuQwyQWyGJjOvN
+ pzr4A2QJjmzFPCZzVXkbrGxh5KoI0YXUX1DFDo1mrADOpS2S9uGu3vfU07L9
+ tLt8ThMJhdIAnOoLlNVzITic
+Received: from 208.92.178.15 (EHLO den-outbound-mail01.vrli.com)
+ by 10.253.234.150 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Wed, 15 Jan 2025 23:19:24 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=vii; d=entnotification.sce.com;
+ h=Date:From:Reply-To:To:Message-ID:Subject:MIME-Version:Content-Type:
+ List-Unsubscribe; i=sce@entnotification.sce.com;
+ bh=3T6/G0h+ec/L5LULITg1qGxlomhjmsr+6mJ21uWY27A=;
+ b=o+N2ImD8kJ8qGMJ0rF4wAjnVj0/b2V7We5q1mcOhbqh0fKf2FsMcFMx8znox7+bkYWBOn9bf1eu4
+   4J3Nbaj4WcyBVzUCDTH+oP22AJ5m3Kp5VJHi2wDMYqQjgZbulN7eqmLV7F7fhlYDANzlIZa79ocr
+   u1sjZ65E69sv4Xag+luUKcTvWF/DnqZR6w4gIk3qijb0nW1E4p2dlLWVKf4CAnLhsbvlUBKdNSRf
+   He7b4X9/wq77zYSymPaGg7jiMXVPHx6p2TvPcRHB6B3PD1hA6MQpb3kufJefO/42veH/om8CYwum
+   L8Ldg7M10SA7F8c812ZupsoPpK50mXbiupqIEQ==
+Received: by den-outbound-mail01.vrli.com id hh117o36htsa for <ruslanvs@yahoo.com>; Wed, 15 Jan 2025 15:15:37 -0800 (envelope-from <b-301-A9AAF29832215112DD3E90D4ACB5E9F2FF53EDBB@entnotification.sce.com>)
+Date: Wed, 15 Jan 2025 15:15:37 -0800 (PST)
+From: sce@entnotification.sce.com
+Reply-To: 
+	r-301-A9AAF29832215112DD3E90D4ACB5E9F2FF53EDBB@entnotification.sce.com
+To: ruslanvs@yahoo.com
+Message-ID: <373762166.653663.1736982937317@p1dn-eml01>
+Subject: Bill is Ready
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_653662_566354881.1736982937313"
+List-Unsubscribe: <mailto:u-301-A9AAF29832215112DD3E90D4ACB5E9F2FF53EDBB@entnotification.sce.com?subject=unsubscribe>
+Content-Length: 53525
+
+------=_Part_653662_566354881.1736982937313
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+ <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+
+<head>
+    <!--[if gte mso 9]>
+    <xml>
+        <o:OfficeDocumentSettings>
+        <o:AllowPNG/>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+    </xml><![endif]-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style type="text/css">
+    /* GOOGLE FONT IMPORT */
+    @import url(https://fonts.googleapis.com/css?family=Open+Sans:400,300,700);
+
+    [style*="OpenSans"] {
+        /* MUST BE ONE WORD FOR SFMC  */
+        font-family: 'Open Sans', Arial, sans-serif;
+    }
+    </style>
+ </head>
+
+<body style="margin-left:0; margin-right:0; padding-left:0; padding-right:0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
+    <style type="text/css">
+    /* fixes Windows 10 Mail auto-unerlining of links */
+    a {
+        text-decoration: none;
+    }
+
+    #ForceOutlook2010BrowserLink span {
+        padding: 0px;
+    }
+
+    .ExternalClass * {
+        line-height: 130%;
+    }
+
+    /* fixes the Outlook.com line height issue */
+
+    .appleLinks a {
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    .appleModuleLinks a {
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    @media screen and (max-width: 480px) {
+
+        /*CSS for SCE*/
+
+        td[class="widenme"] {
+            width: 100% !important;
+        }
+
+        table[class="shrink-table"] {
+            width: 90% !important;
+        }
+
+        table[class="shrink-table2"] {
+            width: 90% !important;
+            display: table !important;
+        }
+
+        table[class="shrink-table3"] {
+            width: 92% !important;
+            display: table !important;
+        }
+
+        table[class="shrink-table4"] {
+            width: 88.5% !important;
+            display: none !important;
+        }
+
+        table[class="shrink-table5"] {
+            width: 90% !important;
+            display: table !important;
+        }
+
+        table[class="mobile"] {
+            display: table !important;
+        }
+
+        td[class="shrink-padding"] {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+
+        td[class="shrink-padding2"] {
+            padding-left: 5px !important;
+            padding-right: 5px !important;
+        }
+
+        table[class="hideme"] {
+            display: none !important;
+        }
+
+        /** generic formatting **/
+        table {
+            width: 100% !important;
+        }
+
+        body {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        table[id="container"] {
+            min-width: 0 !important;
+        }
+
+        table[id="container"] img {
+            -ms-interpolation-mode: bicubic !important;
+        }
+
+        hr {
+            width: 90% !important;
+        }
+
+        td.tysk {
+            text-align: center !important;
+        }
+    }
+
+    /* YAHOO */
+    @media yahoo {
+        #container {
+            min-width: 640px !important;
+        }
+    }
+    </style>
+    <!-- CSS FOR OUTLOOK.OFFICE365.COM ON MOBILE -->
+    <style type="text/css">
+    @media screen and (max-width: 480px) {
+
+        /*CSS for SCE*/
+        td[class="x_widenme"] {
+            width: 100% !important;
+        }
+
+        table[class="x_shrink-table"] {
+            width: 88.5% !important;
+        }
+
+        table[class="x_shrink-table2"] {
+            width: 88.5% !important;
+            display: table !important;
+        }
+
+        td[class="x_shrink-padding"] {
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+        }
+
+        table[class="x_hideme"] {
+            display: none !important;
+        }
+
+        /** generic formatting **/
+        table {
+            width: 100% !important;
+        }
+
+        body {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        table[id="x_container"] {
+            min-width: 0 !important;
+        }
+
+        table[id="x_container"] img {
+            -ms-interpolation-mode: bicubic !important;
+            width: 100% !important;
+        }
+
+        td.tysk {
+            text-align: center !important;
+        }
+
+    }
+    </style>
+    <!-- MAIN TABLE -->
+    <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+
+<head>
+    <!--[if gte mso 9]>
+    <xml>
+        <o:OfficeDocumentSettings>
+        <o:AllowPNG/>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+    </xml><![endif]-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style type="text/css">
+         /* GOOGLE FONT IMPORT */
+         @import url(https://fonts.googleapis.com/css?family=Open+Sans:400,300,700);
+         [style*="OpenSans"] {/* MUST BE ONE WORD FOR SFMC  */
+         font-family: 'Open Sans', Arial, sans-serif;
+         }
+    </style>
+
+</head>
+
+<body style="margin-left:0; margin-right:0; padding-left:0; padding-right:0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
+    <style type="text/css">
+    /* fixes Windows 10 Mail auto-unerlining of links */
+    a {
+        text-decoration: none;
+    }
+
+    #ForceOutlook2010BrowserLink span {
+        padding: 0px;
+    }
+
+    .ExternalClass * {
+        line-height: 130%;
+    }
+
+    /* fixes the Outlook.com line height issue */
+
+    .appleLinks a {
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    .appleModuleLinks a {
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    @media screen and (max-width: 480px) {
+
+        /*CSS for SCE*/
+
+        td[class="widenme"] {
+            width: 100% !important;
+        }
+
+        table[class="shrink-table"] {
+            width: 90% !important;
+        }
+
+        table[class="shrink-table2"] {
+            width: 90% !important;
+            display: table !important;
+        }
+
+        table[class="shrink-table3"] {
+            width: 90% !important;
+            display: table !important;
+        }
+
+        table[class="shrink-table4"] {
+            width: 88.5% !important;
+            display: none !important;
+        }
+
+        table[class="shrink-table5"] {
+            width: 90% !important;
+            display: table !important;
+        }
+
+        table[class="mobile"] {
+            display: table !important;
+        }
+
+        td[class="shrink-padding"] {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+
+        td[class="shrink-padding2"] {
+            padding-left: 0px !important;
+            padding-right: 0px !important;
+        }
+
+        table[class="hideme"] {
+            display: none !important;
+        }
+
+        /** generic formatting **/
+        table {
+            width: 100% !important;
+        }
+
+        body {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        table[id="container"] {
+            min-width: 0 !important;
+        }
+
+        table[id="container"] img {
+            -ms-interpolation-mode: bicubic !important;
+        }
+
+        hr[class="shortenme"] {
+            width: 90% !important;
+        }
+    }
+
+    /* YAHOO */
+    @media yahoo {
+        #container {
+            min-width: 640px !important;
+        }
+    }
+    </style>
+    <!-- CSS FOR OUTLOOK.OFFICE365.COM ON MOBILE -->
+    <style type="text/css">
+    @media screen and (max-width: 480px) {
+
+        td[class="x_widenme"] {
+            width: 100% !important;
+        }
+
+        table[class="x_shrink-table"] {
+            width: 90% !important;
+        }
+
+        table[class="x_shrink-table2"] {
+            width: 90% !important;
+            display: table !important;
+        }
+
+        table[class="x_shrink-table3"] {
+            width: 90% !important;
+            display: table !important;
+        }
+
+        table[class="x_shrink-table4"] {
+            width: 88.5% !important;
+            display: none !important;
+        }
+
+        table[class="x_shrink-table5"] {
+            width: 90% !important;
+            display: table !important;
+        }
+
+        table[class="x_mobile"] {
+            display: table !important;
+        }
+
+        td[class="x_shrink-padding"] {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+
+        td[class="x_shrink-padding2"] {
+            padding-left: 0px !important;
+            padding-right: 0px !important;
+        }
+
+        table[class="x_hideme"] {
+            display: none !important;
+        }
+
+        /** generic formatting **/
+        table {
+            width: 100% !important;
+        }
+
+        body {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        table[id="x_container"] {
+            min-width: 0 !important;
+        }
+
+        table[id="x_container"] img {
+            -ms-interpolation-mode: bicubic !important;
+            width: 100% !important;
+        }
+
+    }
+    </style>
+    <!-- MAIN TABLE -->
+    <table role="presentation" cellpadding="0" cellspacing="0" width="640" align="center" id="container" border="0" style="box-sizing: border-box; border-collapse: collapse; min-width:640px;">
+        <tr valign="top">
+            <td align="center" width="100%" bgcolor="#FED229" height="30" style="height: 30px; background-color: #FED229; width: 100%;">&nbsp;</td>
+        </tr>
+        <tr valign="top">
+            <td>
+                <!--  HEADER IMAGE -->
+                <table class="hideme" role="presentation" width="640" border="0" cellpadding="0" cellspacing="0" bgcolor="#FED229" align="center" style="width:640px; text-align: center; background-color: #FED229; border-top: 1px solid #FED229;">
+                    <tr valign="top" align="center">
+                        <td align="center" style="text-align: center; min-width: 640px;">
+                            <table class="shrink-table" role="presentation" width="572" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px; text-align: center;">
+                                <tr valign="top">
+                                    <td class="shrink-padding" align="left" style="color: #000000; font-family: 'Open Sans', Arial, sans-serif; font-size:24px; line-height:20px; padding-left:20px; padding-top: 30px; padding-bottom: 30px;">
+                                        <div style="-ms-text-size-adjust: 100%;">
+                                            <a href="https://urldefense.com/v3/__https://www.sce.com?ecid=eml*nuance*bill-ready*trns*res*120221*sce-logo__;fn5-fn5-!!L7QdHkQ!iwL56kOFM799_nXjHBzLBgEMSfehopj3LaWC2-oyk1MvSDNqfD9lXTvf3dYzrt2kVhgzby_gRXu1HMKQq--ekjvmIjI$" style="text-decoration: none; border: 0px;"><img src="https://www.sce.com/sites/default/files/Nuance_images/sce-logo.png" style="max-width: 132px; width:132px; height: 52px;" height="52" border="0" alt="Southern California Edison logo"></a>
+                                        </div>
+                                    </td>
+                                    <td class="shrink-padding" align="right" style="padding-top: 30px; font-family: 'Open Sans', Arial, sans-serif; color: #000000; font-size: 13px; padding-right: 20px; padding-bottom: 30px;">
+                                        <span style="font-weight: bold; text-align: right;">Ruslan</span>
+                                        <br>
+                                        <span style="font-weight: bold;">Customer Account</span>
+                                        <br>
+                                        <span style="font-weight: bold;">XXXXXXX44243</span>
+                                        <br>
+                                        <a href="https://urldefense.com/v3/__https://www.sce.com/mysce/login?ecid=eml*nuance*bill-ready*trns*res*120221*login*register__;fn5-fn5-Lw!!L7QdHkQ!iwL56kOFM799_nXjHBzLBgEMSfehopj3LaWC2-oyk1MvSDNqfD9lXTvf3dYzrt2kVhgzby_gRXu1HMKQq--e6_pnOOo$" style="color: #247b68; font-weight: bold; text-decoration: underline;">Log in / Register</a>
+                                        <br style="height: 0px;">
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                <!--[if !mso 9]><!-->
+                <table class="mobile" role="presentation" width="640" border="0" cellpadding="0" cellspacing="0" bgcolor="#FED229" align="center" style="width:640px; display: none; mso-hide: all;">
+                    <tr valign="top">
+                        <td align="center">
+                            <table class="shrink-table" role="presentation" width="572" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px;">
+                                <tr valign="top">
+                                    <td class="shrink-padding" align="center" style="color: #000000; font-family: 'Open Sans', Arial, sans-serif; font-size:24px; line-height:20px; padding-top: 30px; padding-bottom: 22px;">
+                                        <div style="-ms-text-size-adjust: 100%;">
+                                            <a href="https://urldefense.com/v3/__https://www.sce.com?ecid=eml*nuance*bill-ready*trns*res*120221*sce-logo__;fn5-fn5-!!L7QdHkQ!iwL56kOFM799_nXjHBzLBgEMSfehopj3LaWC2-oyk1MvSDNqfD9lXTvf3dYzrt2kVhgzby_gRXu1HMKQq--ekjvmIjI$" style="text-decoration: none; border: 0px;"><img src="https://www.sce.com/sites/default/files/Nuance_images/sce-logo.png" style="max-width: 132px; width:132px; height: 52px;" height="52" border="0" alt="Southern California Edison logo"></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="shrink-padding" align="center" style="font-family: 'Open Sans', Arial, sans-serif; color: #000000; font-size: 13px; padding-bottom: 30px;">
+                                        <span style="font-weight: bold; text-align: right;">Ruslan</span>
+                                        <br>
+                                        <span style="font-weight: bold;">Customer Account</span>
+                                        <br>
+                                        <span style="font-weight: bold;">XXXXXXX44243</span>
+                                        <br>
+                                        <a href="https://urldefense.com/v3/__https://www.sce.com/mysce/login?ecid=eml*nuance*bill-ready*trns*res*120221*login*register__;fn5-fn5-Lw!!L7QdHkQ!iwL56kOFM799_nXjHBzLBgEMSfehopj3LaWC2-oyk1MvSDNqfD9lXTvf3dYzrt2kVhgzby_gRXu1HMKQq--e6_pnOOo$"><span style="color: #247b68; font-weight: bold; text-decoration: underline;">Log in / Register</span></a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                <!--<![endif]-->
+                <table role="presentation" width="640" border="0" cellpadding="0" cellspacing="0" bgcolor="#EEEEEE" align="center" style="width:640px; border-top: 20px solid #EEEEEE">
+                    <tr valign="top">
+                        <td align="center">
+                            <table class="shrink-table" role="presentation" width="572" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px;">
+                                <tr valign="top">
+                                    <td class="shrink-padding" align="left" style="color: #000000; font-family: 'Open Sans', Arial, sans-serif; font-size:24px; line-height:18px; padding-right:20px; padding-left:20px; padding-top: 30px; font-weight: bold;">
+                                        <div style="-ms-text-size-adjust: 100%;">
+                                            Your Bill Is Due Soon
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr valign="top">
+                                    <td class="shrink-padding" align="left" style="color: #000000; font-family: 'Open Sans', Arial, sans-serif; font-size:16px; line-height:18px;padding-right:20px;padding-left:20px; padding-top: 30px;">
+                                        <div style="-ms-text-size-adjust: 100%;">
+                                            Your current bill is now available for viewing. Please allow 3 days for your payment to process.
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table class="shrink-table4" role="presentation" width="572" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px;">
+                                <tr>
+                                    <td>
+                                        <table class="shrink-table3" role="presentation" width="572" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px;">
+                                            <tr valign="top">
+                                                <td class="shrink-padding2" align="left" style="font-family: 'Open Sans', Arial, sans-serif; font-size:14px; line-height:18px;padding-right:20px;padding-left:20px; padding-top: 30px; font-weight: bold;">
+                                                    <div style="-ms-text-size-adjust: 100%;">
+                                                        Statement Date
+                                                    </div>
+                                                </td>
+                                                <td align="right" style="color: #000000; font-family: 'Open Sans', Arial, sans-serif; font-size:14px; line-height:18px;padding-right:20px;padding-left:20px; padding-top: 30px;">
+                                                    <div style="-ms-text-size-adjust: 100%;">
+                                                        01/14/2025
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center" style="text-align: center; padding-top: 10px;">
+                                        <hr width="535" style="height: 1px; background-color: #D8D8D8; border-width: 0; width: 535px;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table class="shrink-table3" role="presentation" width="572" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px;">
+                                            <tr valign="top">
+                                                <td class="shrink-padding2" align="left" style="font-family: 'Open Sans', Arial, sans-serif; font-size:14px; line-height:18px;padding-right:20px;padding-left:20px; padding-top: 10px; font-weight: bold;">
+                                                    <div style="-ms-text-size-adjust: 100%;">
+                                                        Amount Due
+                                                    </div>
+                                                </td>
+                                                <td align="right" style="color: #000000; font-family: 'Open Sans', Arial, sans-serif; font-size:14px; line-height:18px;padding-right:20px;padding-left:20px; padding-top: 10px;">
+                                                    <div style="-ms-text-size-adjust: 100%;">
+                                                        $92.60
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center" style="text-align: center; padding-top: 15px;">
+                                        <hr width="535" style="height: 1px; color: #D8D8D8; background-color: #D8D8D8; border-width: 0; width: 535px;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table class="shrink-table3" role="presentation" width="572" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px;">
+                                            <tr valign="top">
+                                                <td class="shrink-padding2" align="left" style="font-family: 'Open Sans', Arial, sans-serif; font-size:14px; line-height:18px;padding-right:20px;padding-left:20px; padding-top: 10px; font-weight: bold;">
+                                                    <div style="-ms-text-size-adjust: 100%;">
+                                                        Due Date
+                                                    </div>
+                                                </td>
+                                                <td align="right" style="color: #000000; font-family: 'Open Sans', Arial, sans-serif; font-size:14px; line-height:20px;padding-right:20px;padding-left:20px; padding-top: 10px;">
+                                                    <div style="-ms-text-size-adjust: 100%;">
+                                                        02/03/2025
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                            <!-- Stacked Table -->
+                            <!--[if !mso 9]><!-->
+                            <table class="shrink-table5" role="presentation" width="572" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px; display: none; mso-hide: all;">
+                                <tr>
+                                    <td>
+                                        <table class="shrink-table3" role="presentation" width="572" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px;">
+                                            <tr valign="top">
+                                                <td class="shrink-padding2" align="left" style="color: #000000; font-family: 'Open Sans', Arial, sans-serif; font-size:14px; line-height:18px;padding-right:20px;padding-left:20px; padding-top: 30px;">
+                                                    <div style="-ms-text-size-adjust: 100%;">
+                                                        <span style="font-weight: bold;">Statement Date</span>
+                                                        <br>
+                                                        01/14/2025
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center" style="text-align: center; padding-top: 5px;">
+                                        <hr class="shortenme" width="535" style="height: 1px; color: #D8D8D8; background-color: #D8D8D8; border-width: 0; width: 535px;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table class="shrink-table3" role="presentation" width="572" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px;">
+                                            <tr valign="top">
+                                                <td class="shrink-padding2" align="left" style="color: #000000; font-family: 'Open Sans', Arial, sans-serif; font-size:14px; line-height:18px;padding-right:20px;padding-left:20px; padding-top: 5px;">
+                                                    <div style="-ms-text-size-adjust: 100%;">
+                                                        <span style="font-weight: bold;">Amount Due</span>
+                                                        <br>
+                                                        $92.60
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center" style="text-align: center; padding-top: 5px;">
+                                        <hr class="shortenme" width="535" style="height: 1px; color: #D8D8D8; background-color: #D8D8D8; border-width: 0; width: 535px;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table class="shrink-table3" role="presentation" width="572" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px;">
+                                            <tr valign="top">
+                                                <td class="shrink-padding2" align="left" style="color: #000000; font-family: 'Open Sans', Arial, sans-serif; font-size:14px; line-height:18px;padding-right:20px;padding-left:20px; padding-top: 5px;">
+                                                    <div style="-ms-text-size-adjust: 100%;">
+                                                        <span style="font-weight: bold;">Due Date</span>
+                                                        <br>
+                                                        02/03/2025
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                            <!--<![endif]-->
+                            <table class="shrink-table" role="presentation" width="572" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px;">
+                                <tr valign="top">
+                                    <td class="shrink-padding" align="left" style="padding-left:20px; padding-top: 30px;">
+                                        <div style="-ms-text-size-adjust: 100%;">
+                                        <table border="0" cellspacing="0" cellpadding="0">
+                                            <tr>
+                                                <td class="shrink-padding" align="left" style="font-family: 'Open Sans', Arial, sans-serif; font-size: 14px; line-height:20px; border: none; color: black; text-align: center; text-decoration: none; display: inline-block; cursor: pointer; background-color: #fed229; font-weight: bold; padding-top: 15px; padding-bottom: 15px;  padding-left: 30px; padding-right: 35px;">
+                                                    <a href="https://www.sce.com/mysce/login?ecid=eml~nuance~bill-ready~trns~res~08252022~view-my-bill" style="color: black; text-decoration: none;">View Your Bill</a>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        </div>
+                                    </td>
+                                </tr>
+
+
+                                <tr valign="top">
+                                    <td class="shrink-padding" align="left" style="font-family: 'Open Sans', Arial, sans-serif; padding-right:20px; padding-left:20px; padding-top: 20px;">
+                                        <div style="-ms-text-size-adjust: 100%;">
+                                            <hr style="height: 1px; border-width: 0; background-color: #D8D8D8; width: 100px; text-align: left; margin-left: 0;">
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr valign="top">
+                                    <td class="shrink-padding" align="left" style="font-family: 'Open Sans', Arial, sans-serif; font-size:12px; line-height:14px; padding-right:20px; padding-left:20px; padding-top: 25px; padding-bottom: 30px;">
+                                        <div style="-ms-text-size-adjust: 100%;">
+                                            <span style="font-weight: bold;">Note:</span> Your monthly bill may include one or more bill inserts providing notice of actions that may affect your electricity rates. <a href="https://urldefense.com/v3/__https://www.sce.com/regulatory/document-library/customer-connection-notices?ecid=eml*nuance*bill-ready*trns*res*120221*check*20for*20notices__;fn5-fn5-JSU!!L7QdHkQ!iwL56kOFM799_nXjHBzLBgEMSfehopj3LaWC2-oyk1MvSDNqfD9lXTvf3dYzrt2kVhgzby_gRXu1HMKQq--e1ESqglQ$" style="color: #247B68; text-decoration: underline; font-weight: bold;">Check for notices</a>.
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table class="hideme" role="presentation" width="572" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px; border-bottom: 10px solid #EEEEEE;">
+                                <tr valign="top">
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </table>
+                            <!--[if !mso 9]><!-->
+                            <table role="presentation" class="shrink-table3" width="572" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px; border-bottom: 10px solid #EEEEEE; display: none; mso-hide: all;">
+                                <tr valign="top">
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </table>
+                            <!--<![endif]-->
+                            <table role="presentation" class="hideme" width="572" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px; text-align:center">
+                              <tr>
+                                <td>
+                                  <a href="https://www.sce.com/customer-service/mysce-app"><img data-imagetype="External" src="https://www.sce.com/sites/default/files/Nuance_images/Email_Banner_Desktop.gif" alt="Email Banner" width="572" height="120" style="width: 100%; max-width: 572px; height: 120px;"/></a>
+                                </td>
+                              </tr>
+                            </table>
+                            <table role="presentation" class="hideme" width="572" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px; text-align: center; border-bottom: 10px solid #EEEEEE;">
+                                <tr>
+                                    <td>
+                                        <table width="100%" role="presentation">
+                                            <tr>
+                                                <td align="center" style="padding-top: 30px; padding-bottom: 30px;">
+                                                    <table>
+                                                        <tr>
+                                                            <td style="font-family: 'Open Sans', Arial, sans-serif; font-size:13px; font-weight: bold;">
+                                                                <p><a href="https://urldefense.com/v3/__https://www.sce.com/mysce/login?ecid=eml*nuance*bill-ready*trns*res*120221*footer-my-account__;fn5-fn5-!!L7QdHkQ!iwL56kOFM799_nXjHBzLBgEMSfehopj3LaWC2-oyk1MvSDNqfD9lXTvf3dYzrt2kVhgzby_gRXu1HMKQq--eho40Ucs$" style="color: #000000; text-decoration: none;">My Account</a></p>
+                                                            </td>
+                                                            <td valign="middle">
+                                                                <img src="https://www.sce.com/sites/default/files/Nuance_images/arrow.png" border="0" style="width: 7px; max-width: 7px; height: 11px;" width="7" height="11" alt="Right Arrow">
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                                <td align="center">
+                                                    <table>
+                                                        <tr>
+                                                            <td style="border-right: 1px solid #CCCCCC; height: 20px;">
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                                <td align="center">
+                                                    <table>
+                                                        <tr>
+                                                            <td style="font-family: 'Open Sans', Arial, sans-serif; font-size:13px; font-weight: bold;">
+                                                                <p><a href="https://urldefense.com/v3/__https://www.sce.com/customer-service/contact-us?ecid=eml*nuance*bill-ready*trns*res*120221*footer-support__;fn5-fn5-!!L7QdHkQ!iwL56kOFM799_nXjHBzLBgEMSfehopj3LaWC2-oyk1MvSDNqfD9lXTvf3dYzrt2kVhgzby_gRXu1HMKQq--exrbU3es$" style="color: #000000; text-decoration: none;">Support</a></p>
+                                                            </td>
+                                                            <td valign="middle">
+                                                                <img src="https://www.sce.com/sites/default/files/Nuance_images/arrow.png" border="0" style="width: 7px; max-width: 7px; height: 11px;" width="7" height="11" alt="Right Arrow">
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                                <td align="center">
+                                                    <table>
+                                                        <tr>
+                                                            <td style="border-right: 1px solid #CCCCCC; height: 20px;">
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                                <td align="center" style="padding-top: 30px; padding-bottom: 30px;">
+                                                    <table>
+                                                        <tr>
+                                                            <td style="font-family: 'Open Sans', Arial, sans-serif; font-size:13px; font-weight: bold;">
+                                                                <p><a href="https://cloud.sce.com/paperlessbill" style="color: #000000; text-decoration: none;">Go Paperless</a></p>
+                                                            </td>
+                                                            <td valign="middle">
+                                                                <img src="https://www.sce.com/sites/default/files/Nuance_images/arrow.png" border="0" style="width: 7px; max-width: 7px; height: 11px;" width="7" height="11" alt="Right Arrow">
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                                <td align="center">
+                                                    <table>
+                                                        <tr>
+                                                            <td style="border-right: 1px solid #CCCCCC; height: 20px;">
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                                <td align="center" style="padding-top: 30px; padding-bottom: 30px;">
+                                                    <table>
+                                                        <tr>
+                                                            <td style="font-family: 'Open Sans', Arial, sans-serif; font-size:13px; font-weight: bold;">
+                                                                <p><a href="https://urldefense.com/v3/__https://www.sce.com/wildfire/psps-alerts?ecid=eml*nuance*bill-ready*trns*res*120221*footer-outages__;fn5-fn5-!!L7QdHkQ!iwL56kOFM799_nXjHBzLBgEMSfehopj3LaWC2-oyk1MvSDNqfD9lXTvf3dYzrt2kVhgzby_gRXu1HMKQq--eBm9_TEw$" style="color: #000000; text-decoration: none;">Outages</a></p>
+                                                            </td>
+                                                            <td valign="middle">
+                                                                <img src="https://www.sce.com/sites/default/files/Nuance_images/arrow.png" border="0" style="width: 7px; max-width: 7px; height: 11px;" width="7" height="11" alt="Right Arrow">
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                            <!-- STACKED TABLE FOR MOBILE -->
+                            <!--[if !mso 9]><!-->
+                            <table role="presentation" class="shrink-table2" width="572" height="100" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px; height: 100px; min-height: 100px; text-align: center; display: none; mso-hide: all;">
+                                <tr>
+                                  <td>
+                                    <a href="https://www.sce.com/customer-service/mysce-app"><img src="https://www.sce.com/sites/default/files/Nuance_images/Email_Banner_Mobile.gif" width="100%;" height="100%;" alt="Email Banner" style="max-height: 100px; max-width: 572px;"></a>
+                                  </td>
+                                </tr>
+                            </table>
+                            <table role="presentation" class="shrink-table2" width="572" height="100" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width:572px; height: 100px; min-height: 100px; text-align: center; border-bottom: 10px solid #EEEEEE; display: none; mso-hide: all;">
+                                <tr>
+                                    <td style="padding-top: 20px; padding-bottom: 20px;">
+                                        <table role="presentation" width="122" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width: 122px !important; text-align: center;">
+                                            <tr>
+                                                <td style="font-family: 'Open Sans', Arial, sans-serif; font-weight: bold;"><a href="https://urldefense.com/v3/__https://www.sce.com/mysce/login?ecid=eml*nuance*bill-ready*trns*res*120221*footer-my-account__;fn5-fn5-!!L7QdHkQ!iwL56kOFM799_nXjHBzLBgEMSfehopj3LaWC2-oyk1MvSDNqfD9lXTvf3dYzrt2kVhgzby_gRXu1HMKQq--eho40Ucs$" style="color: #000000;">My Account</a></td>
+                                                <td><img src="https://www.sce.com/sites/default/files/Nuance_images/arrow.png" border="0" width="7" style="width: 7px !important; max-width: 7px; height: 11px;" height="11" alt="Right Arrow"></td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table role="presentation" width="122" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width: 122px !important; text-align: center;">
+                                            <tr>
+                                                <td>
+                                                    <hr width="100" style="max-width: 100px; height: 2px; color: #EAEAEA; background-color: #EAEAEA; border-width: 0;">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding-top: 20px; padding-bottom: 20px;">
+                                        <table role="presentation" width="90" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width: 90px !important; text-align: center;">
+                                            <tr>
+                                                <td style="font-family: 'Open Sans', Arial, sans-serif; font-weight: bold;"><a href="https://urldefense.com/v3/__https://www.sce.com/customer-service/contact-us?ecid=eml*nuance*bill-ready*trns*res*120221*footer-support__;fn5-fn5-!!L7QdHkQ!iwL56kOFM799_nXjHBzLBgEMSfehopj3LaWC2-oyk1MvSDNqfD9lXTvf3dYzrt2kVhgzby_gRXu1HMKQq--exrbU3es$" style="color: #000000;">Support</a></td>
+                                                <td valign="middle">
+                                                    <img src="https://www.sce.com/sites/default/files/Nuance_images/arrow.png" border="0" width="7" style="width: 7px !important; max-width: 7px; height: 11px;" height="11" alt="Right Arrow">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table role="presentation" width="122" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width: 122px !important; text-align: center;">
+                                            <tr>
+                                                <td>
+                                                    <hr width="100" style="max-width: 100px; height: 2px; color: #EAEAEA; background-color: #EAEAEA; border-width: 0;">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding-top: 20px; padding-bottom: 20px;">
+                                        <table role="presentation" width="128" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width: 128px !important; text-align: center;">
+                                            <tr>
+                                                <td style="font-family: 'Open Sans', Arial, sans-serif; font-weight: bold;"><a href="https://cloud.sce.com/paperlessbill" style="color: #000000;">Go Paperless</a></td>
+                                                <td valign="middle">
+                                                    <img src="https://www.sce.com/sites/default/files/Nuance_images/arrow.png" border="0" width="7" style="width: 7px !important; max-width: 7px; height: 11px;" height="11" alt="Right Arrow">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table role="presentation" width="122" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width: 122px !important; text-align: center;">
+                                            <tr>
+                                                <td>
+                                                    <hr width="100" style="max-width: 100px; height: 2px; color: #EAEAEA; background-color: #EAEAEA; border-width: 0;">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding-top: 20px; padding-bottom: 20px;">
+                                        <table role="presentation" width="90" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" align="center" style="width: 90px !important; text-align: center;">
+                                            <tr>
+                                                <td style="font-family: 'Open Sans', Arial, sans-serif; font-weight: bold;"><a href="https://urldefense.com/v3/__https://www.sce.com/wildfire/psps-alerts?ecid=eml*nuance*bill-ready*trns*res*120221*footer-outages__;fn5-fn5-!!L7QdHkQ!iwL56kOFM799_nXjHBzLBgEMSfehopj3LaWC2-oyk1MvSDNqfD9lXTvf3dYzrt2kVhgzby_gRXu1HMKQq--eBm9_TEw$" style="color: #000000;">Outages</a></td>
+                                                <td valign="middle">
+                                                    <img src="https://www.sce.com/sites/default/files/Nuance_images/arrow.png" border="0" width="7" style="width: 7px !important; max-width: 7px; height: 11px;" height="11" alt="Right Arrow">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                            <!--<![endif]-->
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" width="110" style="max-width: 110px; width: 110px;">
+                                <tr>
+                                    <td style="padding-top: 30px;">
+                                        <a href="https://urldefense.com/v3/__https://www.facebook.com/sce__;!!FPmBsh4YZ_RhLneAcPkcnpFqxg!XptEXNCCeA-gq6S7x9lRbGDxWdiNydUd2coa_4s82pU_XajrU0AEM-XSGhPUZ0ByScmv7INKvjbwEXpTNP03gKuT2A$"><img src="https://www.sce.com/sites/default/files/Nuance_images/facebook.png" border="0" width="30" height="30" style="width: 30px; max-width: 30px; height: 30px;" alt="Facebook logo"></a>
+                                    </td>
+                                    <td style="padding-top: 30px; padding-left: 10px;">
+                                        <a href="https://urldefense.com/v3/__https://twitter.com/sce__;!!FPmBsh4YZ_RhLneAcPkcnpFqxg!XptEXNCCeA-gq6S7x9lRbGDxWdiNydUd2coa_4s82pU_XajrU0AEM-XSGhPUZ0ByScmv7INKvjbwEXpTNP3JQbda9w$"><img src="https://www.sce.com/sites/default/files/Nuance_images/twitter.png" border="0" width="30" height="30" style="width: 30px; max-width: 30px; height: 30px;" alt="Twitter logo"></a>
+                                    </td>
+                                    <td style="padding-top: 30px; padding-left: 10px;">
+                                        <a href="https://urldefense.com/v3/__https://www.instagram.com/sce__;!!FPmBsh4YZ_RhLneAcPkcnpFqxg!XptEXNCCeA-gq6S7x9lRbGDxWdiNydUd2coa_4s82pU_XajrU0AEM-XSGhPUZ0ByScmv7INKvjbwEXpTNP0eqfc7Qw$"><img src="https://www.sce.com/sites/default/files/Nuance_images/instagram.png" border="0" width="30" height="30" style="width: 30px; max-width: 30px; height: 30px;" alt="Instagram logo"></a>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="padding-left: 40px; padding-right: 40px;">
+                                <tr>
+                                    <td valign="top" align="center" style="font-size: 12px; font-family: 'Open Sans', Arial, sans-serif; padding-top: 15px;">
+                                        <a href="https://urldefense.com/v3/__https://www.sce.com/privacy?ecid=eml*nuance*bill-ready*trns*res*120221*privacy-notice__;fn5-fn5-!!L7QdHkQ!iwL56kOFM799_nXjHBzLBgEMSfehopj3LaWC2-oyk1MvSDNqfD9lXTvf3dYzrt2kVhgzby_gRXu1HMKQq--eg1B2Paw$" style="font-weight: bold; color: #000000; text-decoration: underline;">
+                                            Privacy Notice</a>
+                                        <strong>|</strong>
+                                        <a href="https://urldefense.com/v3/__https://www.sce.com/tnc?ecid=eml*nuance*bill-ready*trns*res*120221*terms*20and*20conditions__;fn5-fn5-JSU!!L7QdHkQ!iwL56kOFM799_nXjHBzLBgEMSfehopj3LaWC2-oyk1MvSDNqfD9lXTvf3dYzrt2kVhgzby_gRXu1HMKQq--eFglFc-k$" class="txt1m" style="font-weight: bold;color: #000000; text-decoration: underline;">Terms and Conditions</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td valign="top" align="center" style="font-size: 12px; font-family: 'Open Sans', Arial, sans-serif; padding-top: 15px; padding-bottom: 30px;">
+                                        You are receiving this email because you enrolled in SCE's Online Billing service. You will receive this email notification every time a bill is generated. You may discontinue SCE's Online Billing service by visiting <a href="https://urldefense.com/v3/__https://www.sce.com/mysce/login?ecid=eml*nuance*bill-ready*trns*res*120221*my*20account__;fn5-fn5-JQ!!L7QdHkQ!iwL56kOFM799_nXjHBzLBgEMSfehopj3LaWC2-oyk1MvSDNqfD9lXTvf3dYzrt2kVhgzby_gRXu1HMKQq--egii8hDo$" style="text-decoration: underline; color: #247B68; font-weight: bold;">My Account</a>.
+                                        <br /><br />
+                                        Please do not reply to this email; this is not a monitored email address.
+                                        <br /><br />
+                                        &copy; 2025 Southern California Edison. All rights reserved.
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <img src="https://smetrics.sce.com/b/ss/scedev/1?AQB=1&pageName=sce%20%7C%20email%20%7C%20email%20test&vid=ruslanvs@yahoo.com" width="2" height="2" border="0" />
+</body>
+
+</html>
+     
+
+   </body>
+</html>
+                
+------=_Part_653662_566354881.1736982937313--

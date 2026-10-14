@@ -1,0 +1,848 @@
+Received: from 10.197.33.136
+ by atlas311.free.mail.bf1.yahoo.com pod-id NONE with HTTPS; Tue, 2 Sep 2025 04:40:09 +0000
+Return-Path: <bounces+8551759-975a-ruslanvs=yahoo.com@sg1.n.intuit.com>
+X-Originating-Ip: [168.245.70.213]
+Received-SPF: pass (domain of sg1.n.intuit.com designates 168.245.70.213 as permitted sender)
+Authentication-Results: atlas311.free.mail.bf1.yahoo.com;
+ dkim=pass header.i=@n.intuit.com header.s=s1 arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@sendgrid.info header.s=smtpapi arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=sg1.n.intuit.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=REJECT) header.from=intuit.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Tue, 2 Sep 2025 04:40:09 +0000
+X-YMailISG: WwOl8WgWLDuhtARrdgUo5T7LKlvt0mpFbd1hamSL6e1HQsSd
+ o2173aZkeS_mX5n.AuzUyK159S0gh2ZaeXl00yATPptKMS1F9chB8Ko3Wutl
+ A9nsRKSu_rCoz9fQAJhCLytOvaU_tX7DVH0C.50h6Qx8L4WbvXgDHPiY.oCY
+ tziwgVUfo0PUnpmTE1nSD475EMKC7vX8K75l22pzpvgBCspSkMxq3ssZSoLR
+ Vtjfq8uY.v1hfEh3HQuL.Yi3UqirolT4gUXCkv0YVvFDfFCKMFpvjVh6h4VP
+ 7S.chiqhb8JJEituPEUslr6nOzcgMq6Pn0xCNFaBwbxinOj9zjQnLHTylRYC
+ dqf6GF0JK0V2PJs3tiWLE3kkHvJgTRzlvTb.gLvF1IJTGXzWrFoyREC_FdSE
+ imiiUE4DTTvqmqKCy25lc4Gs.mkhPHbXQ7UNc31Iv_sEKodBXJGzjKyBVzBz
+ MVr59xGvTUsaz1A6yJOUic28sY2whrsyRZTT91HAoNt4KkkTFvINRvBmR9hv
+ N.qch4qmMTLmo2GYGuaJ6TaGYkfxNQ4dVsrEosorMafpcqSDTZFVfFBYMnf5
+ X.l1Jb9Q6CsKlVqJLrznGRjtGeJLpAWlYrSl.psxQoMLVozuZ26CRv8HzSoz
+ zL5Ha1cy5fR.L89DEbfdz2BEfWQ0mGLBiUfNTdTxoWjaagDyikDM8u.evZhV
+ I2X4.vVyhwKGgVmJprxs.92PdubJOG26LR0rtd0iehm73FgPc4UtuYlsBNCu
+ f2jGY7G0OdygFrOfrULankz5pGV7WhO3q46zkcTWlhr7lHYrxMKndRTorfeV
+ tuQ_ZxaRF.e.I1GUqXST_z0xS6hrQg6ANXoqd6c1tysHUEjdwZHlNTIwHm9S
+ XhEEzEGjOqKzucus5stl.UCnoZ9Ac9IZT8o1LsXSbdeOithlSedCxR.mljqC
+ D1zYMN7BqcDbHL1I0RD8BWPJI1ErOdYTMDEDGApXzRMZv7MC1EOWZA7NBbJm
+ 9H4a4zUKXtgberK3c73WPmhJIQCJFHuuusXN0BtN5XB_gfTap9ZkqA7bt7J2
+ bo5r.CCNDfnimyXMZn1kXq6ddVwZXt15zbzZOKMChi..1DjIK8fyIsKM5bPn
+ vb7AyV8vH3Pvfs6pRWFzhMcGd_KeABNn_k_FnmTDslpnwPzyfOTzrSeWMN_E
+ ZCzS0Le7LoJumJChRb6V0h6mNpy8giQEsXpyzE06vgYNNCQKhYUGaQIFANPl
+ C_fYcQgAJscb
+Received: from 168.245.70.213 (EHLO o3.sg.n.intuit.com)
+ by 10.197.33.136 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Tue, 02 Sep 2025 04:40:09 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=n.intuit.com;
+	h=content-transfer-encoding:content-type:date:from:list-unsubscribe:
+	mime-version:subject:to:cc:content-type:date:from:subject:to;
+	s=s1; bh=7bWFGH1rvMfdp2XrA2PP9j+LohjUsnCeeLbXnfQF9Cs=;
+	b=WVzI5GCbPvHDeXnauISpb5SoYN7OGXeTEwnYKJh3qZB6kXWpqXpxnjuv8LfVVQUIdJBe
+	Z+nWS+iby98vSPj5CfDjDJr/1P0+FneBWnZBedLNfAPglbqb/weOvqrPUPlh1j6sct/JiL
+	JUWiDtMer3AxhOIkskqx7/wi/WraytlrFzIlibzJ7HURYZq0jqIZHe9UdwnftZ2YNyJDeC
+	uizhnpBdJ2lHkWrJkrlDv2N5HfQYTjDmKXBo0EjDRTg064IBBy3BP9ZkW3xlCLPEs//Rft
+	ScHz7FVHlsulAY2hM6L/cvib8SZJ8WW64urQMt3QpYmhO7k7ciD3Q4cQbbNVm7Xg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-transfer-encoding:content-type:date:from:list-unsubscribe:
+	mime-version:subject:to:cc:content-type:date:from:subject:to;
+	s=smtpapi; bh=7bWFGH1rvMfdp2XrA2PP9j+LohjUsnCeeLbXnfQF9Cs=;
+	b=I8ZlGr2I2uIMVwFlp6u+BVxPWwA8sKnkU/jjcOvf3Q2ykPRLgYrzA7UxwlFIjv7tIzWz
+	xzw3fiYLR+PJ/UTByEwUgVBnQZRCeGgdEmNuMPVMaSbtX/+eqv8od9BdcLOUSZacuJU8F8
+	B23nNCDmWtuMpGauCkCMI3kCvjJAk7lFM=
+Received: by recvd-67b448fdcd-5rpsc with SMTP id recvd-67b448fdcd-5rpsc-1-68B67529-1
+	2025-09-02 04:40:09.076487567 +0000 UTC m=+7732553.616264774
+Received: from ODU1MTc1OQ (unknown)
+	by geopod-ismtpd-2 (SG) with HTTP
+	id a7bLKpbUQ9mwW0INCx2YEg
+	for <ruslanvs@yahoo.com>;
+	Tue, 02 Sep 2025 04:40:09.068 +0000 (UTC)
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Date: Tue, 02 Sep 2025 04:40:09 +0000 (UTC)
+From: Intuit TurboTax Customer Service <do_not_reply@intuit.com>
+List-Unsubscribe: 
+ =?us-ascii?Q?https=3A=2F=2Fintuit=2Ecom=2Funsubscribe=2Fpage=2Ehtm=3Fuid=3Dd574c2a9-b0a1-46e4?=
+ =?us-ascii?Q?-807d-c31244220047?=
+Mime-Version: 1.0
+Subject: Your Order Confirmation
+X-Accept-Language: en
+X-SenderName-ClientID: d574c2a9-b0a1-46e4-807d-c31244220047
+Message-ID: <a7bLKpbUQ9mwW0INCx2YEg@geopod-ismtpd-2>
+X-SG-EID: 
+ =?us-ascii?Q?u001=2E3qd+Rb9ar=2FwOdxMfdN=2FzjnZEMTI6iGwXF=2FiRucULKEOHmRFxuN3SHJEqS?=
+ =?us-ascii?Q?JkIaBOVUizIE7aggdgUnsl6TJdaVhNMI3X2mV1O?=
+ =?us-ascii?Q?IAlkmavzaRGCjDWORfbWtmZwFXIAkQ0ax1FsziI?=
+ =?us-ascii?Q?oEL0rbSH9v4=2FctqjIOgQNn=2F8psHl3TluT3f1Hcr?=
+ =?us-ascii?Q?HeJQupGGGnl=2F3Bv7q+=2FQXKaiX38m6Qk5Kw1Jrup?=
+ =?us-ascii?Q?9iSQrS3ZJyYhuYIehTOmtM7RkUkGdg5I8yvL1Oj?=
+ =?us-ascii?Q?UuGMDU5m2vx6VazxbXFXWObXVw=3D=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BkGSlf0IaVe2wM4LsUaU2mku3Ju6ZdvgxRDut?=
+ =?us-ascii?Q?ArTPFn3+p4H7115DbBDQ4opVq1q7StBRGrzfeEH?=
+ =?us-ascii?Q?n9BNYACzpkYGFWlfPjL0GoL=2F5xrUnTXvK2Wp4fj?=
+ =?us-ascii?Q?8Djzs9Avs1voMeDUv8SdOp2oRxnoZol1lLC2NK3?=
+ =?us-ascii?Q?OCCud5AuleiTBfb=2FL6sxwKsgvPffsLFEqWqrPgR?=
+ =?us-ascii?Q?OS71jy5xwd3nBgHNQ=2Fd382jXkISkX9DBRDuWx3l?=
+ =?us-ascii?Q?lZ6igJBx+Gujyck4fGYV86jV8T3rloaqJpsMDv=2F?=
+ =?us-ascii?Q?F+1Cn=2F9B5OnhfxN6gqmXhOLggsW2zUkY5=2FLlQdO?=
+ =?us-ascii?Q?pRuyndwug7sRJcz8nNd6SwMhcXHcAuk5J=2F0VKFV?=
+ =?us-ascii?Q?uhXBLubMRoBNZGy8vWjcglFD8QCR1pKKww0my3u?=
+ =?us-ascii?Q?YQBlTtILlF9WN0dwk=2FiTQgbPCGgKJjQVWwCVqGm?=
+ =?us-ascii?Q?TUnceEaMpwG0d8rDQRahiCRvz=2F8GtXgo3EiQCLr?=
+ =?us-ascii?Q?ljKgQGFqnRX0KWwt7hPXjYMcxWkvzm4=2FPzwqXKJ?=
+ =?us-ascii?Q?T2RfXJxavQVuK+k0gh6Y3tLrD=2FZhPP7XpJqpMZP?=
+ =?us-ascii?Q?lrtiYA6AlwN0rtW8OcwwG0PGoj+vP=2F6uXWBHAkk?=
+ =?us-ascii?Q?r2RL4hNxJ8PArgEokBEITRBfl1pTGe27kUecfSB?=
+ =?us-ascii?Q?0j9zat0oqLw6Jtjzy8LNDzHPKp8DcJ71AVOeDhA?=
+ =?us-ascii?Q?XtkBWn0plIIbiGXtpafCcb3IfRyCYN+i+XQ0PBz?=
+ =?us-ascii?Q?gLRLi0pNL6ub65daaJlRlHeIoewmmVm9DMCoUnO?=
+ =?us-ascii?Q?alj=2FDRJOoFaThDZqx4+VfFfiR5CY4QvGhbnrPJd?=
+ =?us-ascii?Q?S0v85y5o0c=2FTG4ifOOr8s3oni9Rp6v3hilpU6XO?=
+ =?us-ascii?Q?oF=2F9Zbes=2FUxJfy4wGAGvD=2FodDu+x8Ym0KWVoAH=2F?=
+ =?us-ascii?Q?IMRd1yr=2F4IZ9zHw72W2SICUnTqLM9=2FmXIA9eF04?=
+ =?us-ascii?Q?TllLZGYsMfdMiRjk2ywX4pGbg4=2FWt44wK1kqRhp?=
+ =?us-ascii?Q?PgtpbAp35WFLO3qSVzPRu0A=2Fmai7F3jEjtTW8O=2F?=
+ =?us-ascii?Q?W7Ap91HMDZzXC1+=2F6PUVxoo3MzvjJtQxegReSZ5?=
+ =?us-ascii?Q?mwWRmlbCTMn5sg=3D=3D?=
+To: ruslanvs@yahoo.com
+X-Entity-ID: u001.udyPHzJK+cTVC2IN1z5PmA==
+Content-Length: 34160
+
+<!-- Extract required payload attribute and initialize tokens -->
+
+
+
+<!DOCTYPE html>
+<html lang=3D"en">
+
+<head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8=
+">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1">
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+    <meta name=3D"format-detection" content=3D"telephone=3Dno">
+    <title></title>
+
+    <style type=3D"text/css">        body {margin: 0 auto !important; paddi=
+ng: 0; min-width: 100%;}
+        div[style*=3D"margin: 16px 0"] { margin: 0 auto !important; }
+        /*This resolves the issue when iphone puts links on dates, etc.*/
+        a[x-apple-data-detectors=3Dtrue] {color: inherit !important;}
+        /*This resolves the issue when Samsung puts links on dates, etc.*/
+        #MessageViewBody a {color: inherit; font-size: inherit; font-family=
+: inherit; font-weight: inherit; line-height: inherit;}
+        /*This resolves the issue when Gmail puts links on dates, etc.*/
+        u + #body a {color: inherit; font-size: inherit; font-family: inher=
+it; font-weight: inherit; line-height: inherit;}
+        .gmail a {color:#000000 !important;}
+        .apple_mail a {color: #000000 !important;}
+        .mobile_width_fix { display:none; }
+        .emailwrapto100pct {width:0; overflow:hidden; float:left; display: =
+none;}
+        .emailwrapto100pct2 {width:0; overflow:hidden; display: none;}
+        .ExternalClass * {line-height: 100%;}
+        .hideme {display: none !important; mso-hide: all;}
+        .container {width: 640px !important;}
+        .container2 {width: 600px !important;}
+        .mobile_image { display: none !important; }
+		.mobile_dualimage, .mobile_dualimage2, .m1, .m2, .m3, .m4, .m5, .m6, .m7,=
+ .m8, .m9, .m10, .m11, .mobile_trio {mso-hide: all;}
+        @media screen and (max-width: 639px) {
+			.hide {display:none !important;  mso-hide: all;}
+			.hideme2 {display:none !important; mso-hide: all;}
+			.mobile310 { width: 310px !important; }
+            .force-row { width: 100% !important; }
+			.top60 {padding-top:60px !important; }
+            .logo { width: 130px !important; height: auto !important; }
+			.mobile_image { display: block !important; width: 320px !important; heig=
+ht: auto !important; }
+			.container, .container2 { width: 320px !important; }
+			.mobile_padding { padding-left: 15px !important; padding-right: 15px !im=
+portant; }
+			.legal_padding { padding-left: 20px !important; padding-right: 20px !imp=
+ortant; }
+			.legal_padding2 { padding-left: 15px !important; padding-right: 15px !im=
+portant; }
+			.social {width: auto !important; height: 24px !important;}
+			.lock {width: 11px !important; height: 13px !important;}
+			.mobile_dualimage { display:block !important; width: 100% !important; he=
+ight: auto !important; max-width: 480px !important; align:center !important=
+;}
+  table[class=3Demailwrapto100pct], img[class=3Demailwrapto100pct]
+  {
+    display:block !important;
+    width:100% !important;
+  }
+  .mobile_again {
+    display : block !important;
+    width : auto !important;
+    visibility:inherit !important;
+  }
+  .mobile_width_fix {
+	  display:block;
+	  width:100vw;
+	  height:0px;
+  }
+}
+
+
+@media not screen and (max-width: 639px) {
+  img.emailMobileHide {width:1px; height:1px;}
+  span.emailMobileHide {color:#ffffff;}
+}
+
+@media yahoo {
+  .desktopSection110 {display: inline !important;}
+}
+
+.qb-branding {
+  background-color: #f4f4ef;
+}
+.qb-branding.branding-pb {
+  padding-bottom: 30px;
+}</style>
+
+</head>
+
+<body id=3D"body" style=3D"margin:0; padding:0;" bgcolor=3D"#ffffff" leftma=
+rgin=3D"0" topmargin=3D"0" marginwidth=3D"0" marginheight=3D"0">
+
+    <!-- ///// 100% BACKGROUND WRAPPER ///// -->
+
+    <table class=3D"desktopSection110" border=3D"0" width=3D"100%" height=
+=3D"100%" cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#ffffff">
+        <tr>
+            <td align=3D"center" valign=3D"top" bgcolor=3D"#ffffff" style=
+=3D"background-color: #ffffff;">
+
+                <!-- ///// 640PX CONTAINER ///// -->
+
+                <table border=3D"0" width=3D"640" cellpadding=3D"0" cellspa=
+cing=3D"0" class=3D"container" style=3D"width:640px; max-width:640px;">
+                    <tr>
+                        <td bgcolor=3D"#ffffff">
+
+                            <table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" width=3D"100%">
+                                <tr>
+                                    <td align=3D"center">
+
+                                        <table border=3D"0" width=3D"640" c=
+ellpadding=3D"0" cellspacing=3D"0" style=3D"width:640px; max-width:640px;" =
+bgcolor=3D"#ffffff" class=3D"container">
+											<tr>
+										        <td style=3D"line-height:1px;"><table role=3D"presentatio=
+n" style=3D"margin:0 auto;" border=3D"0" cellspacing=3D"0" cellpadding=3D"0=
+" class=3D"alle_hide"><tr><td align=3D"left" class=3D"hideme2" style=3D"fon=
+t-size:1px; font-family:Arial, Helvetica, sans-serif; color:#000000; displa=
+y: none !important; mso-hide: all; line-height:1px;"><span style=3D"max-hei=
+ght:0px; overflow:hidden;">
+													 &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;</span></td></tr></table></td>
+</tr>
+<!--<tr>
+<td align=3D"left" bgcolor=3D"#ffffff" style=3D"line-height:1px;" class=3D"=
+mobile_dualimage"><img src=3D"https://digitalasset.intuit.com/content/dam/i=
+ntuit/integrations/oinp/en_us/mse-billing-correspondence/images/icp/logo_mo=
+bile.png" alt=3D"" width=3D"320" height=3D"68"  class=3D"mobile_dualimage" =
+style=3D"display:none;" border=3D"0"></td>
+</tr>-->
+<tr>
+ =20
+<!--<tr>
+<td align=3D"left" bgcolor=3D"#ffffff" style=3D"line-height:1px;" class=3D"=
+mobile_dualimage"><img src=3D"https://digitalasset.intuit.com/content/dam/i=
+ntuit/integrations/oinp/en_us/mse-billing-correspondence/images/icp/logo_mo=
+bile.png" alt=3D"" width=3D"320" height=3D"68"  class=3D"mobile_dualimage" =
+style=3D"display:none;" border=3D"0"></td>
+</tr>-->
+<tr>
+<td align=3D"center" bgcolor=3D"#ffffff"><img src=3D"https://digitalasset.i=
+ntuit.com/content/dam/intuit/integrations/oinp/en_us/mse-billing-correspond=
+ence/images/icp/logo_desktop.png" alt=3D"Intuit TurboTax&reg;" width=3D"640=
+" height=3D"68" class=3D"hideme2" style=3D"display:block; font-family:Helve=
+tica, Arial, sans-serif; font-size:16px; color:#000000;" border=3D"0"></td>
+</tr>
+<tr>
+<td style=3D"padding:15px 20px 6px 20px;" class=3D"legal_padding2"><span st=
+yle=3D"font-size:21px; line-height:24px; font-family:'Avenir Next', Avenir,=
+ Arial, Helvetica, sans-serif; color:#000000;"><b>Your Order Confirmation</=
+b></span></td>
+</tr>
+
+<tr>
+<td style=3D"padding:0px 20px 30px 20px;" class=3D"legal_padding2"><span st=
+yle=3D"font-size:17px; line-height:21px; font-family:'Avenir Next', Avenir,=
+ Arial, Helvetica, sans-serif; color:#000000;">Thank you for choosing to be=
+ a TurboTax customer! Your order details are shown below.</span></td>
+</tr>
+ =20
+  =20
+
+</tr>
+
+<tr>
+<td align=3D"center" class=3D""><table border=3D"0" width=3D"310" cellpaddi=
+ng=3D"0" cellspacing=3D"0" bgcolor=3D"#ffffff" style=3D"border: 1px solid #=
+babec5;border-radius: 3px;">
+	<tr>
+		<td bgcolor=3D"#fafafa" style=3D"padding:10px 10px 10px 15px;border-botto=
+m:1px solid #babec5;"><span style=3D"font-size:12px; line-height:14px; font=
+-family:'Avenir Next', Avenir, Arial, Helvetica, sans-serif; color:#6B6C72;=
+">ORDER DETAILS</span></td>
+	</tr>
+	<tr>
+		<td style=3D"padding:15px 15px 10px 15px;"><span style=3D"font-size:14px;=
+ line-height:24px; font-family:'Avenir Next', Avenir, Arial, Helvetica, san=
+s-serif; color:#000000;"><b>Order Number:</b> TTWC5WA817096891<br>
+<b>Order Date:</b> 09/01/2025<br><b>Payment Authorization Code:</b> 52668Z<=
+/span></td>
+	</tr>
+	<tr>
+		<td style=3D"padding:5px 10px 10px 15px;line-height:1px;" align=3D"left">=
+<img style=3D"display:block;" src=3D"https://digitalasset.intuit.com/conten=
+t/dam/intuit/integrations/oinp/en_us/mse-billing-correspondence/images/icp/=
+line_lightgray.png" alt=3D"" height=3D"1" width=3D"290" border=3D"0"></td>
+	</tr>
+	<tr>
+		<td style=3D"padding:10px 10px 5px 15px;"><table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" bgcolor=3D"#ffffff">
+			<tr>
+             =20
+             =20
+				<td style=3D"padding-right:10px;padding-bottom:15px;" width=3D"35"><img=
+ style=3D"display:block;" src=3D"https://digitalasset.intuit.com/content/da=
+m/intuit/integrations/oinp/en_us/mse-billing-correspondence/images/icp/mast=
+ercard-color_large.png" alt=3D"" width=3D"35" height=3D"23" border=3D"0"></=
+td>
+              =20
+             =20
+             =20
+             =20
+             =20
+             =20
+             =20
+				<td style=3D"padding-bottom:15px;"><span style=3D"font-size:14px; line-=
+height:16px; font-family:'Avenir Next', Avenir, Arial, Helvetica, sans-seri=
+f; color:#000000;font-weight:600;">Mastercard ending in 4378</span></td>
+             =20
+             =20
+             =20
+			</tr>
+			<tr>
+				<td valign=3D"top" width=3D"35"><img style=3D"display:block;" src=3D"ht=
+tps://digitalasset.intuit.com/content/dam/intuit/integrations/oinp/en_us/ms=
+e-billing-correspondence/images/icp/icon_address.png" alt=3D"" width=3D"35"=
+ height=3D"23" border=3D"0"></td>
+				<td><span style=3D"font-size:14px; line-height:20px; font-family:'Aveni=
+r Next', Avenir, Arial, Helvetica, sans-serif; color:#393A3D;"><span style=
+=3D"font-weight:600;">Billing address</span><br>
+                 =20
+					Ruslan Suvorov<br>
+					141 Baluster<br>
+					Irvine, CA, 92618-1468
+                 =20
+                  </span></td>
+			</tr>
+		</table></td>
+	</tr>
+	<!--<tr>
+		<td style=3D"padding:10px 10px 20px 15px;"><a href=3D"###LINK_TBD###" sty=
+le=3D"text-decoration:none; color:#037C8F;" target=3D"_blank"><span style=
+=3D"font-size:14px; line-height:16px; font-family:'Avenir Next', Avenir, Ar=
+ial, Helvetica, sans-serif; color:#037C8F;font-weight:600;"><img style=3D"d=
+isplay:inline;" src=3D"https://digitalasset.intuit.com/content/dam/intuit/i=
+ntegrations/oinp/en_us/mse-billing-correspondence/images/icp/icon_receipt.p=
+ng" alt=3D"" height=3D"12" width=3D"11" border=3D"0">&nbsp;&nbsp;View your =
+receipt online</span></a></td>
+	</tr>-->
+</table></td>
+	</tr>
+  </table></td></tr>
+
+<tr>
+<td align=3D"center" style=3D"padding-top:20px;" class=3D" branding-pb"><ta=
+ble border=3D"0" width=3D"310" cellpadding=3D"0" cellspacing=3D"0" bgcolor=
+=3D"#ffffff" style=3D"border: 1px solid #babec5;border-radius: 3px;">
+	<tr>
+		<td bgcolor=3D"#fafafa" style=3D"padding:10px 10px 10px 15px;border-botto=
+m:1px solid #babec5;"><span style=3D"font-size:12px; line-height:14px; font=
+-family:'Avenir Next', Avenir, Arial, Helvetica, sans-serif; color:#6B6C72;=
+">ORDER SUMMARY</span></td>
+	</tr>
+<tr>
+	<td style=3D"padding:10px 15px 5px 15px;"><table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" bgcolor=3D"#ffffff" width=3D"100%">
+				<tr>
+					<td colspan=3D"2" style=3D"line-height:6px;"><img style=3D"display:blo=
+ck;" src=3D"https://digitalasset.intuit.com/content/dam/intuit/integrations=
+/oinp/en_us/mse-billing-correspondence/images/icp/spacer.png" alt=3D"" heig=
+ht=3D"6" width=3D"1" border=3D"0"></td>
+				</tr>
+ =20
+
+
+  <!-- ORDER SUMMARY ROW: REPEAT AS NECESSARY -->
+
+<tr>
+
+
+
+
+
+<td style=3D"padding-right:10px;padding-bottom:10px;" width=3D"25"><img sty=
+le=3D"display:block;" src=3D"https://digitalasset.intuit.com/content/dam/in=
+tuit/integrations/oinp/en_us/mse-billing-correspondence/images/icp/icon_sta=
+r.png" alt=3D"" width=3D"25" height=3D"25" border=3D"0"></td>
+ =20
+<td align=3D"left" style=3D"padding-bottom:10px;"><span style=3D"font-size:=
+14px; line-height:16px; font-family:'Avenir Next', Avenir, Arial, Helvetica=
+, sans-serif; color:#393A3D;font-weight:500;">TURBOTAX LIVE ASSISTED MAX WI=
+TH REFUND PROCESS SVC TAX YEAR 2024 ENS Live Premium</span></td>
+
+
+<td align=3D"right" style=3D"padding-bottom:10px;"><span style=3D"font-size=
+:14px; line-height:16px; font-family:'Avenir Next', Avenir, Arial, Helvetic=
+a, 		sans-serif; color:#393A3D;font-weight:500;">$69.00</span></td>
+
+        =20
+</tr>
+  <!-- Changes to display State simplification attributes --> =20
+   <!-- IF additionalDetail end -->
+  <!-- END - Changes for State simplification -->=20
+
+<tr>
+
+
+
+
+<td style=3D"padding-right:10px;padding-bottom:10px;" width=3D"25"><img sty=
+le=3D"display:block;" src=3D"https://digitalasset.intuit.com/content/dam/in=
+tuit/integrations/oinp/en_us/mse-billing-correspondence/images/icp/icon_sta=
+te.png" alt=3D"" width=3D"25" height=3D"25" border=3D"0"></td>
+
+ =20
+<td align=3D"left" style=3D"padding-bottom:10px;"><span style=3D"font-size:=
+14px; line-height:16px; font-family:'Avenir Next', Avenir, Arial, Helvetica=
+, sans-serif; color:#393A3D;font-weight:500;">TURBOTAX ONLINE STATE CA TAX =
+YEAR 2024 PREP Live Premium</span></td>
+
+
+<td align=3D"right" style=3D"padding-bottom:10px;"><span style=3D"font-size=
+:14px; line-height:16px; font-family:'Avenir Next', Avenir, Arial, Helvetic=
+a, 		sans-serif; color:#393A3D;font-weight:500;">$69.00</span></td>
+
+        =20
+</tr>
+  <!-- Changes to display State simplification attributes --> =20
+   <!-- IF additionalDetail end -->
+  <!-- END - Changes for State simplification -->=20
+
+<tr>
+
+
+
+<td style=3D"padding-right:10px;padding-bottom:10px;" width=3D"25"><img sty=
+le=3D"display:block;" src=3D"https://digitalasset.intuit.com/content/dam/in=
+tuit/integrations/oinp/en_us/mse-billing-correspondence/images/icp/icon_tt.=
+png" alt=3D"" width=3D"25" height=3D"25" border=3D"0"></td>
+
+
+ =20
+<td align=3D"left" style=3D"padding-bottom:10px;"><span style=3D"font-size:=
+14px; line-height:16px; font-family:'Avenir Next', Avenir, Arial, Helvetica=
+, sans-serif; color:#393A3D;font-weight:500;">TurboTax Live Assisted Premiu=
+m 2024</span></td>
+
+
+<td align=3D"right" style=3D"padding-bottom:10px;"><span style=3D"font-size=
+:14px; line-height:16px; font-family:'Avenir Next', Avenir, Arial, Helvetic=
+a, 		sans-serif; color:#393A3D;font-weight:500;">$209.00</span></td>
+
+        =20
+</tr>
+  <!-- Changes to display State simplification attributes --> =20
+   <!-- IF additionalDetail end -->
+  <!-- END - Changes for State simplification -->=20
+ <!-- orderItemInfoListObject end -->
+<!-- END ORDER SUMMARY TOTAL -->
+</table></td>
+</tr>
+<!-- TIP lineItems end-->
+
+	<tr>
+		<td style=3D"padding:5px 10px 10px 15px;line-height:1px;" align=3D"left">=
+<img style=3D"display:block;" src=3D"https://digitalasset.intuit.com/conten=
+t/dam/intuit/integrations/oinp/en_us/mse-billing-correspondence/images/icp/=
+line_darkgray.png" alt=3D"" height=3D"1" width=3D"290" border=3D"0"></td>
+	</tr>
+
+		<tr>
+			<td style=3D"padding:10px 15px 5px 15px;"><table border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" bgcolor=3D"#ffffff" width=3D"100%">
+				<tr>
+					<td align=3D"right" style=3D"padding:0px 0px 10px 0px;" width=3D"80%">=
+<span style=3D"font-size:16px; line-height:18px; font-family:'Avenir Next',=
+ Avenir, Arial, Helvetica, sans-serif; color:#6B6C72;font-weight:500;">Subt=
+otal</span></td>
+					<td align=3D"right" style=3D"padding:0px 0px 10px 20px;" width=3D"20%"=
+><span style=3D"font-size:16px; line-height:18px; font-family:'Avenir Next'=
+, Avenir, Arial, Helvetica, sans-serif; color:#6B6C72;font-weight:500;">$34=
+7.00</span></td>
+				</tr>
+				<tr>
+					<td align=3D"right" style=3D"padding:0px 0px 10px 0px;"><span style=3D=
+"font-size:16px; line-height:18px; font-family:'Avenir Next', Avenir, Arial=
+, Helvetica, sans-serif; color:#6B6C72;font-weight:500;">Estimated tax</spa=
+n></td>
+					<td align=3D"right" style=3D"padding:0px 0px 10px 20px;"><span style=
+=3D"font-size:16px; line-height:18px; font-family:'Avenir Next', Avenir, Ar=
+ial, Helvetica, sans-serif; color:#6B6C72;font-weight:500;">$0.00</span></t=
+d>
+				</tr>
+				<tr>
+					<td align=3D"right" style=3D"padding:0px 0px 10px 0px;"><span style=3D=
+"font-size:16px; line-height:18px; font-family:'Avenir Next', Avenir, Arial=
+, Helvetica, sans-serif; color:#393A3D;font-weight:500;">Order total</span>=
+</td>
+					<td align=3D"right" style=3D"padding:0px 0px 10px 20px;"><span style=
+=3D"font-size:16px; line-height:18px; font-family:'Avenir Next', Avenir, Ar=
+ial, Helvetica, sans-serif; color:#393A3D;font-weight:500;">$347.00</span><=
+/td>
+				</tr>
+			</table></td>
+		</tr>
+
+</table></td>
+</tr>
+
+</td></tr></table>
+     =20
+
+<tr>
+<td align=3D"center" style=3D"padding-top:20px;">
+
+
+<tr>
+	<td style=3D"padding:40px 40px 30px;" align=3D"center"><span style=3D"font=
+-size:18px; line-height:22px; font-family:'Avenir Next', Avenir, Arial, Hel=
+vetica, sans-serif; color:#000000;"><b>Don't forget &#8212; you have exclus=
+ive year-round <br class=3D"hide">protection with Max&nbsp;</b></span></td>
+</tr>
+
+<tr>
+<td align=3D"center"><table border=3D"0" width=3D"480" cellpadding=3D"0" ce=
+llspacing=3D"0" bgcolor=3D"#ffffff" class=3D"mobile310">
+	<tr>
+		<td valign=3D"top" style=3D"padding-right:20px;" width=3D"40"><img style=
+=3D"display:block;" src=3D"https://digitalasset.intuit.com/content/dam/intu=
+it/integrations/oinp/en_us/mse-billing-correspondence/images/icp/audit-tool=
+kit.png" alt=3D"" width=3D"40" height=3D"41" border=3D"0"></td>
+		<td valign=3D"top" style=3D"padding-bottom:20px;"><span style=3D"font-siz=
+e:16px; line-height:20px; font-family:'Avenir Next', Avenir, Arial, Helveti=
+ca, sans-serif; color:#000000;"><b>Full Audit Representation</b></span><br>
+<span style=3D"font-size:14px; line-height:18px; font-family:'Avenir Next',=
+ Avenir, Arial, Helvetica, sans-serif; color:#000000;">Audits by the IRS ca=
+n be random.If you're randomly audited by the IRS, a dedicated expert will =
+represent you, including talking to the IRS. Your return is covered for as =
+long as it can be audited.</span></td>
+	</tr>
+  <tr>
+    <td valign=3D"top" style=3D"padding-right:20px;" width=3D"40"><img styl=
+e=3D"display:block;" src=3D"https://digitalasset.intuit.com/content/dam/int=
+uit/integrations/oinp/en_us/mse-billing-correspondence/images/icp/tax-tips-=
+blog.png" alt=3D"" width=3D"40" height=3D"52" border=3D"0"></td>
+    <td valign=3D"top" style=3D"padding-bottom:20px;"><span style=3D"font-s=
+ize:16px; line-height:20px; font-family:'Avenir Next', Avenir, Arial, Helve=
+tica, sans-serif; color:#000000;"><b>Identity Theft Monitoring</b></span><b=
+r>
+<span style=3D"font-size:14px; line-height:18px; font-family:'Avenir Next',=
+ Avenir, Arial, Helvetica, sans-serif; color:#000000;">If suspicious activi=
+ty related to your personal identity is detected online, you=E2=80=99ll be =
+notified promptly, and a dedicated Resolution Specialist can help you quick=
+ly react to protect your identity.</span></td>
+  </tr>
+	<tr>
+		<td valign=3D"top" style=3D"padding-right:20px;" width=3D"40"><img style=
+=3D"display:block;" src=3D"https://digitalasset.intuit.com/content/dam/intu=
+it/integrations/oinp/en_us/mse-billing-correspondence/images/icp/maximze-yo=
+ur-deductions-and-credits.png" alt=3D"" width=3D"40" height=3D"52" border=
+=3D"0"></td>
+		<td valign=3D"top" style=3D"padding-bottom:20px;"><span style=3D"font-siz=
+e:16px; line-height:20px; font-family:'Avenir Next', Avenir, Arial, Helveti=
+ca, sans-serif; color:#000000;"><b>Identity Theft Insurance</b></span><br>
+<span style=3D"font-size:14px; line-height:18px; font-family:'Avenir Next',=
+ Avenir, Arial, Helvetica, sans-serif; color:#000000;">If you face financia=
+l loss caused by identity theft you'll be reimbursed up to $250,000 to reco=
+ver stolen funds plus up to $1 million to pay for legal fees and expenses.<=
+/span></td>
+	</tr>
+	<tr>
+		<td valign=3D"top" style=3D"padding-right:20px;" width=3D"40"><img style=
+=3D"display:block;" src=3D"https://digitalasset.intuit.com/content/dam/intu=
+it/integrations/oinp/en_us/mse-billing-correspondence/images/icp/live-tax-a=
+dvice.png" alt=3D"" width=3D"40" height=3D"35" border=3D"0"></td>
+		<td valign=3D"top" style=3D"padding-bottom:20px;"><span style=3D"font-siz=
+e:16px; line-height:20px; font-family:'Avenir Next', Avenir, Arial, Helveti=
+ca, sans-serif; color:#000000;"><b>Full Identity Restoration</b></span><br>
+<span style=3D"font-size:14px; line-height:18px; font-family:'Avenir Next',=
+ Avenir, Arial, Helvetica, sans-serif; color:#000000;">If you experience pe=
+rsonal identity fraud, a dedicated Resolution Specialist will recover your =
+identity for you.</span></td>
+	</tr>
+  <tr>
+    <td valign=3D"top" style=3D"padding-right:20px;" width=3D"40"><img styl=
+e=3D"display:block;" src=3D"https://digitalasset.intuit.com/content/dam/int=
+uit/integrations/oinp/en_us/mse-billing-correspondence/images/icp/priority-=
+care.png" alt=3D"" width=3D"40" height=3D"35" border=3D"0"></td>
+    <td valign=3D"top" style=3D"padding-bottom:20px;"><span style=3D"font-s=
+ize:16px; line-height:20px; font-family:'Avenir Next', Avenir, Arial, Helve=
+tica, sans-serif; color:#000000;"><b>Priority Care</b></span><br>
+<span style=3D"font-size:14px; line-height:18px; font-family:'Avenir Next',=
+ Avenir, Arial, Helvetica, sans-serif; color:#000000;">Get priority access =
+to a TurboTax product specialist if you need help with your taxes.</span></=
+td>
+  </tr>
+</table></td>
+</tr>
+
+
+
+
+
+
+
+
+
+</td>
+</tr>     =20
+
+     =20
+<tr>
+<td align=3D"center" style=3D"padding-top:20px;">
+<tr>
+	<td style=3D"padding:15px 10px 10px 15px;" align=3D"center"><img style=3D"=
+display:block;" src=3D"https://digitalasset.intuit.com/content/dam/intuit/i=
+ntegrations/oinp/en_us/mse-billing-correspondence/images/icp/icon_questions=
+.png" alt=3D"" width=3D"100" height=3D"100" border=3D"0"></td>
+</tr>
+<tr>
+	<td style=3D"padding:10px 20px 20px 20px;" align=3D"center"><span style=3D=
+"font-size:18px; line-height:22px; font-family:'Avenir Next', Avenir, Arial=
+, Helvetica, sans-serif; color:#000000;">Questions or concerns?</span></td>
+</tr>
+<tr>
+	<td style=3D"padding:5px 10px 60px;" align=3D"center"><a href=3D"https://e=
+link.prd.intuit.com/ss/c/u001.R_grn2ADu5oqn3CZ5FdySfEhBBmyfnJoA2RPnny2fWEZB=
+86jN252XkoHDbgll4MIKRq5scY0agZBszwE7XW0zA/4jk/9fg_aNFmQi-J4WjJ61pesg/h0/h00=
+1.0LkHf2EdprqLrJL2ZoUOFIY1idO1UyMmU6oDjqlzLdE" style=3D"text-decoration:non=
+e; color:#037C8F;" target=3D"_blank"><img style=3D"display:block;" src=3D"h=
+ttps://digitalasset.intuit.com/content/dam/intuit/integrations/oinp/en_us/m=
+se-billing-correspondence/images/icp/button_visit.png" alt=3D"" width=3D"29=
+0" height=3D"46" border=3D"0"></a></td>
+</tr>
+</table>
+
+
+
+
+<!-- SECURITY MOBILE -->
+<tr>
+<td align=3D"center" style=3D"padding:0 35px 30px; font-size:11px; line-hei=
+ght:14px;"><span style=3D"font-size:11px; line-height:14px; font-family:'Av=
+enir Next', Avenir, Helvetica, Arial, sans-serif; color:#393a3d;"><a href=
+=3D"https://elink.prd.intuit.com/ss/c/u001.R_grn2ADu5oqn3CZ5FdySfLM3T41XYOq=
+MiK5AbsJvUBJI8uhhLZmpt7Dk_PwdqA3lrmpk-IhV-jzEBRS9DM3f7bG4J5-x95xKxAzOCPkVdA=
+/4jk/9fg_aNFmQi-J4WjJ61pesg/h1/h001.ozY01GSxn3Mw7lOLJco5vIo_noHBs5U0MynGeFH=
+PBwY" target=3D"_blank"><img style=3D"display:inline;" src=3D"https://digit=
+alasset.intuit.com/content/dam/intuit/integrations/oinp/en_us/mse-billing-c=
+orrespondence/images/icp/lock_2x.png" alt=3D"" width=3D"11" height=3D"13" c=
+lass=3D"lock" border=3D"0" /></a> &nbsp;<b>Check before you click!</b> <spa=
+n style=3D"color: #6b6c72;">TurboTax will never ask you for personal inform=
+ation in <br class=3D"hide">an email. When you click on a link, the address=
+ should always <span style=3D"white-space: nowrap;">contain&nbsp;"intuit.co=
+m/".</span></span></span></td>
+</tr>
+<!-- END MOBILE END OF EMAIL -->
+
+
+
+
+</td>
+</tr>     =20
+<tr>
+<td align=3D"center" style=3D"padding-top:20px;">
+<!-- START Social -->
+<tr>
+<td align=3D"center" style=3D"border-top:1px solid #9b9b9f; padding: 10px;"=
+>
+<table border=3D"0" cellspacing=3D"0" cellpadding=3D"0">
+<tr>
+<td style=3D"padding-right:20px; line-height:12px;"><a href=3D"https://elin=
+k.prd.intuit.com/ss/c/u001.HiknLRd2Wv82qs5XbGcPmXJcXHq24oLs2bjxMgRevZ-TBPAN=
+chyQQkb_85pgdjvL/4jk/9fg_aNFmQi-J4WjJ61pesg/h2/h001.Fy1mK5K_pZOb1yqyKn7QG6f=
+R8pYwhMphRP50NM7_qpw" target=3D"_blank"><img style=3D"display:block; font-f=
+amily:'Avenir Next', Avenir, Arial, Helvetica, sans-serif; font-size:7px; c=
+olor:#d1d1d1; text-align:center;" src=3D"https://digitalasset.intuit.com/co=
+ntent/dam/intuit/integrations/oinp/en_us/mse-billing-correspondence/images/=
+icp/facebook_2x.png" width=3D"13" height=3D"12" alt=3D"Facebook" class=3D"s=
+ocial" border=3D"0" /></a></td>
+<td style=3D"padding-right:20px; line-height:12px;"><a href=3D"https://elin=
+k.prd.intuit.com/ss/c/u001.R_grn2ADu5oqn3CZ5FdyScC9sb8E6aQvT89OtIFlgTFkkgr5=
+lOMMT8UTMtNfosgi/4jk/9fg_aNFmQi-J4WjJ61pesg/h3/h001.dHtst1XATUpuRItL7q8lrXr=
+h1Vh2iL-TjByOFrT53gE" target=3D"_blank"><img style=3D"display:block; font-f=
+amily:'Avenir Next', Avenir, Arial, Helvetica, sans-serif; font-size:7px; c=
+olor:#d1d1d1; text-align:center;" src=3D"https://digitalasset.intuit.com/co=
+ntent/dam/intuit/integrations/oinp/en_us/mse-billing-correspondence/images/=
+icp/twitter_2x.png" width=3D"15" height=3D"12" alt=3D"Twitter" class=3D"soc=
+ial" border=3D"0" /></a></td>
+<td style=3D"padding-right:20px; line-height:12px;"><a href=3D"https://elin=
+k.prd.intuit.com/ss/c/u001.HiknLRd2Wv82qs5XbGcPmbSHoPmwr1RFMRyKeHUzM0so9jNP=
+W0XRnKxNNT7EUyW7/4jk/9fg_aNFmQi-J4WjJ61pesg/h4/h001.lCFuTBypXWcG5TWcCeyzdiT=
+oo8diuAJWJ1bhAaFsUyw" target=3D"_blank"><img style=3D"display:block; font-f=
+amily:'Avenir Next', Avenir, Arial, Helvetica, sans-serif; font-size:7px; c=
+olor:#d1d1d1; text-align:center;" src=3D"https://digitalasset.intuit.com/co=
+ntent/dam/intuit/integrations/oinp/en_us/mse-billing-correspondence/images/=
+icp/youtube_2x.png" width=3D"18" height=3D"12" alt=3D"YouTube" class=3D"soc=
+ial" border=3D"0" /></a></td>
+<td style=3D"padding-right:20px; line-height:12px;"><a href=3D"https://elin=
+k.prd.intuit.com/ss/c/u001.HiknLRd2Wv82qs5XbGcPmUV9sXEth7bGeKx1J4t4x7y24LVL=
+oIWYhkGyzBmgD0T-/4jk/9fg_aNFmQi-J4WjJ61pesg/h5/h001.0LgeELDAiz06gOdFcSEl-d_=
+q6UloKM_5nH1Uwf1eTfg" target=3D"_blank"><img style=3D"display:block; font-f=
+amily:'Avenir Next', Avenir, Arial, Helvetica, sans-serif; font-size:7px; c=
+olor:#d1d1d1; text-align:center;" src=3D"https://digitalasset.intuit.com/co=
+ntent/dam/intuit/integrations/oinp/en_us/mse-billing-correspondence/images/=
+icp/pinterest_2x.png" width=3D"13" height=3D"12" alt=3D"Pinterest" class=3D=
+"social" border=3D"0" /></a></td>
+<td style=3D"line-height:12px;"><a href=3D"https://elink.prd.intuit.com/ss/=
+c/u001.JHCL_mCX1irf8Y_x-F5BHiLNiIeFpiLFnpooXZX44oWaIQEV0zbtC2QUs9MZoBPP/4jk=
+/9fg_aNFmQi-J4WjJ61pesg/h6/h001.ByqF7eaj0MDXL5bTPQl_gY-7Asc2Wjt-nrwgvt6OTZ4=
+" target=3D"_blank"><img style=3D"display:block; font-family:'Avenir Next',=
+ Avenir, Arial, Helvetica, sans-serif; font-size:7px; color:#d1d1d1; text-a=
+lign:center;" src=3D"https://digitalasset.intuit.com/content/dam/intuit/int=
+egrations/oinp/en_us/mse-billing-correspondence/images/icp/blog_2x.png" wid=
+th=3D"12" height=3D"12" alt=3D"Blog" class=3D"social" border=3D"0" /></a></=
+td>
+</tr>
+</table>
+</td>
+</tr>
+<!-- START Brand -->
+<tr>
+<td align=3D"center" bgcolor=3D"#f4f5f8"><img style=3D"display:block; font-=
+family:'Avenir Next', Avenir, Helvetica, sans-serif; color:#0077c5; font-si=
+ze:12px; text-align:center;" src=3D"https://digitalasset.intuit.com/content=
+/dam/intuit/integrations/oinp/en_us/mse-billing-correspondence/images/icp/b=
+ottom_brand_mobile.gif" width=3D"320" height=3D"100" alt=3D"intuit&reg;" cl=
+ass=3D"mobile_image_max" border=3D"0" /></td>
+</tr>
+<!-- START LEGAL TEXT -->
+<tr>
+<td align=3D"center" style=3D"padding:0px 35px 30px; font-size:11px; line-h=
+eight:13px;" bgcolor=3D"#f4f5f8" class=3D"legal_padding">
+<span style=3D"font-size:11px; line-height:13px; font-family:'Avenir Next',=
+ Avenir, Helvetica, Arial, sans-serif; color:#58595f;">Intuit respects the =
+personal nature of email. Please note that if you have chosen not to receiv=
+e marketing messages from Intuit, that choice applies only to promotional m=
+aterials. You will continue to receive notifications that are legally requi=
+red or could affect your service, software or account.
+<br />&nbsp;<br />
+This email was sent to the following address:ruslanvs@yahoo.com<br />
+<br />
+Did you receive this email in error? <a href=3D"https://elink.prd.intuit.co=
+m/ss/c/u001.R_grn2ADu5oqn3CZ5FdySZJ46WBe1jTU9ZauvYEi5WAXusTAjSFToX4BTmZPVOW=
+rF1mXRdHYejNO13LfwjOQcOwr4qdmLZQ5l0rQT8IPZYIduL-IP8Z0xs1MvCVSrF1Mnp4JGz1E19=
+NXCccgD2X1JdaWMgWHlumDxi9vWKIzebWoIxOQPXnkPTNHP8J4cbk8/4jk/9fg_aNFmQi-J4WjJ=
+61pesg/h7/h001.8uDFYUmfw7qzJaFKSzxyEfLJsUnQ0JsYZ_rB577PBuU" target=3D"_blan=
+k" style=3D"color:#0077c5; text-decoration:none;">Find out why</a>
+<br />&nbsp;<br />
+<a href=3D"https://elink.prd.intuit.com/ss/c/u001.vMyvu8LU17cEVFIexUFrgRtwp=
+I4MO9bAnB5UNO6XHXlItnLLwe9VKf-XailuDzqg/4jk/9fg_aNFmQi-J4WjJ61pesg/h8/h001.=
+QI5N036akbFo0r6nwtthlVURwfemqFfdaYOu27yHIwM" target=3D"_blank" style=3D"col=
+or:#0077C5; text-decoration:none;">Legal</a> &nbsp;&nbsp;&nbsp; <a href=3D"=
+https://elink.prd.intuit.com/ss/c/u001.3UGN6hpUuP_Ij31NT3eCf_s_EBlC9VF1FLhN=
+MBCWyKK3vc_0F2Ui0jTDLL9hq7TPBbCkxcBd0wh2BVieZSSTkQ/4jk/9fg_aNFmQi-J4WjJ61pe=
+sg/h9/h001.nvNobE4LW2LVI_sutkEDu0tQQ9uRt-VrViamXhpDFFQ" target=3D"_blank" s=
+tyle=3D"color:#0077C5; text-decoration:none;">Privacy</a> &nbsp;&nbsp;&nbsp=
+; <a href=3D"https://elink.prd.intuit.com/ss/c/u001.3UGN6hpUuP_Ij31NT3eCf_s=
+_EBlC9VF1FLhNMBCWyKKrJSm14HbHaW95APPXnipl/4jk/9fg_aNFmQi-J4WjJ61pesg/h10/h0=
+01.N9YGWRddUpDEUf1BnrKwbiNpB1M-a_eJ4phBUeFkIww" target=3D"_blank" style=3D"=
+color:#0077C5; text-decoration:none;">Security</a> &nbsp;&nbsp;&nbsp; <a hr=
+ef=3D"https://elink.prd.intuit.com/ss/c/u001.gKfYpNGYx2pr8ONmrqwjaEuMGBoQkD=
+nPxAGSVSu2ZbMnz8_8LzMO6Oe-YnfYz5s8Ldq5YZkTxsBP9ksPxaAlosY6phr54362RFo8aK0VV=
+ywIO-pK-iqB_Kp6WjWREr9A/4jk/9fg_aNFmQi-J4WjJ61pesg/h11/h001.GMmKltIXeNCBkiL=
+XldkrByooq3_3fvVrJRG9hjLUkT0" target=3D"_blank" style=3D"color:#0077C5; tex=
+t-decoration:none;">Manage Preferences</a>
+<br />&nbsp;<br />
+&copy; 2025 Intuit, Inc. All rights reserved. <a href=3D"https://elink.prd.=
+intuit.com/ss/c/u001.vMyvu8LU17cEVFIexUFrgRtwpI4MO9bAnB5UNO6XHXmGufTtlnqbOZ=
+xel4wbromV/4jk/9fg_aNFmQi-J4WjJ61pesg/h12/h001._DAjdtmmic6atift8REpzhYYinYI=
+W0iRhMLe4FsZa1A" target=3D"_blank" style=3D"color:#0077C5; text-decoration:=
+none;">Trademark</a>.
+<br />&nbsp;<br />
+Customer Communications, 2&zwnj;800 E. Commerce Center Place, Tucson,&nbsp;=
+AZ&nbsp;8570&zwnj;6
+<br />&nbsp;<br />&nbsp;</span>
+<span style=3D"font-size:11px; line-height:13px; font-family:'Avenir Next',=
+ Avenir, Helvetica, Arial, sans-serif; color:#f4f5f8; word-break:break-all;=
+">
+          <!--HiddenKey-->
+hKey=3D9.2|Order_Confirmation||locale=3Den_US,majorBrand=3DTurboTax,source=
+=3DOINP
+        <!--HiddenKey-->
+</span>
+</td>
+</tr>
+<!-- END MOBILE LEGAL MODULE --></td>
+</tr>
+                                     =20
+<div class=3D"mobile_width_fix"></div>
+<img src=3D"https://elink.prd.intuit.com/ss/o/u001.UAdxVh8ph_Y1B39Ch5qvmQ/4=
+jk/9fg_aNFmQi-J4WjJ61pesg/ho.gif" alt=3D"" width=3D"1" height=3D"1" border=
+=3D"0" style=3D"height:1px !important;width:1px !important;border-width:0 !=
+important;margin-top:0 !important;margin-bottom:0 !important;margin-right:0=
+ !important;margin-left:0 !important;padding-top:0 !important;padding-botto=
+m:0 !important;padding-right:0 !important;padding-left:0 !important;"/></bo=
+dy>
+</html>

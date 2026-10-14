@@ -1,0 +1,996 @@
+Return-path: <noreply@orders.apple.com>
+Original-recipient: rfc822;ruslanvs@me.com
+Received: from p00-icloudmta-bulkin-us-east-2a-100-percent-2 by p41-mailgateway-smtp-7bff967d57-qbcmj (mailgateway 2510B36)
+	with SMTP id eb70b2e7-b431-4830-b940-9a84a48e0584 
+	for <ruslanvs@me.com>; Thu, 27 Mar 2025 06:17:26 GMT
+X-Apple-MoveToFolder: INBOX 
+X-Apple-Action: MOVE_TO_FOLDER/INBOX
+X-Apple-UUID: eb70b2e7-b431-4830-b940-9a84a48e0584
+Received: from rn2-txn-msbadger03106.apple.com (unknown [17.111.110.68])
+	by p00-icloudmta-bulkin-us-east-2a-100-percent-2.localdomain (Postfix) with ESMTPS id 56466C00067
+	for <ruslanvs@me.com>; Thu, 27 Mar 2025 06:17:25 +0000 (UTC)
+Authentication-Results: bimi.icloud.com; bimi=pass header.d=orders.apple.com header.selector=default policy.authority=pass policy.authority-uri=https://www.apple.com/bimi/v2/apple.pem
+BIMI-Location: v=BIMI1; l=https://www.apple.com/bimi/v2/apple.svg a=https://www.apple.com/bimi/v2/apple.pem
+X-BIMI-Indicator-Hash: h=dpGHsU5Bu2SZy3DWazxD9zU3yePODqJnG07fkFwcckg= a=sha256
+Authentication-Results: dmarc.icloud.com; dmarc=pass header.from=orders.apple.com
+X-DMARC-Policy: v=DMARC1; p=reject; rua=mailto:d@rua.agari.com; ruf=mailto:d@ruf.agari.com;
+X-DMARC-Info: pass=pass; dmarc-policy=reject; s=r1; d=r1; pdomain=orders.apple.com
+Authentication-Results: dkim-verifier.icloud.com;
+	dkim=pass (2048-bit key) header.d=orders.apple.com header.i=@orders.apple.com header.b=evlBw3Hw
+Authentication-Results: spf.icloud.com; spf=pass (spf.icloud.com: domain of noreply@orders.apple.com designates 17.111.110.68 as permitted sender) smtp.mailfrom=noreply@orders.apple.com
+Received-SPF: pass (spf.icloud.com: domain of noreply@orders.apple.com designates 17.111.110.68 as permitted sender) receiver=spf.icloud.com; client-ip=17.111.110.68; helo=rn2-txn-msbadger03106.apple.com; envelope-from=noreply@orders.apple.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=orders.apple.com;
+	s=orders0517; t=1743056244;
+	bh=QdpgUfX5jdgZocIYrtsGics5oOkNxpdRz6BVXxebA0Y=;
+	h=Date:From:To:Message-ID:Subject:Content-Type;
+	b=evlBw3Hwp+u7LVsOZyowMGuGdnc4n4E335us4/nuteqeSkzmP4Oex7M5Cpbj3vHAU
+	 vIzffdELnUFDFlMPdNv/ogeineyTX7e+zGIxaRs+FZc/CqjqApJ4doQIthy5k+YhY9
+	 6s5AnP0kCOlV+XO4AWw1jKysVGh6/QMeCuF2/ES+MywAASAhzdZdzXWpsEvvBwbAM/
+	 XONZRa62JfWS9MF39W8ruIvshvc/eVlH2fAXV1Ifqb73EW8DklkveFsHRK1sc/EBi2
+	 M1Czp6Fzet6WRLIx5r6mEfj4I+tjSLssjkejK5lMLZTiVJWUfysHouELBpSs1X9vr5
+	 qUAHCGXitESJg==
+Date: Thu, 27 Mar 2025 06:17:24 +0000 (GMT)
+From: Apple Store <your_order_US@orders.apple.com>
+To: ruslanvs@me.com
+Message-ID: <1434467914.3784633.1743056244725@email.apple.com>
+Subject: Your order is being processed W1597203008
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_3784631_1419392597.1743056244724"
+X-EmailType-Id: 1020551461
+X-Broadcast-Id: 1020551461
+X-Sent-To: ruslanvs@me.com,2,h%2F1vfkJn2hb1jBJ4P0XaY%2FV9ULvWPiQblHLD40S6BYdIUZNdkxlyJLn4BGgNXpxutB0SiZenEpNOBIDAxydegTjT9n9eMz3d8%2BXx3yvNzrZNNt1HzjVDeRL1yWm0%2FG9D7xa95dRRHcFM6Eyr49%2BJSBgtNCgJSBHH2S9VECt6BL%2BBZWhVRb8Ry9CpXLi5CdibyW%2FoHVcUk%2Fxq72LFMEUKblCgrQCu6W71n%2FLCcDxXcVoQ92OJG%2FttAC85FiUvPGa0Wx%2BXdJL5gB2zGdwbCUwjOb449MQTUdZrEc5Fo6tWJioJeVMtA7zpgrcAvvJ%2FFhmShzrVw5%2BuscF3UU1KxTqm5VbQFHU0pBuFUjZo5dLcf8elylBLAF%2FmdTZB%2FztyNaogk%2FcOnMawDKwcz5iQ4hglChVwJlByJN%2B%2BWWDliibSKqdPoHkUEGt87eIY7pPA7kxu3K2o92JaOvExhd%2F5I2iojYWEAWwJ%2B7hQw%2BLwZyB8Qsnv9XzwT8lOw0UVRKgD0AMah8Ld2ZJOXksu6G0EHR1Di7GvqCvbmei1%2FxlEsbSSu6I%2BJmx%2FbLSb%2BC5kwp7kYWiAZiuiEzMU1uUI4%2BAh5mEgglBe8m5bt1QcumKU7UPNbse2HPbPdaPwpNajMTEtcBgPUcGp4PmSW3UYZILE2ycslcbEGX0Qi6tE92MUnVy62SU1P3ynsWZSrBjArR38F9lvuv8kYipUxPjD%2Fi6Bh7dr69VWtplY1cdh4%2FyM7HAFG2v6yqSaWtzelvYOrQuN5QCC
+X-COMMS-C: false
+X-Business-Group: AOS Community
+X-Attach-Flag: N
+X-TXN_ID: d5743b83-b1dd-4da6-ab25-499f23085c56
+X-DKIM_SIGN_REQUIRED: YES
+Content-Length: 48705
+
+------=_Part_3784631_1419392597.1743056244724
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-Disposition: inline
+
+Apple Store
+
+Order Number: W1597203008
+https://store.apple.com/xc/us/vieworder/W1597203008/ruslanvs@me.com/
+Ordered on Mar 26, 2025
+
+---------------------------------------------------------------------------=
+------------
+Thanks for your order.
+Your purchase details are below.
+
+---------------------------------------------------------------------------=
+------------
+
+Items
+--------------------------------------------------------
+Product Name: Apple Developer Program - Membership for one year
+$99.00
+----------------------------------------------------------------------
+Payment
+----------------------------------------------------------------------
+Billing Contact
+-------------------------
+Ruslan Suvorov
+=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A233
+ruslanvs@me.com
+
+Billing Address
+-------------------------
+141 Baluster
+Irvine  92618-1468
+United States
+=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A233 =
+=20
+
+----------------------------------------
+Subtotal:  $99.00
+ Estimated Tax: $7.67
+
+---------------------------------------
+Order Total: $106.67
+
+---------------------------------------------------------------------------=
+--------------
+
+
+Common Questions
+---------------------------------------------------------------------------=
+--------------
+How do I access my membership resources?
+------------------------------------------------------------
+To access your membership resources and benefits, visit Account ( https://d=
+eveloper.apple.com/account/ ) on the Apple developer website. Simply sign i=
+n with the Apple ID you used to enroll. Please note that no package will be=
+ shipped to you, and you can begin using your membership resources right aw=
+ay.
+
+
+How do I get more information?
+-------------------------------------------------------------
+For more information on membership resources and benefits, visit Support ( =
+https://developer.apple.com/support/ ) on the Apple developer website or co=
+ntact Apple Developer Program Support. ( https://developer.apple.com/contac=
+t/ )
+---------------------------------------------------------------------------=
+---------------
+
+Shop Mac
+http://store.apple.com/us/browse/home/shop_mac?cid=3DCDM-US-OM-ESD-0000000
+
+Mac Accessories
+http://store.apple.com/us/browse/home/shop_mac/mac_accessories?cid=3DCDM-US=
+-OM-ESD-0000000
+
+Mac Software
+http://store.apple.com/us/browse/home/shop_mac/software?cid=3DCDM-US-OM-ESD=
+-0000000
+
+Gift Cards
+http://store.apple.com/us/browse/home/giftcards?cid=3DCDM-US-OM-ESD-0000000
+
+Shop iPod
+http://store.apple.com/us/browse/home/shop_ipod?cid=3DCDM-US-OM-ESD-0000000
+
+Gift Cards
+http://store.apple.com/us/browse/home/giftcards?cid=3DCDM-US-OM-ESD-0000000
+Shop iPhone
+http://store.apple.com/us/browse/home/shop_iphone?cid=3DCDM-US-OM-ESD-00000=
+00
+
+iPhone Accessories
+http://store.apple.com/us/browse/home/shop_iphone/iphone_accessories?cid=3D=
+CDM-US-OM-ESD-0000000
+
+Gift Cards
+http://store.apple.com/us/browse/home/giftcards?cid=3DCDM-US-OM-ESD-0000000=
+=20
+Shop iPad
+http://store.apple.com/us/go/ipad?cid=3DCDM-US-OM-ESD-0000000
+
+iPad Accessories
+http://store.apple.com/us/go/ipad/accessories?cid=3DCDM-US-OM-ESD-0000000
+
+Gift Cards
+http://store.apple.com/us/browse/home/giftcards?cid=3DCDM-US-OM-ESD-0000000
+
+---------------------------------------------------------------------------=
+---------------------------
+Copyright 2025 Apple Inc. All rights reserved.
+
+Terms of Use
+http://www.apple.com/legal/terms/site.html?cid=3DCDM-US-OM-ESD-0000000
+
+Privacy Policy
+http://www.apple.com/legal/privacy?cid=3DCDM-US-OM-ESD-0000000
+
+Sales and Refunds
+http://store.apple.com/Catalog/US/Images/salespolicies.html?cid=3DCDM-US-OM=
+-ESD-0000000
+
+------=_Part_3784631_1419392597.1743056244724
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-Disposition: inline
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org=
+/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml">
+<head>
+=09<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8"=
+ />
+=09<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1.0"/>
+=09<meta content=3D"Title in here" property=3D"og:title" />
+=09<title>Your Message Subject or Title</title>
+
+=09<style type=3D"text/css">
+=09=09
+=09=09/* Reset */
+=09=09body{width:100% !important; -webkit-text-size-adjust:100%; -ms-text-s=
+ize-adjust:100%; background-color: #ECECEC;}
+
+=09=09img {outline:none; text-decoration:none;}
+=09=09a img {border:none;}
+
+=09=09p {margin: 1em 0;}
+=09=09br {line-height:12px;}
+
+=09=09h1, h2, h3, h4, h5, h6 {color: #000000 !important;} /* hotmail fix */
+=09=09a {color: #0088cc; text-decoration:none;}
+=09=09a:link { color: #0088cc; text-decoration:none;}
+=09=09a:visited { color: #0088cc; text-decoration:none;}
+=09=09a:hover { color: #0088cc; text-decoration:underline;}
+
+=09=09/* Client Specific */
+=09=09table td {border-collapse: collapse;}
+=09=09#outlook a {padding:0;}=20
+=09=09.ExternalClass {width:100%;} =20
+=09=09.ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass=
+ font, .ExternalClass td,=20
+=09=09.ExternalClass div {line-height: 100%;}=20
+=09=09.ExternalClass img[class^=3DEmoji] { width: 10px !important; height: =
+10px !important; display: inline !important; }
+=09=09.noWrapPrice {white-space: nowrap;  overflow: hidden;}
+=09=09/* Mobile Targeting */
+=09=09@media only screen and (max-device-width: 480px) {
+=09=09=09body {-webkit-text-size-adjust:120% !important; line-height:120% !=
+important;}
+=09=09=09h1 {-webkit-text-size-adjust:100% !important; line-height:110% !im=
+portant;}
+=09=09=09.ap-wrapper{margin:0px 14px;}
+=09=09=09a, a:link, a:visited, a:active  {color: #000000; text-decoration:n=
+one;}/* fix unwanted styling for iPhone on date, tel and address */
+=09=09}
+
+=09=09/* iPad Targeting */
+=09=09@media only screen and (device-width: 768px) {=09=09=09
+=09=09=09a, a:link, a:visited, a:active  {color: #000000 !important; text-d=
+ecoration:none !important;} /* fix unwanted styling on date, tel and addres=
+s */=09
+=09=09}
+ =09=20
+ =09 =09/* Android Targeting */
+=09=09@media only screen and (-webkit-device-pixel-ratio:.75){/* low densit=
+y (ldpi) layouts */}
+=09=09@media only screen and (-webkit-device-pixel-ratio:1){/* medium densi=
+ty (mdpi) layouts */}
+=09=09@media only screen and (-webkit-device-pixel-ratio:1.5){/* high densi=
+ty (hdpi) layouts */}
+=09 =20
+=09</style>
+</head>
+
+<body leftmargin=3D"0" marginwidth=3D"0" topmargin=3D"0" marginheight=3D"0"=
+ offset=3D"0" background=3D"http://email.images.apple.com/dm/groups/aos/om/=
+global/cmon/bg-noise.gif" bgcolor=3D"ECECEC">  =09
+=09<center>
+    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" =
+height=3D"100%" style=3D"margin:0; padding:0; width:100% !important; line-h=
+eight: 100% !important;" id=3D"ap-backgroundwrap">
+        <tr>
+            <td align=3D"center" valign=3D"top" background=3D"http://email.=
+images.apple.com/dm/groups/aos/om/global/cmon/bg-noise.gif" bgcolor=3D"ECEC=
+EC">
+                <table class=3D"ap-wrapper" width=3D"700" border=3D"0" cell=
+padding=3D"0" celspacing=3D"0">
+                    <tr>
+                        <td valign=3D"top" align=3D"left">
+                            <table cellspacing=3D"0" cellpadding=3D"0" bord=
+er=3D"0" width=3D"100%" id=3D"ap-header">
+                                <tr>
+                                    <td valign=3D"top" align=3D"left" heigh=
+t=3D"49" width=3D"155"><img src=3D"http://email.images.apple.com/dm/groups/=
+aos/om/global/cmon/apple-store.gif" height=3D"49" width=3D"155" alt=3D"Appl=
+e store" style=3D"outline:none; display:block;" border=3D"0"></td>
+                                    <td valign=3D"bottom" align=3D"right" s=
+tyle=3D"font-family: 'Lucida Grande','Lucida Sans','Lucida Sans Unicode', A=
+rial, Helvetica, Verdana, sans-serif; color:#666666 !important; font-size: =
+11px;line-height:14px;">=09=09=09=09=09=09=09
+                                        Order Number:<a style=3D"color:#008=
+8cc;"><span style=3D"color:#0088cc;">  =09<a href=3D"https://store.apple.co=
+m/xc/us/vieworder/W1597203008/ruslanvs@me.com/" style=3D"color:#4e9cde;font=
+-weight:normal" class=3D"aapl-link">W1597203008</a>
+    </span></a> =C2=A0|=C2=A0 Ordered on Mar 26, 2025
+                                        <br><br>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table cellspacing=3D"0" bgcolor=3D"ffffff" cel=
+lpadding=3D"0" border=3D"0" width=3D"100%" style=3D"-webkit-border-radius:7=
+px;-moz-border-radius:7px; border-radius:7px; border-top: 1px solid #e1e1e1=
+; border-right: 1px solid #cecece; border-left: 1px solid #cecece; border-b=
+ottom: 1px solid #b4b4b4; -moz-box-shadow: 0px 1px 1px #b4b4b4; -webkit-box=
+-shadow: 0px 1px 1px #b4b4b4; box-shadow: 0px 1px 1px #b4b4b4;" class=3D"ap=
+-container">
+                                <tr>
+                                    <td valign=3D"top" align=3D"center">
+                                        <img src=3D"http://email.images.app=
+le.com/dm/groups/aos/om/global/cmon/spacer.gif" alt=3D"" style=3D"display:b=
+lock; outline: none;" border=3D"0" height=3D"18" width=3D"1">
+                                        <table cellspacing=3D"0" cellpaddin=
+g=3D"22" border=3D"0" width=3D"100%" class=3D"ap-hero">
+                                            <tr>
+                                                <td valign=3D"top" align=3D=
+"center">
+                                                =09<h2 style=3D"font-family=
+: 'Lucida Grande','Lucida Sans','Lucida Sans Unicode', Arial, Helvetica, Ta=
+homa, sans-serif; color:#000000 !important; line-height:40px; font-size: 36=
+px; margin-top:0; margin-left: 0; margin-right:0; margin-bottom:2px;font-we=
+ight:500;">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09    =09Thanks for you=
+r order.
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09    =09=09=09=09=09=09=09=09=09=
+=09=09=09=09 =09=09=09=09=09=09=09=09=09=09=09=09=09=09</h2>
+=09=09=09=09=09=09=09=09=09=09=09=09=09                                    =
+                    <h2 style=3D"font-family: 'Lucida Grande','Lucida Sans'=
+,'Lucida Sans Unicode', Arial, Helvetica, Verdana, sans-serif; line-height:=
+22px; color:#666666 !important; font-size: 18px; margin-top:0; margin-left:=
+ 0; margin-right:0; margin-bottom:0; font-weight:lighter;">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09Your purchase d=
+etails are below.=20
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</h2>
+                                                                           =
+                         </td>
+                                            </tr>
+                                        </table>=20
+                                        <img src=3D"http://email.images.app=
+le.com/dm/groups/aos/om/global/cmon/spacer.gif" alt=3D"" style=3D"display:b=
+lock; outline: none;" border=3D"0" height=3D"18" width=3D"1">
+                                        <img src=3D"http://email.images.app=
+le.com/dm/groups/aos/om/global/cmon/hr-shaded.gif" style=3D"outline:none; d=
+isplay:block;" border=3D"0" height=3D"7" width=3D"700" class=3D"mobile-scal=
+e">=20
+                                        <table cellspacing=3D"0" height=3D"=
+9" cellpadding=3D"0" border=3D"0" width=3D"100%" class=3D"ap-9pxspacer">
+                                            <tr>
+                                                <td valign=3D"top" height=
+=3D"9" align=3D"left" style=3D"font-size:6px; line-height: 0;"><img src=3D"=
+http://email.images.apple.com/dm/groups/aos/om/global/cmon/spacer.gif" alt=
+=3D"" style=3D"display:block; outline: none;" border=3D"0" height=3D"9" wid=
+th=3D"1"></td>
+                                            </tr>
+                                        </table>
+                                                                           =
+     <!-- start heading -->
+                                        <table cellspacing=3D"0" cellpaddin=
+g=3D"0" border=3D"0" width=3D"656" class=3D"ap-heading">
+                                            <tr>
+                                                <td valign=3D"top" align=3D=
+"left"><h3 style=3D"font-family: 'Lucida Grande','Lucida Sans','Lucida Sans=
+ Unicode', Arial, Helvetica, Verdana, sans-serif; color:#010101 !important;=
+ font-size: 21px; line-height:24px; margin-top:0; margin-left: 0; margin-ri=
+ght:0; margin-bottom:0; font-weight:200;">
+=09=09=09=09=09=09=09=09=09=09=09=09=09 Items </h3>
+=09=09=09=09=09=09=09=09=09=09=09=09</td>
+                                            </tr>
+                                        </table>
+                                        <!-- end heading -->
+                                        <!-- spacer -->
+                                        <table cellspacing=3D"0" cellpaddin=
+g=3D"0" border=3D"0" width=3D"100%">
+                                            <tr>
+                                                <td valign=3D"top" height=
+=3D"10" align=3D"left"><img src=3D"http://email.images.apple.com/dm/groups/=
+aos/om/global/cmon/spacer.gif" alt=3D"" style=3D"display:block; outline: no=
+ne;" border=3D"0" height=3D"10" width=3D"1"></td>
+                                            </tr>
+                                        </table>
+                                        <!-- end spacer -->
+                                        <!--  Items in Your Order  -->
+                                        <table cellspacing=3D"0" cellpaddin=
+g=3D"0" border=3D"0" width=3D"100%" class=3D"ap-shipping-wrapper">
+                                            <tr>
+                                                <td valign=3D"top" align=3D=
+"center">
+                                                    <table cellspacing=3D"0=
+" cellpadding=3D"14" border=3D"0" width=3D"656" style=3D"border-right: 1px =
+solid #d4d4d4; border-left: 1px solid #d4d4d4; border-bottom: 1px solid #AA=
+AAAA; -webkit-border-radius:5px;-moz-border-radius:5px; border-radius:5px; =
+-moz-box-shadow: 0px 1px 1px #d4d4d4, inset 0px 0px 6px #d4d4d4; -webkit-bo=
+x-shadow: 0px 1px 1px #d4d4d4, inset 0px 0px 6px #d4d4d4; box-shadow: 0px 1=
+px 1px #d4d4d4, inset 0px 0px 6px #d4d4d4;" class=3D"ap-contentbox">
+                                                        <tr>
+                                                            <td valign=3D"t=
+op" align=3D"left"  style=3D"font-family: 'Lucida Grande','Lucida Sans','Lu=
+cida Sans Unicode', Arial, Helvetica, Verdana, sans-serif; color:#000000; f=
+ont-size: 15px; line-height:15px;">
+                                                                <table cell=
+spacing=3D"0" cellpadding=3D"0" border=3D"0" class=3D"app-order-row" width=
+=3D"100%">
+                                                                    <tbody>
+                                                                        <tr=
+>=09=09=09=09=09=09<!-- Generic ESD Item Template -->
+<tr>
+<td align=3D"left" valign=3D"top" width=3D"20%">
+<img src=3D"https://store.storeimages.cdn-apple.com/4982/as-images.apple.co=
+m/is/D4521?wid=3D110&hei=3D78&fmt=3Djpeg&qlt=3D95&.v=3D1568149083519"  styl=
+e=3D"outline: medium none; display: block;" height=3D"60" width=3D"70">
+</td>
+=09<td height=3D"50" width=3D"60%" valign=3D"top">
+=09    <table>
+=09        <tr>
+=09            <td width=3D"65%" align=3D"left" valign=3D"top" style=3D"pad=
+ding-top:5px" height=3D"20"><div style=3D"font-family: Lucida Grande, Lucid=
+a Sans, Lucida Sans Unicode, Arial, Helvetica, Verdana, sans-serif;color:#0=
+00000;font-size:12px;line-height:1em;font-weight:bold">    =09=09=09Apple D=
+eveloper Program - Membership for one year
+=09</div></td>
+=09        </tr>
+=09        <tr></tr>
+=09        <tr>
+=09        =09<td width=3D"410" align=3D"left">
+=09                <table width=3D"410" border=3D"0" cellspacing=3D"0" cell=
+padding=3D"0" align=3D"center">
+=09=09                 =09=09=09                   =09=09                =
+=09=09          </table>
+=09           </td>
+=09       </tr>
+        </table>
+    </td>
+=09<td width=3D"20%" align=3D"right" valign=3D"top" style=3D"padding-top:5p=
+x"><div style=3D"font-family: Lucida Grande, Lucida Sans, Lucida Sans Unico=
+de, Arial, Helvetica, Verdana, sans-serif;color:#000000;font-size:12px;line=
+-height:1em" class=3D"noWrapPrice">=09=09=09$99.00
+=09</div></td>
+</tr>=20
+<tr>
+=09<td width=3D"15"></td>
+=09<td></td>
+=09<td></td>
+=09<td></td>
+</tr>=20
+=09=09=09</tr>
+                                                                    </tbody=
+>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                    <table cellspacing=3D"0=
+" height=3D"15" cellpadding=3D"0" border=3D"0" width=3D"100%" class=3D"ap-1=
+5pxspacer">
+                                                        <tr>
+                                                            <td valign=3D"t=
+op" align=3D"left" height=3D"15" style=3D"height: 15px;"><img src=3D"http:/=
+/email.images.apple.com/dm/groups/aos/om/global/cmon/spacer.gif" style=3D"d=
+isplay:block; outline: none;" border=3D"0" height=3D"15" alt=3D"" width=3D"=
+1"></td>
+                                                        </tr>
+                                                    </table>
+                                                    <table cellspacing=3D"0=
+" cellpadding=3D"0" border=3D"0" width=3D"100%" class=3D"ap-data-divide">
+                                                        <tr>
+                                                            <td valign=3D"t=
+op" height=3D"20" align=3D"left" style=3D"height: 20px;"><img src=3D"http:/=
+/email.images.apple.com/dm/groups/aos/om/global/cmon/spacer.gif" style=3D"d=
+isplay:block; outline: none;" border=3D"0" height=3D"20" width=3D"1"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td valign=3D"t=
+op" bgcolor=3D"d9d9d9" style=3D"background:#d9d9d9;height: 1px;" height=3D"=
+1" align=3D"left"><img src=3D"http://email.images.apple.com/dm/groups/aos/o=
+m/global/cmon/spacer.gif" style=3D"display:block; outline: none;" border=3D=
+"0" height=3D"1" width=3D"1"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td valign=3D"t=
+op" height=3D"5" align=3D"left" style=3D"height: 5px;"><img src=3D"http://e=
+mail.images.apple.com/dm/groups/aos/om/global/cmon/spacer.gif" style=3D"dis=
+play:block; outline: none;" border=3D"0" height=3D"5" width=3D"5"></td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        <!-- END Items in Your Order -->
+                                        <!-- START PAYMENT -->
+                                        <table cellspacing=3D"0" cellpaddin=
+g=3D"0" border=3D"0" width=3D"656" class=3D"ap-heading">
+=09=09=09=09=09=09=09=09=09=09=09=09<tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09<td valign=3D"top" align=3D"left"><h=
+3 style=3D"font-family: 'Lucida Grande','Lucida Sans','Lucida Sans Unicode'=
+, Arial, Helvetica, Verdana, sans-serif; color:#000000 !important; font-siz=
+e: 21px; line-height:24px; margin-top:0; margin-left: 0; margin-right:0; ma=
+rgin-bottom:0; font-weight:200;">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09    Payment
+=09=09=09=09=09=09=09=09=09=09=09=09=09    </h3>
+=09=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09</tr>
+                                        </table>
+                                        <table cellspacing=3D"0" cellpaddin=
+g=3D"0" border=3D"0" width=3D"656" class=3D"ap-inner-divide">
+=09=09=09=09=09=09=09=09=09=09=09=09<tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09<td valign=3D"top" height=3D"10" ali=
+gn=3D"left" style=3D"height: 10px;"><img src=3D"http://email.images.apple.c=
+om/dm/groups/aos/om/global/cmon/spacer.gif" style=3D"display:block; outline=
+: none;" border=3D"0" height=3D"10" width=3D"1"></td>
+=09=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09=09<tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09<td valign=3D"top" bgcolor=3D"e6e6e6=
+" style=3D"background:#e6e6e6;height: 1px;" height=3D"1" align=3D"left"><im=
+g src=3D"http://email.images.apple.com/dm/groups/aos/om/global/cmon/spacer.=
+gif" style=3D"display:block; outline: none;" border=3D"0" height=3D"1" widt=
+h=3D"1"></td>
+=09=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09=09<tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09<td valign=3D"top" height=3D"15" ali=
+gn=3D"left" style=3D"height: 15px;"><img src=3D"http://email.images.apple.c=
+om/dm/groups/aos/om/global/cmon/spacer.gif" style=3D"display:block; outline=
+: none;" border=3D"0" height=3D"15" width=3D"1"></td>
+=09=09=09=09=09=09=09=09=09=09=09=09</tr>
+                                        </table>
+                                        <table align=3D"center" class=3D"ap=
+-billing-table" width=3D"622" cellpadding=3D"0" border=3D"0" cellspacing=3D=
+"0">
+=09=09=09=09=09=09=09=09=09=09=09<tr>
+=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"left" valign=3D"top" width=
+=3D"50" style=3D"font-family: 'Lucida Grande','Lucida Sans','Lucida Sans Un=
+icode', Arial, Helvetica, Verdana, sans-serif; color:#111111; font-size: 12=
+px; font-weight:bold;line-height:18px;">Billing Contact</td>
+=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"left" class=3D"spacer-col"=
+ width=3D"15" valign=3D"top">=C2=A0</td>
+=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"left" valign=3D"top" class=
+=3D"ap-mobile-col" width=3D"189" style=3D"font-family: 'Lucida Grande','Luc=
+ida Sans','Lucida Sans Unicode', Arial, Helvetica, Verdana, sans-serif; col=
+or:#111111; font-size: 12px;line-height:18px;">
+=09=09=09=09=09=09=09=09=09=09=09=09=09<div style=3D"line-height:18px;">Rus=
+lan Suvorov</div>
+=09=09=09=09=09=09=09=09=09=09=09=09=09<div style=3D"line-height:18px;">=E2=
+=80=A2=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A233</di=
+v>
+=09=09=09=09=09=09=09=09=09=09=09=09=09<div style=3D"line-height:18px;">rus=
+lanvs@me.com</div>
+=09=09=09=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"left" class=3D"spacer-col"=
+ width=3D"15" valign=3D"top">=C2=A0</td>
+=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"left" class=3D"spacer-col"=
+ width=3D"15" valign=3D"top">=C2=A0</td>
+=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09
+=09=09=09=09=09=09=09=09=09=09=09<tr>
+=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"left" colspan=3D"5" class=
+=3D"spacer-col" width=3D"15" valign=3D"top">=C2=A0</td>
+=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09
+=09=09=09=09=09=09=09=09=09=09=09<tr>
+=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"left" valign=3D"top" width=
+=3D"50" style=3D"font-family: 'Lucida Grande','Lucida Sans','Lucida Sans Un=
+icode', Arial, Helvetica, Verdana, sans-serif; color:#111111; font-size: 12=
+px; font-weight:bold;line-height:18px;">Billing Address</td>
+=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"left" class=3D"spacer-col"=
+ width=3D"15" valign=3D"top">=C2=A0</td>
+=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"left" valign=3D"top" class=
+=3D"ap-mobile-col" width=3D"189" style=3D"font-family: 'Lucida Grande','Luc=
+ida Sans','Lucida Sans Unicode', Arial, Helvetica, Verdana, sans-serif; col=
+or:#111111; font-size: 12px;line-height:18px;">
+=09=09=09=09=09=09=09=09=09=09=09=09=09             =09     =09        =09 =
+       =09     =09                                                   =09 =
+=09=09=09=09                                            <div style=3D"line-=
+height:18px;">141 Baluster</div>
+=09=09                                             =09=09=09               =
+                             <div style=3D"line-height:18px;">Irvine  92618=
+-1468</div>
+=09=09                                             =09=09=09=09=09=09=09=09=
+=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"left" class=3D"spacer-col"=
+ width=3D"15" valign=3D"top">=C2=A0</td>
+=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"left" class=3D"spacer-col"=
+ width=3D"15" valign=3D"top">=C2=A0</td>
+=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09
+=09=09=09=09=09=09=09=09=09=09=09<tr>
+=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"left" colspan=3D"5" class=
+=3D"spacer-col" width=3D"15" valign=3D"top">=C2=A0</td>
+=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09         =
+                            </table>
+                                     <table cellspacing=3D"0" cellpadding=
+=3D"0" border=3D"0" width=3D"656" class=3D"ap-inner-divide">
+                                            <tr>
+                                                <td valign=3D"top" height=
+=3D"20" align=3D"left" style=3D"height: 20px;"><img src=3D"http://email.ima=
+ges.apple.com/dm/groups/aos/om/global/cmon/spacer.gif" style=3D"display:blo=
+ck; outline: none;" border=3D"0" height=3D"20" width=3D"1"></td>
+                                            </tr>
+                                            <tr>
+                                                <td valign=3D"top" bgcolor=
+=3D"e6e6e6" style=3D"background:#e6e6e6;height: 1px;" height=3D"1" align=3D=
+"left"><img src=3D"http://email.images.apple.com/dm/groups/aos/om/global/cm=
+on/spacer.gif" style=3D"display:block; outline: none;" border=3D"0" height=
+=3D"1" width=3D"1"></td>
+                                            </tr>
+                                            <tr>
+                                                <td valign=3D"top" height=
+=3D"10" align=3D"left" style=3D"height: 10px;"><img src=3D"http://email.ima=
+ges.apple.com/dm/groups/aos/om/global/cmon/spacer.gif" style=3D"display:blo=
+ck; outline: none;" border=3D"0" height=3D"10" width=3D"1"></td>
+                                            </tr>
+                                    </table>
+                                    <table cellpadding=3D"0" width=3D"656" =
+border=3D"0" cellspacing=3D"0" class=3D"ap-payment-totals">
+                                            <tr>
+                                             <!-- Added TAX Note--->
+                                                <td width=3D"15" style=3D"p=
+adding-top:15px"></td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09           <td width=3D"645" align=3D"right" valign=3D"top" col=
+span=3D"4" style=3D"padding-top:15px">
+=09=09=09=09=09=09=09=09=09              <table width=3D"405" border=3D"0" =
+cellspacing=3D"0" cellpadding=3D"0" align=3D"right"  height=3D"130px"><tr>
+=09=09=09=09=09=09=09=09=09=09=09                                          =
+   <!-- END TAX Note -->
+                                               <td align=3D"right" valign=
+=3D"top" width=3D"641" class=3D"ap-mobile-totals-col" style=3D"font-family:=
+ 'Lucida Grande','Lucida Sans','Lucida Sans Unicode', Arial, Helvetica, Ver=
+dana, sans-serif; color:#666666; font-size: 10px;">
+                                                   <table align=3D"right" c=
+ellpadding=3D"2" cellspacing=3D"0" border=3D"0" class=3D"ap-payment-totals"=
+ width=3D"260">
+                                                                           =
+                                          <tr>
+                                                                <td align=
+=3D"right" valign=3D"top" width=3D"130" style=3D"font-family: 'Lucida Grand=
+e','Lucida Sans','Lucida Sans Unicode', Arial, Helvetica, Verdana, sans-ser=
+if; color:#666666; font-size: 10px; line-height:18px;" nowrap>Subtotal</td>
+                                                                <td width=
+=3D"20">=C2=A0</td>
+                                                                           =
+                                                     <td align=3D"right" va=
+lign=3D"top" width=3D"110" style=3D"font-family: 'Lucida Grande','Lucida Sa=
+ns','Lucida Sans Unicode', Arial, Helvetica, Verdana, sans-serif; color:#66=
+6666; font-size: 10px; line-height:18px;" class=3D"noWrapPrice">=09=09=09$9=
+9.00
+=09</td>
+                                                                           =
+                                                 </tr>
+                                                                           =
+                                                                       =20
+                                                                           =
+                                                                    =09    =
+                                             =09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09  =09=09=09<tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"right" valign=
+=3D"top" width=3D"130" style=3D"font-family: 'Lucida Grande','Lucida Sans',=
+'Lucida Sans Unicode', Arial, Helvetica, Verdana, sans-serif; color:#797979=
+; font-size: 11px; line-height:18px;" nowrap>Estimated Tax</td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td width=3D"20">=C2=A0</td=
+>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"right" valign=
+=3D"top" width=3D"110" style=3D"font-family: 'Lucida Grande','Lucida Sans',=
+'Lucida Sans Unicode', Arial, Helvetica, Verdana, sans-serif; color:#797979=
+; font-size: 11px; line-height:18px;" class=3D"noWrapPrice">=09=09=09$7.67
+=09</td>
+=09=09=09=09=09=09=09=09=09=09=09=09  =09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09=09  =09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09  =09=09=09=09=09=09=09=09=09=09=09=09=09                            =
+                                                            =09=09=09=09=09=
+=09=09=09=09=09=09<!--end of Canada estimated tax line -->
+                                                  <tr>
+                                                       <td colspan=3D"3" va=
+lign=3D"top" width=3D"260" align=3D"left">=20
+                                                            <table align=3D=
+"right" cellpadding=3D"0" cellspacing=3D"0" class=3D"ap-payment-totals" wid=
+th=3D"100%">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td valign=3D"top" heigh=
+t=3D"7" align=3D"left" style=3D"height: 7px;"><img src=3D"http://email.imag=
+es.apple.com/dm/groups/aos/om/global/cmon/spacer.gif" style=3D"display:bloc=
+k; outline: none;" border=3D"0" height=3D"7" width=3D"1"></td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td valign=3D"top" bgcol=
+or=3D"d9d9d9" style=3D"background:#d9d9d9;height: 1px;" height=3D"1" align=
+=3D"left"><img src=3D"http://email.images.apple.com/dm/groups/aos/om/global=
+/cmon/spacer.gif" style=3D"display:block; outline: none;" border=3D"0" heig=
+ht=3D"1" width=3D"1"></td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<tr>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td valign=3D"top" heigh=
+t=3D"7" align=3D"left" style=3D"height: 7px;"><img src=3D"http://email.imag=
+es.apple.com/dm/groups/aos/om/global/cmon/spacer.gif" style=3D"display:bloc=
+k; outline: none;" border=3D"0" height=3D"7" width=3D"1"></td>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>
+                                                            </table>
+                                                        </td>
+                                                  </tr>
+                                                       <tr style=3D"font-we=
+ight:bold;font-size:15px;">
+                                                       <td valign=3D"top" w=
+idth=3D"156" align=3D"right" style=3D"font-family: 'Lucida Grande','Lucida =
+Sans','Lucida Sans Unicode', Arial, Helvetica, Verdana, sans-serif; color:#=
+000000; font-size: 12px; line-height:22px;" nowrap>Order Total</td>
+                                                       <td width=3D"20">=C2=
+=A0</td>
+                                                       <td valign=3D"top" w=
+idth=3D"110" align=3D"right" style=3D"font-family: 'Lucida Grande','Lucida =
+Sans','Lucida Sans Unicode', Arial, Helvetica, Verdana, sans-serif; color:#=
+000000; font-size: 12px; line-height:22px;" class=3D"noWrapPrice">=09=09=09=
+$106.67
+=09</td>
+                                                  </tr>
+           =20
+     =20
+=09=09=09=09
+                 <tr>
+                     <td colspan=3D"3" valign=3D"top" height=3D"20" align=
+=3D"left" style=3D"height: 20px;"><img src=3D"http://email.images.apple.com=
+/dm/groups/aos/om/global/cmon/spacer.gif" style=3D"display:block; outline: =
+none;" border=3D"0" height=3D"20" width=3D"1"></td>
+                </tr>
+                                             </table>
+                                         </td>
+                                         <td width=3D"15"><img src=3D"http:=
+//email.images.apple.com/dm/groups/aos/om/global/cmon/spacer.gif" alt=3D"" =
+style=3D"display:block; outline: none;" border=3D"0" height=3D"1" width=3D"=
+15"></td>
+                                      </tr>
+                                                                   </table>
+                        <!--   END PAYMENT   -->
+                           </td>
+                         </tr>
+                      </table>
+                   </td>
+                </tr>
+             </table>
+         </td>
+      </tr>
+  </table>
+      =09  =09=09  =09<table cellspacing=3D"0" height=3D"3" cellpadding=3D"=
+0" border=3D"0" width=3D"100%" class=3D"ap-9pxspacer">
+=09    <tr>
+=09=09    <td valign=3D"top" height=3D"3" align=3D"left" style=3D"font-size=
+:6px; line-height: 0;"><img src=3D"http://email.images.apple.com/dm/groups/=
+aos/om/global/cmon/spacer.gif" alt=3D"" style=3D"display:block; outline: no=
+ne;" border=3D"0" height=3D"0" width=3D"1"></td>
+=09=09</tr>
+=09</table>
+=09<!-- QT with an registration key -->
+=09=09=09    <table cellspacing=3D"0" bgcolor=3D"ffffff" cellpadding=3D"22"=
+ border=3D"0" width=3D"656" style=3D"-webkit-border-radius:7px;-moz-border-=
+radius:7px; border-radius:7px; border-top: 1px solid #e1e1e1; border-right:=
+ 1px solid #cecece; border-left: 1px solid #cecece; border-bottom: 1px soli=
+d #b4b4b4; -moz-box-shadow: 0px 1px 1px #b4b4b4; -webkit-box-shadow: 0px 1p=
+x 1px #b4b4b4; box-shadow: 0px 1px 1px #b4b4b4;" class=3D"ap-container">
+=09=09=09=09=09<tr>
+=09=09=09=09=09=09<td valign=3D"top" align=3D"center">
+=09=09=09=09=09=09=09<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0=
+" width=3D"656" class=3D"ap-heading">
+=09=09=09=09=09=09=09=09=09<tr>
+=09=09=09=09=09=09=09=09=09=09<td valign=3D"top" align=3D"left"><h3 style=
+=3D"font-family: 'Lucida Grande','Lucida Sans','Lucida Sans Unicode', Arial=
+, Helvetica, Verdana, sans-serif; color:#000000 !important; font-size: 21px=
+; line-height:24px; margin-top:0; margin-left: 0; margin-right:0; margin-bo=
+ttom:0; font-weight:200;">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09    =
+=09=09=09=09=09=09=09=09=09Common Questions
+    =09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09</h3></td>
+=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09</table>
+=09=09=09=09=09=09=09<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0=
+" width=3D"656" class=3D"ap-inner-divide">
+=09=09=09=09=09=09=09=09=09<tr>
+=09=09=09=09=09=09=09=09=09=09<td valign=3D"top" height=3D"10" align=3D"lef=
+t" style=3D"height: 10px;"><img src=3D"http://email.images.apple.com/dm/gro=
+ups/aos/om/global/cmon/spacer.gif" style=3D"display:block; outline: none;" =
+border=3D"0" height=3D"10" width=3D"1"></td>
+=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09=09=09<tr>
+=09=09=09=09=09=09=09=09=09=09<td valign=3D"top" bgcolor=3D"e6e6e6" style=
+=3D"background:#e6e6e6;height: 1px;" height=3D"1" align=3D"left"><img src=
+=3D"http://email.images.apple.com/dm/groups/aos/om/global/cmon/spacer.gif" =
+style=3D"display:block; outline: none;" border=3D"0" height=3D"1" width=3D"=
+1"></td>
+=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09</table>
+=09=09=09=09=09=09=09<table cellspacing=3D"0" cellpadding=3D"15" border=3D"=
+0" style=3D" overflow: hidden; text-overflow: auto; height: 150px;" width=
+=3D"656" class=3D"ap-2col-content">
+=09=09=09=09=09=09=09=09=09<tr style=3D"height: 210px;">
+=09=09=09=09=09=09=09=09=09=09<td min-width:310 valign=3D"top" align=3D"lef=
+t" width=3D"50%" style=3D"height: 150px; overflow: hidden; text-overflow: a=
+uto; font-family: 'Lucida Grande','Lucida Sans','Lucida Sans Unicode', Aria=
+l, Helvetica, Verdana, sans-serif; color:#333333 !important; font-size: 12p=
+x; line-height:18px;">
+=09=09=09=09=09=09=09=09=09=09=09<h4 style=3D"font-family: 'Lucida Grande',=
+'Lucida Sans','Lucida Sans Unicode', Arial, Helvetica, Verdana, sans-serif;=
+ color:#000000 !important; font-size: 14px; line-height:22px; margin-top:0;=
+ margin-left: 0; margin-right:0; margin-bottom:10px !important; font-weight=
+:bold;">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+    =09=09=09=09=09=09=09=09=09=09How do I access my membership resources?<=
+/h4>
+=09=09    =09=09=09=09=09=09=09=09=09=09To access your membership resources=
+ and benefits, visit=C2=A0<a href=3D"https://developer.apple.com/account/">=
+Account</a>=C2=A0on the Apple developer website. Simply sign in with the Ap=
+ple ID you used to enroll. Please note that no package will be shipped to y=
+ou, and you can begin using your membership resources right away.
+=09=09    =09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09=09<br/><br/>
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>=20
+=09=09=09=09=09=09=09=09=09=09<td max-width:320px width=3D"50%" valign=3D"t=
+op" align=3D"left" style=3D" overflow: hidden; text-overflow: auto; height:=
+ 150px; font-family: 'Lucida Grande','Lucida Sans','Lucida Sans Unicode', A=
+rial, Helvetica, Verdana, sans-serif; color:#333333 !important; font-size: =
+12px; line-width:320px; line-height:18px;">
+=09=09=09=09=09=09=09=09=09=09=09<h4 style=3D"font-family: 'Lucida Grande',=
+'Lucida Sans','Lucida Sans Unicode', Arial, Helvetica, Verdana, sans-serif;=
+ color:#000000 !important; font-size: 14px; line-height:22px; margin-top:0;=
+ margin-left: 0; margin-right:0; margin-bottom:10px !important; font-weight=
+:bold;">
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+    =09=09=09=09=09=09=09=09=09=09How do I get more information?</h4>
+=09=09    =09=09=09=09=09=09=09=09=09=09For more information on membership =
+resources and benefits, visit=C2=A0<a href=3D"https://developer.apple.com/s=
+upport/">Support</a>=C2=A0on the Apple developer website or =C2=A0<a href=
+=3D"https://developer.apple.com/contact/">contact Apple Developer Program S=
+upport</a>.
+
+=09=09    =09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09</table>
+=09=09=09=09=09=09</td>
+=09=09=09=09=09</tr>
+=09=09    </table>=09=09
+=09=09=09  =09=09=09=09<table cellspacing=3D"0" cellpadding=3D"0" border=3D=
+"0" width=3D"100%" class=3D"ap-9pxspacer">
+=09=09=09=09=09<tr>
+=09=09=09=09=09=09<td valign=3D"top" height=3D"5" align=3D"left" style=3D"f=
+ont-size:6px; line-height: 0;"><img src=3D"http://email.images.apple.com/dm=
+/groups/aos/om/global/cmon/spacer.gif" alt=3D"" style=3D"display:block; out=
+line: none;" border=3D"0" height=3D"0" width=3D"1"></td>
+=09=09=09=09=09</tr>
+=09=09=09=09</table>
+=09=09=09=09<table cellspacing=3D"0" bgcolor=3D"ffffff" cellpadding=3D"22" =
+border=3D"0" width=3D"656" style=3D"-webkit-border-radius:7px;-moz-border-r=
+adius:7px; border-radius:7px; border-top: 1px solid #e1e1e1; border-right: =
+1px solid #cecece; border-left: 1px solid #cecece; border-bottom: 1px solid=
+ #b4b4b4; -moz-box-shadow: 0px 1px 1px #b4b4b4; -webkit-box-shadow: 0px 1px=
+ 1px #b4b4b4; box-shadow: 0px 1px 1px #b4b4b4;" class=3D"ap-container">
+=09=09=09=09=09    <tr>
+        <td style=3D"padding-top:20px">
+            <table width=3D"656" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" align=3D"center">
+                <tr>
+                    <td width=3D"150" valign=3D"top">
+                        <div style=3D"font-family: Lucida Grande, Lucida Sa=
+ns, Lucida Sans Unicode, Arial, Helvetica, Verdana, sans-serif;color:#2a2a2=
+a;font-size:12px;line-height:1.33em;font-weight:bold;padding:4px 0 5px 0"><=
+a href=3D"http://store.apple.com/us/browse/home/shop_mac?cid=3DCDM-US-OM-ES=
+D-0000000" style=3D"color:#2a2a2a" class=3D"aapl-link">Shop Mac</a></div>
+                        <div style=3D"font-family: Lucida Grande, Lucida Sa=
+ns, Lucida Sans Unicode, Arial, Helvetica, Verdana, sans-serif;color:#99999=
+9;font-size:10px;line-height:1.6em"><a href=3D"http://store.apple.com/us/br=
+owse/home/shop_mac/mac_accessories?cid=3DCDM-US-OM-ESD-0000000" style=3D"co=
+lor:#999999" class=3D"aapl-link">Mac Accessories</a></div>
+                        <div style=3D"font-family: Lucida Grande, Lucida Sa=
+ns, Lucida Sans Unicode, Arial, Helvetica, Verdana, sans-serif;color:#99999=
+9;font-size:10px;line-height:1.6em"><a href=3D"http://store.apple.com/us/br=
+owse/home/shop_mac/software?cid=3DCDM-US-OM-ESD-0000000" style=3D"color:#99=
+9999" class=3D"aapl-link">Mac Software</a></div>
+                         <div style=3D"font-family: Lucida Grande, Lucida S=
+ans, Lucida Sans Unicode, Arial, Helvetica, Verdana, sans-serif;color:#9999=
+99;font-size:10px;line-height:1.6em"><a href=3D"http://store.apple.com/us/b=
+rowse/home/giftcards?cid=3DCDM-US-OM-ESD-0000000" style=3D"color:#999999" c=
+lass=3D"aapl-link">Gift Cards</a></div>                    </td>
+                    <td width=3D"1" bgcolor=3D"#e9e9e9" style=3D"font-size:=
+1px;line-height:1px;-webkit-text-size-adjust:none">=C2=A0</td>
+                    <td width=3D"146" valign=3D"top" style=3D"padding-left:=
+19px">
+                        <div style=3D"font-family: Lucida Grande, Lucida Sa=
+ns, Lucida Sans Unicode, Arial, Helvetica, Verdana, sans-serif;color:#2a2a2=
+a;font-size:12px;line-height:1.33em;font-weight:bold;padding:4px 0 5px 0"><=
+a href=3D"http://store.apple.com/us/browse/home/shop_ipod?cid=3DCDM-US-OM-E=
+SD-0000000" style=3D"color:#2a2a2a" class=3D"aapl-link">Shop iPod</a></div>
+                                                 <div style=3D"font-family:=
+ Lucida Grande, Lucida Sans, Lucida Sans Unicode, Arial, Helvetica, Verdana=
+, sans-serif;color:#999999;font-size:10px;line-height:1.6em"><a href=3D"htt=
+p://store.apple.com/us/browse/home/giftcards?cid=3DCDM-US-OM-ESD-0000000" s=
+tyle=3D"color:#999999" class=3D"aapl-link">Gift Cards</a></div>            =
+        </td>
+                    <td width=3D"1" bgcolor=3D"#e9e9e9" style=3D"font-size:=
+1px;line-height:1px;-webkit-text-size-adjust:none">=C2=A0</td>
+                    <td width=3D"149" valign=3D"top" style=3D"padding-left:=
+19px">
+                        <div style=3D"font-family: Lucida Grande, Lucida Sa=
+ns, Lucida Sans Unicode, Arial, Helvetica, Verdana, sans-serif;color:#2a2a2=
+a;font-size:12px;line-height:1.33em;font-weight:bold;padding:4px 0 5px 0"><=
+a href=3D"http://store.apple.com/us/browse/home/shop_iphone?cid=3DCDM-US-OM=
+-ESD-0000000" style=3D"color:#2a2a2a" class=3D"aapl-link">Shop iPhone</a></=
+div>
+                        <div style=3D"font-family: Lucida Grande, Lucida Sa=
+ns, Lucida Sans Unicode, Arial, Helvetica, Verdana, sans-serif;color:#99999=
+9;font-size:10px;line-height:1.6em"><a href=3D"http://store.apple.com/us/br=
+owse/home/shop_iphone/iphone_accessories?cid=3DCDM-US-OM-ESD-0000000" style=
+=3D"color:#999999" class=3D"aapl-link">iPhone Accessories</a></div>
+                         <div style=3D"font-family: Lucida Grande, Lucida S=
+ans, Lucida Sans Unicode, Arial, Helvetica, Verdana, sans-serif;color:#9999=
+99;font-size:10px;line-height:1.6em"><a href=3D"http://store.apple.com/us/b=
+rowse/home/giftcards?cid=3DCDM-US-OM-ESD-0000000" style=3D"color:#999999" c=
+lass=3D"aapl-link">Gift Cards</a></div>                    </td>
+                    <td width=3D"1" bgcolor=3D"#e9e9e9" style=3D"font-size:=
+1px;line-height:1px;-webkit-text-size-adjust:none">=C2=A0</td>
+                    <td width=3D"125" valign=3D"top" style=3D"padding-left:=
+19px">
+                        <div style=3D"font-family: Lucida Grande, Lucida Sa=
+ns, Lucida Sans Unicode, Arial, Helvetica, Verdana, sans-serif;color:#2a2a2=
+a;font-size:12px;line-height:1.33em;font-weight:bold;padding:4px 0 5px 0"><=
+a href=3D"http://store.apple.com/us/go/ipad?cid=3DCDM-US-OM-ESD-0000000" st=
+yle=3D"color:#2a2a2a" class=3D"aapl-link">Shop iPad</a></div>
+                        <div style=3D"font-family: Lucida Grande, Lucida Sa=
+ns, Lucida Sans Unicode, Arial, Helvetica, Verdana, sans-serif;color:#99999=
+9;font-size:10px;line-height:1.6em"><a href=3D"http://store.apple.com/us/go=
+/ipad/accessories?cid=3DCDM-US-OM-ESD-0000000" style=3D"color:#999999" clas=
+s=3D"aapl-link">iPad Accessories</a></div>
+                         <div style=3D"font-family: Lucida Grande, Lucida S=
+ans, Lucida Sans Unicode, Arial, Helvetica, Verdana, sans-serif;color:#9999=
+99;font-size:10px;line-height:1.6em"><a href=3D"http://store.apple.com/us/b=
+rowse/home/giftcards?cid=3DCDM-US-OM-ESD-0000000" style=3D"color:#999999" c=
+lass=3D"aapl-link">Gift Cards</a></div>                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+=09=09=09=09</table>
+=09=09=09=09<table cellspacing=3D"0" height=3D"16" cellpadding=3D"0" border=
+=3D"0" width=3D"100%" class=3D"ap-16pxspacer">
+=09=09=09=09=09=09<tr>
+=09=09=09=09=09=09=09<td valign=3D"top" height=3D"16" align=3D"left" style=
+=3D"height:16px;"><img src=3D"http://email.images.apple.com/dm/groups/aos/o=
+m/global/cmon/spacer.gif" alt=3D"" style=3D"display:block; outline: none;" =
+border=3D"0" height=3D"16" width=3D"1"></td>
+=09=09=09=09=09=09</tr>
+=09=09=09=09</table>
+=09=09=09=09<table cellspacing=3D"0" height=3D"10" cellpadding=3D"0" border=
+=3D"0" width=3D"695" class=3D"ap-footer-text">
+=09=09=09=09=09=09=09=09=09  <tr>
+
+=09=09=09=09=09=09<td align=3D"left" valign=3D"top" style=3D"font-family: '=
+Lucida Grande','Lucida Sans','Lucida Sans Unicode', Arial, Helvetica, Verda=
+na, sans-serif; color:#999999 !important; font-size: 11px; line-height:16px=
+;">Copyright =C2=A9 2025=C2=A0<a style=3D"text-decoration:none !important;c=
+olor:#979797">Apple Inc </a> All rights reserved.=C2=A0=C2=A0=C2=A0=C2=A0|=
+=C2=A0=C2=A0=C2=A0=C2=A0<a href=3D"http://www.apple.com/legal/terms/site.ht=
+ml?cid=3DCDM-US-OM-ESD-0000000" style=3D"color:#0085cf" class=3D"aapl-link"=
+>Terms of Use</a>=C2=A0=C2=A0=C2=A0=C2=A0|=C2=A0=C2=A0=C2=A0=C2=A0<a href=
+=3D"http://www.apple.com/legal/privacy?cid=3DCDM-US-OM-ESD-0000000" style=
+=3D"color:#0085cf" class=3D"aapl-link">Privacy Policy</a>=C2=A0=C2=A0=C2=A0=
+=C2=A0|=C2=A0=C2=A0=C2=A0=C2=A0<a href=3D"http://store.apple.com/Catalog/US=
+/Images/salespolicies.html?cid=3DCDM-US-OM-ESD-0000000" style=3D"color:#008=
+5cf" class=3D"aapl-link">Sales and Refunds</a></td>
+=09=09=09=09=09=09=09=09=09=09=09=09  <tr>
+=09=09 <td></td>
+=09  </tr>
+=09=09=09=09=09
+=09=09=09=09  </tr>=09
+=09=09=09=09  =09=09=09=09</table>
+             </td>
+          </tr>
+       </table>
+     </td>
+   </tr>
+</table>
+</center>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Display Amount with currency symbol -->
+
+<!-- Display FAQ Details-->
+
+<!-- Display Image -->
+------=_Part_3784631_1419392597.1743056244724--

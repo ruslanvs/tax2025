@@ -88,6 +88,16 @@ Do not use any memory directory outside the repository.
   separate overrides file is gone; `class_rule` in the output renders the
   winning rule's predicates with values. Verified identical classes to the
   tiered version before switching.
+- 2026-10-13: `10-sources/tools/export_mail_mailbox.js` (JXA) exports an
+  Apple Mail mailbox tree as `.eml`. Yahoo `Expenses/2025` (239 expenses + 13
+  donations) exported into `00-inbox/email-receipts/`, names verified against
+  each file's Subject and Date headers and MIME boundary. Mail's cache for
+  the `donations` mailbox was stale: the first export had five files with the
+  right headers but another message's body, a later run returned whole wrong
+  messages. Mailbox > Rebuild in Mail fixed it; the five files were replaced
+  from a post-rebuild export and all 252 now pass. The tool verifies headers
+  and boundary and stops on a mismatch. Emoji are stripped from names because
+  Box refuses to sync them.
 
 ## Facts for later stages
 

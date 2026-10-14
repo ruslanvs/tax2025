@@ -1,0 +1,1022 @@
+Received: from 10.217.137.14
+ by atlas309.free.mail.ne1.yahoo.com pod-id NONE with HTTPS; Fri, 17 Oct 2025 20:18:14 +0000
+Return-Path: <bounces+10326341-34ec-ruslanvs=yahoo.com@abmail.alerts.parkmobile.io>
+X-Originating-Ip: [149.72.177.76]
+Received-SPF: pass (domain of abmail.alerts.parkmobile.io designates 149.72.177.76 as permitted sender)
+Authentication-Results: atlas309.free.mail.ne1.yahoo.com;
+ dkim=pass header.i=@alerts.parkmobile.io header.s=s1 arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@sendgrid.info header.s=smtpapi arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=abmail.alerts.parkmobile.io arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=QUARANTINE) header.from=alerts.parkmobile.io arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Fri, 17 Oct 2025 20:18:14 +0000
+X-YMailISG: Eg1xY_kWLDvzQRGiIIZEFL3HBHc1PqlulU_wGipPYn6rCDyM
+ Qzz.D7344VUY3WAipQDUW5kYhcogxuaRp_Af0s6kScB4DNVR83J_Xnz_BXSi
+ eZ0KNhTyyeyA_MwicpzKGFkZ40hlBzZ.mlVEJF.MLFOzv6CiTFNsrOp5LNzn
+ a2cLUADs3A.m72JNPAZis6EA5mKB7OXCs7mfsF25_1uwVu3xWRpxH20mfMdN
+ KEncP95FOIQuyZ4.aVYbSAtmLXiEgCg0Z4NLaXguXLg3JUspHlpVMbwzw5KG
+ rptAzIYAmgnbfp2uGVToIQ8KJRPFR7Cism5DPthCqfIAuoty2QCD46dbh8Ps
+ 84YSiQlrv7JHqNs7PHgUAR4_p_F_ILDik1BncKC2SYt8bKpIPkmfwv6pjgY0
+ Ses1FPgBwxZ04oXMhdxS2TrCdQPnrGtGKaRYvVJ0j3Art2VuhQBysRTva6bX
+ o73Hsl3zBNKO3JxHH7QBryqdTyZ9OglqUWebkBxp3xugS5nxExCfpakWjTxK
+ Ar4WAJ6QO1ubh_M6XXh.6W_gcE82Z_zqO6g5NYfpKud3aJbRzIclwEjBdNJs
+ cgBv2ouVYmiaUawtYSvJLoprgbFvyIFBu_QTdirOO5sx9BDZhh_ZSlfNVdTj
+ VciJsMNLPfBBhrSNYf.8jblK0F0.lij5LAyXtuNoVBbVnF1E27WAGFVcbVr4
+ kzTfch58OgEdOWC8HXGdYD1hDBhr4u3PzZh4cgQyLXDJ56VFXVzCnto6dOv1
+ UzfYbcC8JgPgC.9djDFnAYkZXDEdsYldgfJqV90r2PjaI4ofDaXZTXDECWHD
+ CQr_J29D3BUgPT5hVzC.AfNtmhmWWwciCWJgQS6pUv4zT6WaVd7T_j3Eiq2M
+ 2wXDrTlvMVoVaTmrIgw8w4FI5.9hAg8YAQHn6oSwnxqQtBgUj1ke.RLNW0TY
+ 8Ha_gdv4FO_KkZL6pNJvNZTG7irhL30pDqY6MdNYQSoPRoIdjmOCL.z147vr
+ DEPTqBApK9bBnAmeYTmyWnEwIXtoWGadHtFisroYTGCqHugY0_Cmob8r82QW
+ 3fkxexzXqh5osvcxurdDjZMXV938yq.9Jj2QhAmj1K84CGqCOqgIRk1XNtJa
+ RaMvSUHOEUx9V4YbpeFDSry8wQiwX4VtibboLkUBnr3shFZo0TgqNflasoZa
+ EjZeX8KnKgskOrPMI3LDqT1IwKzB0o_FgWhInYijtuIgFhibzS4tpBXFi9nK
+ g17RPuPwO1J2hSwOktpNUUeODxE6Tbo2gG1uLrRroCDc9txV2g--
+Received: from 149.72.177.76 (EHLO o2135.abmail.alerts.parkmobile.io)
+ by 10.217.137.14 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Fri, 17 Oct 2025 20:18:14 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alerts.parkmobile.io;
+	h=content-type:date:from:mime-version:subject:reply-to:to:cc:
+	content-type:date:from:subject:to;
+	s=s1; bh=zXuBS97sCDnPllm7IywtL1hl8ctTs7bHc9kjkdc+yDQ=;
+	b=voRvZJ5wPY0ScC6cmOfAoWfIvADAHuB3tQiBppY4xNXpU0q4YnmZd3exOvrvII3Db58t
+	/OqvgoJilxcPP6Dv5DaeXGIZ4P1SA2rQD5dxR6bj4/4vhdnKc8otbWkdPH2eSuk3V+fKcL
+	raC4wumMzavOEOmp+vOdvYPnrmQhT/beuwV4lDRzdoqJVkSNGqK/JYOMpspRsGGVJfuX7+
+	XLKyJRpW3u5XLw2gYfmOxTZNgVp0JWcI2bx1WfiW7nyb1tyOALHjQGwqQ5Ma0lPlfUzxfV
+	6MS8t8/8G+jhBP6VAB6Hjb+X7PQWzqn3YFa8slz+wiKyyNaOPhPMRT7QCrpAP9vA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:reply-to:to:cc:
+	content-type:date:from:subject:to;
+	s=smtpapi; bh=zXuBS97sCDnPllm7IywtL1hl8ctTs7bHc9kjkdc+yDQ=;
+	b=XZLuawlhF6TDiLG7VtHBJBkw+V0lfGgPPQZ20gk3sY8dm10U06SLh539OD0vPNvvIDHX
+	8KyClxQvkMkADyolteuuK0o0mhY8k4adwteyhb+mVX/2QFJu48X/iclk2KmonCjI7zRpp0
+	oXsoFSHqfDs3LiVimxzz1YR9s5MIenBLI=
+Received: by recvd-74c746b9ff-gtb9q with SMTP id recvd-74c746b9ff-gtb9q-1-68F2A485-4B
+	2025-10-17 20:18:13.666223361 +0000 UTC m=+11677497.293064600
+Received: from MTAzMjYzNDE (unknown)
+	by geopod-ismtpd-34 (SG) with HTTP
+	id DWckV42YSS-bQ1sSxqyI0w
+	Fri, 17 Oct 2025 20:18:13.664 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=c3ccf835fb07979d8da5dc766f2477b3ab66f0b56849f5a47c08dce37ff0
+Date: Fri, 17 Oct 2025 20:18:13 +0000 (UTC)
+From: ParkMobile <noreply@alerts.parkmobile.io>
+Mime-Version: 1.0
+Message-ID: <DWckV42YSS-bQ1sSxqyI0w@geopod-ismtpd-34>
+Subject: Your parking receipt
+Reply-To: noreply@mail.parkmobile.io
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EIQ8n1hNYMEMRgIBXYFZKGs78ls3AjDp4hrV3ikVtzs4M9=2FgWxXF51sfsC?=
+ =?us-ascii?Q?8dXJ9zMpojOz1yLDsqTjr=2FXbem1jV2qE2CFaZ7j?=
+ =?us-ascii?Q?tjiVPKV0roItNF5D1vvdG=2FrQxTMmJUN1ptuqZok?=
+ =?us-ascii?Q?G83nwFPle9JjQQ2J+OOIT4w=2FSWksD1u0q7yOGg=2F?=
+ =?us-ascii?Q?Hjf=2FdWAsURdklj8wclS6DEi0GCwuDnC8QyWEA+7?=
+ =?us-ascii?Q?I=2F+fPFVYIdgEx9zLEA5knaCLQd6GO6ervg757G4?= =?us-ascii?Q?8rX5?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprDrjDW6011yC6XOo?=
+ =?us-ascii?Q?3uya5MXZsaV+YatjWvOVwDAU8h6q+K67Zg=2FjThc?=
+ =?us-ascii?Q?DdCg=2Fo0nw53QYiB3pdoa99GbpeQJcIq2P0EdJji?=
+ =?us-ascii?Q?mRbmq24E+NEpJMSiWdlFuVNZP9Y3u7+lDt6bdv=2F?=
+ =?us-ascii?Q?eO5k2vfdOThRJgLZLCVIPYhtHfJ=2F0BhAoXZ4fPD?=
+ =?us-ascii?Q?tvQMYmxWXxhKESr2tAdX1gWfOuH3JsOEg5LNLLa?=
+ =?us-ascii?Q?9L2zF+ntz5ZVGbug+kvy9IoeichxQEBReQHy7W=2F?=
+ =?us-ascii?Q?Vj5KPwFcRmmIbKMr7r9EWg4l8Q4bWHWeHpkNHGS?=
+ =?us-ascii?Q?7e23Xgc2YUIFOSfoyBbyiXso2MULe7liN4ysgVR?=
+ =?us-ascii?Q?+SZQ0KlUIUO7xvloXvCAXtNht1B5bhTGXgFM5pI?=
+ =?us-ascii?Q?4S4b45YUPV8qQTCH27WwLttbPLQn2BrZH3d0CmT?=
+ =?us-ascii?Q?C05MyLdo4nfqbXhhBghIuO=2FNeA2xgg6O8Kij47D?=
+ =?us-ascii?Q?p7kAWNMZaL7kONI6xGFPzJFQeC?=
+To: ruslanvs@yahoo.com
+X-Entity-ID: u001.nwFV9lVeieDP38KDa698lg==
+Content-Length: 47924
+
+--c3ccf835fb07979d8da5dc766f2477b3ab66f0b56849f5a47c08dce37ff0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+ParkMobile A Smarter Way to Park=20
+( https://u10326341.ct.sendgrid.net/ls/click?upn=3Du001.MkIqOYrS0WCyGxuwx1B=
+ox6x4O-2BQd2kRQdWOlmk4sExGh7L5lMEGYG5AWIO5cyWJbBtx5Pv-2FI3BwRv980snIKEA-3D-=
+3Dbs0K_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h9pYYo5P2XYUQPtEdErWJeBuE=
+piNt6Us-2B5ENVi5TZ6JtfD0UFNRSzmBwzfQPo6Z6aUhgmM3vNT97fUkGcEd2aJc86xWnS3PznU=
+h1-2FrrUh2UwFUlfxeP-2BVmIyoChOR457-2Bes5ongdZSVOxx9-2FEzJBCHLuNqHdz9-2B9cOx=
+y3Ge-2FF-2BySA9OJSbVmEpL6bMs0ae6jMfamfUKSMb6h6tO35pgK94-2BIBhsEGSxRnPml5zkr=
+5P12QGi5lAS8YQPVE0VS5qBiLTmiYgH3GGHLjKRL9uWW-2B44jVDRI7lTxH8aE3xazQ4uJshnbL=
+tog4GvHPq0STRHex5EmAIPwndsyEckZkAJ9UMHx2bwMpT34mBzkJVHF1YsZvjz1rt5c9PFoL8Y3=
+8xs5LzXSPGuPsIq2hmGl0ISr4g3yksmOhXIrqQM0VhMjTMupE8OtKsatKGBsi5pNEX3M1wWseAv=
+zRwdfSNwyPIs9YYzj9UnNEHM7ZKMb0mgpYL0U4uHnaNlSq1Sq1L3hBo70n6hzeQaGHbtozsrGaZ=
+bCmUcCU8OYjPE760G9GclhVxalUntGpOYkf4vHwndxcyEesftGYDZSfZIJQzjVCoJUGUYXb0SWa=
+d-2B4xSY3z7DaU7XkA-3D-3D )
+You=E2=80=99re all set! Payment processed. This
+confirmation indicates that your session has been started and
+paid for successfully. Please see below to review the complete
+details of your transaction.
+Parking Session Details Payment Date
+10/17/2025 13:16 PM
+Pacific Standard Time      Auth ID
+147429441      Description
+ParkingAction      Payment Method
+ApplePay  Amount
+Paid    $4.35
+
+     Description
+Parking 8ENB583 in 19689 Berkeley, CA at 10/17/2025 13:38 PM
+     Space Number
+      Parking Ref
+92609293      End Time
+10/17/2025 14:38 PM
+     Parking Fee
+$4.00
+
+     Non Parking Fee
+$0.00
+
+     Transaction Fee
+$0.35
+
+     Discounts
+$0.00
+
+     Taxes
+$0.00
+     Total
+$4.35
+  For questions
+about your parking session, submit a support ticket to our Member
+Services Team here=20
+( https://u10326341.ct.sendgrid.net/ls/click?upn=3Du001.MkIqOYrS0WCyGxuwx1B=
+ox-2BXranETfS2i06CzpFY5WnQMKhorMQtsqQrIrFKz398L3SLdFGEcQEkz315SztgCiMhOgH9S=
+wypaDtCQChfnzus-3Dx0l-_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h9pYYo5P2=
+XYUQPtEdErWJeBuEpiNt6Us-2B5ENVi5TZ6JtfD0UFNRSzmBwzfQPo6Z6aUhgmM3vNT97fUkGcE=
+d2aJc86xWnS3PznUh1-2FrrUh2UwFUlfxeP-2BVmIyoChOR457-2Bes5ongdZSVOxx9-2FEzJBC=
+HLuNqHdz9-2B9cOxy3Ge-2FF-2BySA9OJSbVmEpL6bMs0ae6jMfamfUKSMb6h6tO35pgK94-2BI=
+BhsEGSxRnPml5zkr5P12QGi5lAS8YQPVE0VS5qBiLTmiYgH3GGHLjKRL9uWW-2B44jVDRI7lTxH=
+8aE3xazQ4uJshnbLtog4GvHPq0STRHex5EmAIPwndsyEckZkAJ9UMHx2bwMpT34mBzkJVHF1YsZ=
+vjz1rt5c9PFoL8Y38xs5LzXSPGuPsIq2hmGl0ISr4g3yksmOhXIrqQM0VhMjTMupE8OtKsatKGB=
+si5pNEX3M1wWseAvzRwdfSNwyPIs9YYzj9UnNEHM7ZKMb0mgpYL0U8tgYlLB4HCTq1MjDLSWlvB=
+We8-2FYsB3QV-2BcUW43qxRhnTsNxQyhv-2FlDv1FzfqhW1y4MVDwYWq1EHfY9hNShqMeI7AX2V=
+QrV-2FYDmXiSihLG6MVzs2e-2FXbr1zx9DhMCyspmg-3D-3D )
+, and include the transaction details listed above.
+ParkMobile ( https://u10326341.ct.sendgrid.net/ls/click?upn=3Du001.MkIqOYrS=
+0WCyGxuwx1Box6x4O-2BQd2kRQdWOlmk4sExHiX35bO0vjOv7F9ovTg5t3wRKOUmIHkkOIzsnzT=
+yM9AA-3D-3DbdA2_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h9pYYo5P2XYUQPtE=
+dErWJeBuEpiNt6Us-2B5ENVi5TZ6JtfD0UFNRSzmBwzfQPo6Z6aUhgmM3vNT97fUkGcEd2aJc86=
+xWnS3PznUh1-2FrrUh2UwFUlfxeP-2BVmIyoChOR457-2Bes5ongdZSVOxx9-2FEzJBCHLuNqHd=
+z9-2B9cOxy3Ge-2FF-2BySA9OJSbVmEpL6bMs0ae6jMfamfUKSMb6h6tO35pgK94-2BIBhsEGSx=
+RnPml5zkr5P12QGi5lAS8YQPVE0VS5qBiLTmiYgH3GGHLjKRL9uWW-2B44jVDRI7lTxH8aE3xaz=
+Q4uJshnbLtog4GvHPq0STRHex5EmAIPwndsyEckZkAJ9UMHx2bwMpT34mBzkJVHF1YsZvjz1rt5=
+c9PFoL8Y38xs5LzXSPGuPsIq2hmGl0ISr4g3yksmOhXIrqQM0VhMjTMupE8OtKsatKGBsi5pNEX=
+3M1wWseAvzRwdfSNwyPIs9YYzj9UnNEHM7ZKMb0mgpYL0U14EYFFRgsn-2BQPrAOak1odtorIZU=
+XoAtLzeUzjMfyuPtYKuiuI-2FyDR3gonHu7e2NpG-2Bc5v8U5hIoK9i3RXjr0HOALZ1LhP9zLwL=
+mCTilN6w-2Fc7-2BOSB580tqXsVlaxEZijA-3D-3D )
+=C2=A9 2025 ParkMobile, LLC All Rights
+Reserved
+1075 Peachtree Street, Suite 3100, Atlanta, GA 30309
+Terms of Use=20
+( https://u10326341.ct.sendgrid.net/ls/click?upn=3Du001.MkIqOYrS0WCyGxuwx1B=
+ox-2Bz36U5H-2Bi5VBUxXTHNM2qZtM3DgcjTKNcVM3gio5zKeNB6HWeXo0LHsdT34QO1sHQ-3D-=
+3D9AXd_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h9pYYo5P2XYUQPtEdErWJeBuE=
+piNt6Us-2B5ENVi5TZ6JtfD0UFNRSzmBwzfQPo6Z6aUhgmM3vNT97fUkGcEd2aJc86xWnS3PznU=
+h1-2FrrUh2UwFUlfxeP-2BVmIyoChOR457-2Bes5ongdZSVOxx9-2FEzJBCHLuNqHdz9-2B9cOx=
+y3Ge-2FF-2BySA9OJSbVmEpL6bMs0ae6jMfamfUKSMb6h6tO35pgK94-2BIBhsEGSxRnPml5zkr=
+5P12QGi5lAS8YQPVE0VS5qBiLTmiYgH3GGHLjKRL9uWW-2B44jVDRI7lTxH8aE3xazQ4uJshnbL=
+tog4GvHPq0STRHex5EmAIPwndsyEckZkAJ9UMHx2bwMpT34mBzkJVHF1YsZvjz1rt5c9PFoL8Y3=
+8xs5LzXSPGuPsIq2hmGl0ISr4g3yksmOhXIrqQM0VhMjTMupE8OtKsatKGBsi5pNEX3M1wWseAv=
+zRwdfSNwyPIs9YYzj9UnNEHM7ZKMb0mgpYL0Uxcj0HLruoquGI48TrfELfQH-2BWlKWBF7cVsBo=
+mt1se6C85uhAxzExx0Qb0By2Fy23twvhKYiOulZ2lyff-2BRl07WeoEqiHBNzBlFsjdNZG-2FwX=
+42t5mrSDIXjGQzrc-2FS1pKw-3D-3D ) |
+Contact Us ( https://u10326341.ct.sendgrid.net/ls/click?upn=3Du001.MkIqOYrS=
+0WCyGxuwx1Box0Yl2akR90E5DHmTfneuy-2BMWOH-2FrgNqIcodXzAgG4fsMRgjXpw81921TkMU=
+3nY9CMw-3D-3Dx-4Z_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h9pYYo5P2XYUQP=
+tEdErWJeBuEpiNt6Us-2B5ENVi5TZ6JtfD0UFNRSzmBwzfQPo6Z6aUhgmM3vNT97fUkGcEd2aJc=
+86xWnS3PznUh1-2FrrUh2UwFUlfxeP-2BVmIyoChOR457-2Bes5ongdZSVOxx9-2FEzJBCHLuNq=
+Hdz9-2B9cOxy3Ge-2FF-2BySA9OJSbVmEpL6bMs0ae6jMfamfUKSMb6h6tO35pgK94-2BIBhsEG=
+SxRnPml5zkr5P12QGi5lAS8YQPVE0VS5qBiLTmiYgH3GGHLjKRL9uWW-2B44jVDRI7lTxH8aE3x=
+azQ4uJshnbLtog4GvHPq0STRHex5EmAIPwndsyEckZkAJ9UMHx2bwMpT34mBzkJVHF1YsZvjz1r=
+t5c9PFoL8Y38xs5LzXSPGuPsIq2hmGl0ISr4g3yksmOhXIrqQM0VhMjTMupE8OtKsatKGBsi5pN=
+EX3M1wWseAvzRwdfSNwyPIs9YYzj9UnNEHM7ZKMb0mgpYL0U5-2FdeEHGVVx0qCZ0cH-2F7505f=
+-2BJbGR5UG6uGT3UsmoXO70PCHZmC61lu1lBQheIEu-2BQzy4rGArQ-2BdYplQ06yw3l6u3SOpb=
+GpDrTOXYyNmuw6t0dUTpdhZSuzij6vskurZTw-3D-3D )
+--c3ccf835fb07979d8da5dc766f2477b3ab66f0b56849f5a47c08dce37ff0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns=3D"http://www.w3.org/199=
+9/xhtml" xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-m=
+icrosoft-com:office:office">
+<head>
+<!--[if gte mso 9]><xml>
+<o:OfficeDocumentSettings>
+<o:AllowPNG/>
+<o:PixelsPerInch>96</o:PixelsPerInch>
+</o:OfficeDocumentSettings>
+</xml><![endif]-->
+<title>ParkMobile</title>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8" />
+<meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge" />
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1.=
+0 " />
+<meta name=3D"format-detection" content=3D"telephone=3Dno" />
+
+<style>body {
+margin: 0 auto; padding: 0; -webkit-text-size-adjust: 100% !important; -ms-=
+text-size-adjust: 100% !important; -webkit-font-smoothing: antialiased !imp=
+ortant;
+}
+img {
+border: 0 !important; outline: none !important;
+}
+@media only screen and (max-width:667px) {
+  .em_main_table {
+    width: 100% !important;
+  }
+  .em_wrapper {
+    width: 100% !important;
+  }
+  .em_hide {
+    display: none !important;
+  }
+  .em_full_img img {
+    width: 100% !important; height: auto !important;
+  }
+  .em_center {
+    text-align: center !important;
+  }
+  .em_side10 {
+    width: 10px !important;
+  }
+  .em_aside10 {
+    padding-left: 15px !important;
+  }
+  .em_side15 {
+    width: 15px !important;
+  }
+  .em_aside15 {
+    padding: 0px 15px !important;
+  }
+  .em_ptop {
+    padding-top: 20px !important;
+  }
+  .em_pbottom {
+    padding-bottom: 20px !important;
+  }
+  .em_h20 {
+    height: 20px !important; font-size: 1px !important; line-height: 1px !i=
+mportant;
+  }
+  .em_h30 {
+    height: 30px !important;
+  }
+  .em_mob_block {
+    display: block !important;
+  }
+  .em_pad0 {
+    padding: 0px 0px !important;
+  }
+  .em_hauto {
+    height: auto !important;
+  }
+  .em_clear {
+    clear: both !important; width: 100% !important; display: block !importa=
+nt;
+  }
+  u + .em_body .em_full_wrap {
+    width: 100vw !important;
+  }
+}
+</style></head>
+
+<body class=3D"em_body" style=3D"-webkit-text-size-adjust: 100% !important;=
+ -ms-text-size-adjust: 100% !important; -webkit-font-smoothing: antialiased=
+ !important; margin: 0px auto; padding: 0px;" bgcolor=3D"#ffffff">
+<!-- =3D=3D Header Section =3D=3D -->
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" clas=
+s=3D"em_full_wrap" bgcolor=3D"#ffffff" style=3D"border-collapse: collapse; =
+mso-table-lspace: 0px; mso-table-rspace: 0px;">
+  <tr>
+    <td align=3D"center" valign=3D"top" style=3D"border-collapse: collapse;=
+ mso-line-height-rule: exactly;">
+      <table align=3D"center" width=3D"700" border=3D"0" cellspacing=3D"0" =
+cellpadding=3D"0" class=3D"em_main_table" style=3D"width: 700px; border-col=
+lapse: collapse; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+        <tr>
+          <td align=3D"center" valign=3D"top" style=3D"border-collapse: col=
+lapse; mso-line-height-rule: exactly;">
+            <table align=3D"center" cellpadding=3D"0" cellspacing=3D"0" bor=
+der=3D"0" width=3D"700" style=3D"width: 700px; border-collapse: collapse; m=
+so-table-lspace: 0px; mso-table-rspace: 0px;" class=3D"em_wrapper">
+              <tr>
+                <td width=3D"50" style=3D"width: 50px; border-collapse: col=
+lapse; mso-line-height-rule: exactly;" class=3D"em_side15">&nbsp;</td>
+                <td align=3D"center" valign=3D"top" style=3D"border-collaps=
+e: collapse; mso-line-height-rule: exactly;">
+                  <table align=3D"center" cellpadding=3D"0" cellspacing=3D"=
+0" border=3D"0" width=3D"100%" style=3D"border-collapse: collapse; mso-tabl=
+e-lspace: 0px; mso-table-rspace: 0px;">
+                    <tr>
+                      <td height=3D"25" style=3D"height: 25px; border-colla=
+pse: collapse; mso-line-height-rule: exactly;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" valign=3D"top" class=3D"em_full_im=
+g" style=3D"border-collapse: collapse; mso-line-height-rule: exactly;">
+                        <a href=3D"https://u10326341.ct.sendgrid.net/ls/cli=
+ck?upn=3Du001.MkIqOYrS0WCyGxuwx1Box6x4O-2BQd2kRQdWOlmk4sExGh7L5lMEGYG5AWIO5=
+cyWJbBtx5Pv-2FI3BwRv980snIKEA-3D-3D6HjT_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqS=
+AfMvSlq8h9pYYo5P2XYUQPtEdErWJeBuEpiNt6Us-2B5ENVi5TZ6JtfD0UFNRSzmBwzfQPo6Z6a=
+UhgmM3vNT97fUkGcEd2aJc86xWnS3PznUh1-2FrrUh2UwFUlfxeP-2BVmIyoChOR457-2Bes5on=
+gdZSVOxx9-2FEzJBCHLuNqHdz9-2B9cOxy3Ge-2FF-2BySA9OJSbVmEpL6bMs0ae6jMfamfUKSM=
+b6h6tO35pgK94-2BIBhsEGSxRnPml5zkr5P12QGi5lAS8YQPVE0VS5qBiLTmiYgH3GGHLjKRL9u=
+WW-2B44jVDRI7lTxH8aE3xazQ4uJshnbLtog4GvHPq0STRHex5EmAIPwndsyEckZkAJ9UMHx2bw=
+MpT34mBzkJVHF1YsZvjz1rt5c9PFoL8Y38xs5LzXSPGuPsIq2hmGl0ISr4g3yksmOhXIrqQM0Vh=
+MjTMupE8OtKsatKGBsi5pNEX3M1wWseAvzRwdfSNwyPIs9YYzj9UnNEHM7ZKMb0mgpYL0U9ILxW=
+TGhhh4netNHXFn1xN7PpESKvhomfmgzxog9i4QnmECeyIvSaATorx9-2FmiEyFlSljrj2dEYGPc=
+chR-2F2xCPRrr66naliHZ-2FFGtdSvTGjosXA94u1yNS0EhN9VUXv7A-3D-3D" target=3D"_b=
+lank" style=3D"text-decoration: none; border-collapse: collapse; mso-line-h=
+eight-rule: exactly;">
+                          <img src=3D"https://braze-images.com/appboy/commu=
+nication/assets/image_assets/images/68790b566508dd0065d8bf05/original.png?1=
+752763221" width=3D"217" alt=3D"ParkMobile A Smarter Way to Park" border=3D=
+"0" style=3D"font-family: Arial, sans-serif; font-size: 16px; line-height: =
+19px; color: #000000; max-width: 217px; display: block; outline: none !impo=
+rtant; border-width: 0;" />
+                        </a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td height=3D"18" style=3D"height: 18px; line-height:=
+ 1px; font-size: 1px; border-collapse: collapse; mso-line-height-rule: exac=
+tly;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                    <tr>
+                      <td align=3D"center" valign=3D"top" class=3D"em_full_=
+img" style=3D"border-collapse: collapse; mso-line-height-rule: exactly;">
+                        <img src=3D"https://marketingemail.parkmobile.io/tr=
+ansactional+images/ep-invoice.png" width=3D"225" alt=3D"" border=3D"0" styl=
+e=3D"font-family: Arial, sans-serif; font-size: 16px; line-height: 19px; co=
+lor: #000000; max-width: 225px; display: block; outline: none !important; b=
+order-width: 0;" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td height=3D"28" style=3D"height: 28px; border-colla=
+pse: collapse; mso-line-height-rule: exactly;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                  </table>
+                </td>
+                <td width=3D"50" style=3D"width: 50px; border-collapse: col=
+lapse; mso-line-height-rule: exactly;" class=3D"em_side15">&nbsp;</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<!-- =3D=3D //Header Section =3D=3D -->=20
+<!-- =3D=3D Body Section =3D=3D -->
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" clas=
+s=3D"em_full_wrap" bgcolor=3D"#ffffff" style=3D"table-layout: fixed; border=
+-collapse: collapse; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+  <tr>
+    <td align=3D"center" valign=3D"top" style=3D"border-collapse: collapse;=
+ mso-line-height-rule: exactly;">
+      <table align=3D"center" width=3D"700" border=3D"0" cellspacing=3D"0" =
+cellpadding=3D"0" class=3D"em_main_table" style=3D"width: 700px; table-layo=
+ut: fixed; border-collapse: collapse; mso-table-lspace: 0px; mso-table-rspa=
+ce: 0px;" bgcolor=3D"#ffffff">
+        <tr>
+          <td align=3D"center" valign=3D"top" bgcolor=3D"#ffffff" style=3D"=
+border-collapse: collapse; mso-line-height-rule: exactly;">
+            <table width=3D"700" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" align=3D"center" style=3D"width: 700px; border-collapse: collapse; m=
+so-table-lspace: 0px; mso-table-rspace: 0px;" class=3D"em_wrapper">
+              <tr>
+                <td width=3D"75" style=3D"width: 75px; border-collapse: col=
+lapse; mso-line-height-rule: exactly;" class=3D"em_side15">&nbsp;</td>
+                <td align=3D"center" valign=3D"top" style=3D"border-collaps=
+e: collapse; mso-line-height-rule: exactly;">
+                  <table width=3D"100%" border=3D"0" cellspacing=3D"0" cell=
+padding=3D"0" align=3D"center" style=3D"border-collapse: collapse; mso-tabl=
+e-lspace: 0px; mso-table-rspace: 0px;">
+                    <tr>
+                      <td align=3D"left" valign=3D"top" style=3D"font-famil=
+y: inter, sans-serif; font-size: 24px; line-height: 22px; color: #1FA846; f=
+ont-weight: 800; border-collapse: collapse; mso-line-height-rule: exactly;"=
+>You=E2=80=99re all set!</td>
+                    </tr>
+                    <tr>
+                      <td height=3D"8" style=3D"height: 8px; line-height: 1=
+px; font-size: 1px; border-collapse: collapse; mso-line-height-rule: exactl=
+y;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" valign=3D"top" style=3D"font-famil=
+y: inter, sans-serif; font-size: 38px; line-height: 40px; color: #000000; f=
+ont-weight: 400; border-collapse: collapse; mso-line-height-rule: exactly;"=
+>Payment processed.</td>
+                    </tr>
+                    <tr>
+                      <td height=3D"12" style=3D"height: 12px; line-height:=
+ 1px; font-size: 1px; border-collapse: collapse; mso-line-height-rule: exac=
+tly;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" valign=3D"top" style=3D"font-famil=
+y: inter, sans-serif; font-size: 16px; line-height: 25px; color: #212121; f=
+ont-weight: 400; border-collapse: collapse; mso-line-height-rule: exactly;"=
+>This confirmation indicates that your session has been started and paid fo=
+r successfully. Please see below to review the complete details of your tra=
+nsaction.</td>
+                    </tr>
+                    <tr>
+                      <td height=3D"46" style=3D"height: 46px; border-colla=
+pse: collapse; mso-line-height-rule: exactly;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                  </table>
+                </td>
+                <td width=3D"75" style=3D"width: 75px; border-collapse: col=
+lapse; mso-line-height-rule: exactly;" class=3D"em_side15">&nbsp;</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" clas=
+s=3D"em_full_wrap" bgcolor=3D"#ffffff" style=3D"table-layout: fixed; border=
+-collapse: collapse; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+  <tr>
+    <td align=3D"center" valign=3D"top" style=3D"border-collapse: collapse;=
+ mso-line-height-rule: exactly;">
+      <table align=3D"center" width=3D"700" border=3D"0" cellspacing=3D"0" =
+cellpadding=3D"0" class=3D"em_main_table" style=3D"width: 700px; table-layo=
+ut: fixed; border-collapse: collapse; mso-table-lspace: 0px; mso-table-rspa=
+ce: 0px;" bgcolor=3D"#ffffff">
+        <tr>
+          <td align=3D"center" valign=3D"top" bgcolor=3D"#ffffff" style=3D"=
+border-collapse: collapse; mso-line-height-rule: exactly;">
+            <table width=3D"700" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" align=3D"center" style=3D"width: 700px; border-collapse: collapse; m=
+so-table-lspace: 0px; mso-table-rspace: 0px;" class=3D"em_wrapper" bgcolor=
+=3D"#F4F4F4">
+              <tr>
+                <td width=3D"75" style=3D"width: 75px; border-collapse: col=
+lapse; mso-line-height-rule: exactly;" class=3D"em_side15">&nbsp;</td>
+                <td align=3D"center" valign=3D"top" style=3D"border-collaps=
+e: collapse; mso-line-height-rule: exactly;">
+                  <table width=3D"100%" border=3D"0" cellspacing=3D"0" cell=
+padding=3D"0" align=3D"center" style=3D"border-collapse: collapse; mso-tabl=
+e-lspace: 0px; mso-table-rspace: 0px;">
+                    <tr>
+                      <td height=3D"48" style=3D"height: 48px; border-colla=
+pse: collapse; mso-line-height-rule: exactly;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" valign=3D"top" style=3D"font-famil=
+y: inter, sans-serif; font-size: 24px; line-height: 22px; color: #1FA846; f=
+ont-weight: 800; border-collapse: collapse; mso-line-height-rule: exactly;"=
+>Parking Session Details</td>
+                    </tr>
+                    <tr>
+                      <td height=3D"22" style=3D"height: 22px; line-height:=
+ 1px; font-size: 1px; border-collapse: collapse; mso-line-height-rule: exac=
+tly;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                    <tr>
+                      <td align=3D"center" valign=3D"top" style=3D"border-c=
+ollapse: collapse; mso-line-height-rule: exactly;">
+                        <table align=3D"center" width=3D"100%" border=3D"0"=
+ cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collapse; ms=
+o-table-lspace: 0px; mso-table-rspace: 0px;">
+                          <tr>
+                            <td align=3D"left" valign=3D"top" style=3D"bord=
+er-collapse: collapse; mso-line-height-rule: exactly;">
+                              <table align=3D"left" width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collap=
+se; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+                                <tr>
+                                  <td align=3D"left" valign=3D"top" style=
+=3D"font-family: inter, sans-serif; font-size: 16px; line-height: 25px; col=
+or: #212121; font-weight: 600; border-collapse: collapse; mso-line-height-r=
+ule: exactly;">Payment Date</td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td align=3D"right" valign=3D"top" style=3D"fon=
+t-family: inter, sans-serif; font-size: 16px; line-height: 25px; color: #21=
+2121; font-weight: 400; border-collapse: collapse; mso-line-height-rule: ex=
+actly;">10/17/2025 13:16 PM Pacific Standard Time</td>
+                          </tr>
+                          <tr>
+                            <td align=3D"left" valign=3D"top" style=3D"bord=
+er-collapse: collapse; mso-line-height-rule: exactly;">
+                              <table align=3D"left" width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collap=
+se; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+                                <tr>
+                                  <td align=3D"left" valign=3D"top" style=
+=3D"font-family: inter, sans-serif; font-size: 16px; line-height: 25px; col=
+or: #212121; font-weight: 600; border-collapse: collapse; mso-line-height-r=
+ule: exactly;">Auth ID</td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td align=3D"right" valign=3D"top" style=3D"fon=
+t-family: inter, sans-serif; font-size: 16px; line-height: 25px; color: #21=
+2121; font-weight: 400; border-collapse: collapse; mso-line-height-rule: ex=
+actly;">147429441</td>
+                          </tr>
+                          <tr>
+                            <td align=3D"left" valign=3D"top" style=3D"bord=
+er-collapse: collapse; mso-line-height-rule: exactly;">
+                              <table align=3D"left" width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collap=
+se; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+                                <tr>
+                                  <td align=3D"left" valign=3D"top" style=
+=3D"font-family: inter, sans-serif; font-size: 16px; line-height: 25px; col=
+or: #212121; font-weight: 600; border-collapse: collapse; mso-line-height-r=
+ule: exactly;">Description</td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td align=3D"right" valign=3D"top" style=3D"fon=
+t-family: inter, sans-serif; font-size: 16px; line-height: 25px; color: #21=
+2121; font-weight: 400; border-collapse: collapse; mso-line-height-rule: ex=
+actly;">ParkingAction</td>
+                          </tr>
+                          <tr>
+                            <td align=3D"left" valign=3D"top" style=3D"bord=
+er-collapse: collapse; mso-line-height-rule: exactly;">
+                              <table align=3D"left" width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collap=
+se; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+                                <tr>
+                                  <td align=3D"left" valign=3D"top" style=
+=3D"font-family: inter, sans-serif; font-size: 16px; line-height: 25px; col=
+or: #212121; font-weight: 600; border-collapse: collapse; mso-line-height-r=
+ule: exactly;">Payment Method</td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td align=3D"right" valign=3D"top" style=3D"fon=
+t-family: inter, sans-serif; font-size: 16px; line-height: 25px; color: #21=
+2121; font-weight: 400; border-collapse: collapse; mso-line-height-rule: ex=
+actly;">ApplePay</td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td height=3D"40" style=3D"height: 40px; border-colla=
+pse: collapse; mso-line-height-rule: exactly;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                    <tr>
+                      <td height=3D"3" style=3D"height: 3px; font-size: 0px=
+; line-height: 0px; border-collapse: collapse; mso-line-height-rule: exactl=
+y;" bgcolor=3D"#1FA846"></td>
+                    </tr>
+                    <tr>
+                      <td height=3D"29" style=3D"height: 29px; border-colla=
+pse: collapse; mso-line-height-rule: exactly;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                    <tr>
+                      <td align=3D"center" valign=3D"top" style=3D"border-c=
+ollapse: collapse; mso-line-height-rule: exactly;">
+                        <table align=3D"center" width=3D"100%" border=3D"0"=
+ cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collapse; ms=
+o-table-lspace: 0px; mso-table-rspace: 0px;">
+                          <tr>
+                            <td align=3D"left" valign=3D"top" style=3D"bord=
+er-collapse: collapse; mso-line-height-rule: exactly;">
+                              <table align=3D"left" width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collap=
+se; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+                                <tr>
+                                  <td align=3D"left" valign=3D"top" style=
+=3D"font-family: inter, sans-serif; font-size: 24px; line-height: 22px; col=
+or: #000000; font-weight: 800; border-collapse: collapse; mso-line-height-r=
+ule: exactly;">Amount Paid</td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td align=3D"right" valign=3D"top" style=3D"fon=
+t-family: inter, sans-serif; font-size: 24px; line-height: 22px; color: #00=
+0000; font-weight: 800; border-collapse: collapse; mso-line-height-rule: ex=
+actly;">$4.35</td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td height=3D"22" style=3D"height: 22px; border-colla=
+pse: collapse; mso-line-height-rule: exactly;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                    <tr>
+                      <td height=3D"3" style=3D"height: 3px; font-size: 0px=
+; line-height: 0px; border-collapse: collapse; mso-line-height-rule: exactl=
+y;" bgcolor=3D"#1FA846"></td>
+                    </tr>
+                    <tr>
+                      <td height=3D"36" style=3D"height: 36px; border-colla=
+pse: collapse; mso-line-height-rule: exactly;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                    <tr>
+                      <td align=3D"center" valign=3D"top" style=3D"border-c=
+ollapse: collapse; mso-line-height-rule: exactly;">
+                        <table align=3D"center" width=3D"100%" border=3D"0"=
+ cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collapse; ms=
+o-table-lspace: 0px; mso-table-rspace: 0px;">
+                         =20
+                         =20
+                          <tr>
+                            <td align=3D"left" valign=3D"top" style=3D"bord=
+er-collapse: collapse; mso-line-height-rule: exactly;">
+                              <table align=3D"left" width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collap=
+se; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+                                <tr>
+                                  <td align=3D"left" valign=3D"top" style=
+=3D"font-family: inter, sans-serif; font-size: 16px; line-height: 25px; col=
+or: #212121; font-weight: 500; border-collapse: collapse; mso-line-height-r=
+ule: exactly;">Description</td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td align=3D"right" valign=3D"top" style=3D"fon=
+t-family: inter, sans-serif; font-size: 16px; line-height: 25px; color: #21=
+2121; font-weight: 400; border-collapse: collapse; mso-line-height-rule: ex=
+actly;">Parking 8ENB583 in 19689 Berkeley, CA at 10/17/2025 13:38 PM</td>
+                          </tr>
+                         =20
+                          <tr>
+                            <td align=3D"left" valign=3D"top" style=3D"bord=
+er-collapse: collapse; mso-line-height-rule: exactly;">
+                              <table align=3D"left" width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collap=
+se; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+                                <tr>
+                                  <td align=3D"left" valign=3D"top" style=
+=3D"font-family: inter, sans-serif; font-size: 16px; line-height: 25px; col=
+or: #212121; font-weight: 500; border-collapse: collapse; mso-line-height-r=
+ule: exactly;">Space Number</td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td align=3D"right" valign=3D"top" style=3D"fon=
+t-family: inter, sans-serif; font-size: 16px; line-height: 25px; color: #21=
+2121; font-weight: 400; border-collapse: collapse; mso-line-height-rule: ex=
+actly;"></td>
+                          </tr>
+                          <tr>
+                            <td align=3D"left" valign=3D"top" style=3D"bord=
+er-collapse: collapse; mso-line-height-rule: exactly;">
+                              <table align=3D"left" width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collap=
+se; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+                                <tr>
+                                  <td align=3D"left" valign=3D"top" style=
+=3D"font-family: inter, sans-serif; font-size: 16px; line-height: 25px; col=
+or: #212121; font-weight: 500; border-collapse: collapse; mso-line-height-r=
+ule: exactly;">Parking Ref</td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td align=3D"right" valign=3D"top" style=3D"fon=
+t-family: inter, sans-serif; font-size: 16px; line-height: 25px; color: #21=
+2121; font-weight: 400; border-collapse: collapse; mso-line-height-rule: ex=
+actly;">92609293</td>
+                          </tr>
+                          <tr>
+                            <td align=3D"left" valign=3D"top" style=3D"bord=
+er-collapse: collapse; mso-line-height-rule: exactly;">
+                              <table align=3D"left" width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collap=
+se; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+                                <tr>
+                                  <td align=3D"left" valign=3D"top" style=
+=3D"font-family: inter, sans-serif; font-size: 16px; line-height: 25px; col=
+or: #212121; font-weight: 500; border-collapse: collapse; mso-line-height-r=
+ule: exactly;">End Time</td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td align=3D"right" valign=3D"top" style=3D"fon=
+t-family: inter, sans-serif; font-size: 16px; line-height: 25px; color: #21=
+2121; font-weight: 400; border-collapse: collapse; mso-line-height-rule: ex=
+actly;">10/17/2025 14:38 PM</td>
+                          </tr>
+                         =20
+                          <tr>
+                            <td align=3D"left" valign=3D"top" style=3D"bord=
+er-collapse: collapse; mso-line-height-rule: exactly;">
+                              <table align=3D"left" width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collap=
+se; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+                                <tr>
+                                  <td align=3D"left" valign=3D"top" style=
+=3D"font-family: inter, sans-serif; font-size: 16px; line-height: 25px; col=
+or: #212121; font-weight: 500; border-collapse: collapse; mso-line-height-r=
+ule: exactly;">Parking Fee</td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td align=3D"right" valign=3D"top" style=3D"fon=
+t-family: inter, sans-serif; font-size: 16px; line-height: 25px; color: #21=
+2121; font-weight: 400; border-collapse: collapse; mso-line-height-rule: ex=
+actly;">$4.00</td>
+                          </tr>
+                         =20
+                         =20
+                          <tr>
+                            <td align=3D"left" valign=3D"top" style=3D"bord=
+er-collapse: collapse; mso-line-height-rule: exactly;">
+                              <table align=3D"left" width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collap=
+se; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+                                <tr>
+                                  <td align=3D"left" valign=3D"top" style=
+=3D"font-family: inter, sans-serif; font-size: 16px; line-height: 25px; col=
+or: #212121; font-weight: 500; border-collapse: collapse; mso-line-height-r=
+ule: exactly;">Non Parking Fee</td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td align=3D"right" valign=3D"top" style=3D"fon=
+t-family: inter, sans-serif; font-size: 16px; line-height: 25px; color: #21=
+2121; font-weight: 400; border-collapse: collapse; mso-line-height-rule: ex=
+actly;">$0.00</td>
+                          </tr>
+                         =20
+                         =20
+                          <tr>
+                            <td align=3D"left" valign=3D"top" style=3D"bord=
+er-collapse: collapse; mso-line-height-rule: exactly;">
+                              <table align=3D"left" width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collap=
+se; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+                                <tr>
+                                  <td align=3D"left" valign=3D"top" style=
+=3D"font-family: inter, sans-serif; font-size: 16px; line-height: 25px; col=
+or: #212121; font-weight: 500; border-collapse: collapse; mso-line-height-r=
+ule: exactly;">Transaction Fee</td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td align=3D"right" valign=3D"top" style=3D"fon=
+t-family: inter, sans-serif; font-size: 16px; line-height: 25px; color: #21=
+2121; font-weight: 400; border-collapse: collapse; mso-line-height-rule: ex=
+actly;">$0.35</td>
+                          </tr>
+                         =20
+                         =20
+                          <tr>
+                            <td align=3D"left" valign=3D"top" style=3D"bord=
+er-collapse: collapse; mso-line-height-rule: exactly;">
+                              <table align=3D"left" width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collap=
+se; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+                                <tr>
+                                  <td align=3D"left" valign=3D"top" style=
+=3D"font-family: inter, sans-serif; font-size: 16px; line-height: 25px; col=
+or: #212121; font-weight: 500; border-collapse: collapse; mso-line-height-r=
+ule: exactly;">Discounts</td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td align=3D"right" valign=3D"top" style=3D"fon=
+t-family: inter, sans-serif; font-size: 16px; line-height: 25px; color: #21=
+2121; font-weight: 400; border-collapse: collapse; mso-line-height-rule: ex=
+actly;">$0.00</td>
+                          </tr>
+                         =20
+                         =20
+                          <tr>
+                            <td align=3D"left" valign=3D"top" style=3D"bord=
+er-collapse: collapse; mso-line-height-rule: exactly;">
+                              <table align=3D"left" width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collap=
+se; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+                                <tr>
+                                  <td align=3D"left" valign=3D"top" style=
+=3D"font-family: inter, sans-serif; font-size: 16px; line-height: 25px; col=
+or: #212121; font-weight: 500; border-collapse: collapse; mso-line-height-r=
+ule: exactly;">Taxes</td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td align=3D"right" valign=3D"top" style=3D"fon=
+t-family: inter, sans-serif; font-size: 16px; line-height: 25px; color: #21=
+2121; font-weight: 400; border-collapse: collapse; mso-line-height-rule: ex=
+actly;">$0.00</td>
+                          </tr>
+                         =20
+                          <tr>
+                            <td align=3D"left" valign=3D"top" style=3D"bord=
+er-collapse: collapse; mso-line-height-rule: exactly;">
+                              <table align=3D"left" width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse: collap=
+se; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+                                <tr>
+                                  <td align=3D"left" valign=3D"top" style=
+=3D"font-family: inter, sans-serif; font-size: 16px; line-height: 25px; col=
+or: #212121; font-weight: 700; border-collapse: collapse; mso-line-height-r=
+ule: exactly;">Total</td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td align=3D"right" valign=3D"top" style=3D"fon=
+t-family: inter, sans-serif; font-size: 16px; line-height: 25px; color: #21=
+2121; font-weight: 700; border-collapse: collapse; mso-line-height-rule: ex=
+actly;">$4.35</td>
+                          </tr>
+                         =20
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td height=3D"59" style=3D"height: 59px; border-colla=
+pse: collapse; mso-line-height-rule: exactly;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                    <tr>
+                      <td height=3D"2" style=3D"height: 2px; font-size: 0px=
+; line-height: 0px; border-collapse: collapse; mso-line-height-rule: exactl=
+y;" bgcolor=3D"#1FA846"></td>
+                    </tr>
+                    <tr>
+                      <td height=3D"38" style=3D"height: 38px; border-colla=
+pse: collapse; mso-line-height-rule: exactly;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                    <tr>
+                      <td align=3D"left" valign=3D"top" style=3D"font-famil=
+y: inter, sans-serif; font-size: 16px; line-height: 25px; color: #212121; f=
+ont-weight: 400; border-collapse: collapse; mso-line-height-rule: exactly;"=
+>For questions about your parking session, submit a support ticket to our M=
+ember Services Team <a href=3D"https://u10326341.ct.sendgrid.net/ls/click?u=
+pn=3Du001.MkIqOYrS0WCyGxuwx1Box-2BXranETfS2i06CzpFY5WnQMKhorMQtsqQrIrFKz398=
+L3SLdFGEcQEkz315SztgCiMhOgH9SwypaDtCQChfnzus-3DuT8N_1op4oc6LZimqujS8hUAGO4U=
+exLC-2F7ZOqSAfMvSlq8h9pYYo5P2XYUQPtEdErWJeBuEpiNt6Us-2B5ENVi5TZ6JtfD0UFNRSz=
+mBwzfQPo6Z6aUhgmM3vNT97fUkGcEd2aJc86xWnS3PznUh1-2FrrUh2UwFUlfxeP-2BVmIyoChO=
+R457-2Bes5ongdZSVOxx9-2FEzJBCHLuNqHdz9-2B9cOxy3Ge-2FF-2BySA9OJSbVmEpL6bMs0a=
+e6jMfamfUKSMb6h6tO35pgK94-2BIBhsEGSxRnPml5zkr5P12QGi5lAS8YQPVE0VS5qBiLTmiYg=
+H3GGHLjKRL9uWW-2B44jVDRI7lTxH8aE3xazQ4uJshnbLtog4GvHPq0STRHex5EmAIPwndsyEck=
+ZkAJ9UMHx2bwMpT34mBzkJVHF1YsZvjz1rt5c9PFoL8Y38xs5LzXSPGuPsIq2hmGl0ISr4g3yks=
+mOhXIrqQM0VhMjTMupE8OtKsatKGBsi5pNEX3M1wWseAvzRwdfSNwyPIs9YYzj9UnNEHM7ZKMb0=
+mgpYL0U6xAjCTLCyfSkq0r3-2B8Aui19-2Fe2MW5pkKnEoMiZ0bTivMxA2I-2BUO-2BAq-2BOsu=
+8-2BrZUxNhV4t02tcd6BrkFT-2BZLnjmJhFlH478brVWqI3hnMrcj54iq-2BNLRALG9NM3S8zNM=
+cQ-3D-3D" style=3D"text-decoration: none; color: #1FA846; border-collapse: =
+collapse; mso-line-height-rule: exactly;"><span style=3D"color: #1FA846; fo=
+nt-weight: 600; border-collapse: collapse; mso-line-height-rule: exactly;">=
+here</span></a>, and include the transaction details listed above.</td>
+                    </tr>
+                    <tr>
+                      <td height=3D"32" style=3D"height: 32px; border-colla=
+pse: collapse; mso-line-height-rule: exactly;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                  </table>
+                </td>
+                <td width=3D"75" style=3D"width: 75px; border-collapse: col=
+lapse; mso-line-height-rule: exactly;" class=3D"em_side15">&nbsp;</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<!-- =3D=3D //Body Section =3D=3D -->=20
+<!-- =3D=3D Footer Section =3D=3D -->
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" clas=
+s=3D"em_full_wrap" bgcolor=3D"#ffffff" style=3D"table-layout: fixed; border=
+-collapse: collapse; mso-table-lspace: 0px; mso-table-rspace: 0px;">
+  <tr>
+    <td align=3D"center" valign=3D"top" style=3D"border-collapse: collapse;=
+ mso-line-height-rule: exactly;">
+      <table align=3D"center" width=3D"700" border=3D"0" cellspacing=3D"0" =
+cellpadding=3D"0" class=3D"em_main_table" style=3D"width: 700px; table-layo=
+ut: fixed; border-collapse: collapse; mso-table-lspace: 0px; mso-table-rspa=
+ce: 0px;" bgcolor=3D"#1E7E55">
+        <tr>
+          <td align=3D"center" valign=3D"top" bgcolor=3D"#1E7E55" style=3D"=
+border-collapse: collapse; mso-line-height-rule: exactly;">
+            <table width=3D"700" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" align=3D"center" style=3D"width: 700px; border-collapse: collapse; m=
+so-table-lspace: 0px; mso-table-rspace: 0px;" class=3D"em_wrapper">
+              <tr>
+                <td class=3D"em_aside15" align=3D"center" valign=3D"top" st=
+yle=3D"border-collapse: collapse; mso-line-height-rule: exactly;">
+                  <table width=3D"100%" border=3D"0" cellspacing=3D"0" cell=
+padding=3D"0" align=3D"center" style=3D"border-collapse: collapse; mso-tabl=
+e-lspace: 0px; mso-table-rspace: 0px;">
+                    <tr>
+                      <td height=3D"37" style=3D"height: 37px; border-colla=
+pse: collapse; mso-line-height-rule: exactly;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                    <tr>
+                      <td align=3D"center" valign=3D"top" class=3D"em_full_=
+img" style=3D"border-collapse: collapse; mso-line-height-rule: exactly;">
+                        <a href=3D"https://u10326341.ct.sendgrid.net/ls/cli=
+ck?upn=3Du001.MkIqOYrS0WCyGxuwx1Box6x4O-2BQd2kRQdWOlmk4sExHiX35bO0vjOv7F9ov=
+Tg5t3wRKOUmIHkkOIzsnzTyM9AA-3D-3DsLwl_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAf=
+MvSlq8h9pYYo5P2XYUQPtEdErWJeBuEpiNt6Us-2B5ENVi5TZ6JtfD0UFNRSzmBwzfQPo6Z6aUh=
+gmM3vNT97fUkGcEd2aJc86xWnS3PznUh1-2FrrUh2UwFUlfxeP-2BVmIyoChOR457-2Bes5ongd=
+ZSVOxx9-2FEzJBCHLuNqHdz9-2B9cOxy3Ge-2FF-2BySA9OJSbVmEpL6bMs0ae6jMfamfUKSMb6=
+h6tO35pgK94-2BIBhsEGSxRnPml5zkr5P12QGi5lAS8YQPVE0VS5qBiLTmiYgH3GGHLjKRL9uWW=
+-2B44jVDRI7lTxH8aE3xazQ4uJshnbLtog4GvHPq0STRHex5EmAIPwndsyEckZkAJ9UMHx2bwMp=
+T34mBzkJVHF1YsZvjz1rt5c9PFoL8Y38xs5LzXSPGuPsIq2hmGl0ISr4g3yksmOhXIrqQM0VhMj=
+TMupE8OtKsatKGBsi5pNEX3M1wWseAvzRwdfSNwyPIs9YYzj9UnNEHM7ZKMb0mgpYL0U4G0re4w=
+RrRKLERDiHu4ndFWDodunAcLe5QId0oJXTv0LsNeBL1QPmEUfDy-2F7h9Jt4tANrUJ0EI3M39cP=
+cZ-2BgcD-2Bmehdfl6TB9Q7-2B-2BDy2fLEAUzFNLsBE4FCHLmFXmTyhg-3D-3D" target=3D"=
+_blank" style=3D"text-decoration: none; border-collapse: collapse; mso-line=
+-height-rule: exactly;">
+                          <img src=3D"https://braze-images.com/appboy/commu=
+nication/assets/image_assets/images/68790b566508dd0065d8bf05/original.png?1=
+752763221" width=3D"150" alt=3D"ParkMobile" border=3D"0" style=3D"font-fami=
+ly: Arial, sans-serif; font-size: 16px; line-height: 19px; color: #000000; =
+max-width: 150px; display: block; outline: none !important; border-width: 0=
+;" />
+                        </a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td height=3D"19" style=3D"height: 19px; line-height:=
+ 1px; font-size: 1px; border-collapse: collapse; mso-line-height-rule: exac=
+tly;" class=3D"em_h20">&nbsp;</td>
+                    </tr>
+                    <tr>
+                      <td align=3D"center" valign=3D"top" style=3D"font-fam=
+ily: inter, sans-serif; font-size: 12px; line-height: 20px; color: #ffffff;=
+ font-weight: 400; padding-bottom: 35px; border-collapse: collapse; mso-lin=
+e-height-rule: exactly;">
+                        =C2=A9 2025 ParkMobile, LLC All Rights Reserved
+ <br />
+                        1075 Peachtree Street, Suite 3100, Atlanta, GA 3030=
+9 <br />
+                        <a href=3D"https://u10326341.ct.sendgrid.net/ls/cli=
+ck?upn=3Du001.MkIqOYrS0WCyGxuwx1Box-2Bz36U5H-2Bi5VBUxXTHNM2qZtM3DgcjTKNcVM3=
+gio5zKeNB6HWeXo0LHsdT34QO1sHQ-3D-3DUNgH_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqS=
+AfMvSlq8h9pYYo5P2XYUQPtEdErWJeBuEpiNt6Us-2B5ENVi5TZ6JtfD0UFNRSzmBwzfQPo6Z6a=
+UhgmM3vNT97fUkGcEd2aJc86xWnS3PznUh1-2FrrUh2UwFUlfxeP-2BVmIyoChOR457-2Bes5on=
+gdZSVOxx9-2FEzJBCHLuNqHdz9-2B9cOxy3Ge-2FF-2BySA9OJSbVmEpL6bMs0ae6jMfamfUKSM=
+b6h6tO35pgK94-2BIBhsEGSxRnPml5zkr5P12QGi5lAS8YQPVE0VS5qBiLTmiYgH3GGHLjKRL9u=
+WW-2B44jVDRI7lTxH8aE3xazQ4uJshnbLtog4GvHPq0STRHex5EmAIPwndsyEckZkAJ9UMHx2bw=
+MpT34mBzkJVHF1YsZvjz1rt5c9PFoL8Y38xs5LzXSPGuPsIq2hmGl0ISr4g3yksmOhXIrqQM0Vh=
+MjTMupE8OtKsatKGBsi5pNEX3M1wWseAvzRwdfSNwyPIs9YYzj9UnNEHM7ZKMb0mgpYL0U4cxIo=
+UKwLOob9vZ-2FfHadGQ8My6pP-2BXASVZ2sPxn66LdpUUwVXMKc-2BnSTSV6NwoOEnQUe-2FS16=
+OlbHyynni-2FHOg6rmvTgd9B5EfALukpaQQTGTuQi2AwJ4qefVcVB7YqfyQ-3D-3D" target=
+=3D"_blank" style=3D"text-decoration: underline; color: #ffffff; border-col=
+lapse: collapse; mso-line-height-rule: exactly;">Terms of Use</a> &nbsp;|&n=
+bsp; <a href=3D"https://u10326341.ct.sendgrid.net/ls/click?upn=3Du001.MkIqO=
+YrS0WCyGxuwx1Box0Yl2akR90E5DHmTfneuy-2BMWOH-2FrgNqIcodXzAgG4fsMRgjXpw81921T=
+kMU3nY9CMw-3D-3D5dfh_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h9pYYo5P2XY=
+UQPtEdErWJeBuEpiNt6Us-2B5ENVi5TZ6JtfD0UFNRSzmBwzfQPo6Z6aUhgmM3vNT97fUkGcEd2=
+aJc86xWnS3PznUh1-2FrrUh2UwFUlfxeP-2BVmIyoChOR457-2Bes5ongdZSVOxx9-2FEzJBCHL=
+uNqHdz9-2B9cOxy3Ge-2FF-2BySA9OJSbVmEpL6bMs0ae6jMfamfUKSMb6h6tO35pgK94-2BIBh=
+sEGSxRnPml5zkr5P12QGi5lAS8YQPVE0VS5qBiLTmiYgH3GGHLjKRL9uWW-2B44jVDRI7lTxH8a=
+E3xazQ4uJshnbLtog4GvHPq0STRHex5EmAIPwndsyEckZkAJ9UMHx2bwMpT34mBzkJVHF1YsZvj=
+z1rt5c9PFoL8Y38xs5LzXSPGuPsIq2hmGl0ISr4g3yksmOhXIrqQM0VhMjTMupE8OtKsatKGBsi=
+5pNEX3M1wWseAvzRwdfSNwyPIs9YYzj9UnNEHM7ZKMb0mgpYL0U-2BDPhcozspit00-2BWb-2BD=
+Yx61n3-2BR4oC0wT0WoDZZLbQngIKv1HujITy2RDaxc2kdysVw9VyIEtLZFTqV6bS54-2F6ENON=
+-2FyUwwMT8YJDST2R-2FDHg-2F6lGfLr5qyGcjAnYcDTZQ-3D-3D" target=3D"_blank" sty=
+le=3D"text-decoration: underline; color: #ffffff; border-collapse: collapse=
+; mso-line-height-rule: exactly;">Contact Us</a>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<!-- =3D=3D //Footer Section =3D=3D -->
+<img src=3D"https://u10326341.ct.sendgrid.net/wf/open?upn=3Du001.nIBBknBz1L=
+AQdJ97rIm3qhsxFoLmCYLfG2DYm0uaVJIytth0586mciNSzVD-2Bo9p2-2BOsqvfkrMh2R9-2Bn=
+CR0tzH4Bf5jplJPxQrLwNDFXOeFbvuBGHE9nbAfkAU-2FFnNQJYnq2G5PVdM91REKG4BoFM0-2F=
+tCEi9x-2B-2FwU-2FA1CVrGP-2BrXzjtAQDvJZPtcqct9cqcPWiG2a-2BH0AFVT45s0MD0f95mz=
+xVuhScxquwDSUQau2URAvv1iDegqkYw0lDiBdFO8PBFq0a-2F9AaEd4VcJp269FMSoNwOjPGZ8R=
+n32QzZrCt4kfOQyvM5NExDD94a6cKWUOPA-2FHS-2FLpXEPyAOt2Ym-2BEU5Vk8fqfcl5DKsYQS=
+kC4ITTaVgiKaou98snxV-2F5UY1-2BDtwqOb-2F1NoJDDITqcUEfHEKGbh3Vjith9fd40986aEN=
+sU2k1bI1bf9dyhAFV0ZaSIjQM-2FIO4g5L9Sv-2B4wDk-2BbZgUJ0CriS0Z0RJO8T4laSe16eW-=
+2BTAX1wgma9yuyl0By9VvSoteCLHsUdbE3RRD6yxI-2Bp2P2roK75yoN7j41obKk2fdu4isPF44=
+0DlY07oibVfdOE2iSwHY4OM-2F2g2uyxsToojaQxlE-2F9Dco0FQ6gSSY55zUlzX21yjDERI1Jb=
+TwHuHz6VRy8i0X6EsIvV7sveckK5j7NGqdyyqroyRLxsZk-3D" alt=3D"" width=3D"1" hei=
+ght=3D"1" border=3D"0" style=3D"height:1px !important;width:1px !important;=
+border-width:0 !important;margin-top:0 !important;margin-bottom:0 !importan=
+t;margin-right:0 !important;margin-left:0 !important;padding-top:0 !importa=
+nt;padding-bottom:0 !important;padding-right:0 !important;padding-left:0 !i=
+mportant;"/></body>
+</html>
+
+--c3ccf835fb07979d8da5dc766f2477b3ab66f0b56849f5a47c08dce37ff0--

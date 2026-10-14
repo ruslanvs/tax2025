@@ -1,0 +1,1341 @@
+Received: from 10.197.39.234
+ by atlas205.free.mail.bf1.yahoo.com pod-id NONE with HTTPS; Sat, 10 May 2025 21:04:33 +0000
+Return-Path: <01010196bc038f13-1d06e5f8-24d8-4bcb-96a6-e1adc44f6d7d-000000@bounce.stripe.com>
+X-Originating-Ip: [69.169.238.223]
+Received-SPF: pass (domain of bounce.stripe.com designates 69.169.238.223 as permitted sender)
+Authentication-Results: atlas205.free.mail.bf1.yahoo.com;
+ dkim=pass header.i=@stripe.com header.s=abcvmdrdgulwh3z7nkunhc6x66y7omp5 arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@amazonses.com header.s=gdwg2y3kokkkj5a55z2ilkup5wp5hhxx arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=bounce.stripe.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=REJECT) header.from=stripe.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Sat, 10 May 2025 21:04:33 +0000
+X-YMailISG: 00KV9HcWLDtJ7piR3XubaatfCNPUm9ZQLYp6mSYBmZWWJZqa
+ sQLus7u_O6SxMWvncmwx8MTGwvQD.DZcpqdW6xxqrCIgzSs1XtaeFGxpODtp
+ 0a4jedsnLEZVXTtXExAORJgoopulren4QFKpzkVLHT1ORY7Tu2W6.2qfmWb0
+ RW1W4Rfpm7rByuEvF0G3RIRQMydMro73OLyiXp9eh3i1qZirQ0GyIur1RbWP
+ 2s3v3M8iYSEZRPkvhyi4eHgdVAdoSz6ASCxmluibEtQ.cjjKRb5g935UUXHc
+ mvKSCXf7Wo6U9385nkl8ObJ_aMrPECF0ifAZGcEziK4x3nAEwnwNZLZl91O.
+ dqGuC_xhd_EHL1ZS5gxY1WmWcQqd2GPHwhWRn5eRL7uH2.DtVkb2alMy.Ba5
+ rbNvy3dfFg57d3mc_KtJyYYn6cd0S.ewxmUyjD45REV1QR3EDanvKBYGx1hH
+ IIKfQ.TkPzEMBcywYxUhRRHFqmwAbFcFNxq7bPpLz89iK4KapYjTj9G0CWcV
+ 3IoI9vORrwn4yue3AldJicZyOdingFwJ4Gxvlzgw_V_hghe2h8y56neVMjFq
+ XaLzw6zEyYfj7xpHFgo1dnzL6CTgku0VJKWbomRhP93GNZDybECRjqBmwzPy
+ BLKMOJ1p5iuKJMlmsPz0J8k9Q0ooxTQUl3TlY9_UEk4sZ43GjAGC9iGMMIXq
+ RqB6wG5tlpKSuTuTC_BU2e8QoorgIHaBDGePra47iXvNY0eNCQImfY7uHX2n
+ mLONYHg_liaoiRPs5qB_usYS3w7P.eEuqnGut.c1loUa9RbyeluMNeE1800a
+ sOpm8zLkJLtV_2XVq_.WkTa1STCpnw5UlRK.aNI.aI8duhQhU5WmCrRGgjnG
+ psXAifwQGWBM2c.S0tyoirZNSd.BOx7Kph10rcWjfNVWyr7azs.qKlQveakd
+ yJR3bYHpWWVxCh0w3TgpYnnbQeXO4dbiofPFlTnjWis0qiFDN.0YwaQUop5e
+ lr4pf8NqePLCTuA4uoVaqM2UKxx3Nm.7qn.huMLnXROLgPqudY4sLdrjkGED
+ wOrFbNhTrihmPyICbd8HVGWnLZpu9qlA2ZxrONn7lIwp.PNWzoClARiufhcj
+ 3QtZqMi6qhuEUBv_xlFLlN9pRBwsmpoa2I67Y8Fv3RoH0a_bHZkC9VqCKOO8
+ Mp29IstZrTTHwXWvIX_t_86_HK_COnieHJS6YJULLJi6Nk_TBKbn4zcPgKax
+ 6yuvyt5MRfR3ly9nDQBde7MGRbTKh7WRWd8yL1ynhEDwKF_0W_IOI3dcEejp
+ MFIW1X4cKereeC8ilXMmfW9ckDLL3cqnp1OsBDMKu_jR8kW78fkq.HRYsmnz
+ MfFzxF2Kq8ZiynTiKJ33D9i78HC215SXI2vfgHUsqRWxSZmeM6esdaZ59JRM
+ rGMDuIrwoCP6aMpLAh.GvUBu91oqT._hRyIRXSnKzYayBAYmOp.rvXPGHyY.
+ x66ZFg_zjXcLkakb8mlA3tDY4wKoPasmz.I-
+Received: from 69.169.238.223 (EHLO b238-223.smtp-out.us-west-2.amazonses.com)
+ by 10.197.39.234 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Sat, 10 May 2025 21:04:33 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=abcvmdrdgulwh3z7nkunhc6x66y7omp5; d=stripe.com; t=1746911072;
+	h=Date:From:Reply-To:To:Message-ID:Subject:Mime-Version:Content-Type;
+	bh=gU8TSPbm9SoiAjzPTam0GyXDJhXqEgmmr7YB+boRu0U=;
+	b=gykxquoCkaG9b8aqBytvi6FGZG+isYwskdYNohFL+F6tFJS4VVGp1WgzYa3kURKY
+	XOXeqwv7p9rgnsJUSrOOuzYkVMQRJtZU7+QluzmkzBD36DbujqmZp2dKLp9e/5+fqW5
+	gMEwcIZPhsJMamdwMRHoGyLTaEb7jSWHkJQ0fG10=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=gdwg2y3kokkkj5a55z2ilkup5wp5hhxx; d=amazonses.com; t=1746911072;
+	h=Date:From:Reply-To:To:Message-ID:Subject:Mime-Version:Content-Type:Feedback-ID;
+	bh=gU8TSPbm9SoiAjzPTam0GyXDJhXqEgmmr7YB+boRu0U=;
+	b=tEzZn9o4p/wvoAtQD6hm+xuz1RFldclBbl/M0YeZlFdcxuib5PgBVSkH7SXGWyBJ
+	4x7EdK1R/aMhkpOcE0DO7jofHOqV/OO2bTlmi924DnDedmo9uGXqNeuNW0Yw674vjzG
+	PUgMdVvrWL/RaQgGOUtS5nGneJgzULYq860STP+Q=
+Date: Sat, 10 May 2025 21:04:32 +0000
+From: "HAY CONEXION S.L." <receipts+acct_1QZvHZAY7GtcxpzC@stripe.com>
+Reply-To: "HAY CONEXION S.L." <samiyants@gmail.com>
+To: ruslanvs@yahoo.com
+Message-ID: <01010196bc038f13-1d06e5f8-24d8-4bcb-96a6-e1adc44f6d7d-000000@us-west-2.amazonses.com>
+Subject: Your HAY CONEXION S.L. receipt [#1867-0430]
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="--==_mimepart_681fbf5fb1572_5932f6c51c471614"
+X-Stripe-EID: em_hzcvvnybzf3h8uhdd7k2g4nxrwrill
+BIMI-Selector: v=BIMI1; s=transactional;
+Feedback-ID: ::1.us-west-2.U9efwdPDLNZNk/S34uMIpcrlbDF6b3rs/s41tFWSWJ8=:AmazonSES
+X-SES-Outgoing: 2025.05.10-69.169.238.223
+Content-Length: 48078
+
+----==_mimepart_681fbf5fb1572_5932f6c51c471614
+Content-Type: text/plain;
+ charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Receipt from HAY CONEXION S.L. Receipt #1867-0430
+Amount paid
+$2.50
+
+Date paid
+May 10, 2025, 11:04:28 PM
+
+Payment method
+Link
+
+Summary
+
+-   - Download layout =E2=84=9656956 =C3=97 1 : $2.50
+
+- Amount paid : $2.50
+
+
+If you have any questions, contact us at samiyants@gmail.com (samiyants@g=
+mail.com).
+Something wrong with the email? View in browser: (https://dashboard.strip=
+e.com/receipts/payment/CAcQARoXChVhY2N0XzFRWnZIWkFZN0d0Y3hwekMo3_7-wAYyBu=
+UoZIDDVjovFh5esEckOU6l-MUp__jKuYvUF4vm_sjnJnI2SZuW0VXuzntTwMiz0OeyJZAotMs=
+)
+
+You're receiving this email because you made a purchase at HAY CONEXION S=
+.L., which partners with Stripe (https://stripe.com/) to provide invoicin=
+g and payment processing.=
+
+----==_mimepart_681fbf5fb1572_5932f6c51c471614
+Content-Type: text/html;
+ charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml" lang=3D"en" xml:lang=3D"en">
+  <head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8=
+">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width">
+    <meta name=3D"robots" content=3D"noindex">
+  <title>Your HAY CONEXION S.L. receipt [#1867-0430]</title><style>/**
+  * IMPORTANT:
+  * Please read before changing anything, CSS involved in our HTML emails i=
+s
+  * extremely specific and written a certain way for a reason. It might not=
+ make
+  * sense in a normal setting but Outlook loves it this way.
+  *
+  * !!! div[style*=3D"margin: 16px 0"] allows us to target a weird margin
+  * !!! bug in Android's email client.
+  * !!! Do not remove.
+  *
+  * Also, the img files are hosted on S3. Please don't break these URLs!
+  * The images are also versioned by date, so please update the URLs accord=
+ingly
+  * if you create new versions
+  *
+***/
+
+/**
+  * # Root
+  * - CSS resets and general styles go here.
+**/
+
+html,
+body,
+a,
+span,
+div[style*=3D'margin: 16px 0'] {
+  border: 0 !important;
+  margin: 0 !important;
+  outline: 0 !important;
+  padding: 0 !important;
+  text-decoration: none !important;
+}
+
+a,
+span,
+td,
+th {
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+/**
+  * # Delink
+  * - Classes for overriding clients which creates links out of things like
+  *   emails, addresses, phone numbers, etc.
+**/
+
+span.st-Delink a {
+  color: #414552 !important;
+  text-decoration: none !important;
+}
+
+/** Modifier: preheader */
+span.st-Delink.st-Delink--preheader a {
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+/** */
+
+/** Modifier: title */
+span.st-Delink.st-Delink--title a {
+  color: #414552 !important;
+  text-decoration: none !important;
+}
+/** */
+
+/** Modifier: footer */
+span.st-Delink.st-Delink--footer a {
+  color: #687385 !important;
+  text-decoration: none !important;
+}
+/** */
+
+/**
+  * # Header
+**/
+
+table.st-Header td.st-Header-background div.st-Header-area {
+  height: 76px !important;
+  width: 600px !important;
+  background-repeat: no-repeat !important;
+  background-size: 600px 76px !important;
+}
+
+table.st-Header td.st-Header-logo div.st-Header-area {
+  height: 29px !important;
+  width: 70px !important;
+  background-repeat: no-repeat !important;
+  background-size: 70px 29px !important;
+}
+
+table.st-Header td.st-Header-logo.st-Header-logo--atlasAzlo div.st-Header-a=
+rea {
+  height: 21px !important;
+  width: 216px !important;
+  background-repeat: no-repeat !important;
+  background-size: 216px 21px !important;
+}
+
+/**
+  * # Retina
+  * - Targets high density displays and devices smaller than 768px.
+  *
+  * ! For mobile specific styling, see `# Mobile`.
+**/
+
+@media (-webkit-min-device-pixel-ratio: 1.25),
+  (min-resolution: 120dpi),
+  all and (max-width: 768px) {
+  /**
+    * # Target
+    * - Hides images in these devices to display the larger version as a
+    *   background image instead.
+  **/
+
+  /** Modifier: mobile */
+  div.st-Target.st-Target--mobile img {
+    display: none !important;
+    margin: 0 !important;
+    max-height: 0 !important;
+    min-height: 0 !important;
+    mso-hide: all !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+  }
+  /** */
+
+  /**
+    * # Header
+  **/
+
+  table.st-Header td.st-Header-background div.st-Header-area {
+    background-image: url('https://stripe-images.s3.amazonaws.com/html_emai=
+ls/2017-08-21/header/Header-background.png') !important;
+  }
+
+  /** Modifier: white */
+  table.st-Header.st-Header--white td.st-Header-background div.st-Header-ar=
+ea {
+    background-image: url('https://stripe-images.s3.amazonaws.com/html_emai=
+ls/2017-08-21/header/Header-background--white.png') !important;
+  }
+  /** */
+
+  /** Modifier: simplified */
+  table.st-Header.st-Header--simplified td.st-Header-logo div.st-Header-are=
+a {
+    background-image: url('https://stripe-images.s3.amazonaws.com/html_emai=
+ls/2023-03-30/header/stripe_logo_blurple_email_highres.png') !important;
+  }
+  /** */
+
+  /** Modifier: simplified + atlasAzlo */
+  table.st-Header.st-Header--simplified
+    td.st-Header-logo.st-Header-logo--atlasAzlo
+    div.st-Header-area {
+    background-image: url('https://stripe-images.s3.amazonaws.com/html_emai=
+ls/2018-05-02/header/Header-logo--atlasAzlo.png') !important;
+  }
+  /** */
+
+  /** Modifier: SandboxRibbon */
+  table.st-Wrapper-SandboxRibbon {
+    min-width: 100% !important; /* Ensures the ribbon stretches across the =
+screen */
+    border-radius: 0 !important; /* Ensures no border-radius on mobile */
+  }
+  /** */
+}
+
+/**
+  * # Mobile
+  * - This affects emails views in clients less than 600px wide.
+**/
+
+@media only screen and (max-width: 600px) {
+  /**
+    * # Wrapper
+  **/
+
+  table.st-Wrapper,
+  table.st-Width.st-Width--mobile {
+    min-width: 100% !important;
+    width: 100% !important;
+    border-radius: 0px !important;
+  }
+
+  .st-SandboxRibbon {
+    text-align: left !important; /* Align text to the left on mobile */
+    padding-top: 10px !important;
+    padding-bottom: 20px !important;
+  }
+
+  /**
+    * # Spacer
+  **/
+
+  /** Modifier: gutter */
+  td.st-Spacer.st-Spacer--gutter {
+    width: 16px !important;
+  }
+  /** */
+
+  /** Modifier: td.kill */
+  td.st-Spacer.st-Spacer--kill {
+    width: 0 !important;
+  }
+  td.st-Spacer.st-Spacer--height {
+    height: 0 !important;
+  }
+  /** */
+
+  /** Modifier: div.kill */
+  div.st-Spacer.st-Spacer--kill {
+    height: 0px !important;
+  }
+  /** */
+
+  /** Modifier: footer */
+  .st-Mobile--footer {
+    text-align: left !important;
+  }
+  /** */
+
+  /**
+    * # Font
+  **/
+
+  /** Modifier: title */
+  td.st-Font.st-Font--title,
+  td.st-Font.st-Font--title span,
+  td.st-Font.st-Font--title a {
+    font-size: 20px !important;
+    line-height: 28px !important;
+    font-weight: 700 !important;
+  }
+  /** */
+
+  /** Modifier: header */
+  td.st-Font.st-Font--header,
+  td.st-Font.st-Font--header span,
+  td.st-Font.st-Font--header a {
+    font-size: 16px !important;
+    line-height: 24px !important;
+  }
+  /** */
+
+  /** Modifier: body */
+  td.st-Font.st-Font--body,
+  td.st-Font.st-Font--body span,
+  td.st-Font.st-Font--body a {
+    font-size: 16px !important;
+    line-height: 24px !important;
+  }
+  /** */
+
+  /** Modifier: caption */
+  td.st-Font.st-Font--caption,
+  td.st-Font.st-Font--caption span,
+  td.st-Font.st-Font--caption a {
+    font-size: 12px !important;
+    line-height: 16px !important;
+  }
+  /** */
+
+  /**
+    * # Header
+  **/
+  table.st-Header td.st-Header-background div.st-Header-area {
+    margin: 0 !important;
+    width: auto !important;
+    background-position: 0 0 !important;
+  }
+
+  table.st-Header td.st-Header-background div.st-Header-area {
+    background-image: url('https://stripe-images.s3.amazonaws.com/html_emai=
+ls/2017-08-21/header/Header-background--mobile.png') !important;
+  }
+
+  /** Modifier: white */
+  table.st-Header.st-Header--white td.st-Header-background div.st-Header-ar=
+ea {
+    background-image: url('https://stripe-images.s3.amazonaws.com/html_emai=
+ls/2017-08-21/header/Header-background--white--mobile.png') !important;
+  }
+  /** */
+
+  /** Modifier: simplified */
+  table.st-Header.st-Header--simplified td.st-Header-logo {
+    width: auto !important;
+  }
+
+  table.st-Header.st-Header--simplified td.st-Header-spacing {
+    width: 0 !important;
+  }
+
+  table.st-Header.st-Header--simplified td.st-Header-logo div.st-Header-are=
+a {
+    margin: 0 !important;
+    background-image: url('https://stripe-images.s3.amazonaws.com/html_emai=
+ls/2023-03-30/header/stripe_logo_blurple_email_highres.png') !important;
+  }
+
+  table.st-Header.st-Header--simplified
+    td.st-Header-logo.st-Header-logo--atlasAzlo
+    div.st-Header-area {
+    margin: 0 auto !important;
+    background-image: url('https://stripe-images.s3.amazonaws.com/html_emai=
+ls/2018-05-02/header/Header-logo--atlasAzlo.png') !important;
+  }
+  /** */
+
+  /**
+    * # Divider
+  **/
+
+  table.st-Divider td.st-Spacer.st-Spacer--gutter,
+  tr.st-Divider td.st-Spacer.st-Spacer--gutter {
+    background-color: #e6ebf1;
+  }
+
+  /**
+    * # Blocks
+  **/
+
+  table.st-Blocks table.st-Blocks-inner {
+    border-radius: 0 !important;
+  }
+
+  table.st-Blocks
+    table.st-Blocks-inner
+    table.st-Blocks-item
+    td.st-Blocks-item-cell {
+    display: block !important;
+  }
+
+  /**
+    * # Hero Units
+  **/
+
+  /* Hides dividers in hero units so that vertical spacing remains consiste=
+nt */
+  table.st-Hero-Container td.st-Spacer--divider {
+    display: none !important;
+    margin: 0 !important;
+    max-height: 0 !important;
+    min-height: 0 !important;
+    mso-hide: all !important;
+    padding: 0 !important;
+
+    font-size: 0 !important;
+    line-height: 0 !important;
+  }
+
+  table.st-Hero-Responsive {
+    margin: 16px auto !important;
+  }
+
+  /**
+    * # Button
+  **/
+
+  table.st-Button td.st-Button-area,
+  table.st-Button td.st-Button-area a.st-Button-link,
+  table.st-Button td.st-Button-area span.st-Button-internal {
+    height: 40px !important;
+    line-height: 24px !important;
+    font-size: 16px !important;
+  }
+}
+
+@media (-webkit-min-device-pixel-ratio: 1.25),
+  (min-resolution: 120dpi),
+  all and (max-width: 768px) {
+  /**
+    * # mobile image
+   **/
+  div.st-Target.st-Target--mobile img {
+    display: none !important;
+    margin: 0 !important;
+    max-height: 0 !important;
+    min-height: 0 !important;
+    mso-hide: all !important;
+    padding: 0 !important;
+
+    font-size: 0 !important;
+    line-height: 0 !important;
+  }
+
+  /**
+    * # document-list-item image
+   **/
+  div.st-Icon.st-Icon--document {
+    background-image: url('https://stripe-images.s3.amazonaws.com/notificat=
+ions/icons/document--16--regular.png') !important;
+  }
+}
+</style></head>
+  <body class=3D"st-Email" bgcolor=3D"#f6f9fc" style=3D"border: 0; margin: =
+0; padding: 0; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; =
+min-width: 100%; width: 100%;" override=3D"fix">
+
+      <!-- Background -->
+      <table class=3D"st-Background" bgcolor=3D"#f6f9fc" border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border: 0; margin: 0=
+; padding: 0;">
+        <tbody>
+          <tr>
+            <td class=3D"st-Spacer st-Spacer--kill st-Spacer--height" heigh=
+t=3D"64">
+              <div class=3D"st-Spacer st-Spacer--kill">&nbsp;</div>
+            </td>
+          </tr>
+
+          <!-- PREHEADER_SWAP_TAG -->
+
+          <tr>
+            <td align=3D"center" style=3D"border: 0; margin: 0; padding: 0;=
+">
+              <!-- SANDBOX_BGCOLOR_SWAP_TAG_START -->
+              <table class=3D"st-Wrapper" cellpadding=3D"0" cellspacing=3D"=
+0" width=3D"600"  bgcolor=3D"#ffffff" style=3D"border-radius: 16px 16px 0 0=
+; margin: 0 auto;">
+              <!-- SANDBOX_BGCOLOR_SWAP_TAG_END -->
+                <tbody>
+                  <tr>
+                    <td style=3D"border: 0; margin: 0; padding: 0;">
+
+                      <!-- SANDBOX_WARNING_BANNER_SWAP_TAG -->
+
+                      <!-- Wrapper (content with border radius) -->
+                      <table class=3D"st-Wrapper" align=3D"center" bgcolor=
+=3D"#ffffff" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"600"=
+ style=3D"border-radius: 16px !important; z-index: 2; position: relative;">
+                        <tbody>
+                          <tr>
+                            <td style=3D"border: 0; margin: 0; padding: 0;"=
+>
+                             =20
+
+  <!-- STRIPE_PREHEADER_START_TAG -->
+<table class=3D"st-Preheader st-Width st-Width--mobile" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"600" style=3D"min-width: 600px;">
+  <tbody>
+    <tr>
+      <td align=3D"center" height=3D"0" style=3D"border: 0; margin: 0; padd=
+ing: 0; color: #ffffff; display: none !important; font-size: 1px; line-heig=
+ht: 1px; max-height: 0; max-width: 0; mso-hide: all !important; opacity: 0;=
+ overflow: hidden; visibility: hidden;">
+        <span class=3D"st-Delink st-Delink--preheader" style=3D"color: #fff=
+fff; text-decoration: none;">
+
+         =20
+    Receipt from HAY CONEXION S.L. [#1867-0430] Amount paid $2.50 Date paid=
+ May 10, 2025, 11:04:28 PM
+ =20
+
+          <!-- Prevents elements showing up in email client preheader text,=
+ fyi https://parcel.io/blog/preheader-spacing -->
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F
+          =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F
+          =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+          =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+          =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+          =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+          =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD
+          =C2=A0
+
+        </span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<!-- STRIPE_PREHEADER_END_TAG -->
+
+
+  <div style=3D"background-color:#f6f9fc; padding-top:20px;">
+    <table dir=3D"ltr" class=3D"Section Header" width=3D"100%" style=3D"bor=
+der: 0;border-collapse: collapse;margin: 0;padding: 0;background-color: #ff=
+ffff;">
+      <tbody>
+      <tr>
+        <td class=3D"Header-left Target" style=3D"background-color: #ffffff=
+;border: 0;border-collapse: collapse;margin: 0;padding: 0;-webkit-font-smoo=
+thing: antialiased;-moz-osx-font-smoothing: grayscale;font-size: 0;line-hei=
+ght: 0px;mso-line-height-rule: exactly;background-size: 100% 100%;border-to=
+p-left-radius: 5px;" align=3D"right" height=3D"156" valign=3D"bottom" width=
+=3D"252">
+            <a href=3D"https://stamps-maker.com/" target=3D"_blank" style=
+=3D"-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;=
+outline: 0;text-decoration: none;">
+              <img alt=3D"" height=3D"156" width=3D"252" src=3D"https://str=
+ipe-images.stripecdn.com/notifications/hosted/20180110/Header/Left.png" sty=
+le=3D"display: block;border: 0;line-height: 100%;width: 100%;">
+            </a>
+        </td>
+        <td class=3D"Header-icon Target" style=3D"background-color: #ffffff=
+;border: 0;border-collapse: collapse;margin: 0;padding: 0;-webkit-font-smoo=
+thing: antialiased;-moz-osx-font-smoothing: grayscale;font-size: 0;line-hei=
+ght: 0px;mso-line-height-rule: exactly;background-size: 100% 100%; width: 9=
+6px !important;" align=3D"center" height=3D"156" valign=3D"bottom">
+          <a href=3D"https://stamps-maker.com/" target=3D"_blank" style=3D"=
+-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;outl=
+ine: 0;text-decoration: none;">
+            <img alt=3D"" height=3D"156" width=3D"96" src=3D"https://stripe=
+-images.s3.amazonaws.com/emails/acct_1QZvHZAY7GtcxpzC/2/twelve_degree_icon@=
+2x.png" style=3D"display: block;border: 0;line-height: 100%;">
+          </a>
+        </td>
+        <td class=3D"Header-right Target" style=3D"background-color: #fffff=
+f;border: 0;border-collapse: collapse;margin: 0;padding: 0;-webkit-font-smo=
+othing: antialiased;-moz-osx-font-smoothing: grayscale;font-size: 0;line-he=
+ight: 0px;mso-line-height-rule: exactly;background-size: 100% 100%;border-t=
+op-right-radius: 5px;" align=3D"left" height=3D"156" valign=3D"bottom" widt=
+h=3D"252">
+            <a href=3D"https://stamps-maker.com/" target=3D"_blank" style=
+=3D"-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;=
+outline: 0;text-decoration: none;">
+              <img alt=3D"" height=3D"156" width=3D"252" src=3D"https://str=
+ipe-images.stripecdn.com/notifications/hosted/20180110/Header/Right.png" st=
+yle=3D"display: block;border: 0;line-height: 100%;width: 100%;">
+            </a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+  <table class=3D"st-Copy st-Copy--caption st-Width st-Width--mobile" borde=
+r=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"600" style=3D"min-widt=
+h: 600px;">
+    <tbody>
+      <tr>
+        <td class=3D"Content Title-copy Font Font--title" align=3D"center" =
+style=3D"border: 0;border-collapse: collapse;margin: 0;padding: 0;-webkit-f=
+ont-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;width: 472px;=
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvet=
+ica Neue', Ubuntu, sans-serif;mso-line-height-rule: exactly;vertical-align:=
+ middle;color: #32325d;font-size: 24px;line-height: 32px;">
+            Receipt from HAY CONEXION S.L.
+        </td>
+      </tr>
+      <tr>
+        <td class=3D"st-Spacer st-Spacer--stacked" colspan=3D"3" height=3D"=
+12" style=3D"border: 0; margin: 0; padding: 0; font-size: 1px; line-height:=
+ 1px; mso-line-height-rule: exactly;">
+          <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table class=3D"st-Copy st-Copy--caption st-Width st-Width--mobile" borde=
+r=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"600" style=3D"min-widt=
+h: 600px;">
+    <tbody>
+      <tr>
+        <td class=3D"Content Title-copy Font Font--title" align=3D"center" =
+style=3D"border: 0;border-collapse: collapse;margin: 0;padding: 0;-webkit-f=
+ont-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;width: 472px;=
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvet=
+ica Neue', Ubuntu, sans-serif;mso-line-height-rule: exactly;vertical-align:=
+ middle;color: #8898aa;font-size: 15px;line-height: 18px;">
+          Receipt #1867-0430
+        </td>
+      </tr>
+      <tr>
+        <td class=3D"st-Spacer st-Spacer--stacked" colspan=3D"3" height=3D"=
+12" style=3D"border: 0; margin: 0; padding: 0; font-size: 1px; line-height:=
+ 1px; mso-line-height-rule: exactly;">
+          <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <table class=3D"st-Spacer st-Spacer--standalone st-Width st-Width--mobile=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%">
+  <tbody>
+    <tr>
+      <td height=3D"20" style=3D"border: 0; margin: 0; padding: 0; font-siz=
+e: 1px; line-height: 1px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+  <table class=3D"st-Copy st-Copy--standalone st-Copy--caption" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%">
+  <tbody>
+    <tr>
+      <td class=3D"st-Font st-Font--caption" style=3D"border: 0; margin: 0;=
+ padding: 0; color: #687385; font-family: -apple-system, 'SF Pro Display', =
+'SF Pro Text', 'Helvetica', sans-serif; font-size: 12px; font-weight: bold;=
+ line-height: 16px; text-transform: uppercase;">
+
+     =20
+    </td>
+<td width=3D"64" style=3D"border: 0;border-collapse: collapse;margin: 0;pad=
+ding: 0;-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: graysc=
+ale;color: #ffffff;font-size: 1px;line-height: 1px;mso-line-height-rule: ex=
+actly;">=C2=A0</td>
+    <td class=3D"DataBlocks-item" valign=3D"top" style=3D"border: 0;border-=
+collapse: collapse;margin: 0;padding: 0;-webkit-font-smoothing: antialiased=
+;-moz-osx-font-smoothing: grayscale;">
+    <table style=3D"border: 0;border-collapse: collapse;margin: 0;padding: =
+0;">
+      <tbody>
+      <tr>
+        <td class=3D"Font Font--caption Font--uppercase Font--mute Font--no=
+Wrap" style=3D"border: 0;border-collapse: collapse;margin: 0;padding: 0;-we=
+bkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;font-fa=
+mily: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neu=
+e', Ubuntu, sans-serif;mso-line-height-rule: exactly;vertical-align: middle=
+;color: #8898aa;font-size: 12px;line-height: 16px;white-space: nowrap;font-=
+weight: bold;text-transform: uppercase;">
+          Amount paid
+        </td>
+      </tr>
+      <tr>
+        <td class=3D"Font Font--body Font--noWrap" style=3D"border: 0;borde=
+r-collapse: collapse;margin: 0;padding: 0;-webkit-font-smoothing: antialias=
+ed;-moz-osx-font-smoothing: grayscale;font-family: -apple-system, BlinkMacS=
+ystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Ubuntu, sans-serif;mso-lin=
+e-height-rule: exactly;vertical-align: middle;color: #525f7f;font-size: 15p=
+x;line-height: 24px;white-space: nowrap;">
+         =20
+       $2.50
+   =20
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </td>
+    <td width=3D"20" style=3D"border: 0;border-collapse: collapse;margin: 0=
+;padding: 0;-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: gr=
+ayscale;color: #ffffff;font-size: 1px;line-height: 1px;mso-line-height-rule=
+: exactly;">=C2=A0</td>
+    <td class=3D"DataBlocks-item" valign=3D"top" style=3D"border: 0;border-=
+collapse: collapse;margin: 0;padding: 0;-webkit-font-smoothing: antialiased=
+;-moz-osx-font-smoothing: grayscale;">
+    <table style=3D"border: 0;border-collapse: collapse;margin: 0;padding: =
+0;">
+      <tbody>
+      <tr>
+        <td class=3D"Font Font--caption Font--uppercase Font--mute Font--no=
+Wrap" style=3D"border: 0;border-collapse: collapse;margin: 0;padding: 0;-we=
+bkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;font-fa=
+mily: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neu=
+e', Ubuntu, sans-serif;mso-line-height-rule: exactly;vertical-align: middle=
+;color: #8898aa;font-size: 12px;line-height: 16px;white-space: nowrap;font-=
+weight: bold;text-transform: uppercase;">
+          Date paid
+        </td>
+      </tr>
+      <tr>
+        <td class=3D"Font Font--body Font--noWrap" style=3D"border: 0;borde=
+r-collapse: collapse;margin: 0;padding: 0;-webkit-font-smoothing: antialias=
+ed;-moz-osx-font-smoothing: grayscale;font-family: -apple-system, BlinkMacS=
+ystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Ubuntu, sans-serif;mso-lin=
+e-height-rule: exactly;vertical-align: middle;color: #525f7f;font-size: 15p=
+x;line-height: 24px;white-space: nowrap;">
+         =20
+       May 10, 2025, 11:04:28 PM
+   =20
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </td>
+    <td width=3D"20" style=3D"border: 0;border-collapse: collapse;margin: 0=
+;padding: 0;-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: gr=
+ayscale;color: #ffffff;font-size: 1px;line-height: 1px;mso-line-height-rule=
+: exactly;">=C2=A0</td>
+      <td class=3D"DataBlocks-item" valign=3D"top" style=3D"border: 0;borde=
+r-collapse: collapse;margin: 0;padding: 0;-webkit-font-smoothing: antialias=
+ed;-moz-osx-font-smoothing: grayscale;">
+    <table style=3D"border: 0;border-collapse: collapse;margin: 0;padding: =
+0;">
+      <tbody>
+      <tr>
+        <td class=3D"Font Font--caption Font--uppercase Font--mute Font--no=
+Wrap" style=3D"border: 0;border-collapse: collapse;margin: 0;padding: 0;-we=
+bkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;font-fa=
+mily: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neu=
+e', Ubuntu, sans-serif;mso-line-height-rule: exactly;vertical-align: middle=
+;color: #8898aa;font-size: 12px;line-height: 16px;white-space: nowrap;font-=
+weight: bold;text-transform: uppercase;">
+          Payment method
+        </td>
+      </tr>
+      <tr>
+        <td class=3D"Font Font--body Font--noWrap" style=3D"border: 0;borde=
+r-collapse: collapse;margin: 0;padding: 0;-webkit-font-smoothing: antialias=
+ed;-moz-osx-font-smoothing: grayscale;font-family: -apple-system, BlinkMacS=
+ystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Ubuntu, sans-serif;mso-lin=
+e-height-rule: exactly;vertical-align: middle;color: #525f7f;font-size: 15p=
+x;line-height: 24px;white-space: nowrap;">
+         =20
+        <span>
+      <img alt=3D"Link" height=3D"16" src=3D"https://stripe-images.stripecd=
+n.com/emails/receipt_assets/card/link-dark@2x.png" style=3D"border: 0; marg=
+in: 0; padding: 0; vertical-align: text-bottom;" width=3D"22">
+    </span>
+  <span>
+    Link
+  </span>
+     =20
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </td>
+    <td width=3D"64" style=3D"border: 0;border-collapse: collapse;margin: 0=
+;padding: 0;-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: gr=
+ayscale;color: #ffffff;font-size: 1px;line-height: 1px;mso-line-height-rule=
+: exactly;">=C2=A0</td>
+ =20
+
+     =20
+    </tr>
+  </tbody>
+</table>
+
+  <table class=3D"st-Spacer st-Spacer--standalone st-Width st-Width--mobile=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%">
+  <tbody>
+    <tr>
+      <td height=3D"32" style=3D"border: 0; margin: 0; padding: 0; font-siz=
+e: 1px; line-height: 1px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+  <table class=3D"st-Copy st-Copy--caption st-Width st-Width--mobile" borde=
+r=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"600" style=3D"min-widt=
+h: 600px;">
+  <tbody>
+    <tr>
+      <td class=3D"st-Spacer st-Spacer--stacked" colspan=3D"3" height=3D"8"=
+ style=3D"border: 0; margin: 0; padding: 0; font-size: 1px; line-height: 1p=
+x; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+    <tr>
+      <td class=3D"st-Spacer st-Spacer--gutter" style=3D"border: 0; margin:=
+ 0; padding: 0; font-size: 1px; line-height: 1px; mso-line-height-rule: exa=
+ctly;" width=3D"48">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+      <td class=3D"st-Font st-Font--caption" style=3D"border: 0; margin: 0;=
+ padding: 0; color: #687385; font-family: -apple-system, 'SF Pro Display', =
+'SF Pro Text', 'Helvetica', sans-serif; font-weight:400; font-size: 12px; l=
+ine-height: 16px; text-transform: uppercase;">
+
+     =20
+      <span class=3D"st-Delink" style=3D"border: 0; margin: 0; padding: 0; =
+font-weight: bold;">
+        Summary
+      </span>
+   =20
+
+      </td>
+      <td class=3D"st-Spacer st-Spacer--gutter" style=3D"border: 0; margin:=
+ 0; padding: 0; font-size: 1px; line-height: 1px; mso-line-height-rule: exa=
+ctly;" width=3D"48">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+    <tr>
+      <td class=3D"st-Spacer st-Spacer--stacked" colspan=3D"3" height=3D"8"=
+ style=3D"border: 0; margin: 0; padding: 0; font-size: 1px; line-height: 1p=
+x; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+  <table class=3D"st-Blocks st-Width st-Width--mobile" border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" width=3D"600" style=3D"min-width: 600px;">
+  <tbody>
+    <tr>
+      <td class=3D"st-Spacer st-Spacer--stacked" colspan=3D"3" height=3D"24=
+" style=3D"border: 0; margin: 0; padding: 0; font-size: 1px; line-height: 1=
+px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+    <tr>
+      <td class=3D"st-Spacer st-Spacer--kill" style=3D"border: 0; margin: 0=
+; padding: 0; font-size: 1px; line-height: 1px; mso-line-height-rule: exact=
+ly;" width=3D"48">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+      <td style=3D"border: 0; margin: 0; padding: 0;">
+        <table class=3D"st-Blocks-inner" bgcolor=3D"#f6f9fc" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" style=3D"border-radius: 8px;" width=3D"1=
+00%">
+          <tbody>
+           =20
+  <tr>
+  <td style=3D"border: 0; margin: 0; padding: 0;">
+    <table class=3D"st-Blocks-item" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" width=3D"100%">
+      <tbody>
+        <tr>
+          <td class=3D"st-Spacer st-Spacer--blocksItemEnds" colspan=3D"3" h=
+eight=3D"12" style=3D"border: 0; margin: 0; padding: 0; font-size: 1px; lin=
+e-height: 1px; mso-line-height-rule: exactly;">
+            <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+          </td>
+        </tr>
+        <tr>
+          <td class=3D"st-Spacer st-Spacer--gutter" style=3D"border: 0; mar=
+gin: 0; padding: 0; font-size: 1px; line-height: 1px; mso-line-height-rule:=
+ exactly;" width=3D"16">
+            <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+          </td>
+          <td class=3D"st-Blocks-item-cell st-Font st-Font--body" style=3D"=
+border: 0; margin: 0; padding: 0; color: #414552; font-family: -apple-syste=
+m, 'SF Pro Display', 'SF Pro Text', 'Helvetica', sans-serif; font-size: 16p=
+x; line-height: 24px;">
+
+           =20
+    <table style=3D"padding-left: 5px; padding-right:5px;" width=3D"100%">
+    <tr>
+      <td>
+       =20
+     =20
+        </td>
+</tr>
+<tr>
+    <td class=3D"Table-description Font Font--body" style=3D"border: 0;bord=
+er-collapse: collapse;margin: 0;padding: 0;-webkit-font-smoothing: antialia=
+sed;-moz-osx-font-smoothing: grayscale;font-family: -apple-system, BlinkMac=
+SystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Ubuntu, sans-serif;mso-li=
+ne-height-rule: exactly;vertical-align: middle;color: #525f7f;font-size: 15=
+px;line-height: 24px; width: 100%; ">
+        Download layout =E2=84=9656956 =C3=97 1
+    </td>
+    <td class=3D"Spacer Table-gap" width=3D"8" style=3D"border: 0;border-co=
+llapse: collapse;margin: 0;padding: 0;-webkit-font-smoothing: antialiased;-=
+moz-osx-font-smoothing: grayscale;color: #ffffff;font-size: 1px;line-height=
+: 1px;mso-line-height-rule: exactly;">=C2=A0</td>
+    <td class=3D"Table-amount Font Font--body" align=3D"right" valign=3D"to=
+p" style=3D"border: 0;border-collapse: collapse;margin: 0;padding: 0;-webki=
+t-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;font-famil=
+y: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',=
+ Ubuntu, sans-serif;mso-line-height-rule: exactly;vertical-align: middle;co=
+lor: #525f7f;font-size: 15px;line-height: 24px;">
+          $2.50
+    </td>
+  </tr>
+    <tr>
+      <td class=3D"Table-divider Spacer" colspan=3D"3" height=3D"6" style=
+=3D"border: 0;border-collapse: collapse;margin: 0;padding: 0;-webkit-font-s=
+moothing: antialiased;-moz-osx-font-smoothing: grayscale;color: #ffffff;fon=
+t-size: 1px;line-height: 1px;mso-line-height-rule: exactly;">=C2=A0</td>
+    </tr>
+    <tr>
+    <td class=3D"Table-divider Spacer" colspan=3D"3" height=3D"6" style=3D"=
+border: 0;border-collapse: collapse;margin: 0;padding: 0;-webkit-font-smoot=
+hing: antialiased;-moz-osx-font-smoothing: grayscale;color: #ffffff;font-si=
+ze: 1px;line-height: 1px;mso-line-height-rule: exactly;">=C2=A0</td>
+  </tr>
+
+  <tr>
+    <td class=3D"Spacer" bgcolor=3D"e6ebf1" colspan=3D"3" height=3D"1" styl=
+e=3D"border: 0;border-collapse: collapse;margin: 0;padding: 0;-webkit-font-=
+smoothing: antialiased;-moz-osx-font-smoothing: grayscale;color: #ffffff;fo=
+nt-size: 1px;line-height: 1px;mso-line-height-rule: exactly;">=C2=A0</td>
+  </tr>
+
+  <tr>
+    <td class=3D"Table-divider Spacer" colspan=3D"3" height=3D"8" style=3D"=
+border: 0;border-collapse: collapse;margin: 0;padding: 0;-webkit-font-smoot=
+hing: antialiased;-moz-osx-font-smoothing: grayscale;color: #ffffff;font-si=
+ze: 1px;line-height: 1px;mso-line-height-rule: exactly;">=C2=A0</td>
+  </tr>
+
+      <tr>
+    <td class=3D"Table-description Font Font--body" style=3D"border: 0;bord=
+er-collapse: collapse;margin: 0;padding: 0;-webkit-font-smoothing: antialia=
+sed;-moz-osx-font-smoothing: grayscale;font-family: -apple-system, BlinkMac=
+SystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Ubuntu, sans-serif;mso-li=
+ne-height-rule: exactly;vertical-align: middle;color: #525f7f;font-size: 15=
+px;line-height: 24px; width: 100%; ">
+        <strong>Amount paid</strong>
+    </td>
+    <td class=3D"Spacer Table-gap" width=3D"8" style=3D"border: 0;border-co=
+llapse: collapse;margin: 0;padding: 0;-webkit-font-smoothing: antialiased;-=
+moz-osx-font-smoothing: grayscale;color: #ffffff;font-size: 1px;line-height=
+: 1px;mso-line-height-rule: exactly;">=C2=A0</td>
+    <td class=3D"Table-amount Font Font--body" align=3D"right" valign=3D"to=
+p" style=3D"border: 0;border-collapse: collapse;margin: 0;padding: 0;-webki=
+t-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;font-famil=
+y: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',=
+ Ubuntu, sans-serif;mso-line-height-rule: exactly;vertical-align: middle;co=
+lor: #525f7f;font-size: 15px;line-height: 24px;">
+          <strong>$2.50</strong>
+    </td>
+  </tr>
+    <tr>
+      <td class=3D"Table-divider Spacer" colspan=3D"3" height=3D"6" style=
+=3D"border: 0;border-collapse: collapse;margin: 0;padding: 0;-webkit-font-s=
+moothing: antialiased;-moz-osx-font-smoothing: grayscale;color: #ffffff;fon=
+t-size: 1px;line-height: 1px;mso-line-height-rule: exactly;">=C2=A0</td>
+    </tr>
+
+
+ =20
+   =20
+     =20
+   =20
+  </table>
+ =20
+
+          </td>
+          <td class=3D"st-Spacer st-Spacer--gutter" style=3D"border: 0; mar=
+gin: 0; padding: 0; font-size: 1px; line-height: 1px; mso-line-height-rule:=
+ exactly;" width=3D"16">
+            <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+          </td>
+        </tr>
+        <tr>
+          <td class=3D"st-Spacer st-Spacer--blocksItemEnds" colspan=3D"3" h=
+eight=3D"12" style=3D"border: 0; margin: 0; padding: 0; font-size: 1px; lin=
+e-height: 1px; mso-line-height-rule: exactly;">
+            <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </td>
+</tr>
+
+          </tbody>
+        </table>
+      </td>
+      <td class=3D"st-Spacer st-Spacer--kill" style=3D"border: 0; margin: 0=
+; padding: 0; font-size: 1px; line-height: 1px; mso-line-height-rule: exact=
+ly;" width=3D"48">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+    <tr>
+      <td class=3D"st-Spacer st-Spacer--stacked" colspan=3D"3" height=3D"24=
+" style=3D"border: 0; margin: 0; padding: 0; font-size: 1px; line-height: 1=
+px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+  <table class=3D"st-Divider st-Width st-Width--mobile" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"600" style=3D"min-width: 600px;">
+  <tbody>
+    <tr>
+      <td class=3D"st-Spacer st-Spacer--divider" colspan=3D"3" height=3D"24=
+" style=3D"border: 0; margin: 0; padding: 0; font-size: 1px; line-height: 1=
+px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+    <tr>
+      <td class=3D"st-Spacer st-Spacer--gutter" style=3D"border: 0; margin:=
+ 0; padding: 0; font-size: 1px; line-height: 1px; max-height: 1px; mso-line=
+-height-rule: exactly;" width=3D"48">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+      <td bgcolor=3D"#e6ebf1" height=3D"1" style=3D"border: 0; margin: 0; p=
+adding: 0; font-size: 1px; line-height: 1px; max-height: 1px; mso-line-heig=
+ht-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+      <td class=3D"st-Spacer st-Spacer--gutter" style=3D"border: 0; margin:=
+ 0; padding: 0; font-size: 1px; line-height: 1px; max-height: 1px; mso-line=
+-height-rule: exactly;" width=3D"48">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+    <tr>
+      <td class=3D"st-Spacer st-Spacer--divider" colspan=3D"3" height=3D"24=
+" style=3D"border: 0; margin: 0; padding: 0; font-size: 1px; line-height: 1=
+px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+  <table class=3D"st-Copy st-Width st-Width--mobile" border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" width=3D"600" style=3D"min-width: 600px;">
+  <tbody>
+    <tr>
+      <td class=3D"st-Spacer st-Spacer--stacked" colspan=3D"3" height=3D"8"=
+ style=3D"border: 0; margin: 0; padding: 0; font-size: 1px; line-height: 1p=
+x; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+    <tr>
+      <td class=3D"st-Spacer st-Spacer--gutter" style=3D"border: 0; margin:=
+ 0; padding: 0; font-size: 1px; line-height: 1px; mso-line-height-rule: exa=
+ctly;" width=3D"48">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+      <td style=3D"border: 0; margin: 0; padding: 0; color: #414552 !import=
+ant; font-family: -apple-system, 'SF Pro Display', 'SF Pro Text', 'Helvetic=
+a', sans-serif; font-weight:400; font-size: 16px; line-height: 24px;">
+
+      If you have any questions, contact us at <a style=3D"border: 0; margi=
+n: 0; padding: 0; color: #625afa !important; font-weight: bold; text-decora=
+tion: none;  " ses:no-track href=3D"mailto:samiyants@gmail.com">samiyants@g=
+mail.com</a>.
+
+      </td>
+      <td class=3D"st-Spacer st-Spacer--gutter" style=3D"border: 0; margin:=
+ 0; padding: 0; font-size: 1px; line-height: 1px; mso-line-height-rule: exa=
+ctly;" width=3D"48">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+    <tr>
+      <td class=3D"st-Spacer st-Spacer--stacked" colspan=3D"3" height=3D"8"=
+ style=3D"border: 0; margin: 0; padding: 0; font-size: 1px; line-height: 1p=
+x; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+  <table class=3D"st-Divider st-Width st-Width--mobile" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"600" style=3D"min-width: 600px;">
+  <tbody>
+    <tr>
+      <td class=3D"st-Spacer st-Spacer--divider" colspan=3D"3" height=3D"24=
+" style=3D"border: 0; margin: 0; padding: 0; font-size: 1px; line-height: 1=
+px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+    <tr>
+      <td class=3D"st-Spacer st-Spacer--gutter" style=3D"border: 0; margin:=
+ 0; padding: 0; font-size: 1px; line-height: 1px; max-height: 1px; mso-line=
+-height-rule: exactly;" width=3D"48">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+      <td bgcolor=3D"#e6ebf1" height=3D"1" style=3D"border: 0; margin: 0; p=
+adding: 0; font-size: 1px; line-height: 1px; max-height: 1px; mso-line-heig=
+ht-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+      <td class=3D"st-Spacer st-Spacer--gutter" style=3D"border: 0; margin:=
+ 0; padding: 0; font-size: 1px; line-height: 1px; max-height: 1px; mso-line=
+-height-rule: exactly;" width=3D"48">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+    <tr>
+      <td class=3D"st-Spacer st-Spacer--divider" colspan=3D"3" height=3D"24=
+" style=3D"border: 0; margin: 0; padding: 0; font-size: 1px; line-height: 1=
+px; max-height: 1px; mso-line-height-rule: exactly;">
+        <div class=3D"st-Spacer st-Spacer--filler">=C2=A0</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+  <table class=3D"Section Copy" style=3D"border: 0;border-collapse: collaps=
+e;margin: 0;padding: 0;background-color: #ffffff;">
+    <tbody>
+    <tr>
+      <td class=3D"Spacer Spacer--gutter" width=3D"64" style=3D"border: 0;b=
+order-collapse: collapse;margin: 0;padding: 0;-webkit-font-smoothing: antia=
+liased;-moz-osx-font-smoothing: grayscale;color: #ffffff;font-size: 1px;lin=
+e-height: 1px;mso-line-height-rule: exactly;">=C2=A0</td>
+      <td class=3D"Content Footer-legal Font Font--caption Font--mute" styl=
+e=3D"border: 0;border-collapse: collapse;margin: 0;padding: 0;-webkit-font-=
+smoothing: antialiased;-moz-osx-font-smoothing: grayscale;width: 472px;font=
+-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica =
+Neue', Ubuntu, sans-serif;mso-line-height-rule: exactly;vertical-align: mid=
+dle;color: #8898aa;font-size: 12px;line-height: 16px;">
+        Something wrong with the email? <a class=3D"browser-link" href=3D"h=
+ttps://59.email.stripe.com/CL0/https:%2F%2Fdashboard.stripe.com%2Freceipts%=
+2Fpayment%2FCAcQARoXChVhY2N0XzFRWnZIWkFZN0d0Y3hwekMo3_7-wAYyBuUoZIDDVjovFh5=
+esEckOU6l-MUp__jKuYvUF4vm_sjnJnI2SZuW0VXuzntTwMiz0OeyJZAotMs/1/01010196bc03=
+8f13-1d06e5f8-24d8-4bcb-96a6-e1adc44f6d7d-000000/JWNqt_Ss_EqetBHhA5WpiwO-3C=
+iYaTWo_b0PDPeiQW4=3D404" style=3D"border: 0; margin: 0; padding: 0; color: =
+#556cd6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto=
+, 'Helvetica Neue', Ubuntu, sans-serif; text-decoration: none;" target=3D"_=
+blank" rel=3D"noreferrer"><span style=3D"border: 0; margin: 0; padding: 0; =
+color: #556cd6; text-decoration: none;">View it in your browser.</span></a>
+      </td>
+      <td class=3D"Spacer Spacer--gutter" width=3D"64" style=3D"border: 0;b=
+order-collapse: collapse;margin: 0;padding: 0;-webkit-font-smoothing: antia=
+liased;-moz-osx-font-smoothing: grayscale;color: #ffffff;font-size: 1px;lin=
+e-height: 1px;mso-line-height-rule: exactly;">=C2=A0</td>
+    </tr>
+    </tbody>
+  </table>
+
+<table class=3D"Section Divider Divider--small" width=3D"100%" style=3D"bor=
+der: 0;border-collapse: collapse;margin: 0;padding: 0;background-color: #ff=
+ffff;"><tbody><tr><td class=3D"Spacer Spacer--divider" height=3D"20" style=
+=3D"border: 0;border-collapse: collapse;margin: 0;padding: 0;-webkit-font-s=
+moothing: antialiased;-moz-osx-font-smoothing: grayscale;color: #ffffff;fon=
+t-size: 1px;line-height: 1px;mso-line-height-rule: exactly;">=C2=A0</td></t=
+r></tbody></table>
+
+<table class=3D"Section Copy" style=3D"border: 0;border-collapse: collapse;=
+margin: 0;padding: 0;background-color: #ffffff;">
+<tbody>
+<tr>
+  <td class=3D"Spacer Spacer--gutter" width=3D"64" style=3D"border: 0;borde=
+r-collapse: collapse;margin: 0;padding: 0;-webkit-font-smoothing: antialias=
+ed;-moz-osx-font-smoothing: grayscale;color: #ffffff;font-size: 1px;line-he=
+ight: 1px;mso-line-height-rule: exactly;">=C2=A0</td>
+  <td class=3D"Content Footer-legal Font Font--caption Font--mute" style=3D=
+"border: 0;border-collapse: collapse;margin: 0;padding: 0;-webkit-font-smoo=
+thing: antialiased;-moz-osx-font-smoothing: grayscale;width: 472px;font-fam=
+ily: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue=
+', Ubuntu, sans-serif;mso-line-height-rule: exactly;vertical-align: middle;=
+color: #8898aa;font-size: 12px;line-height: 16px;">
+      You're receiving this email because you made a purchase at HAY CONEXI=
+ON S.L., which partners with <a style=3D"border: 0; margin: 0; padding: 0; =
+color: #556cd6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI',=
+ Roboto, 'Helvetica Neue', Ubuntu, sans-serif; text-decoration: none;" targ=
+et=3D"_blank" rel=3D"noreferrer" href=3D"https://59.email.stripe.com/CL0/ht=
+tps:%2F%2Fstripe.com%2F/1/01010196bc038f13-1d06e5f8-24d8-4bcb-96a6-e1adc44f=
+6d7d-000000/6ABJCuW_RNGP2eI9Ky_WlbYgmSBcPHtAjqN4DhvU1ts=3D404">Stripe</a> t=
+o provide invoicing and payment processing.
+</td>
+</tr>
+</tbody>
+</table>
+<table class=3D"Section Divider Divider--small" width=3D"100%" style=3D"bor=
+der: 0;border-collapse: collapse;margin: 0;padding: 0;background-color: #ff=
+ffff;"><tbody><tr><td class=3D"Spacer Spacer--divider" height=3D"20" style=
+=3D"border: 0;border-collapse: collapse;margin: 0;padding: 0;-webkit-font-s=
+moothing: antialiased;-moz-osx-font-smoothing: grayscale;color: #ffffff;fon=
+t-size: 1px;line-height: 1px;mso-line-height-rule: exactly;">=C2=A0</td></t=
+r></tbody></table>
+
+
+<table class=3D"Section Section--last Divider Divider--large" width=3D"100%=
+" style=3D"border: 0;border-collapse: collapse;margin: 0;padding: 0;backgro=
+und-color: #ffffff;border-bottom-left-radius: 5px;border-bottom-right-radiu=
+s: 5px;"><tbody><tr><td class=3D"Spacer Spacer--divider" height=3D"64" styl=
+e=3D"border: 0;border-collapse: collapse;margin: 0;padding: 0;-webkit-font-=
+smoothing: antialiased;-moz-osx-font-smoothing: grayscale;color: #ffffff;fo=
+nt-size: 1px;line-height: 1px;mso-line-height-rule: exactly;">=C2=A0</td></=
+tr></tbody></table>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <!-- /Wrapper -->
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- /Background -->
+  </body>
+</html>
+----==_mimepart_681fbf5fb1572_5932f6c51c471614--

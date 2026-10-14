@@ -1,0 +1,374 @@
+Received: from 10.222.148.10
+ by atlas110.free.mail.ne1.yahoo.com pod-id NONE with HTTPS; Wed, 23 Jul 2025 03:51:56 +0000
+Return-Path: <bounces+901678-41c5-ruslanvs=yahoo.com@outgoing.toasttab.com>
+X-Originating-Ip: [149.72.46.218]
+Received-SPF: pass (domain of outgoing.toasttab.com designates 149.72.46.218 as permitted sender)
+Authentication-Results: atlas110.free.mail.ne1.yahoo.com;
+ dkim=pass header.i=@toasttab.com header.s=s1 arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@sendgrid.info header.s=smtpapi arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=outgoing.toasttab.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=NONE) header.from=toasttab.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Wed, 23 Jul 2025 03:51:56 +0000
+X-YMailISG: 74RoCToWLDt2gsowUAq.mw3wNRrb5fmJVHxnIoQlD8GBw6rV
+ Vwppqkpkb6e2JEJNTkRMTiPS9cnt3NXnzyKphHabkKTHd.4TGc9ZVPh2cqdZ
+ sqtQEdy2zYu0IzWkGvqLOil8YdWm9SSHB0IypQFdn4mIieKAuYbts84aKWhO
+ os4NbWZqmcxRZau1G.0rwzXHPiEcoSHhfR12fYdl37KgS7f3eIWtznGS5y1L
+ GgXbq16.8B4QBSoBvgKPUeH4u2QJwxjQairhHvGz2YI59k2AImGD1e2jwYV.
+ 1pLdCv_apyK2gqAS0EyhToKeh9Fp8LhABDJXSjX_6eiBxC3nY1v0klnQ2f7O
+ LWIx.iQQUAGJomBvS9BrOM1YlcfGVAuWF01KhTxPsMBr_2DKCLehYM7wc84N
+ GE9mRRXw0Dgnq.fRlLZx9Kb_pOAkDMP8Ufuyrz7JEn7WWQlz9KrdXPIUJfj7
+ 2jtaJq_l5QSWTOe1uSA8dSNQztIqLjM9G4H9ZLtCpfXYGvaoGHGF_gtBUFUp
+ 5RM5ZbkqBHtT29IySmLUND58TXcax6wuuJd8gbDsrbzv0DCoh0cNw1qPuyj3
+ mk4MiTAOg4eYrnGKAgxGoYZqf7AR5nGpsnlycRDMYMLlAk8AU.e7SoM9MXns
+ oZLp_.aX95fUHuMKlTm8ic7icXLb2HQeNLHsbFgECPyMNxEyilnLAD9zzAPT
+ S7lSaLzBfHyzoY2qJ_knk8O6lfLMIe8BB3CONLOwUApj3tQkPwcyLy51.b8b
+ GCaWvfScauubY16lmQH5SHsbjEjf8eZrtSHxqmQXXnXGOuGO64y8pD6sKWgD
+ 0BjW.svoWNRp717i_YaOYJuAFn2rYS8mDnz0kYw1JRcL4T3elfDCb5Kfji0y
+ C9BKnCj7G8hr7z4YobjbJVrNTRAsQuVjmRXMou6J8s.QkZDWYleYH1YXrkop
+ .QgCiS0Nd9kJ6ZGxo85PyPYEAJInX3RCXx2_GSRRULOrUO0.W60Raq6H4s4_
+ JTBzr2ZaENoRK78mcQhD1JYnV.k40I4S552J_lkIh3N1g8FIKrOTqyKCje1t
+ R_GHXXltqBIFxNGMKDRe_BKjj7iclMKec2GLP2elB2bAy9i91V1VPvsrEUG9
+ T9ObEJWIEkE9.Po5UpOAdwoelhZ7arnHQSd8e6jh36roOCT0.HKEJW.OPJBa
+ httybRvYaIveH6sv61eUh2zYG.872pQMsd19302NvUbUvqN9x8sQYp7V
+Received: from 149.72.46.218 (EHLO o2.ptr3486.outgoing.toasttab.com)
+ by 10.222.148.10 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Wed, 23 Jul 2025 03:51:56 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=toasttab.com;
+	h=date:from:subject:mime-version:reply-to:to:content-type:cc:
+	content-type:date:from:subject:to;
+	s=s1; bh=suKDqhA9H4DfocOo9yun/bzO0Rgju7ScqBuh6z/18PU=;
+	b=jKTrpZXiT6AUcyHJp04QGx6RP86WpyYQrNMta42a53L74BhIxQ+Uad/0W30Mo37QCf/D
+	8u7TTnG8yvdUynFs052OgTcTsw6iq64p0OWhYCaJ2HBMQjeMFCB8ujmXFcoLWkV4ilH+bD
+	dktwSBtKj3DYXZapr/UUtO2b9ZQ4uCIk3vhQGOyMhjY51Sn3HnvhuOYsPJiL+CSwWO/agy
+	XauUaF9hJ87NPDaxMH0IUd6MAb5KNlrU+a2T5StnuI5BwOUr7k7TcKGhMn2+QKcBayd5vN
+	h8rZSIeP8rC1JnZ6bfJMJuRBrPYys8FY6IfZGgTpvW3U1AaRlm5G0CzSkZQhLxZw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=date:from:subject:mime-version:reply-to:to:content-type:cc:
+	content-type:date:from:subject:to;
+	s=smtpapi; bh=suKDqhA9H4DfocOo9yun/bzO0Rgju7ScqBuh6z/18PU=;
+	b=ZTjIL/jO5TBvR4/nQDPlsGxmg/WEyxbmBv/HgO5kr1PUSzP9YXfL4Y3uD/r7B2CDLwUG
+	kMnIPrIrkBhnrDdvoUKlVaV/tixUEdexEyTYTlyIAiuLxA7xOKj8r7J+D8971B13TyuMXN
+	5O6RRfHOSryaJJ2I54m3epFUk1Sdt+qQU=
+Received: by recvd-6bf44c8976-xrd5r with SMTP id recvd-6bf44c8976-xrd5r-1-68805C5B-5
+	2025-07-23 03:51:55.283650551 +0000 UTC m=+4188097.827522641
+Received: from ip-10-0-64-158.ec2.internal (unknown)
+	by geopod-ismtpd-5 (SG)
+	with ESMTP id nrmOmbPZRZmvbR_EvMcINA
+	for <ruslanvs@yahoo.com>;
+	Wed, 23 Jul 2025 03:51:55.238 +0000 (UTC)
+Date: Wed, 23 Jul 2025 03:51:55 +0000 (UTC)
+From: Troya Tiburon - 1 Blackfield dr <no-reply@toasttab.com>
+Message-ID: <75658805.2025.1753242715053@ip-10-0-64-158.ec2.internal>
+Subject: Receipt for Order #65 at Troya Tiburon - 1 Blackfield dr
+MIME-Version: 1.0
+Reply-To: no-reply@toasttab.com
+X-SG-EID: 
+ =?us-ascii?Q?u001=2Ey84QA8tc5V6gdy1J9FGjvC2gt+ZiJBpCsTbjJw0n57cZx4RcV1sL3gj7J?=
+ =?us-ascii?Q?17dUO82XOpXEx9gRU8brjFnJcp82f6vb54zZhZu?=
+ =?us-ascii?Q?xG8CQOyVCNJti9Ii7bZWSL7amYwZlzw19fmEGpX?=
+ =?us-ascii?Q?w70VmJqNZovYN=2FP+x50SwaF7q3h7bvDakvicsKL?=
+ =?us-ascii?Q?ZxWLSKxjmytUjxNR76Tp0CYZB6TVsBEQR51FPPs?=
+ =?us-ascii?Q?wpeLBX67NlD59=2FKtS4dFyYXqgSMZCtaFpsmXa34?=
+ =?us-ascii?Q?6F+0C53ZdtA3Sd7mJ8m=2F1G+LLw=3D=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3Btr4N6vYwla+qsCLH7p4v+n3SKgtOiYc=2FYMrZ?=
+ =?us-ascii?Q?UUcSux+FvzFWSmriHre6M1OsEh51A=3D=3D?=
+To: ruslanvs@yahoo.com
+X-Entity-ID: u001.oBl5R5oYWSgPLTOL8vpbAw==
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_2024_172329229.1753242715052"
+Content-Length: 14350
+
+------=_Part_2024_172329229.1753242715052
+Content-Type: text/html; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body style="padding:0;margin:0;">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#CECECE" >
+    <tbody>
+    <tr>
+ <td colspan="1">
+  <table width="1" cellspacing="0" cellpadding="0" border="0">
+   <tbody>
+    <tr>
+     <td>
+      <div style="min-height:10px;font-size:10px;line-height:10px">&nbsp;</div>
+     </td>
+    </tr>
+   </tbody>
+  </table>
+ </td>
+</tr>    <tr>
+        <td align="center" style="padding:0 10px;">
+            <p style="width:100%;">
+            <span style="padding:0 10px;">
+            Thank you for your order.  Below is a receipt for your recent visit to Troya Tiburon.<br/>
+            <a href="https://www.toasttab.com/receipts/YkO7tdCmS5ap-4Jv8ainvg/pPfmcgXNgLwC9">trouble viewing this email?</a>
+            </span>
+            </p>
+            <br/>
+
+
+            <table width="300" cellspacing="0" cellpadding="0" border="0" style="border-collapse: collapse; border-spacing: 0;">
+                <tr>
+                    <td>
+                        <img src="https://toasttab.s3.amazonaws.com/static-content/emails/receipt-torn-edge-top-300.png" height="4" width="300" style="display: block;" />
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" bgcolor="#FFFFFF" style="background-color: #FFFFFF; padding: 10px;">
+                        <table width="280" cellspacing="0" cellpadding="0" border="0" bgcolor="#FFFFFF" style="border-collapse: collapse">
+                                        <tr>
+      <td colspan="2" align="center" style="text-align:center;">
+        <img src="http://toasttab.s3.amazonaws.com/restaurants/restaurant-235917000000000000/receipt-logo_1729777612_400.jpg" alt="Troya Tiburon" title="Troya Tiburon" style="max-height: 60px; max-width: 80%;margin: 0 auto;" /><br/><br/>
+      </td>
+    </tr>
+                                                                          <tr>
+          <td colspan="2" align="center" style="text-align:center;">Troya Tiburon<br/>1 Blackfield dr<br/>Tiburon, CA 94920</td>
+        </tr>
+                                                                    <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">Server: Diner D</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">Check #65</td>
+          <td class="right" align="right" style="text-align:right;">Table 10</td>
+        </tr>
+                                                              <tr>
+          <td style="">Guest Count: 7</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">Ordered:</td>
+          <td class="right" align="right" style="text-align:right;">7/22/25 7:50 PM</td>
+        </tr>
+                                                              <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">1 Herb Tea</td>
+          <td class="right" align="right" style="text-align:right;">$6.00</td>
+        </tr>
+                                                              <tr>
+          <td style="">1 Manti</td>
+          <td class="right" align="right" style="text-align:right;">$26.00</td>
+        </tr>
+                                                              <tr>
+          <td style="">&nbsp;Paprika Oil And Yogourt On Side If Possible</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">5 Braised Lamb Shoulder</td>
+          <td class="right" align="right" style="text-align:right;">$145.00</td>
+        </tr>
+                                                              <tr>
+          <td style="">1 Turkish Spiced Fries</td>
+          <td class="right" align="right" style="text-align:right;">$9.00</td>
+        </tr>
+                                                              <tr>
+          <td style="">1 Hummus, Tzatziki, Muhammara</td>
+          <td class="right" align="right" style="text-align:right;">$24.00</td>
+        </tr>
+                                                              <tr>
+          <td style="">&nbsp;No pita sub cucumbers</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">3 Focaccia</td>
+          <td class="right" align="right" style="text-align:right;">$15.00</td>
+        </tr>
+                                                              <tr>
+          <td style="">1 Baby lamb chop</td>
+          <td class="right" align="right" style="text-align:right;">$39.00</td>
+        </tr>
+                                                              <tr>
+          <td style="">1 Comp bread service</td>
+          <td class="right" align="right" style="text-align:right;">$0.00</td>
+        </tr>
+                                                              <tr>
+          <td style="">2 Lokum &quot;Turkish Delights&quot; (4)</td>
+          <td class="right" align="right" style="text-align:right;">$24.00</td>
+        </tr>
+                                                              <tr>
+          <td style="">Employee Benefit (3.50%)</td>
+          <td class="right" align="right" style="text-align:right;">$10.08</td>
+        </tr>
+                                                              <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">Subtotal</td>
+          <td class="right" align="right" style="text-align:right;">$298.08</td>
+        </tr>
+                                                              <tr>
+          <td style="">Tax</td>
+          <td class="right" align="right" style="text-align:right;">$11.79</td>
+        </tr>
+                                                              <tr>
+          <td style="">Tip</td>
+          <td class="right" align="right" style="text-align:right;">$57.60</td>
+        </tr>
+                                                              <tr>
+          <td style="">Total</td>
+          <td class="right" align="right" style="text-align:right;">$367.47</td>
+        </tr>
+                                                              <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">Input Type</td>
+          <td class="right" align="right" style="text-align:right;">C (EMV Chip Read)</td>
+        </tr>
+                                                              <tr>
+          <td style="">VISA CREDIT</td>
+          <td class="right" align="right" style="text-align:right;">xxxxxxxx4226</td>
+        </tr>
+                                                              <tr>
+          <td style="">Time</td>
+          <td class="right" align="right" style="text-align:right;">8:50 PM</td>
+        </tr>
+                                                              <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">Transaction Type</td>
+          <td class="right" align="right" style="text-align:right;">Sale</td>
+        </tr>
+                                                              <tr>
+          <td style="">Authorization</td>
+          <td class="right" align="right" style="text-align:right;">Approved</td>
+        </tr>
+                                                              <tr>
+          <td style="">Approval Code</td>
+          <td class="right" align="right" style="text-align:right;">49563D</td>
+        </tr>
+                                                              <tr>
+          <td style="">Payment ID</td>
+          <td class="right" align="right" style="text-align:right;">YgzRzFPkyFy0</td>
+        </tr>
+                                                              <tr>
+          <td style="">Application ID</td>
+          <td class="right" align="right" style="text-align:right;">A0000000031010</td>
+        </tr>
+                                                              <tr>
+          <td style="">Application Label</td>
+          <td class="right" align="right" style="text-align:right;">VISA CREDIT</td>
+        </tr>
+                                                              <tr>
+          <td style="">Terminal ID</td>
+          <td class="right" align="right" style="text-align:right;">98fd5a7bbdf6f1f6</td>
+        </tr>
+                                                              <tr>
+          <td style="">Card Reader</td>
+          <td class="right" align="right" style="text-align:right;">BBPOS</td>
+        </tr>
+                                                        <tr>
+          <td colspan="2" align="center" style="text-align:center;">VISA CARDHOLDER</td>
+        </tr>
+                                                                    <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+          
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="https://toasttab.s3.amazonaws.com/static-content/emails/receipt-torn-edge-bottom-300.png" height="4" width="300" style="display: block;"/>
+                    </td>
+                </tr>
+                                                    <tr>
+                    <td>
+                        <div style="border-radius:5px; background-color:#fff; padding:16px; text-align:center; margin:15px 0px;">
+    <p style="font-size:16px; font-weight:bold; color:#000; padding:0px; margin:0px;">Download the Local by Toast app</p>
+    <p style="font-size:14px; font-weight:regular; color:#fc6322; padding:0px; margin:0px;">Food you love without the wait.</p>
+    <a href="https://toasttakeout.page.link/receipt?ibi=com.toasttab.consumer&isi=1362180579&ofl=https://toasttakeout.com/" >
+        <img src="https://cdn.toasttab.com/static/5a369dcc320fe33f72c75c63631f83cb89ab9fa7/images/guest/app-store-cta-v2.png" width="250px;" height="auto" style="padding-top:15px;" alt="Download the Local by Toast on App Store or Google Play" title="Download the Local by Toast on App Store or Google Play" aria-label="Download the Local by Toast on App Store or Google Play"/>
+    </a>
+</div>
+                    </td>
+                </tr>
+                        </table>
+
+        </td>
+    </tr>
+    <tr>
+ <td colspan="1">
+  <table width="1" cellspacing="0" cellpadding="0" border="0">
+   <tbody>
+    <tr>
+     <td>
+      <div style="min-height:10px;font-size:10px;line-height:10px">&nbsp;</div>
+     </td>
+    </tr>
+   </tbody>
+  </table>
+ </td>
+</tr>    </tbody>
+</table>
+
+
+<table width="100%" align="center" border="0" cellpadding="0" cellspacing="0" bgcolor="#202020"
+       style="border-collapse: collapse; width: 100% !important; font-family: Calibre, Helvetica, Arial, sans-serif;">
+    <tbody>
+    <tr>
+        <td height="35" style="font-size: 0;">&nbsp;</td>
+    </tr>
+
+    <tr>
+        <td align="center" height="25">
+            <a href="https://pos.toasttab.com/?utm_source=receipts&amp;amp;utm_medium=product" target="_blank">
+                <img height="18"
+                     src="https://cdn.toasttab.com/static/d14223d504785b2a25ff24bbdee793e87f76a055/images/powered_by_toast_logo_transparent.png"
+                     style="display: block; margin: 0 auto;"
+                     alt="Toast Logo"
+                />
+            </a>
+        </td>
+    </tr>
+
+    <tr>
+        <td align="center" height="20"
+            style="font-size: 13px; line-height: 18px; letter-spacing: 0.3px; color: #9a9a9a;">
+            &#169; Toast, Inc. 2025. All Rights Reserved.
+        </td>
+    </tr>
+
+    <tr>
+        <td align="center" height="20"
+            style="font-size: 13px; line-height: 18px; letter-spacing: 0.3px; color: #9a9a9a;">
+            <a href="https://pos.toasttab.com/privacy/" target="_blank"
+               style="text-decoration: underline; text-underline-position: under; color: #9a9a9a;">Privacy Statement</a> | <a
+                href="https://pos.toasttab.com/terms-of-service/" target="_blank"
+                style="text-decoration: underline; text-underline-position: under; color: #9a9a9a;"> Terms of Service</a>
+        </td>
+    </tr>
+
+    <tr>
+        <td height="35" style="font-size: 0;">Wed Jul 23 03:51:55 UTC 2025</td>
+    </tr>
+    </tbody>
+</table>
+
+<img src="https://click.toasttab.com/wf/open?upn=u001.nIBBknBz1LAQdJ97rIm3qhsxFoLmCYLfG2DYm0uaVJIDET96j5zsA0a1gAYGO4fMcjVIbnInxB8gFXbCj-2FhOlQkdTyK9bqdB5IY4d9lbEB3UGAKV5qAGeg0gGurPKac89wR6ekK6321Hj0phGuGaZQCfc1Br-2BO-2BHPutVfzwzQRZY9LWBwu14yYGDaKpS-2F-2BTHhtHt3VvXgSik-2F4EGAlp4u3Smh24q5HmMpqH3bFX0iqWq6-2Bvpo2mgr3-2B-2Ff4D1G82s" alt="" width="1" height="1" border="0" style="height:1px !important;width:1px !important;border-width:0 !important;margin-top:0 !important;margin-bottom:0 !important;margin-right:0 !important;margin-left:0 !important;padding-top:0 !important;padding-bottom:0 !important;padding-right:0 !important;padding-left:0 !important;"/></body>
+</html>
+
+------=_Part_2024_172329229.1753242715052--

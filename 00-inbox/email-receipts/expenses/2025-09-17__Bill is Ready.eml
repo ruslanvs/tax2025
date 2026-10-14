@@ -1,0 +1,1281 @@
+Received: from 10.197.40.72
+ by atlas205.free.mail.bf1.yahoo.com pod-id NONE with HTTPS; Wed, 17 Sep 2025 22:26:31 +0000
+Return-Path: <0101019959c95572-fd6282a7-a8dc-401d-968d-74f1699b1641-000000@us-west-2.amazonses.com>
+X-Originating-Ip: [206.55.148.2]
+Received-SPF: pass (domain of us-west-2.amazonses.com designates 206.55.148.2 as permitted sender)
+Authentication-Results: atlas205.free.mail.bf1.yahoo.com;
+ dkim=pass header.i=@message.sce.com header.s=jd5uyqlkgl32vb76uobdas7a7ywbcxmv arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@amazonses.com header.s=gdwg2y3kokkkj5a55z2ilkup5wp5hhxx arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=us-west-2.amazonses.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=QUARANTINE) header.from=message.sce.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Wed, 17 Sep 2025 22:26:32 +0000
+X-YMailISG: zk7ZnaYWLDu_.88fBc0BCGgwhbiR.2MPtzTN6UopVo_znqEw
+ BlSpo2iFsGRVWsN9YCia6LJlbRkW_CPhhFN8WsD_30jlN9p_gXcJUI7GMG_G
+ vyCvou0L8RvAKIbOstcD55wsk87NujNJBFfr0k7cjfjvGQbD58J4SnW0VEG7
+ C_jyRbuF_WRhAUnf5nNBgPrz50milqUgD2DEhFjFFHKtVCkMtnXsJjLjwwol
+ BG0GdFzdSsaae970iPcN22F_J8dEXY5U0IYPm_GdLneBd4niw6zuCEuV8oy8
+ ZYxw1qpvD_bkSusBNjtbzb0VtkBypk3HVUUJ6pKJpyBJTJ_oKxWD1MtyQOV8
+ IMiIxpdUh4_ABrWbMsBdJ3zbNgggRqHtd08P9LMplKtSyieMVEBB3rryIY_w
+ KjPhb5nnR_RilhzYROWowi9_P.ZqjMkPmtosEeqAELDcepO1gNrthHW8tjKo
+ MrL5VWCoh0791okkweYGt9XxQ_aaSEoVwW7qzy.Xuplk2LB0eO88lN5Yxk4R
+ HO_xQoNrVrAyIFSJmOvPJxQQF5DbaDYmnB8.S8iFwvcYW5CGGpJuP0clfMCJ
+ s9og9aPKuG6LM29UFTwgzV7sUvrPMBiPFdV0ztXMtjXityAsktW5e8RHFpNI
+ NRhh2NjeopUGIVsHmUQ6.0epnwmUUKA60YAXiZij8Mq7Mts7wxJHjWkeMu3b
+ AMB20B7vMdm_NRFxYdEPbP6DB.HJ1crDTg9yO1gzwUOuTUKNbmUl_KGpHBc6
+ _smFYZjgvpa0loJ8sY0jAPVO3imifdR9CM9F2RmSr6S53LwxPhlx1ypCWNct
+ 2v3AFxO4.ScBDkj7rhfSRyIP4HpwZtcIdZbeRDE0ZyOZgd_ii1JX.5nQokNW
+ libhDqR7gkNDPGG1gX6qiAgi8U0KRQc2YdYSBAB85EBB4VPEQcUE5XydtfpI
+ D0tKF5SOjD25QLbXheZVR8BxFcoGUj0gVQpo2oEOgBzJnh6wlEg3GWX9yFoW
+ v0pjbuDHOmtg5Jbhda68tS8_JPAlg6YyikfhrSbtA3ztoeajbx67rWJ1ICrb
+ iC.o7uE4veoOSOfR9TVmW2_f5CDMzMnE6_Ao8lI1e1Xkk0fOB5CAdXPn1V97
+ xj9H16qju3jxt8Q9QO0AsE9pTfrj8L0XrimUuWu2f8iTBI7_kZvG09GMHlEf
+ ozGDNkpSzwvgiFDCAfzzpLVkt7AyW1cWum8aAKitHoajB7JA1jIK
+Received: from 206.55.148.2 (EHLO h148-2.smtp-out.us-west-2.amazonses.com)
+ by 10.197.40.72 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Wed, 17 Sep 2025 22:26:31 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=jd5uyqlkgl32vb76uobdas7a7ywbcxmv; d=message.sce.com;
+	t=1758147991;
+	h=Date:From:Reply-To:To:Message-ID:Subject:MIME-Version:Content-Type;
+	bh=xNpxzYj0D9nGxuivRJc8ejBnhzK4GOD3IkzS/7KsrHg=;
+	b=jBNwcRl3zjIwiN7VtrVgzQtrLs3IIj7h42U9ZWMe+i7P8U9zwE0cYScBGNOthn4Q
+	zgj5H4jGaulkjRxwukdrpnd1ZFwY+bghT1aPbsZ2y28PHNJR4TRzFh5vPdWaJZu0OPY
+	6A/9+7kDtg41raT7dbYoNo2VhGGrw39d1GqUQyZK2knoxE3lHxcLEBY6mv/L7ZYIuiV
+	ReEvEKE7aMM91Ow/6VKR3nebxCnRsBi+Mq734klpgZ6+kPBgJ6wYYAXxp4lPKJdON2c
+	vIBpLuuldaO/9otD3rpeM/V/b6oOdPCTCxZfIdmQNfmmhUTG5vKmtNxdxMA+jCsPR7G
+	6lvesIBPZA==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=gdwg2y3kokkkj5a55z2ilkup5wp5hhxx; d=amazonses.com; t=1758147991;
+	h=Date:From:Reply-To:To:Message-ID:Subject:MIME-Version:Content-Type:Feedback-ID;
+	bh=xNpxzYj0D9nGxuivRJc8ejBnhzK4GOD3IkzS/7KsrHg=;
+	b=efsn9YMwzXJsmNYIL/79TOkUVDmo5Oab664mAP42ZMfPcoxfyM/TqCotozVRYxYv
+	LoyJLjG6+sJ6wrnyApz/I7cjeMK94BAwHOc4I5Cf/w1TSlQLpUxsFoSitfwgkquxTz6
+	04v+IZWQjnhXlBDSDnkCf9dkIPIo+70jv5lzzSa8=
+Date: Wed, 17 Sep 2025 22:26:30 +0000
+From: "sce@message.sce.com" <sce@message.sce.com>
+Reply-To: sce@message.sce.com
+To: ruslanvs@yahoo.com
+Message-ID: <0101019959c95572-fd6282a7-a8dc-401d-968d-74f1699b1641-000000@us-west-2.amazonses.com>
+Subject:  Bill is Ready
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_1433382_386068066.1758147990707"
+extra_params: uXprzM8w2QRdthQahHYjiiHMJpM++R59l1xTDWvz6u0NAuM1GX3L5ydIy/6cdWRAvv/vIn7mWkPczF0BDZo7mLTAGGVRZwJ5iwWFflnpwPKQ9eVz++qbmLGGy5Q/TmJSooc9oyVKwDc/MBzkhawq019OzQMeS8yejmkuAXDpKk39NoSY4j74mvEjaIr3ulQu04oOoqieqV1I+s07u4L6BXA7aPIS0TS3mZRi3jnoznsjr5qztygqqFiENk5uoaG5IoYtD9efCR+l1fDUD50RIK0yQOUNHjFa1qh9QN7spL+cWxhVgjtzklpC8sLQIPT45ilGe3033HGJ4dzpQsBF+aTFP6XBvOf6jBx8qePHxqLXLJ9YorJB7skqrvZKpa3gipRxoeWkfiHGOwVvvt3fWj4Jz63eVAIOQhJDw4Kiov6FcIxgxgrsBi78v2IfnQC7iI4hqDg72zshaRBnIhw47fk7Ta02CuMtge1vIa4w1S5xU/D5vEHZ/yzGP3i+ZSriOplBHZklTVHE8EncxrX4mRuHzTA1oKHfGKLQI6QNlKGjmsJ433516ufLqFZPvR0hJP6HKSs4eAbjSyjYJfanHsHKVgDQrr8GGuY/V6Vd+spu8u1lp97MvuaWPMkTYgbxRzQH20h3gXXnWZrT6otshEiC6uaqd/73/eRl+34RkUNVSGuAWCUq2BwzEg7CniHilpego4UR1eHgStifpjjWjwUGjkG1+DlQ+eXvspwuqmGGSESxTmP02c9Mufs74PlflENFV395Cc/aRCMNuT8w4pgSqo8K+o0Qb4lELHjfCiIXa0ggUgphH1aHLof+o8fGK9r02TsO9amk3pV0agRReau7elzhOaoP265eZhA/wsloPRXjkszEHQyLk65zbdC1w6fxUitCBlVbc1rAj9rHtwHKnxDcxKd92eH3DAkQ6TDDIqFBgNilJ11ZIUiqLLD35zAd5nZy26hfsuAaNTup3/
+ 7R2NK36wmTsccx0uRZ8xHcW3dtZH3mLJSQlhOd3OL5GQV5f14cFqmgcebmAKrCNqNvWNDyB+CAfpvSamgFQKk7bBRQZ9EL4Te+YhO8P9E1FAXgB0FYdS+Ld9n+Bre/cIFkUM9uep/sK4B8+A73bpkW9IOhzBNpno6VwPob+uwANERm12uE0FczcgcRBm0QIJgID9oZ3A5PfzBothS3A45yb7DzjR3vaUnpCJ6HzFW6iPcgsEq1HJGTqNoKcreYdTj5iRwnMIIFK38JDn7NwGs6qggNHZCJ/Jm86C+ZnRUTjgnLDx6SsJaJQDoUH5R2wkWSk1AdgnCn3aXBlmsb+5JSRoyKFCZQIPPDbj1Wk1u+GOnYuQssxXyutB58/5Xkpt6iaA56+r0adyqJCKU4U0FFIhqPy308Uz5ctJ70hiAncXC6b05r6N0GhFBjwtz0/RbTGXAAegfp873bRzJbbpYCSgrL+e6yXuBZv7jkqT/1Cxv3ccn/4207stYi39XCqmsMiLOalbf4MMvFrxxeXWoQ4g/w+qTJBweiEOGvr/VJg6AGh6pftUe1JsM9Bif1SDG7kJsgIf8X2sQe7j3/VFlfIjez6eCV+zaSRRpzEbOs6f/EKW3YXiS2/BNflj19AFrmx2yhgIT/rPbRcWlaDi0Rp1TvY+EddFQfrpINqr8Ur7d/8VQErWMueP+87Yq6TIwyaG00vAnWSJrXegY1TnSYS3G9eX0dZNcULa82o4WI77XBtw+JigYKiQSKQ5umpCcG5vor/OzuINf0Fm1kDXsk/4ePBbRGsFg0qYQuMXXDCESwMaaxtUKmyku90u2fuA9qN0Y6UqB/QGvEL+vf59RzoTmye6IWt5L5YEEuEJwDD+nmAbEU3vmhrMkhzW/UdSTYA0xlWpIwEjArQIwo/YpSUsuKSfSeDPxvQyeHqo2nRxcTZCKpkUWKdPw3YuPlYVYoJNb2MC8qV6NPt+ujRHUKOgC8Lv0iycOB
+ hahu0G9fVn9JxIRKuAch8v8iFImSRDMoQ8SlYXnzpAZ846L44ceTElyjw+h2BI+Z4xe9VcUN/KW2B2W
+Feedback-ID: ::1.us-west-2.VY+x40l/CoOwhOLljLcvVk14ANtfDtLVxXDt+/us/Jw=:AmazonSES
+X-SES-Outgoing: 2025.09.17-206.55.148.2
+Content-Length: 55242
+
+------=_Part_1433382_386068066.1758147990707
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_1433381_2089732467.1758147990707"
+
+------=_Part_1433381_2089732467.1758147990707
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en" xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:sch=
+emas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:office"=
+ xmlns:msdt=3D"uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+
+<head>
+    <!--[if gte mso 9]>
+    <xml>
+        <o:OfficeDocumentSettings>
+        <o:AllowPNG/>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+    </xml><![endif]-->
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1.0">
+    <style type=3D"text/css">
+    /* GOOGLE FONT IMPORT */
+    @import url(https://fonts.googleapis.com/css?family=3DOpen+Sans:400,300=
+,700);
+
+    [style*=3D"OpenSans"] {
+        /* MUST BE ONE WORD FOR SFMC  */
+        font-family: 'Open Sans', Arial, sans-serif;
+    }
+    </style>
+=20
+<!--[if gte mso 9]><xml>
+<o:CustomDocumentProperties>
+<o:ContentTypeId msdt:dt=3D"string">0x0101000CBF7A62E18B8040BF9BA11CAD30DB7=
+9</o:ContentTypeId>
+</o:CustomDocumentProperties>
+</xml><![endif]-->
+<title></title></head>
+
+<body style=3D"margin-left:0; margin-right:0; padding-left:0; padding-right=
+:0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
+    <style type=3D"text/css">
+    /* fixes Windows 10 Mail auto-unerlining of links */
+    a {
+        text-decoration: none;
+    }
+
+    #ForceOutlook2010BrowserLink span {
+        padding: 0px;
+    }
+
+    .ExternalClass * {
+        line-height: 130%;
+    }
+
+    /* fixes the Outlook.com line height issue */
+
+    .appleLinks a {
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    .appleModuleLinks a {
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    @media screen and (max-width: 480px) {
+
+        /*CSS for SCE*/
+
+        td[class=3D"widenme"] {
+            width: 100% !important;
+        }
+
+        table[class=3D"shrink-table"] {
+            width: 90% !important;
+        }
+
+        table[class=3D"shrink-table2"] {
+            width: 90% !important;
+            display: table !important;
+        }
+
+        table[class=3D"shrink-table3"] {
+            width: 92% !important;
+            display: table !important;
+        }
+
+        table[class=3D"shrink-table4"] {
+            width: 88.5% !important;
+            display: none !important;
+        }
+
+        table[class=3D"shrink-table5"] {
+            width: 90% !important;
+            display: table !important;
+        }
+
+        table[class=3D"mobile"] {
+            display: table !important;
+        }
+
+        td[class=3D"shrink-padding"] {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+
+        td[class=3D"shrink-padding2"] {
+            padding-left: 5px !important;
+            padding-right: 5px !important;
+        }
+
+        table[class=3D"hideme"] {
+            display: none !important;
+        }
+
+        /** generic formatting **/
+        table {
+            width: 100% !important;
+        }
+
+        body {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        table[id=3D"container"] {
+            min-width: 0 !important;
+        }
+
+        table[id=3D"container"] img {
+            -ms-interpolation-mode: bicubic !important;
+        }
+
+        hr {
+            width: 90% !important;
+        }
+
+        td.tysk {
+            text-align: center !important;
+        }
+    }
+
+    /* YAHOO */
+    @media yahoo {
+        #container {
+            min-width: 640px !important;
+        }
+    }
+    </style>
+    <!-- CSS FOR OUTLOOK.OFFICE365.COM ON MOBILE -->
+    <style type=3D"text/css">
+    @media screen and (max-width: 480px) {
+
+        /*CSS for SCE*/
+        td[class=3D"x_widenme"] {
+            width: 100% !important;
+        }
+
+        table[class=3D"x_shrink-table"] {
+            width: 88.5% !important;
+        }
+
+        table[class=3D"x_shrink-table2"] {
+            width: 88.5% !important;
+            display: table !important;
+        }
+
+        td[class=3D"x_shrink-padding"] {
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+        }
+
+        table[class=3D"x_hideme"] {
+            display: none !important;
+        }
+
+        /** generic formatting **/
+        table {
+            width: 100% !important;
+        }
+
+        body {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        table[id=3D"x_container"] {
+            min-width: 0 !important;
+        }
+
+        table[id=3D"x_container"] img {
+            -ms-interpolation-mode: bicubic !important;
+            width: 100% !important;
+        }
+
+        td.tysk {
+            text-align: center !important;
+        }
+
+    }
+    </style>
+    <!-- MAIN TABLE -->
+    <html lang=3D"en" xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn=
+:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:off=
+ice">
+
+<head>
+    <!--[if gte mso 9]>
+    <xml>
+        <o:OfficeDocumentSettings>
+        <o:AllowPNG/>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+    </xml><![endif]-->
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1.0">
+    <style type=3D"text/css">
+         /* GOOGLE FONT IMPORT */
+         @import url(https://fonts.googleapis.com/css?family=3DOpen+Sans:40=
+0,300,700);
+         [style*=3D"OpenSans"] {/* MUST BE ONE WORD FOR SFMC  */
+         font-family: 'Open Sans', Arial, sans-serif;
+         }
+    </style>
+
+</head>
+
+<body style=3D"margin-left:0; margin-right:0; padding-left:0; padding-right=
+:0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
+    <style type=3D"text/css">
+    /* fixes Windows 10 Mail auto-unerlining of links */
+    a {
+        text-decoration: none;
+    }
+
+    #ForceOutlook2010BrowserLink span {
+        padding: 0px;
+    }
+
+    .ExternalClass * {
+        line-height: 130%;
+    }
+
+    /* fixes the Outlook.com line height issue */
+
+    .appleLinks a {
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    .appleModuleLinks a {
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    @media screen and (max-width: 480px) {
+
+        /*CSS for SCE*/
+
+        td[class=3D"widenme"] {
+            width: 100% !important;
+        }
+
+        table[class=3D"shrink-table"] {
+            width: 90% !important;
+        }
+
+        table[class=3D"shrink-table2"] {
+            width: 90% !important;
+            display: table !important;
+        }
+
+        table[class=3D"shrink-table3"] {
+            width: 90% !important;
+            display: table !important;
+        }
+
+        table[class=3D"shrink-table4"] {
+            width: 88.5% !important;
+            display: none !important;
+        }
+
+        table[class=3D"shrink-table5"] {
+            width: 90% !important;
+            display: table !important;
+        }
+
+        table[class=3D"mobile"] {
+            display: table !important;
+        }
+
+        td[class=3D"shrink-padding"] {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+
+        td[class=3D"shrink-padding2"] {
+            padding-left: 0px !important;
+            padding-right: 0px !important;
+        }
+
+        table[class=3D"hideme"] {
+            display: none !important;
+        }
+
+        /** generic formatting **/
+        table {
+            width: 100% !important;
+        }
+
+        body {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        table[id=3D"container"] {
+            min-width: 0 !important;
+        }
+
+        table[id=3D"container"] img {
+            -ms-interpolation-mode: bicubic !important;
+        }
+
+        hr[class=3D"shortenme"] {
+            width: 90% !important;
+        }
+    }
+
+    /* YAHOO */
+    @media yahoo {
+        #container {
+            min-width: 640px !important;
+        }
+    }
+    </style>
+    <!-- CSS FOR OUTLOOK.OFFICE365.COM ON MOBILE -->
+    <style type=3D"text/css">
+    @media screen and (max-width: 480px) {
+
+        td[class=3D"x_widenme"] {
+            width: 100% !important;
+        }
+
+        table[class=3D"x_shrink-table"] {
+            width: 90% !important;
+        }
+
+        table[class=3D"x_shrink-table2"] {
+            width: 90% !important;
+            display: table !important;
+        }
+
+        table[class=3D"x_shrink-table3"] {
+            width: 90% !important;
+            display: table !important;
+        }
+
+        table[class=3D"x_shrink-table4"] {
+            width: 88.5% !important;
+            display: none !important;
+        }
+
+        table[class=3D"x_shrink-table5"] {
+            width: 90% !important;
+            display: table !important;
+        }
+
+        table[class=3D"x_mobile"] {
+            display: table !important;
+        }
+
+        td[class=3D"x_shrink-padding"] {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+
+        td[class=3D"x_shrink-padding2"] {
+            padding-left: 0px !important;
+            padding-right: 0px !important;
+        }
+
+        table[class=3D"x_hideme"] {
+            display: none !important;
+        }
+
+        /** generic formatting **/
+        table {
+            width: 100% !important;
+        }
+
+        body {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        table[id=3D"x_container"] {
+            min-width: 0 !important;
+        }
+
+        table[id=3D"x_container"] img {
+            -ms-interpolation-mode: bicubic !important;
+            width: 100% !important;
+        }
+
+    }
+    </style>
+    <!-- MAIN TABLE -->
+    <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"640" align=3D"center" id=3D"container" border=3D"0" style=3D"box-sizing=
+: border-box; border-collapse: collapse; min-width:640px;">
+        <tr valign=3D"top">
+            <td align=3D"center" width=3D"100%" bgcolor=3D"#FED229" height=
+=3D"30" style=3D"height: 30px; background-color: #FED229; width: 100%;">=C2=
+=A0</td>
+        </tr>
+        <tr valign=3D"top">
+            <td>
+                <!--  HEADER IMAGE -->
+                <table class=3D"hideme" role=3D"presentation" width=3D"640"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#FED229" align=
+=3D"center" style=3D"width:640px; text-align: center; background-color: #FE=
+D229; border-top: 1px solid #FED229;">
+                    <tr valign=3D"top" align=3D"center">
+                        <td align=3D"center" style=3D"text-align: center; m=
+in-width: 640px;">
+                            <table class=3D"shrink-table" role=3D"presentat=
+ion" width=3D"572" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolor=
+=3D"#ffffff" align=3D"center" style=3D"width:572px; text-align: center;">
+                                <tr valign=3D"top">
+                                    <td class=3D"shrink-padding" align=3D"l=
+eft" style=3D"color: #000000; font-family: 'Open Sans', Arial, sans-serif; =
+font-size:24px; line-height:20px; padding-left:20px; padding-top: 30px; pad=
+ding-bottom: 30px;">
+                                        <div style=3D"-ms-text-size-adjust:=
+ 100%;">
+                                            <a href=3D"https://vzxpq57v.r.u=
+s-west-2.awstrack.me/L0/https:%2F%2Fwww.sce.com/1/0101019959c95572-fd6282a7=
+-a8dc-401d-968d-74f1699b1641-000000/7Egk1M9QatUUodpTpZoApnUs9-o=3D445" styl=
+e=3D"text-decoration: none; border: 0px;"><img src=3D"https://www.sce.com/s=
+ites/default/files/Nuance_images/sce-logo.png" style=3D"max-width: 132px; w=
+idth:132px; height: 52px;" height=3D"52" border=3D"0" alt=3D"Southern Calif=
+ornia Edison logo"></a>
+                                        </div>
+                                    </td>
+                                    <td class=3D"shrink-padding" align=3D"r=
+ight" style=3D"padding-top: 30px; font-family: 'Open Sans', Arial, sans-ser=
+if; color: #000000; font-size: 13px; padding-right: 20px; padding-bottom: 3=
+0px;">
+                                        <span style=3D"font-weight: bold; t=
+ext-align: right;">Ruslan</span>
+                                        <br>
+                                        <span style=3D"font-weight: bold;">=
+Customer Account</span>
+                                        <br>
+                                        <span style=3D"font-weight: bold;">=
+XXXXXXX44243</span>
+                                        <br>
+                                        <a href=3D"https://vzxpq57v.r.us-we=
+st-2.awstrack.me/L0/https:%2F%2Fwww.sce.com%2Fmysce%2Flogin/1/0101019959c95=
+572-fd6282a7-a8dc-401d-968d-74f1699b1641-000000/lgYLq73-QkjZ50zGlqwEnX4lFTI=
+=3D445" style=3D"color: #247b68; font-weight: bold; text-decoration: underl=
+ine;">Log in / Register</a>
+                                        <br style=3D"height: 0px;">
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                <!--[if !mso 9]><!-->
+                <table class=3D"mobile" role=3D"presentation" width=3D"640"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#FED229" align=
+=3D"center" style=3D"width:640px; display: none; mso-hide: all;">
+                    <tr valign=3D"top">
+                        <td align=3D"center">
+                            <table class=3D"shrink-table" role=3D"presentat=
+ion" width=3D"572" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolor=
+=3D"#ffffff" align=3D"center" style=3D"width:572px;">
+                                <tr valign=3D"top">
+                                    <td class=3D"shrink-padding" align=3D"c=
+enter" style=3D"color: #000000; font-family: 'Open Sans', Arial, sans-serif=
+; font-size:24px; line-height:20px; padding-top: 30px; padding-bottom: 22px=
+;">
+                                        <div style=3D"-ms-text-size-adjust:=
+ 100%;">
+                                            <a href=3D"https://vzxpq57v.r.u=
+s-west-2.awstrack.me/L0/https:%2F%2Fwww.sce.com/2/0101019959c95572-fd6282a7=
+-a8dc-401d-968d-74f1699b1641-000000/04bwCOtxNpVgy30o0s7Sp371BDA=3D445" styl=
+e=3D"text-decoration: none; border: 0px;"><img src=3D"https://www.sce.com/s=
+ites/default/files/Nuance_images/sce-logo.png" style=3D"max-width: 132px; w=
+idth:132px; height: 52px;" height=3D"52" border=3D"0" alt=3D"Southern Calif=
+ornia Edison logo"></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class=3D"shrink-padding" align=3D"c=
+enter" style=3D"font-family: 'Open Sans', Arial, sans-serif; color: #000000=
+; font-size: 13px; padding-bottom: 30px;">
+                                        <span style=3D"font-weight: bold; t=
+ext-align: right;">Ruslan</span>
+                                        <br>
+                                        <span style=3D"font-weight: bold;">=
+Customer Account</span>
+                                        <br>
+                                        <span style=3D"font-weight: bold;">=
+XXXXXXX44243</span>
+                                        <br>
+                                        <a href=3D"https://vzxpq57v.r.us-we=
+st-2.awstrack.me/L0/https:%2F%2Fwww.sce.com%2Fmysce%2Flogin/2/0101019959c95=
+572-fd6282a7-a8dc-401d-968d-74f1699b1641-000000/vrOHcacJxqPhiq4RlF6bD2vkafA=
+=3D445"><span style=3D"color: #247b68; font-weight: bold; text-decoration: =
+underline;">Log in / Register</span></a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                <!--<![endif]-->
+                <table role=3D"presentation" width=3D"640" border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#EEEEEE" align=3D"center" style=
+=3D"width:640px; border-top: 20px solid #EEEEEE">
+                    <tr valign=3D"top">
+                        <td align=3D"center">
+                            <table class=3D"shrink-table" role=3D"presentat=
+ion" width=3D"572" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolor=
+=3D"#ffffff" align=3D"center" style=3D"width:572px;">
+                                <tr valign=3D"top">
+                                    <td class=3D"shrink-padding" align=3D"l=
+eft" style=3D"color: #000000; font-family: 'Open Sans', Arial, sans-serif; =
+font-size:24px; line-height:18px; padding-right:20px; padding-left:20px; pa=
+dding-top: 30px; font-weight: bold;">
+                                        <div style=3D"-ms-text-size-adjust:=
+ 100%;">
+                                            Your Bill Is Due Soon
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr valign=3D"top">
+                                    <td class=3D"shrink-padding" align=3D"l=
+eft" style=3D"color: #000000; font-family: 'Open Sans', Arial, sans-serif; =
+font-size:16px; line-height:18px;padding-right:20px;padding-left:20px; padd=
+ing-top: 30px;">
+                                        <div style=3D"-ms-text-size-adjust:=
+ 100%;">
+                                            Your current bill is now availa=
+ble for viewing. Please allow 3 days for your payment to process.
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table class=3D"shrink-table4" role=3D"presenta=
+tion" width=3D"572" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolo=
+r=3D"#ffffff" align=3D"center" style=3D"width:572px;">
+                                <tr>
+                                    <td>
+                                        <table class=3D"shrink-table3" role=
+=3D"presentation" width=3D"572" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" bgcolor=3D"#ffffff" align=3D"center" style=3D"width:572px;">
+                                            <tr valign=3D"top">
+                                                <td class=3D"shrink-padding=
+2" align=3D"left" style=3D"font-family: 'Open Sans', Arial, sans-serif; fon=
+t-size:14px; line-height:18px;padding-right:20px;padding-left:20px; padding=
+-top: 30px; font-weight: bold;">
+                                                    <div style=3D"-ms-text-=
+size-adjust: 100%;">
+                                                        Statement Date
+                                                    </div>
+                                                </td>
+                                                <td align=3D"right" style=
+=3D"color: #000000; font-family: 'Open Sans', Arial, sans-serif; font-size:=
+14px; line-height:18px;padding-right:20px;padding-left:20px; padding-top: 3=
+0px;">
+                                                    <div style=3D"-ms-text-=
+size-adjust: 100%;">
+                                                        09/16/2025
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align=3D"center" style=3D"text-alig=
+n: center; padding-top: 10px;">
+                                        <hr width=3D"535" style=3D"height: =
+1px; background-color: #D8D8D8; border-width: 0; width: 535px;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table class=3D"shrink-table3" role=
+=3D"presentation" width=3D"572" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" bgcolor=3D"#ffffff" align=3D"center" style=3D"width:572px;">
+                                            <tr valign=3D"top">
+                                                <td class=3D"shrink-padding=
+2" align=3D"left" style=3D"font-family: 'Open Sans', Arial, sans-serif; fon=
+t-size:14px; line-height:18px;padding-right:20px;padding-left:20px; padding=
+-top: 10px; font-weight: bold;">
+                                                    <div style=3D"-ms-text-=
+size-adjust: 100%;">
+                                                        Amount Due
+                                                    </div>
+                                                </td>
+                                                <td align=3D"right" style=
+=3D"color: #000000; font-family: 'Open Sans', Arial, sans-serif; font-size:=
+14px; line-height:18px;padding-right:20px;padding-left:20px; padding-top: 1=
+0px;">
+                                                    <div style=3D"-ms-text-=
+size-adjust: 100%;">
+                                                       $74.28=20
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align=3D"center" style=3D"text-alig=
+n: center; padding-top: 15px;">
+                                        <hr width=3D"535" style=3D"height: =
+1px; color: #D8D8D8; background-color: #D8D8D8; border-width: 0; width: 535=
+px;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table class=3D"shrink-table3" role=
+=3D"presentation" width=3D"572" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" bgcolor=3D"#ffffff" align=3D"center" style=3D"width:572px;">
+                                            <tr valign=3D"top">
+                                                <td class=3D"shrink-padding=
+2" align=3D"left" style=3D"font-family: 'Open Sans', Arial, sans-serif; fon=
+t-size:14px; line-height:18px;padding-right:20px;padding-left:20px; padding=
+-top: 10px; font-weight: bold;">
+                                                    <div style=3D"-ms-text-=
+size-adjust: 100%;">
+                                                        Due Date
+                                                    </div>
+                                                </td>
+                                                <td align=3D"right" style=
+=3D"color: #000000; font-family: 'Open Sans', Arial, sans-serif; font-size:=
+14px; line-height:20px;padding-right:20px;padding-left:20px; padding-top: 1=
+0px;">
+                                                    <div style=3D"-ms-text-=
+size-adjust: 100%;">
+                                                        10/06/2025
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                            <!-- Stacked Table -->
+                            <!--[if !mso 9]><!-->
+                            <table class=3D"shrink-table5" role=3D"presenta=
+tion" width=3D"572" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolo=
+r=3D"#ffffff" align=3D"center" style=3D"width:572px; display: none; mso-hid=
+e: all;">
+                                <tr>
+                                    <td>
+                                        <table class=3D"shrink-table3" role=
+=3D"presentation" width=3D"572" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" bgcolor=3D"#ffffff" align=3D"center" style=3D"width:572px;">
+                                            <tr valign=3D"top">
+                                                <td class=3D"shrink-padding=
+2" align=3D"left" style=3D"color: #000000; font-family: 'Open Sans', Arial,=
+ sans-serif; font-size:14px; line-height:18px;padding-right:20px;padding-le=
+ft:20px; padding-top: 30px;">
+                                                    <div style=3D"-ms-text-=
+size-adjust: 100%;">
+                                                        <span style=3D"font=
+-weight: bold;">Statement Date</span>
+                                                        <br>
+                                                        09/16/2025
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align=3D"center" style=3D"text-alig=
+n: center; padding-top: 5px;">
+                                        <hr class=3D"shortenme" width=3D"53=
+5" style=3D"height: 1px; color: #D8D8D8; background-color: #D8D8D8; border-=
+width: 0; width: 535px;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table class=3D"shrink-table3" role=
+=3D"presentation" width=3D"572" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" bgcolor=3D"#ffffff" align=3D"center" style=3D"width:572px;">
+                                            <tr valign=3D"top">
+                                                <td class=3D"shrink-padding=
+2" align=3D"left" style=3D"color: #000000; font-family: 'Open Sans', Arial,=
+ sans-serif; font-size:14px; line-height:18px;padding-right:20px;padding-le=
+ft:20px; padding-top: 5px;">
+                                                    <div style=3D"-ms-text-=
+size-adjust: 100%;">
+                                                        <span style=3D"font=
+-weight: bold;">Amount Due</span>
+                                                        <br>
+                                                        $74.28=20
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align=3D"center" style=3D"text-alig=
+n: center; padding-top: 5px;">
+                                        <hr class=3D"shortenme" width=3D"53=
+5" style=3D"height: 1px; color: #D8D8D8; background-color: #D8D8D8; border-=
+width: 0; width: 535px;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table class=3D"shrink-table3" role=
+=3D"presentation" width=3D"572" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" bgcolor=3D"#ffffff" align=3D"center" style=3D"width:572px;">
+                                            <tr valign=3D"top">
+                                                <td class=3D"shrink-padding=
+2" align=3D"left" style=3D"color: #000000; font-family: 'Open Sans', Arial,=
+ sans-serif; font-size:14px; line-height:18px;padding-right:20px;padding-le=
+ft:20px; padding-top: 5px;">
+                                                    <div style=3D"-ms-text-=
+size-adjust: 100%;">
+                                                        <span style=3D"font=
+-weight: bold;">Due Date</span>
+                                                        <br>
+                                                        10/06/2025
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                            <!--<![endif]-->
+                            <table class=3D"shrink-table" role=3D"presentat=
+ion" width=3D"572" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolor=
+=3D"#ffffff" align=3D"center" style=3D"width:572px;">
+                                <tr valign=3D"top">
+                                    <td class=3D"shrink-padding" align=3D"l=
+eft" style=3D"padding-left:20px; padding-top: 30px;">
+                                        <div style=3D"-ms-text-size-adjust:=
+ 100%;">
+                                        <table border=3D"0" cellspacing=3D"=
+0" cellpadding=3D"0">
+                                            <tr>
+                                                <td class=3D"shrink-padding=
+" align=3D"left" style=3D"font-family: 'Open Sans', Arial, sans-serif; font=
+-size: 14px; line-height:20px; border: none; color: black; text-align: cent=
+er; text-decoration: none; display: inline-block; cursor: pointer; backgrou=
+nd-color: #fed229; font-weight: bold; padding-top: 15px; padding-bottom: 15=
+px;  padding-left: 30px; padding-right: 35px;">
+                                                    <a href=3D"https://vzxp=
+q57v.r.us-west-2.awstrack.me/L0/https:%2F%2Fwww.sce.com%2Fmysce%2Flogin/3/0=
+101019959c95572-fd6282a7-a8dc-401d-968d-74f1699b1641-000000/GJVDuA5sXZ3_gzH=
+wL99ePKVYaEM=3D445" style=3D"color: black; text-decoration: none;">View You=
+r Bill</a>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        </div>
+                                    </td>
+                                </tr>
+=09=09=09=09=09=09=09=09<tr valign=3D"top">
+                                    <td class=3D"shrink-padding" align=3D"l=
+eft" style=3D"font-family: 'Open Sans', Arial, sans-serif; padding-right:20=
+px; padding-left:20px; padding-top: 20px;">
+                                        <div style=3D"-ms-text-size-adjust:=
+ 100%;">
+                                            <hr style=3D"height: 1px; borde=
+r-width: 0; background-color: #D8D8D8; width: 535px; text-align: left; marg=
+in-left: 0;">
+                                        </div>
+                                    </td>
+                                </tr>
+=09=09=09=09=09=09=09=09<tr valign=3D"top">
+                                    <td class=3D"shrink-padding" align=3D"l=
+eft" style=3D"font-family: 'Open Sans', Arial, sans-serif; font-size:12px; =
+line-height:14px; padding-right:20px; padding-left:20px; padding-top: 20px;=
+">
+                                        <div style=3D"-ms-text-size-adjust:=
+ 100%;">
+                                            <span style=3D"font-weight: bol=
+d;"></span> Don=E2=80=99t have My Account? View your bill <a href=3D"https:=
+//vzxpq57v.r.us-west-2.awstrack.me/L0/https:%2F%2Fwww.sce.com%2Fcustomer-se=
+rvice%2Fself-service-forms%2Flogin-copy-bill/1/0101019959c95572-fd6282a7-a8=
+dc-401d-968d-74f1699b1641-000000/a92EuF3TqF6DeZW1hl7clf0V4_s=3D445" style=
+=3D"color: #247B68; text-decoration: underline; font-weight: bold;">here</a=
+>.
+                                        </div>
+                                    </td>
+                                </tr>         =20
+                               <tr valign=3D"top">
+                                    <td class=3D"shrink-padding" align=3D"l=
+eft" style=3D"font-family: 'Open Sans', Arial, sans-serif; font-size:12px; =
+line-height:14px; padding-right:20px; padding-left:20px; padding-top: 25px;=
+ padding-bottom: 30px;">
+                                        <div style=3D"-ms-text-size-adjust:=
+ 100%;">
+                                            <span style=3D"font-weight: bol=
+d;">Note:</span> Your monthly bill may include one or more bill inserts pro=
+viding notice of actions that may affect your electricity rates. <a href=3D=
+"https://vzxpq57v.r.us-west-2.awstrack.me/L0/https:%2F%2Fwww.sce.com%2Fregu=
+latory%2Fdocument-library%2Fcustomer-connection-notices/1/0101019959c95572-=
+fd6282a7-a8dc-401d-968d-74f1699b1641-000000/E7r6IzzE5zjuqe-CMGL3vLX-hJc=3D4=
+45" style=3D"color: #247B68; text-decoration: underline; font-weight: bold;=
+">Check for notices</a>.
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table class=3D"hideme" role=3D"presentation" w=
+idth=3D"572" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#f=
+fffff" align=3D"center" style=3D"width:572px; border-bottom: 10px solid #EE=
+EEEE;">
+                                <tr valign=3D"top">
+                                    <td>=C2=A0</td>
+                                </tr>
+                            </table>
+                            <!--[if !mso 9]><!-->
+                            <table role=3D"presentation" class=3D"shrink-ta=
+ble3" width=3D"572" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolo=
+r=3D"#ffffff" align=3D"center" style=3D"width:572px; border-bottom: 10px so=
+lid #EEEEEE; display: none; mso-hide: all;">
+                                <tr valign=3D"top">
+                                    <td>=C2=A0</td>
+                                </tr>
+                            </table>
+                            <!--<![endif]-->
+                            <table role=3D"presentation" class=3D"hideme" w=
+idth=3D"572" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#f=
+fffff" align=3D"center" style=3D"width:572px; text-align: center; border-bo=
+ttom: 10px solid #EEEEEE;">
+                                <tr>
+                                    <td>
+                                        <table width=3D"100%" role=3D"prese=
+ntation">
+                                            <tr>
+                                                <td align=3D"center" style=
+=3D"padding-top: 30px; padding-bottom: 30px;">
+                                                    <table>
+                                                        <tr>
+                                                            <td style=3D"fo=
+nt-family: 'Open Sans', Arial, sans-serif; font-size:13px; font-weight: bol=
+d;">
+                                                                <p><a href=
+=3D"https://vzxpq57v.r.us-west-2.awstrack.me/L0/https:%2F%2Fwww.sce.com%2Fm=
+ysce%2Flogin/4/0101019959c95572-fd6282a7-a8dc-401d-968d-74f1699b1641-000000=
+/GS8W0Yu4LtYv_IUfQofQOAuZumI=3D445" style=3D"color: #000000; text-decoratio=
+n: none;">My Account</a></p>
+                                                            </td>
+                                                            <td valign=3D"m=
+iddle">
+                                                                <img src=3D=
+"https://www.sce.com/sites/default/files/Nuance_images/arrow.png" border=3D=
+"0" style=3D"width: 7px; max-width: 7px; height: 11px;" width=3D"7" height=
+=3D"11" alt=3D"Right Arrow">
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                                <td align=3D"center">
+                                                    <table>
+                                                        <tr>
+                                                            <td style=3D"bo=
+rder-right: 1px solid #CCCCCC; height: 20px;">
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                                <td align=3D"center">
+                                                    <table>
+                                                        <tr>
+                                                            <td style=3D"fo=
+nt-family: 'Open Sans', Arial, sans-serif; font-size:13px; font-weight: bol=
+d;">
+                                                                <p><a href=
+=3D"https://vzxpq57v.r.us-west-2.awstrack.me/L0/https:%2F%2Fwww.sce.com%2Fc=
+ustomer-service%2Fcontact-us/1/0101019959c95572-fd6282a7-a8dc-401d-968d-74f=
+1699b1641-000000/VkMgRpvi0TToWfGcpFkcpWISIqo=3D445" style=3D"color: #000000=
+; text-decoration: none;">Support</a></p>
+                                                            </td>
+                                                            <td valign=3D"m=
+iddle">
+                                                                <img src=3D=
+"https://www.sce.com/sites/default/files/Nuance_images/arrow.png" border=3D=
+"0" style=3D"width: 7px; max-width: 7px; height: 11px;" width=3D"7" height=
+=3D"11" alt=3D"Right Arrow">
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                                <td align=3D"center">
+                                                    <table>
+                                                        <tr>
+                                                            <td style=3D"bo=
+rder-right: 1px solid #CCCCCC; height: 20px;">
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                                <td align=3D"center" style=
+=3D"padding-top: 30px; padding-bottom: 30px;">
+                                                    <table>
+                                                        <tr>
+                                                            <td style=3D"fo=
+nt-family: 'Open Sans', Arial, sans-serif; font-size:13px; font-weight: bol=
+d;">
+                                                                <p><a href=
+=3D"https://vzxpq57v.r.us-west-2.awstrack.me/L0/https:%2F%2Fcloud.sce.com%2=
+Fpaperlessbill/1/0101019959c95572-fd6282a7-a8dc-401d-968d-74f1699b1641-0000=
+00/p0GkNw25sX0MBZ2W5gap4wLmku0=3D445" style=3D"color: #000000; text-decorat=
+ion: none;">Go Paperless</a></p>
+                                                            </td>
+                                                            <td valign=3D"m=
+iddle">
+                                                                <img src=3D=
+"https://www.sce.com/sites/default/files/Nuance_images/arrow.png" border=3D=
+"0" style=3D"width: 7px; max-width: 7px; height: 11px;" width=3D"7" height=
+=3D"11" alt=3D"Right Arrow">
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                                <td align=3D"center">
+                                                    <table>
+                                                        <tr>
+                                                            <td style=3D"bo=
+rder-right: 1px solid #CCCCCC; height: 20px;">
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                                <td align=3D"center" style=
+=3D"padding-top: 30px; padding-bottom: 30px;">
+                                                    <table>
+                                                        <tr>
+                                                            <td style=3D"fo=
+nt-family: 'Open Sans', Arial, sans-serif; font-size:13px; font-weight: bol=
+d;">
+                                                                <p><a href=
+=3D"https://vzxpq57v.r.us-west-2.awstrack.me/L0/https:%2F%2Fwww.sce.com%2Fw=
+ildfire%2Fpsps-alerts/1/0101019959c95572-fd6282a7-a8dc-401d-968d-74f1699b16=
+41-000000/dg86X_ZfpkDY3dW3vUrNcVjxAQg=3D445" style=3D"color: #000000; text-=
+decoration: none;">Outages</a></p>
+                                                            </td>
+                                                            <td valign=3D"m=
+iddle">
+                                                                <img src=3D=
+"https://www.sce.com/sites/default/files/Nuance_images/arrow.png" border=3D=
+"0" style=3D"width: 7px; max-width: 7px; height: 11px;" width=3D"7" height=
+=3D"11" alt=3D"Right Arrow">
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                            <!-- STACKED TABLE FOR MOBILE -->
+                            <!--[if !mso 9]><!-->
+                            <table role=3D"presentation" class=3D"shrink-ta=
+ble2" width=3D"572" height=3D"100" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" bgcolor=3D"#ffffff" align=3D"center" style=3D"width:572px; height:=
+ 100px; min-height: 100px; text-align: center; border-bottom: 10px solid #E=
+EEEEE; display: none; mso-hide: all;">
+                                <tr>
+                                    <td style=3D"padding-top: 20px; padding=
+-bottom: 20px;">
+                                        <table role=3D"presentation" width=
+=3D"122" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#fffff=
+f" align=3D"center" style=3D"width: 122px !important; text-align: center;">
+                                            <tr>
+                                                <td style=3D"font-family: '=
+Open Sans', Arial, sans-serif; font-weight: bold;"><a href=3D"https://vzxpq=
+57v.r.us-west-2.awstrack.me/L0/https:%2F%2Fwww.sce.com%2Fmysce%2Flogin/5/01=
+01019959c95572-fd6282a7-a8dc-401d-968d-74f1699b1641-000000/eqJEjx-PilwLrUMU=
+N2iuN0iNWsc=3D445" style=3D"color: #000000;">My Account</a></td>
+                                                <td><img src=3D"https://www=
+.sce.com/sites/default/files/Nuance_images/arrow.png" border=3D"0" width=3D=
+"7" style=3D"width: 7px !important; max-width: 7px; height: 11px;" height=
+=3D"11" alt=3D"Right Arrow"></td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table role=3D"presentation" width=
+=3D"122" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#fffff=
+f" align=3D"center" style=3D"width: 122px !important; text-align: center;">
+                                            <tr>
+                                                <td>
+                                                    <hr width=3D"100" style=
+=3D"max-width: 100px; height: 2px; color: #EAEAEA; background-color: #EAEAE=
+A; border-width: 0;">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style=3D"padding-top: 20px; padding=
+-bottom: 20px;">
+                                        <table role=3D"presentation" width=
+=3D"90" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#ffffff=
+" align=3D"center" style=3D"width: 90px !important; text-align: center;">
+                                            <tr>
+                                                <td style=3D"font-family: '=
+Open Sans', Arial, sans-serif; font-weight: bold;"><a href=3D"https://vzxpq=
+57v.r.us-west-2.awstrack.me/L0/https:%2F%2Fwww.sce.com%2Fcustomer-service%2=
+Fcontact-us/2/0101019959c95572-fd6282a7-a8dc-401d-968d-74f1699b1641-000000/=
+ZJ_jw4kQtVW_9zS5yid7J4HFs2g=3D445" style=3D"color: #000000;">Support</a></t=
+d>
+                                                <td valign=3D"middle">
+                                                    <img src=3D"https://www=
+.sce.com/sites/default/files/Nuance_images/arrow.png" border=3D"0" width=3D=
+"7" style=3D"width: 7px !important; max-width: 7px; height: 11px;" height=
+=3D"11" alt=3D"Right Arrow">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table role=3D"presentation" width=
+=3D"122" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#fffff=
+f" align=3D"center" style=3D"width: 122px !important; text-align: center;">
+                                            <tr>
+                                                <td>
+                                                    <hr width=3D"100" style=
+=3D"max-width: 100px; height: 2px; color: #EAEAEA; background-color: #EAEAE=
+A; border-width: 0;">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style=3D"padding-top: 20px; padding=
+-bottom: 20px;">
+                                        <table role=3D"presentation" width=
+=3D"128" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#fffff=
+f" align=3D"center" style=3D"width: 128px !important; text-align: center;">
+                                            <tr>
+                                                <td style=3D"font-family: '=
+Open Sans', Arial, sans-serif; font-weight: bold;"><a href=3D"https://vzxpq=
+57v.r.us-west-2.awstrack.me/L0/https:%2F%2Fcloud.sce.com%2Fpaperlessbill/2/=
+0101019959c95572-fd6282a7-a8dc-401d-968d-74f1699b1641-000000/k68GqiJjymHHTn=
+MSvUk5e7ntNDA=3D445" style=3D"color: #000000;">Go Paperless</a></td>
+                                                <td valign=3D"middle">
+                                                    <img src=3D"https://www=
+.sce.com/sites/default/files/Nuance_images/arrow.png" border=3D"0" width=3D=
+"7" style=3D"width: 7px !important; max-width: 7px; height: 11px;" height=
+=3D"11" alt=3D"Right Arrow">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table role=3D"presentation" width=
+=3D"122" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#fffff=
+f" align=3D"center" style=3D"width: 122px !important; text-align: center;">
+                                            <tr>
+                                                <td>
+                                                    <hr width=3D"100" style=
+=3D"max-width: 100px; height: 2px; color: #EAEAEA; background-color: #EAEAE=
+A; border-width: 0;">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style=3D"padding-top: 20px; padding=
+-bottom: 20px;">
+                                        <table role=3D"presentation" width=
+=3D"90" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#ffffff=
+" align=3D"center" style=3D"width: 90px !important; text-align: center;">
+                                            <tr>
+                                                <td style=3D"font-family: '=
+Open Sans', Arial, sans-serif; font-weight: bold;"><a href=3D"https://vzxpq=
+57v.r.us-west-2.awstrack.me/L0/https:%2F%2Fwww.sce.com%2Fwildfire%2Fpsps-al=
+erts/2/0101019959c95572-fd6282a7-a8dc-401d-968d-74f1699b1641-000000/QG4NUbp=
+whSyHKdjdnU023FU3_UM=3D445" style=3D"color: #000000;">Outages</a></td>
+                                                <td valign=3D"middle">
+                                                    <img src=3D"https://www=
+.sce.com/sites/default/files/Nuance_images/arrow.png" border=3D"0" width=3D=
+"7" style=3D"width: 7px !important; max-width: 7px; height: 11px;" height=
+=3D"11" alt=3D"Right Arrow">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                            <!--<![endif]-->
+                            <table role=3D"presentation" border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" align=3D"center" width=3D"110" style=3D"max-=
+width: 110px; width: 110px;">
+                                <tr>
+                                    <td style=3D"padding-top: 30px;">
+                                        <a href=3D"https://vzxpq57v.r.us-we=
+st-2.awstrack.me/L0/https:%2F%2Ffacebook.com%2Fsce/1/0101019959c95572-fd628=
+2a7-a8dc-401d-968d-74f1699b1641-000000/d1G7BCTVYFBugIeImtlA1lPMMs8=3D445"><=
+img src=3D"https://www.sce.com/sites/default/files/Nuance_images/facebook.p=
+ng" border=3D"0" width=3D"30" height=3D"30" style=3D"width: 30px; max-width=
+: 30px; height: 30px;" alt=3D"Facebook logo"></a>
+                                    </td>
+                                    <td style=3D"padding-top: 30px; padding=
+-left: 10px;">
+                                        <a href=3D"https://vzxpq57v.r.us-we=
+st-2.awstrack.me/L0/https:%2F%2Fx.com%2FSCE/1/0101019959c95572-fd6282a7-a8d=
+c-401d-968d-74f1699b1641-000000/87J90K1n225dZK5C6vZDcPJMuOc=3D445"><img src=
+=3D"https://www.sce.com/sites/default/files/Nuance_images/twitter.png" bord=
+er=3D"0" width=3D"30" height=3D"30" style=3D"width: 30px; max-width: 30px; =
+height: 30px;" alt=3D"Twitter logo"></a>
+                                    </td>
+                                    <td style=3D"padding-top: 30px; padding=
+-left: 10px;">
+                                        <a href=3D"https://vzxpq57v.r.us-we=
+st-2.awstrack.me/L0/https:%2F%2Finstagram.com%2Fsce/1/0101019959c95572-fd62=
+82a7-a8dc-401d-968d-74f1699b1641-000000/MmnFy8K_czf0Q0u-0fGNXaDYYdo=3D445">=
+<img src=3D"https://www.sce.com/sites/default/files/Nuance_images/instagram=
+.png" border=3D"0" width=3D"30" height=3D"30" style=3D"width: 30px; max-wid=
+th: 30px; height: 30px;" alt=3D"Instagram logo"></a>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table role=3D"presentation" cellspacing=3D"0" =
+cellpadding=3D"0" border=3D"0" align=3D"center" style=3D"padding-left: 40px=
+; padding-right: 40px;">
+                                <tr>
+                                    <td valign=3D"top" align=3D"center" sty=
+le=3D"font-size: 12px; font-family: 'Open Sans', Arial, sans-serif; padding=
+-top: 15px;">
+                                        <a href=3D"https://vzxpq57v.r.us-we=
+st-2.awstrack.me/L0/https:%2F%2Fwww.sce.com%2Fprivacy/1/0101019959c95572-fd=
+6282a7-a8dc-401d-968d-74f1699b1641-000000/N5kAlZBAjxhcARmr2SZ2_6t_7E4=3D445=
+" style=3D"font-weight: bold; color: #000000; text-decoration: underline;">
+                                            Privacy Notice</a>
+                                        <strong>|</strong>
+                                        <a href=3D"https://vzxpq57v.r.us-we=
+st-2.awstrack.me/L0/https:%2F%2Fwww.sce.com%2Ftnc/1/0101019959c95572-fd6282=
+a7-a8dc-401d-968d-74f1699b1641-000000/sB-HQFF-tjMpST_KqtGjtYG9Q9U=3D445" cl=
+ass=3D"txt1m" style=3D"font-weight: bold;color: #000000; text-decoration: u=
+nderline;">Terms and Conditions</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td valign=3D"top" align=3D"center" sty=
+le=3D"font-size: 12px; font-family: 'Open Sans', Arial, sans-serif; padding=
+-top: 15px; padding-bottom: 30px;">
+                                        You are receiving this email becaus=
+e you enrolled in SCE's Online Billing service. You will receive this email=
+ notification every time a bill is generated. You may discontinue SCE's Onl=
+ine Billing service by visiting <a href=3D"https://vzxpq57v.r.us-west-2.aws=
+track.me/L0/https:%2F%2Fwww.sce.com%2Fmysce%2Flogin/6/0101019959c95572-fd62=
+82a7-a8dc-401d-968d-74f1699b1641-000000/H2ED8SsVF6ATtUWKIiVXgGiNrSg=3D445" =
+style=3D"text-decoration: underline; color: #247B68; font-weight: bold;">My=
+ Account</a>.
+                                        <br /><br />
+                                        Please do not reply to this email; =
+this is not a monitored email address.
+                                        <br /><br />
+                                        =C2=A9 2025 Southern California Edi=
+son. All rights reserved.
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <img src=3D"https://smetrics.sce.com/b/ss/scedev/1?AQB=3D1&pageName=3Ds=
+ce%20%7C%20email%20%7C%20email%20test&vid=3DMEDIA_ADDRESS" width=3D"2" heig=
+ht=3D"2" border=3D"0" />
+<img alt=3D"" src=3D"https://vzxpq57v.r.us-west-2.awstrack.me/I0/0101019959=
+c95572-fd6282a7-a8dc-401d-968d-74f1699b1641-000000/dOtM1g3jXsf2PTNkJZjCQfha=
+Zqo=3D445" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+
+</html>
+    =20
+
+   </body>
+</html>
+------=_Part_1433381_2089732467.1758147990707--
+
+------=_Part_1433382_386068066.1758147990707--

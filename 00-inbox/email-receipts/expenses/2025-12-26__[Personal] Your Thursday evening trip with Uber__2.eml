@@ -1,0 +1,1132 @@
+Received: from 127.0.0.1
+ by atlas-production.v2-mail-prod1-gq1.omega.yahoo.com pod-id atlas--production-gq1-588f549b8f-qm442.gq1.yahoo.com with HTTP; Fri, 26 Dec 2025 07:06:55 +0000
+Return-Path: <bounce+483a52.39856c-ruslanvs=yahoo.com@mgt.uber.com>
+X-Originating-Ip: [204.220.174.200]
+Received-SPF: pass (domain of mgt.uber.com designates 204.220.174.200 as permitted sender)
+Authentication-Results: atlas-production.v2-mail-prod1-gq1.omega.yahoo.com;
+ dkim=pass header.i=@mgt.uber.com header.s=smtp arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@mailgun.org header.s=mg arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=mgt.uber.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=QUARANTINE) header.from=uber.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Fri, 26 Dec 2025 07:06:55 +0000
+X-YMailISG: U_pMVl8WLDsmfNjW3i4sP.V.NA37LKaXhjioiBbSbDnr82EV
+ VJCBfThmtPFe418hX5tLfDb6IsiMMMT0_OXe0GoDnbFA7.6fj0KOrCiSUiJK
+ wZ.q7pKpiBzLlezDdvq0goFSc6XE6gCHPbc0wgttUgFe6VDFtS7Pv2iit8tn
+ xpv9ghMJzDpah1fDtVU9zxUuLBNh4HDTw9mV.nbZVE6iYUR22UspDzE5MByQ
+ w6PhL0Z6nVb0VSfhILEaijzM5oMbl35TDIg9ugEF0GLCQDsKhQ.H6SZFjaYE
+ WSWnIcrF8qti.UPLnUKW47PzPXZhWZMolKl2HcX.hExq8HI18BYsPtECviP1
+ pwMtOblu242uTsf37L_wvOXyLesGsXrkEND4W6pxo4Ust_PokexKrndLbmnH
+ qRgdcEItRRLIDC8w0kJZ.x8d52lEs3RojQ7HGc3mwFB.FdoEGPYUP8MGMFEH
+ MiTcJ4ctiigjRxCuKAwiirSHbbozFtQTzs.iayq1txS7yKtq7fJNgBaE_MgO
+ w46UqZmSOJaLN_CPrxBI5gaY2wyp2ljeC6qiBhWdXQVuq8AWm3WeqbAEzZzA
+ 8nZWm6Ei83wtFeggi3camchmasVlKXL7wfam0xdSaUo8un9ruhdnCX6YvQJZ
+ MkUtJ991XL5YVumz3pfdARheankbZKS0TCRqwMJ3gHw2Qc6vduSMrq8q1WjE
+ uopx0omzi4SK0ihlQa9nz3aPWbzsSzuihXfc7TJPJgppCrgcU5r76EiCgAwu
+ g1NQG.b.YKB_frS3CZ1t13V8AlvxSoWgHImYUZM2HCXSONg4TgW288N4gR4D
+ N70tlRqTR5uz6I643OLgM6cxhzzRc8u4ENe8u8ngW5q_eHeU_LDoGoYBx1Na
+ 8xt6Ej_jvE51SpAggl_yHAQ0_htZ0KiAR4.D7jsp4T05tIPXd0WC5gn9AUb2
+ xlLqNnoQlLKRfvMaG6vZ1FUVnbBWTlraBIPdkUlyMlqYNtJNMa_6ZmDyPdY0
+ tUEDeHILK.x5ctm_O5WCouKAWcRDqwFT5zfYheTvF1CCpJQxARfqGRly0lSh
+ hfjMK.eCZEhM80wSS7eBi7okxaalIhUInqfUjfBzt02Js_Vzlt0_G5i4Ja8G
+ _rUSsJKZljvlOjaB0WtrDnbPF6y6lvEcZaHbdL6aQq4pxgePa2kWcMVxiQYW
+ CrJbNxDjkhx8XJoBTbTRU.rWbqir4TGRrwruLOTKkZLrCsDttx_ndiiJOVfc
+ 97_iMtI8ee5Rk7Ldc8NMpg--
+Received: from 204.220.174.200 (EHLO 174-200.static.mgt.uber.com)
+ by 10.253.31.88 with SMTPs
+ (version=TLS1_2 cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256);
+ Fri, 26 Dec 2025 07:06:55 +0000
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=mgt.uber.com; q=dns/txt; s=smtp; t=1766732811; x=1766740011;
+ h=Content-Transfer-Encoding: Content-Type: Reply-To: Message-Id: To: To: From: From: Subject: Subject: Mime-Version: Date: Sender: Sender;
+ bh=BZfCG1GrzmNDG9tzmm3AiPeKrrlMSsJwDirVsygnGqM=;
+ b=N41wAq66ciGWAj3H6lsRjSbiHbyKxdXpxqP1CrmouVlUzIERCKlqqcrt3yRSPpier0tn6bvcwOH1SortXJo0DFj+rCZf12KJOWHggik5dHvRDRDwjpGLO145RKoLZJsysyDcyz/cN9d3LdBxyrnMhGimc+CmBCpl6YiCLVzjTlg=
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=mailgun.org; q=dns/txt; s=mg; t=1766732811; x=1766740011;
+ h=Content-Transfer-Encoding: Content-Type: Reply-To: Message-Id: To: To: From: From: Subject: Subject: Mime-Version: Date: Sender: Sender;
+ bh=BZfCG1GrzmNDG9tzmm3AiPeKrrlMSsJwDirVsygnGqM=;
+ b=VF383m98Oo73+23YGHtgyyVNE0SllHIVvH+gjyLox1FIEjZX8DG/RDjUO6ffAjv7aCt8tFDrGcJfWzOtkpEzT/uXtBAfNt5eF+1QvDtIJtiAxKyAfPVQM5mxCVDZrb7LYCl+0MOZ27rZx2zLjXVvRQJ5kTaFk1ug8/iTtobQIds=
+X-Mailgun-Sid: WyI3MGI4ZiIsInJ1c2xhbnZzQHlhaG9vLmNvbSIsIjM5ODU2YyJd
+Received: by 6976d4466ca7e0201cfef2725d8a9fc6cc143a8ef364aabb7b06c7f60f14c99b with HTTP
+ id 694e340b527c7e00659a9ba2; Fri, 26 Dec 2025 07:06:51 GMT
+X-Mailgun-Sending-Ip-Pool-Name: Transactional - mgt.uber.com
+X-Mailgun-Sending-Ip-Pool: 65ce974fb237599bd52e73ed
+X-Mailgun-Sending-Ip: 204.220.174.200
+Sender: noreply=uber.com@mgt.uber.com
+Date: Fri, 26 Dec 2025 07:06:51 +0000
+Mime-Version: 1.0
+Subject: [Personal] Your Thursday evening trip with Uber
+From: Uber Receipts <noreply@uber.com>
+To: ruslanvs@yahoo.com
+X-Mailgun-Tag: completed_receipt
+Message-Id: <7707386e-d9db-5538-b40a-b2b65c184f1c@mail.uber.com>
+X-Uber-Id: 7707386e-d9db-5538-b40a-b2b65c184f1c
+Reply-To: no-reply@replies.uber.com
+X-Mailgun-Variables: {"client_uuid": "02416d35-a80f-44a3-8277-9404f621a69b", "from_email":
+ "noreply@uber.com", "job_uuid": "0248ca25-92dc-4887-ba21-019614a3d187",
+ "mainRecipient": "<ruslanvs@yahoo.com>", "message_type": "transactional",
+ "message_uuid": "7707386e-d9db-5538-b40a-b2b65c184f1c", "receipt_templater":
+ "completed_receipt", "to_user_uuid": "02416d35-a80f-44a3-8277-9404f621a69b",
+ "unique_id": "7707386e-d9db-5538-b40a-b2b65c184f1c"}
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Length: 81079
+
+<!doctype html><html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:=
+schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:offi=
+ce"><head><title></title><meta http-equiv=3D"x-ua-compatible" content=3D"IE=
+=3Dedge"><meta charset=3D"utf-8"><meta name=3D"viewport" content=3D"width=
+=3Ddevice-width,initial-scale=3D1"><meta name=3D"color-scheme" content=3D"l=
+ight dark"><meta name=3D"supported-color-schemes" content=3D"light dark onl=
+y"><style type=3D"text/css">body{margin:0;padding:0;-webkit-text-size-adjus=
+t:100%;-ms-text-size-adjust:100%}table,td{border-collapse:collapse;mso-tabl=
+e-lspace:0;mso-table-rspace:0}@font-face{font-family:ubermovelight;src:url(=
+https://d1a3f4spazzrp4.cloudfront.net/emails/2019/global/fonts/UberMove-Lig=
+ht.woff2)format("woff2"),url(https://d1a3f4spazzrp4.cloudfront.net/emails/2=
+019/global/fonts/UberMove-Light.woff)format("woff");font-weight:400!importa=
+nt;font-style:normal!important;mso-font-alt:"Arial"}@font-face{font-family:=
+ubermoveregular;src:url(https://d1a3f4spazzrp4.cloudfront.net/emails/2019/g=
+lobal/fonts/UberMove-Regular.woff2)format("woff2"),url(https://d1a3f4spazzr=
+p4.cloudfront.net/emails/2019/global/fonts/UberMove-Regular.woff)format("wo=
+ff");font-weight:400!important;font-style:normal!important;mso-font-alt:"Ar=
+ial"}@font-face{font-family:ubermovemedium;src:url(https://d1a3f4spazzrp4.c=
+loudfront.net/emails/2019/global/fonts/UberMove-Medium.woff2)format("woff2"=
+),url(https://d1a3f4spazzrp4.cloudfront.net/emails/2019/global/fonts/UberMo=
+ve-Medium.woff)format("woff");font-weight:400!important;font-style:normal!i=
+mportant;mso-font-alt:"Arial"}@font-face{font-family:ubermovebold;src:url(h=
+ttps://d1a3f4spazzrp4.cloudfront.net/emails/2019/global/fonts/UberMove-Bold=
+=2Ewoff2)format("woff2"),url(https://d1=
+a3f4spazzrp4.cloudfront.net/emails/201=
+9/global/fonts/UberMove-Bold.woff)format("woff");font-weight:400!important;=
+font-style:normal!important;mso-font-alt:"Arial"}@font-face{font-family:ube=
+rmovetextlight;src:url(https://d1a3f4spazzrp4.cloudfront.net/emails/2019/gl=
+obal/fonts/UberMoveText-Light.woff2)format("woff2"),url(https://d1a3f4spazz=
+rp4.cloudfront.net/emails/2019/global/fonts/UberMoveText-Light.woff)format(=
+"woff");font-weight:400!important;font-style:normal!important;mso-font-alt:=
+"Arial"}@font-face{font-family:ubermovetextregular;src:url(https://d1a3f4sp=
+azzrp4.cloudfront.net/emails/2019/global/fonts/UberMoveText-Regular.woff2)f=
+ormat("woff2"),url(https://d1a3f4spazzrp4.cloudfront.net/emails/2019/global=
+/fonts/UberMoveText-Regular.woff)format("woff");font-weight:400!important;f=
+ont-style:normal!important;mso-font-alt:"Arial"}@font-face{font-family:uber=
+movetextmedium;src:url(https://d1a3f4spazzrp4.cloudfront.net/emails/2019/gl=
+obal/fonts/UberMoveText-Medium.woff2)format("woff2"),url(https://d1a3f4spaz=
+zrp4.cloudfront.net/emails/2019/global/fonts/UberMoveText-Medium.woff)forma=
+t("woff");font-weight:400!important;font-style:normal!important;mso-font-al=
+t:"Arial"}@font-face{font-family:ubermovetextbold;src:url(https://d1a3f4spa=
+zzrp4.cloudfront.net/emails/2019/global/fonts/UberMoveText-Bold.woff2)forma=
+t("woff2"),url(https://d1a3f4spazzrp4.cloudfront.net/emails/2019/global/fon=
+ts/UberMoveText-Bold.woff)format("woff");font-weight:400!important;font-sty=
+le:normal!important;mso-font-alt:"Arial"}*{font-family:ubermovetextregular,=
+Arial,sans-serif;margin-inline:0;margin-block:0;padding-inline:0;padding-bl=
+ock:0}nobr{all:unset;display:inline;color:inherit;white-space:nowrap}</styl=
+e><style type=3D"text/css">.notification{background:#eff4fe;background-colo=
+r:#eff4fe}.notification a{color:#000}.notification.info{background:#eff4fe;=
+background-color:#eff4fe}.notification.positive{background:#eaf6ed;backgrou=
+nd-color:#eaf6ed}.notification.warning{background:#fdf2dc;background-color:=
+#fdf2dc}.notification.negative{background:#fff0ee;background-color:#fff0ee}=
+=2Ebody-root{background:#fff;background=
+-color:#fff;color:#000}.total-fare-wra=
+pper .total-fare-content.arrear .total-fare-amount{color:#de1135}.img-dark{=
+display:none}.disclaimer-text a{color:#000!important;font-weight:700!import=
+ant}.disclaimer-action{text-align:right}.disclaimer-action a{color:#000!imp=
+ortant;font-family:UberMoveTextMedium,Arial,sans-serif;font-weight:500!impo=
+rtant;font-size:14px!important;font-size:.875rem!important;line-height:20px=
+!important;line-height:1.25rem!important}.additional-info-value a{color:#00=
+0!important;font-family:UberMoveTextMedium,Arial,sans-serif;font-weight:500=
+!important;font-size:16px!important;font-size:1rem!important;line-height:20=
+px!important;line-height:1.25rem!important}.footer .mobile-content a{text-d=
+ecoration:none}.footer,.footer a{color:#fff!important}.footer a{font-family=
+:UberMoveTextMedium,Arial,sans-serif;font-weight:500!important;font-size:14=
+px!important;line-height:20px!important;font-size:.875rem!important;line-he=
+ight:1.25rem!important}.action-panel .action-panel-button,.action-panel .ac=
+tion-panel-button a{color:#000!important}.mobile-content .hidden{display:no=
+ne!important}.benefit-box{padding-bottom:16px}.benefit-box table:nth-of-typ=
+e(1){border-collapse:separate}.action-panel-title{vertical-align:top}.sc_it=
+em_title{padding-right:8px}.sc_item_quantity{background-color:#e8e8e8;color=
+:#000}.sc_item_title,.sc_item_price{color:#000}.sc_item_sub_text{color:#707=
+070!important}.ad-container{margin-bottom:14px}.header-charge-summary,.head=
+er-charge-summary-table-row{background:#000!important;background-color:#000=
+!important}</style><style type=3D"text/css" data-style-type=3D"dark">@media=
+(prefers-color-scheme:dark){.img-dark{display:block!important}.img-light{di=
+splay:none!important}.header,.header-table-row{background:#292929!important=
+;background-color:#292929!important;color:#fff!important}.header-charge-sum=
+mary,.header-charge-summary-table-row{background:#000!important;background-=
+color:#000!important}.header .date{color:#ddd!important}.body-root{backgrou=
+nd:#161616!important;background-color:#161616!important;color:#fff!importan=
+t}.notification{color:#fff!important;background:#eff4fe!important;backgroun=
+d-color:#eff4fe!important}.notification a{color:#fff!important}.notificatio=
+n.info{background:#182946!important;background-color:#182946!important}.not=
+ification.positive{background:#162f1e!important;background-color:#162f1e!im=
+portant}.notification.warning{background:#39240a!important;background-color=
+:#39240a!important}.notification.negative{background:#4a1216!important;back=
+ground-color:#4a1216!important}.notification-button{background:#22375c!impo=
+rtant;background-color:#22375c!important;color:#dedede!important}.total-far=
+e-wrapper .total-fare-content.arrear .total-fare-amount{color:#de5b5d!impor=
+tant}.divider-wrapper .divider-line{background-color:#292929!important;back=
+ground:#292929!important}.footer .divider-line{background-color:#383838!imp=
+ortant;background:#383838!important}.footer,.footer a{color:#d1d1d1!importa=
+nt}.payment-item .payment-meta-text{color:#ababab!important}.disclaimer-act=
+ion a,.additional-info-value a{color:#fff!important;white-space:nowrap}.act=
+ion-panel{border-color:#292929!important}.action-panel .action-panel-button=
+{background:#383838!important;background-color:#383838!important;color:#ded=
+ede!important}.action-panel .action-panel-button a{color:#dedede!important}=
+=2Epickup-icon-2{background:#dedede!imp=
+ortant}.dropoff-icon-2{background-colo=
+r:initial!important}.vehicle-detail-col{border-bottom:1px solid #292929!imp=
+ortant}.vehicle-detail-label,.address-point-label,.disclaimer-heading,.bene=
+fit-text{color:#dedede!important}.vehicle-detail-desc,.disclaimer-text,.dis=
+claimer-text a{color:#ababab!important}.address-point-desc{color:#8c8c8c!im=
+portant}.benefit-box-table{background:#292929!important;background-color:#2=
+92929!important;border-color:#292929!important}.sc_item_quantity{background=
+-color:#383838!important;color:#fff!important}.sc_item_title,.sc_item_price=
+{color:#fff!important}.sc_item_sub_text{color:#c4c4c4!important}}</style><s=
+tyle type=3D"text/css">@media only screen and (max-width:699px){.header-tab=
+le-cell{padding-right:5px!important;padding-left:5px!important}.header-tabl=
+e-cell-with-text{padding-right:20px!important;padding-left:20px!important}.=
+desktop-content{display:none!important}.mobile-content{display:block!import=
+ant}.mobile-content .hidden{display:table-cell!important}.mobile-table{disp=
+lay:table!important}.mobile-column{width:100%!important}.body-content{paddi=
+ng-top:24px!important;padding-right:24px!important;padding-bottom:32px!impo=
+rtant;padding-left:24px!important}.footer-table-cell{padding-right:24px!imp=
+ortant;padding-left:24px!important}.footer .entity-info{width:75%!important=
+}.footer a{font-size:16px!important;line-height:20px!important;font-size:1r=
+em!important;line-height:1.25rem!important}.mobile-content .address-point-d=
+esc{padding-bottom:24px}.benefit-container,.benefit-box{display:block;width=
+:100%}.benefit-spacer{height:0!important}.membershipLogo-container{padding-=
+left:11px!important}.notification-button{width:auto!important}}</style></he=
+ad><body style=3D"background-color:#d6d6d5"><table width=3D"100%" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border:none;border-collaps=
+e:collapse;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;width:100=
+%"><tr><td></td><td align=3D"center" width=3D"700"><table class=3D"receipt"=
+ align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+presentation" style=3D"width:100%;max-width:700px;font-size:16px"><tbody><t=
+r><td><div><div class=3D"header mj-outlook-group-fix" style=3D"background:#=
+e8e8e8;background-color:#e8e8e8;color:#000" dir=3D"ltr"><table class=3D"hea=
+der-table-row" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"background:#e8e8e8;background-color:#=
+e8e8e8;color:#000;width:100%;table-layout:fixed"><tbody><tr><td class=3D"he=
+ader-table-cell" style=3D"width:70%;vertical-align:middle;padding-left:48px=
+;padding-right:0;padding-bottom:32px;padding-top:32px" class=3D"mobile-colu=
+mn"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"present=
+ation"><tbody><tr><td><img src=3D"https://tb-static.uber.com/prod/receipts/=
+cdn/receipts-v4/uber-logo.png" width=3D"94" height=3D"44"></td></tr></tbody=
+></table></td><td class=3D"desktop-content header-table-cell-with-text" sty=
+le=3D"width:30%;padding-left:0;padding-right:63px;padding-bottom:0;padding-=
+top:32px;font-family:UberMoveTextMedium,Arial,sans-serif;font-size:12px;lin=
+e-height:16px;font-size:.75rem;line-height:1rem;text-align:right;font-weigh=
+t:500;vertical-align:top;color:#4b4b4b" align=3D"right"><div class=3D"date"=
+ style=3D"color:#4b4b4b">Dec 25, 2025</div><div class=3D"date" style=3D"col=
+or:#4b4b4b">6:58 PM</div></td></tr></tbody></table><table class=3D"header-t=
+able-row" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ role=3D"presentation" style=3D"background:#e8e8e8;background-color:#e8e8e8=
+;color:#000;width:100%;table-layout:fixed"><tbody><tr><td class=3D"header-t=
+able-cell-with-text" style=3D"padding-top:8px;padding-left:63px"><div class=
+=3D"tag-wrapper mj-outlook-group-fix"><table class=3D"tag" border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" role=3D"presentation"><tbody><tr style=3D"=
+margin-bottom:16px;display:block"><td class=3D"tag-content negative" dir=3D=
+"ltr" style=3D"background:#de1135;padding-left:4px;padding-right:4px;border=
+-radius:5px"><table><tbody><tr><td valign=3D"middle" style=3D"padding-right=
+:4px;vertical-align:middle"><img src=3D"https://tb-static.uber.com/prod/rec=
+eipts/cdn/receipts-v4/icon_receipt_status_arrears_light.png" height=3D"12" =
+width=3D"12"></td><td style=3D"color:#fff0ee;font-family:UberMoveTextRegula=
+r,Arial,sans-serif;font-weight:500;font-size:12px;font-size:.75rem;line-hei=
+ght:16px;line-height:1rem;padding-top:4px;padding-bottom:4px">Failed paymen=
+t</td></tr></tbody></table></td></tr></tbody></table></div></td></tr><tr st=
+yle=3D"display:none" class=3D"mobile-content"><td class=3D"mobile-column he=
+ader-table-cell-with-text" style=3D"width:65%;padding-left:48px;padding-rig=
+ht:0;padding-bottom:16px;padding-top:0;font-size:14px;line-height:16px;font=
+-size:.875rem;line-height:1rem;font-family:UberMoveTextMedium,Arial,sans-se=
+rif;padding-left:15px;padding-top:10px;font-weight:500"><div class=3D"date"=
+ style=3D"color:#4b4b4b">Dec 25, 2025 , 6:58 PM</div></td></tr><tr><td><tab=
+le width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+presentation"><tbody><tr><td class=3D"header-table-cell-with-text" style=3D=
+"width:70%;padding-left:63px;padding-right:16px;padding-bottom:32px" class=
+=3D"mobile-column"><div class=3D"headerMessage" style=3D"font-size:44px;fon=
+t-size:2.75rem;line-height:52px;line-height:3.25rem;font-family:UberMoveBol=
+d,Arial,sans-serif;font-weight:700;word-wrap:break-word">Thanks for tipping=
+, Ruslan</div><br><div style=3D"font-size:18px;font-size:1.125rem;line-heig=
+ht:28px;line-height:1.75rem;font-family:UberMoveTextRegular,Arial,sans-seri=
+f;font-weight:400">We hope you enjoyed your ride this evening.</div></td><t=
+d class=3D"desktop-content header-table-cell" style=3D"width:30%;text-align=
+:right;padding-left:0;padding-right:48px;padding-bottom:32px" align=3D"righ=
+t"><img src=3D"https://tb-static.uber.com/prod/receipts/cdn/receipts-v4/ube=
+r_rides.png" height=3D"162" style=3D"height:160px;height:10rem"></td></tr><=
+/tbody></table></td></tr></tbody></table></div><div class=3D"body-wrapper m=
+j-outlook-group-fix"><table class=3D"body-root" align=3D"center" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"backg=
+round:#fff;background-color:#fff;width:100%"><tbody><tr><td class=3D"body-c=
+ontent" style=3D"width:100%;vertical-align:middle;padding-left:64px;padding=
+-right:64px;padding-bottom:32px;padding-top:32px"><div class=3D"total-fare-=
+wrapper mj-outlook-group-fix"><table dir=3D"ltr" class=3D"total-fare-conten=
+t received" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"=
+0" role=3D"presentation"><tbody><tr><td data-testid=3D"total_fare_title" cl=
+ass=3D"total-fare-title" style=3D"width:100%;font-family:UberMoveBold,Arial=
+,sans-serif;font-weight:700;font-size:32px;line-height:40px;font-size:2rem;=
+line-height:2.5rem">Total</td><td data-testid=3D"total_fare_amount" class=
+=3D"total-fare-amount" style=3D"font-family:UberMoveBold,Arial,sans-serif;f=
+ont-weight:700;font-size:32px;line-height:40px;font-size:2rem;line-height:2=
+=2E5rem">AED=C2=A041.44</td></tr></tbody=
+></table></div><div class=3D"divider-=
+wrapper mj-outlook-group-fix"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%" style=3D"border:none;border-collapse:collapse;bor=
+der-spacing:0;mso-table-lspace:0;mso-table-rspace:0;width:100%"><tbody><tr>=
+<td style=3D"padding-top:24px;padding-bottom:16px"><table border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" width=3D"100%" align=3D"left" style=3D"bord=
+er:none;border-collapse:collapse;border-spacing:0;mso-table-lspace:0;mso-ta=
+ble-rspace:0;table-layout:fixed;width:100%"><tbody><tr><td class=3D"divider=
+-line" valign=3D"top" align=3D"left" style=3D"font-size:1px;line-height:1px=
+;background-color:#f3f3f3">&nbsp;</td></tr></tbody></table></td></tr></tbod=
+y></table></div><div class=3D"notification-wrapper mj-outlook-group-fix"><t=
+able class=3D"notification negative" align=3D"center" border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;borde=
+r:2px solid transparent;border-radius:8px;font-family:UberMoveTextMedium,Ar=
+ial,sans-serif;margin-bottom:16px"><tbody><tr><td class=3D"notification-con=
+tent" dir=3D"ltr" style=3D"width:100%;vertical-align:middle;padding-top:16p=
+x;padding-right:16px;padding-bottom:16px;padding-left:16px"><table width=3D=
+"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentatio=
+n"><tr><td width=3D"40" height=3D"40"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation"><tr><td style=3D"=
+padding-right:16px;line-height:0"><img src=3D"https://tb-static.uber.com/pr=
+od/receipts/cdn/receipts-v4/notification-negative.png" width=3D"40" height=
+=3D"40"></td></tr></table></td><td style=3D"padding-right:10px"><table bord=
+er=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation"><tr><td =
+style=3D"font-family:UberMoveTextRegular,Arial,sans-serif;font-size:16px;li=
+ne-height:20px;font-size:1rem;line-height:1.5rem;font-weight:400"><div data=
+-testid=3D"notification_0_text">You have an unfinished payment. Please <a h=
+ref=3D"https://email.mgt.uber.com/c/eJyUkU2O3CAQhU8DO0b8mZ8FiyhKHyAXQAWU00T=
+YOBi31LePZhT1ahaTbT3Ve1_Vy63iPuN11RK41MIUtTBwfGVag2JOWsu85no1UoDxiZagvFtMph=
+iENcYq6YSg6-hbxA1qC3sfeLQn0fxKON5y3-g9GJF8Uavg1q8euMLkFRdu4VIoXgzQGqzlVjmDr=
+PiS2LIox5LmwJJMZsnC6VVkovl7xtvL-XdPL3aXQS7My5KZds6yBFIwLrwRGlQRztIW7nMeRH0j=
+8kbkbb58iLzl_sARYQyEcdIN6v4Tcz3evxOI-j6us8H-OInmT7j3_rGlftANzxN-YZzPA8McsJ-=
+QZ-07tJf0wfeV6-gIn8XQgRnrMePE7WgwcYTct6PhxBL_aXR-NuvxOnH8R7nXXv9cGL_K-wjybw=
+AAAP__i2WzzA">review and pay now</a></div></td></tr></table></td></tr></tab=
+le></td></tr></tbody></table></div><div class=3D"fare-info-wrapper"><div cl=
+ass=3D"fare-breakdown-wrapper mj-outlook-group-fix"><table dir=3D"ltr" clas=
+s=3D"fare-breakdown-item" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" width=3D"100%" style=3D"border:none;border-collapse:c=
+ollapse;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;width:100%">=
+<tr><td data-testid=3D"fare_line_item_label_base_fare" class=3D"fare-breakd=
+own-name" valign=3D"top" align=3D"left" style=3D"font-family:UberMoveTextMe=
+dium,Arial,sans-serif;font-weight:500;font-size:16px;line-height:20px;font-=
+size:1rem;line-height:1.25rem;padding-bottom:15px;padding-right:12px;paddin=
+g-top:15px;direction:ltr;text-align:left">Base Fare</td><td data-testid=3D"=
+fare_line_item_amount_base_fare" class=3D"fare-breakdown-amount" valign=3D"=
+top" align=3D"right" style=3D"color:inherit;font-family:UberMoveTextMedium,=
+Arial,sans-serif;font-weight:500;font-size:16px;line-height:20px;font-size:=
+1rem;line-height:1.25rem;padding-bottom:15px;padding-top:15px;text-align:ri=
+ght;white-space:nowrap;direction:ltr">AED=C2=A011.60</td></tr></table><tabl=
+e dir=3D"ltr" class=3D"fare-breakdown-item" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" width=3D"100%" style=3D"border:none=
+;border-collapse:collapse;border-spacing:0;mso-table-lspace:0;mso-table-rsp=
+ace:0;width:100%"><tr><td data-testid=3D"fare_line_item_label_distance" cla=
+ss=3D"fare-breakdown-name" valign=3D"top" align=3D"left" style=3D"font-fami=
+ly:UberMoveTextMedium,Arial,sans-serif;font-weight:500;font-size:16px;line-=
+height:20px;font-size:1rem;line-height:1.25rem;padding-bottom:15px;padding-=
+right:12px;padding-top:15px;direction:ltr;text-align:left">Distance</td><td=
+ data-testid=3D"fare_line_item_amount_distance" class=3D"fare-breakdown-amo=
+unt" valign=3D"top" align=3D"right" style=3D"color:inherit;font-family:Uber=
+MoveTextMedium,Arial,sans-serif;font-weight:500;font-size:16px;line-height:=
+20px;font-size:1rem;line-height:1.25rem;padding-bottom:15px;padding-top:15p=
+x;text-align:right;white-space:nowrap;direction:ltr">AED=C2=A020.21</td></t=
+r></table><table dir=3D"ltr" class=3D"fare-breakdown-item" border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%" style=
+=3D"border:none;border-collapse:collapse;border-spacing:0;mso-table-lspace:=
+0;mso-table-rspace:0;width:100%"><tr><td data-testid=3D"fare_line_item_labe=
+l_time" class=3D"fare-breakdown-name" valign=3D"top" align=3D"left" style=
+=3D"font-family:UberMoveTextMedium,Arial,sans-serif;font-weight:500;font-si=
+ze:16px;line-height:20px;font-size:1rem;line-height:1.25rem;padding-bottom:=
+15px;padding-right:12px;padding-top:15px;direction:ltr;text-align:left">Tim=
+e</td><td data-testid=3D"fare_line_item_amount_time" class=3D"fare-breakdow=
+n-amount" valign=3D"top" align=3D"right" style=3D"color:inherit;font-family=
+:UberMoveTextMedium,Arial,sans-serif;font-weight:500;font-size:16px;line-he=
+ight:20px;font-size:1rem;line-height:1.25rem;padding-bottom:15px;padding-to=
+p:15px;text-align:right;white-space:nowrap;direction:ltr">AED=C2=A01.63</td=
+></tr></table></div><div class=3D"fare-breakdown-wrapper mj-outlook-group-f=
+ix"><table dir=3D"ltr" class=3D"fare-breakdown-item" border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%" style=3D"bo=
+rder:none;border-collapse:collapse;border-spacing:0;mso-table-lspace:0;mso-=
+table-rspace:0;width:100%"><tr><td data-testid=3D"fare_line_item_label_rta_=
+fee" class=3D"fare-breakdown-name" valign=3D"top" align=3D"left" style=3D"f=
+ont-family:UberMoveTextMedium,Arial,sans-serif;font-weight:500;font-size:16=
+px;line-height:20px;font-size:1rem;line-height:1.25rem;padding-bottom:15px;=
+padding-right:12px;padding-top:15px;direction:ltr;text-align:left">RTA fee<=
+/td><td data-testid=3D"fare_line_item_amount_rta_fee" class=3D"fare-breakdo=
+wn-amount" valign=3D"top" align=3D"right" style=3D"color:inherit;font-famil=
+y:UberMoveTextMedium,Arial,sans-serif;font-weight:500;font-size:16px;line-h=
+eight:20px;font-size:1rem;line-height:1.25rem;padding-bottom:15px;padding-t=
+op:15px;text-align:right;white-space:nowrap;direction:ltr">AED=C2=A05.00</t=
+d></tr></table><table dir=3D"ltr" class=3D"fare-breakdown-item" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%" =
+style=3D"border:none;border-collapse:collapse;border-spacing:0;mso-table-ls=
+pace:0;mso-table-rspace:0;width:100%"><tr><td data-testid=3D"fare_line_item=
+_label_tip" class=3D"fare-breakdown-name" valign=3D"top" align=3D"left" sty=
+le=3D"font-family:UberMoveTextMedium,Arial,sans-serif;font-weight:500;font-=
+size:16px;line-height:20px;font-size:1rem;line-height:1.25rem;padding-botto=
+m:15px;padding-right:12px;padding-top:15px;direction:ltr;text-align:left">T=
+ip</td><td data-testid=3D"fare_line_item_amount_tip" class=3D"fare-breakdow=
+n-amount" valign=3D"top" align=3D"right" style=3D"color:inherit;font-family=
+:UberMoveTextMedium,Arial,sans-serif;font-weight:500;font-size:16px;line-he=
+ight:20px;font-size:1rem;line-height:1.25rem;padding-bottom:15px;padding-to=
+p:15px;text-align:right;white-space:nowrap;direction:ltr">AED=C2=A03.00</td=
+></tr></table></div><div class=3D"divider-wrapper mj-outlook-group-fix"><ta=
+ble border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=
+=3D"border:none;border-collapse:collapse;border-spacing:0;mso-table-lspace:=
+0;mso-table-rspace:0;width:100%"><tbody><tr><td style=3D"padding-top:0;padd=
+ing-bottom:16px"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%" align=3D"left" style=3D"border:none;border-collapse:collapse;b=
+order-spacing:0;mso-table-lspace:0;mso-table-rspace:0;table-layout:fixed;wi=
+dth:100%"><tbody><tr><td class=3D"divider-line" valign=3D"top" align=3D"lef=
+t" style=3D"font-size:1px;line-height:1px;background-color:#f3f3f3">&nbsp;<=
+/td></tr></tbody></table></td></tr></tbody></table></div></div><div class=
+=3D"panel-wrapper mj-outlook-group-fix"><table class=3D"panel-content" alig=
+n=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"prese=
+ntation" width=3D"100%"><tbody><tr><td class=3D"panel-title" style=3D"width=
+:100%;font-family:UberMoveBold,Arial,sans-serif;font-weight:700;font-size:2=
+4px;line-height:32px;font-size:1.5rem;line-height:2rem;padding-top:16px;pad=
+ding-bottom:8px">Payments</td></tr><tr><td class=3D"panel-content" style=3D=
+"width:100%"><div class=3D"payments-wrapper mj-outlook-group-fix"><table cl=
+ass=3D"payments-content" align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td dir=3D"=
+ltr" class=3D"payment-item" style=3D"padding:12px 0"><table align=3D"center=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" wi=
+dth=3D"100%"><tbody><tr><td style=3D"text-align:left" width=3D"55"><img src=
+=3D"https://tb-static.uber.com/prod/wallet/icons/apple_pay_3x.png" width=3D=
+"35" height=3D"32" border=3D"0" style=3D"display:inline-block;padding-right=
+:18px;vertical-align:middle;width:32px;height:32px;max-width:100%"></td><td=
+><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentati=
+on" width=3D"100%"><tbody><tr><td><table border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td data-tes=
+tid=3D"payments_0_Card.String" style=3D"text-align:left;font-family:UberMov=
+eTextMedium,Arial,sans-serif;font-weight:500;font-size:16px;line-height:20p=
+x;font-size:1rem;line-height:1.25rem" align=3D"left">Apple Pay Visa =E2=80=
+=A2=E2=80=A2=E2=80=A2=E2=80=A22898</td><td data_testid=3D"payments_0_Amount=
+Charged" style=3D"text-align:right;vertical-align:middle" align=3D"right"><=
+font style=3D"font-family: UberMoveTextMedium, Arial, sans-serif;font-weigh=
+t: 500;font-size:16px;font-size:1rem;text-align: right; direction: ltr; ver=
+tical-align: middle; white-space: nowrap;">AED=C2=A038.44</font></td></tr><=
+/tbody></table></td></tr><tr><td><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td data-test=
+id=3D"payments_0_date_time" class=3D"payment-meta-text" style=3D"text-align=
+:left;font-family:UberMoveTextRegular,Arial,sans-serif;font-weight:400;font=
+-size:14px;line-height:20px;font-size:.875rem;line-height:1.25rem;color:#4b=
+4b4b" align=3D"left">12/25/25 7:15 PM</td><td data-testid=3D"payments_0_Inf=
+o" class=3D"payment-meta-text" style=3D"text-align:right;font-family:UberMo=
+veTextRegular,Arial,sans-serif;font-weight:400;font-size:14px;line-height:2=
+0px;font-size:.875rem;line-height:1.25rem;color:#4b4b4b" align=3D"right"></=
+td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table=
+></td></tr><tr><td dir=3D"ltr" class=3D"payment-item" style=3D"padding:12px=
+ 0"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0=
+" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"text-align:l=
+eft" width=3D"55"><img src=3D"https://tb-static.uber.com/prod/wallet/icons/=
+apple_pay_3x.png" width=3D"35" height=3D"32" border=3D"0" style=3D"display:=
+inline-block;padding-right:18px;vertical-align:middle;width:32px;height:32p=
+x;max-width:100%"></td><td><table border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td><table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"1=
+00%"><tbody><tr><td data-testid=3D"payments_1_Card.String" style=3D"text-al=
+ign:left;font-family:UberMoveTextMedium,Arial,sans-serif;font-weight:500;fo=
+nt-size:16px;line-height:20px;font-size:1rem;line-height:1.25rem" align=3D"=
+left">Apple Pay Visa =E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A22898</td><td data_=
+testid=3D"payments_1_AmountCharged" style=3D"text-align:right;vertical-alig=
+n:middle" align=3D"right"><img src=3D"https://tb-static.uber.com/prod/recei=
+pts/cdn/receipts-v4/icon_alert.png" width=3D"14" height=3D"14" border=3D"0"=
+ style=3D"-ms-interpolation-mode:bicubic;clear:both;display:inline-block;he=
+ight:14px;max-width:100%;outline:none;text-decoration:none;width:14px;verti=
+cal-align:middle">
+<font style=3D"font-family: UberMoveTextMedium, Arial, sans-serif;font-weig=
+ht: 500;font-size:16px;font-size:1rem;text-align: right; direction: ltr; ve=
+rtical-align: middle; white-space: nowrap;">AED=C2=A03.00</font></td></tr><=
+/tbody></table></td></tr><tr><td><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td data-test=
+id=3D"payments_1_date_time" class=3D"payment-meta-text" style=3D"text-align=
+:left;font-family:UberMoveTextRegular,Arial,sans-serif;font-weight:400;font=
+-size:14px;line-height:20px;font-size:.875rem;line-height:1.25rem;color:#4b=
+4b4b" align=3D"left">12/26/25 11:06 AM</td><td data-testid=3D"payments_1_In=
+fo" class=3D"payment-meta-text" style=3D"text-align:right;font-family:UberM=
+oveTextRegular,Arial,sans-serif;font-weight:400;font-size:14px;line-height:=
+20px;font-size:.875rem;line-height:1.25rem;color:#4b4b4b" align=3D"right">F=
+ailed</td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody>=
+</table></td></tr></tbody></table></div><div class=3D"divider-wrapper mj-ou=
+tlook-group-fix"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%" style=3D"border:none;border-collapse:collapse;border-spacing:0=
+;mso-table-lspace:0;mso-table-rspace:0;width:100%"><tbody><tr><td style=3D"=
+padding-top:0;padding-bottom:8px"><table border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" width=3D"100%" align=3D"left" style=3D"border:none;border-co=
+llapse:collapse;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;tabl=
+e-layout:fixed;width:100%"><tbody><tr><td class=3D"divider-line" valign=3D"=
+top" align=3D"left" style=3D"font-size:1px;line-height:1px;background-color=
+:#f3f3f3">&nbsp;</td></tr></tbody></table></td></tr></tbody></table></div><=
+/td></tr></tbody></table></div><div class=3D"disclaimers-wrapper mj-outlook=
+-group-fix"><table dir=3D"ltr" class=3D"disclaimers-list-item" align=3D"cen=
+ter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation"=
+ width=3D"100%" style=3D"border:none;border-collapse:collapse;border-spacin=
+g:0;mso-table-lspace:0;mso-table-rspace:0;width:100%"><tbody><tr><td class=
+=3D"disclaimer-text" width=3D" 80% " style=3D"width:80%;font-family:UberMov=
+eTextRegular,Arial,sans-serif;font-weight:400;font-size:14px;line-height:20=
+px;font-size:.875rem;line-height:1.25rem;color:#4b4b4b;border:none">Want to=
+ switch your payment method?</td><td class=3D"disclaimer-button" width=3D" =
+20% " style=3D"width:20%;background:#f3f3f3;background-color:#f3f3f3;border=
+-radius:9999px;border-collapse:separate;padding:10px" align=3D"center"><a h=
+ref=3D"https://email.mgt.uber.com/c/eJyUU01r4zwQ_jX2TUHfkg8-lDdvYGFPhT2bkTR=
+utLUtV5bbzf76RWkJFHpIL8bSwzxfjPwUcSnDvsfQUy6ZDkIRsHQkUoIglhtDOknlqDkD3bk29K=
+KzSvsWe2a0NoJbxtoxp3nAGeLULynjOl0aSXeH-eDT3J575xVVRmpJmRkDBR-oA-FcQHAOGLSxN=
+4YaYTWS0AVHlBKWOEmBOO608szKkflG0qpxuDH_Tu7m3XrginQ8eCKtNcQBZ4SyTjMJIjBr2qk_=
+l7JujXho-KnhpxwDbodteTpMcXlu-OnhTf1dGn562Z_fGnEaYtqGMDXiWAUbruqgqqOKn7Z9XVM=
+uw56nipx8Wgr-KT9CPR3BOZTAkUiuq58RiHWdJAY7b8OIUjNZafQZp_XX48_r0Lu7zzIVv-V9v7=
+l-lZTUAjXEmtEQ6TAQGKUkRvsgOisUWtZwPcAScorh7hjf91NbzNv1F3KJfsJ34rdY_JmUM5IVL=
+jMuhcxYzimQMWUCZIWtkJLjepVdUsCP6u5Lprj-3DgFpUSHIwEJjkgNjljKWF1m5kerHFO8FrLN=
+5bJiI46insaUPQ4ZQ8zoSyOOrJ0hLo_o41pfRt-I__K-TbC8bo2kFzindE0u_m9n3DZ4wqHy9SX=
+DsoEvMS0w3aDrbt6z2W3uv5JpM3qMaxkKzusEBXPv07xOWDAMH1hbvrpLw75h_sbD3pf4suNwr9=
+_Xnv8LAAD__4avTIs" style=3D"text-align:center;width:100%;vertical-align:mid=
+dle;text-decoration:none;pointer-events:none;display:inline-block"><table a=
+lign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pr=
+esentation" style=3D"margin:0 auto"><tbody><tr><td height=3D"24" width=3D"2=
+4"><img src=3D"https://tb-static.uber.com/prod/receipts/cdn/receipts-v4/Swi=
+tch.png" height=3D"24" width=3D"24" style=3D"-ms-interpolation-mode:bicubic=
+;border:none;clear:both;display:inline-block;height:24px;outline:none;text-=
+decoration:none;width:24px;vertical-align:middle"></td><td class=3D"disclai=
+mer-buttonText" style=3D"padding-left:8px;text-align:center;font-family:Ube=
+rMoveTextMedium,Arial,sans-serif;font-weight:500;font-size:14px;line-height=
+:16px;font-size:.875rem;line-height:1rem;color:#000" align=3D"center" valig=
+n=3D"middle">Switch</td></tr></tbody></table></a></td></tr></tbody></table>=
+<div class=3D"divider-wrapper mj-outlook-group-fix"><table border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border:none;border=
+-collapse:collapse;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;w=
+idth:100%"><tbody><tr><td style=3D"padding-top:12px;padding-bottom:12px"><t=
+able border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" align=
+=3D"left" style=3D"border:none;border-collapse:collapse;border-spacing:0;ms=
+o-table-lspace:0;mso-table-rspace:0;table-layout:fixed;width:100%"><tbody><=
+tr><td class=3D"divider-line" valign=3D"top" align=3D"left" style=3D"font-s=
+ize:1px;line-height:1px;background-color:#f3f3f3">&nbsp;</td></tr></tbody><=
+/table></td></tr></tbody></table></div><table dir=3D"ltr" class=3D"disclaim=
+ers-list-item" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" width=3D"100%" style=3D"border:none;border-col=
+lapse:collapse;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;width=
+:100%"><tbody><tr><td class=3D"disclaimer-text" width=3D" 62% " style=3D"wi=
+dth:62%;font-family:UberMoveTextRegular,Arial,sans-serif;font-weight:400;fo=
+nt-size:14px;line-height:20px;font-size:.875rem;line-height:1.25rem;color:#=
+4b4b4b;border:none">Download the receipt in a PDF format</td><td class=3D"d=
+isclaimer-button" width=3D" 38% " style=3D"width:38%;background:#f3f3f3;bac=
+kground-color:#f3f3f3;border-radius:9999px;border-collapse:separate;padding=
+:10px" align=3D"center"><a href=3D"https://email.mgt.uber.com/c/eJyUkruO3CA=
+YhZ8GOlbcDLigiLJxHUXpLS6_M0Q2EMArzdtHs1q52mK25Ujf-Tj6w54gj_U8U7SUS6aimIgzdC=
+NSOkEM15rMkspNcebU7HG0YjaTChgs00ppwQ1jeGvlWOFwabe5NKj7HUl6emgvoRz4ZhVTUnKnT=
+YxaB4Btnrdpi34TYopKcpys1lQLo4DEOXoyTcIQL6kjnns1BWbkxgKS9NHxcpH_Fn-5m-D4RGYe=
+A5HGaOIdZ4SyWTHpRGRG493exqgdiW-IL4gvLUVo_aIhvoyWakd8eQb3AECAVAcSSyh5QB6_7xW=
+QeP35uuDDpfwLQqqPgS0S39vZd5ffOpL07m6lvFeKH_iA3t0fWMe9gh3N5e7CSCW7_Yrev_jMQL=
+jZz2rwh-g64Ki7G9BsKEfdYUBcPzI8Pnsr69mhfeE-zpz-nbA-6_tm-f8AAAD__6FRx4E" styl=
+e=3D"text-align:center;width:100%;vertical-align:middle;text-decoration:non=
+e;pointer-events:none;display:inline-block"><table align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"m=
+argin:0 auto"><tbody><tr><td height=3D"24" width=3D"24"><img src=3D"https:/=
+/tb-static.uber.com/prod/receipts/cdn/receipts-v4/Download_3x.png" height=
+=3D"24" width=3D"24" style=3D"-ms-interpolation-mode:bicubic;border:none;cl=
+ear:both;display:inline-block;height:24px;outline:none;text-decoration:none=
+;width:24px;vertical-align:middle"></td><td class=3D"disclaimer-buttonText"=
+ style=3D"padding-left:8px;text-align:center;font-family:UberMoveTextMedium=
+,Arial,sans-serif;font-weight:500;font-size:14px;line-height:16px;font-size=
+:.875rem;line-height:1rem;color:#000" align=3D"center" valign=3D"middle">Do=
+wnload PDF</td></tr></tbody></table></a></td></tr></tbody></table><div clas=
+s=3D"divider-wrapper mj-outlook-group-fix"><table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border:none;border-collaps=
+e:collapse;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;width:100=
+%"><tbody><tr><td style=3D"padding-top:12px;padding-bottom:12px"><table bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" align=3D"left"=
+ style=3D"border:none;border-collapse:collapse;border-spacing:0;mso-table-l=
+space:0;mso-table-rspace:0;table-layout:fixed;width:100%"><tbody><tr><td cl=
+ass=3D"divider-line" valign=3D"top" align=3D"left" style=3D"font-size:1px;l=
+ine-height:1px;background-color:#f3f3f3">&nbsp;</td></tr></tbody></table></=
+td></tr></tbody></table></div><table dir=3D"ltr" class=3D"disclaimers-list-=
+item" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" width=3D"100%" style=3D"border:none;border-collapse:coll=
+apse;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;width:100%"><tb=
+ody><tr><td class=3D"disclaimer-text" width=3D" 100% " style=3D"width:100%;=
+font-family:UberMoveTextRegular,Arial,sans-serif;font-weight:400;font-size:=
+14px;line-height:20px;font-size:.875rem;line-height:1.25rem;color:#4b4b4b;b=
+order:none"><a href=3D"https://email.mgt.uber.com/c/eJyUksGO3CAQRL8GbqygwYA=
+PHKIo8wH5AasN7QyRbQjglebvo11Fc9rD5NolvaouVdwznWO5rpyCBKNs0pNALzdhDGrhwTkxG2=
+k2CwrtvPIU9OwnGzkF5ax1GrxSfGvlWOjAvIezNKr7gxl5rdTeYjn4PeCUksdZJdLgPAIoFSOab=
+fIIJurEc3BOOu0tiTSnVUyT9mI1EsUKq52i8mZTkRn54fH2JP8u6zO7jwiTmCFFYbx3YkVQQqrZ=
+KoM6Ke_4Hu5j1M70NwY3BreWE7X-pDG4jZZrZ3B7CXdgPn9SzPWjwsD093b1Hc_3zox84L2UT6j=
+-wQ_qHX_RMh6Vwmh4dowjlxP3p_T5xCsV8Ba-suGNIuU6lkFH3XFQC7EcdadBafmn8fHVrSxXp_=
+YfC7jO_Oei5dW87wH-BgAA__-kNr1R">Visit the trip page</a> for more informatio=
+n, including invoices (where available)</td></tr></tbody></table><div class=
+=3D"divider-wrapper mj-outlook-group-fix"><table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border:none;border-collaps=
+e:collapse;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;width:100=
+%"><tbody><tr><td style=3D"padding-top:12px;padding-bottom:12px"><table bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" align=3D"left"=
+ style=3D"border:none;border-collapse:collapse;border-spacing:0;mso-table-l=
+space:0;mso-table-rspace:0;table-layout:fixed;width:100%"><tbody><tr><td cl=
+ass=3D"divider-line" valign=3D"top" align=3D"left" style=3D"font-size:1px;l=
+ine-height:1px;background-color:#f3f3f3">&nbsp;</td></tr></tbody></table></=
+td></tr></tbody></table></div><table dir=3D"ltr" class=3D"disclaimers-list-=
+item" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" width=3D"100%" style=3D"border:none;border-collapse:coll=
+apse;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;width:100%"><tb=
+ody><tr><td class=3D"disclaimer-text" width=3D" 100% " style=3D"width:100%;=
+font-family:UberMoveTextRegular,Arial,sans-serif;font-weight:400;font-size:=
+14px;line-height:20px;font-size:.875rem;line-height:1.25rem;color:#4b4b4b;b=
+order:none">This is not a tax invoice. This is a payment receipt for the tr=
+ansportation service provided by Hasnain.</td></tr></tbody></table><div cla=
+ss=3D"divider-wrapper mj-outlook-group-fix"><table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border:none;border-collaps=
+e:collapse;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;width:100=
+%"><tbody><tr><td style=3D"padding-top:12px;padding-bottom:12px"><table bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" align=3D"left"=
+ style=3D"border:none;border-collapse:collapse;border-spacing:0;mso-table-l=
+space:0;mso-table-rspace:0;table-layout:fixed;width:100%"><tbody><tr><td cl=
+ass=3D"divider-line" valign=3D"top" align=3D"left" style=3D"font-size:1px;l=
+ine-height:1px;background-color:#f3f3f3">&nbsp;</td></tr></tbody></table></=
+td></tr></tbody></table></div><table dir=3D"ltr" class=3D"disclaimers-list-=
+item" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" width=3D"100%" style=3D"border:none;border-collapse:coll=
+apse;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;width:100%"><tb=
+ody><tr><td class=3D"disclaimer-text" width=3D" 100% " style=3D"width:100%;=
+font-family:UberMoveTextRegular,Arial,sans-serif;font-weight:400;font-size:=
+14px;line-height:20px;font-size:.875rem;line-height:1.25rem;color:#4b4b4b;b=
+order:none">Fare does not include fees that may be charged by your bank. Pl=
+ease contact your bank directly for inquiries.</td></tr></tbody></table><di=
+v class=3D"divider-wrapper mj-outlook-group-fix"><table border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"border:none;border-co=
+llapse:collapse;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;widt=
+h:100%"><tbody><tr><td style=3D"padding-top:12px;padding-bottom:12px"><tabl=
+e border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" align=3D"=
+left" style=3D"border:none;border-collapse:collapse;border-spacing:0;mso-ta=
+ble-lspace:0;mso-table-rspace:0;table-layout:fixed;width:100%"><tbody><tr><=
+td class=3D"divider-line" valign=3D"top" align=3D"left" style=3D"font-size:=
+1px;line-height:1px;background-color:#f3f3f3">&nbsp;</td></tr></tbody></tab=
+le></td></tr></tbody></table></div></div><table border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" style=3D"border:none;border-collapse:collapse;border-=
+spacing:0;mso-table-lspace:0;mso-table-rspace:0;width:100%;display:table"><=
+tr><td style=3D"font-family:ubermovebold,Arial,sans-serif;font-size:1.5rem;=
+font-weight:700;line-height:2rem;padding:20px 0 8px">Trip details</td></tr>=
+<tr><td><table dir=3D"ltr" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ width=3D"100%" style=3D"border:none;border-collapse:collapse;border-spacin=
+g:0;mso-table-lspace:0;mso-table-rspace:0;table-layout:auto;width:100%"><tr=
+><td width=3D"56" style=3D"text-align:left;padding-right:16px;line-height:0=
+" valign=3D"top"><img src=3D"https://tb-static.uber.com/prod/receipts/cdn/r=
+eceipts-v4/uber_rides.png" width=3D"56" height=3D"56" style=3D"-ms-interpol=
+ation-mode:bicubic;clear:both;vertical-align:middle;display:inline-block;wi=
+dth:56px;height:56px;outline:none;text-decoration:none;display:inline-block=
+;padding:0;max-width:100%"></td><td class=3D"vehicle-detail-col" valign=3D"=
+top" height=3D"54px" style=3D"border-bottom:1px solid #f3f3f3;padding-top:1=
+2px"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"initi=
+al" style=3D"border:none;border-collapse:collapse;border-spacing:0;mso-tabl=
+e-lspace:0;mso-table-rspace:0;table-layout:auto"><tr><td class=3D"vehicle-d=
+etail-label" data-testid=3D"vehicle_type" style=3D"font-family:UberMoveText=
+Medium,Arial,sans-serif;font-size:1rem;line-height:1.25rem">UberX</td></tr>=
+<tr><td class=3D"vehicle-detail-desc" data-testid=3D"distance_duration" sty=
+le=3D"color:#5e5e5e;font-size:.875rem;line-height:1.25rem">6.84 kilometers,=
+ 11 minutes</td></tr></table></td><td class=3D"vehicle-detail-col" valign=
+=3D"top" height=3D"54px" align=3D"right" style=3D"border-bottom:1px solid #=
+f3f3f3;padding-top:12px"><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" width=3D"initial" style=3D"border:none;border-collapse:collapse;bord=
+er-spacing:0;mso-table-lspace:0;mso-table-rspace:0;table-layout:auto;text-a=
+lign:right"><tr><td class=3D"vehicle-detail-label" style=3D"font-family:Ube=
+rMoveTextMedium,Arial,sans-serif;font-size:1rem;line-height:1.25rem">Licens=
+e Plate:</td></tr><tr><td class=3D"vehicle-detail-desc" style=3D"color:#5e5=
+e5e;font-size:.875rem;line-height:1.25rem">L91667</td></tr></table></td></t=
+r><tr><td style=3D"padding-top:16px"></td></tr></table></td></tr><tr><td><t=
+able class=3D"desktop-content" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"border:none;border-collapse:collapse;border-spacing:0;mso-t=
+able-lspace:0;mso-table-rspace:0;width:100%;display:table;padding-bottom:16=
+px"><tr><td class=3D"desktop-content" valign=3D"top" style=3D"border-right:=
+16px solid transparent;padding-right:16px;width:50%"><table class=3D"hidden=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"=
+border:none;border-collapse:collapse;border-spacing:0;mso-table-lspace:0;ms=
+o-table-rspace:0;table-layout:auto;width:100%"><tr><td style=3D"padding-top=
+:12px"></td></tr><tr><td class=3D"hidden" valign=3D"top" width=3D"8" height=
+=3D"18" style=3D"width:8px;height:18px;padding-left:16px"><img width=3D"8" =
+height=3D"18" src=3D"https://tb-static.uber.com/prod/receipts/cdn/receipts-=
+v4/Pickup-1.png" border=3D"0" style=3D"-ms-interpolation-mode:bicubic;clear=
+:both;display:block;max-width:100%;outline:none;text-decoration:none;width:=
+8px;height:18px"></td><td class=3D"pickup-icon-2 hidden" width=3D"2" style=
+=3D"width:2px;background-color:#000" valign=3D"top"><img class=3D"hidden" s=
+rc=3D"https://tb-static.uber.com/prod/receipts/cdn/receipts-v4/Pickup-2.png=
+" width=3D"2" height=3D"18" border=3D"0" style=3D"-ms-interpolation-mode:bi=
+cubic;clear:both;display:block;max-width:100%;outline:none;text-decoration:=
+none;width:2px;height:18px;background-color:#fff"></td><td class=3D"hidden"=
+ valign=3D"top" width=3D"8" height=3D"18" style=3D"width:8px;height:18px"><=
+img src=3D"https://tb-static.uber.com/prod/receipts/cdn/receipts-v4/Pickup-=
+3.png" width=3D"8" height=3D"18" border=3D"0" style=3D"-ms-interpolation-mo=
+de:bicubic;clear:both;display:block;max-width:100%;outline:none;text-decora=
+tion:none;width:8px;height:18px"></td><td class=3D"hidden" valign=3D"top" s=
+tyle=3D"padding-bottom:29px;padding-left:24px;text-align:left"><table class=
+=3D"hidden" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%"=
+ align=3D"left" style=3D"border:none;border-collapse:collapse;border-spacin=
+g:0;mso-table-lspace:0;mso-table-rspace:0;width:100%;margin-top:-5px"><tr><=
+td class=3D"address-point-label" data-testid=3D"address_point_0_time" valig=
+n=3D"top" align=3D"left" style=3D"color:#000;font-size:1rem;line-height:1.2=
+5rem">7:01 PM</td></tr><tr><td class=3D"address-point-desc" data-testid=3D"=
+address_point_0_address" style=3D"color:#5e5e5e;font-size:.875rem;line-heig=
+ht:1.25rem">Al Na'ayat St - Al Barsha First - Al Barsha - Dubai - =D0=9E=D0=
+=B1=D1=8A=D0=B5=D0=B4=D0=B8=D0=BD=D0=B5=D0=BD=D0=BD=D1=8B=D0=B5 =D0=90=D1=
+=80=D0=B0=D0=B1=D1=81=D0=BA=D0=B8=D0=B5 =D0=AD=D0=BC=D0=B8=D1=80=D0=B0=D1=
+=82=D1=8B</td></tr></table></td></tr><tr><td class=3D"hidden" width=3D"8" h=
+eight=3D"18" style=3D"width:8px;height:18px;padding-left:16px" valign=3D"to=
+p"><img src=3D"https://tb-static.uber.com/prod/receipts/cdn/receipts-v4/Dro=
+poff-1.png" width=3D"8" height=3D"18" border=3D"0" style=3D"-ms-interpolati=
+on-mode:bicubic;clear:both;display:block;height:16px;max-width:100%;outline=
+:none;text-decoration:none;width:8px;height:18px"></td><td class=3D"dropoff=
+-icon-2 hidden" width=3D"2" style=3D"width:2px;background-color:#fff" valig=
+n=3D"top"><img class=3D"hidden" src=3D"https://tb-static.uber.com/prod/rece=
+ipts/cdn/receipts-v4/Dropoff-2.png" width=3D"2" height=3D"18" border=3D"0" =
+style=3D"-ms-interpolation-mode:bicubic;clear:both;display:block;height:18p=
+x;max-width:100%;outline:none;text-decoration:none;width:2px"></td><td clas=
+s=3D"hidden" width=3D"8" height=3D"18" style=3D"width:8px;height:16px" vali=
+gn=3D"top"><img src=3D"https://tb-static.uber.com/prod/receipts/cdn/receipt=
+s-v4/Dropoff-3.png" border=3D"0" width=3D"8" height=3D"18" style=3D"-ms-int=
+erpolation-mode:bicubic;clear:both;display:block;height:16px;max-width:100%=
+;outline:none;text-decoration:none;width:8px;height:18px"></td><td class=3D=
+"hidden" valign=3D"top" style=3D"padding-bottom:12px;padding-left:24px;text=
+-align:left"><table class=3D"hidden" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%" align=3D"left" style=3D"border:none;border-collap=
+se:collapse;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;width:10=
+0%;margin-top:-5px"><tr><td class=3D"address-point-label" data-testid=3D"ad=
+dress_point_1_time" valign=3D"top" align=3D"left" style=3D"color:#000;font-=
+size:1rem;line-height:1.25rem">7:12 PM</td></tr><tr><td class=3D"address-po=
+int-desc" data-testid=3D"address_point_1_address" style=3D"color:#5e5e5e;fo=
+nt-size:.875rem;line-height:1.25rem">Golden Mile 7 - 7 Palm Jumeirah Rd - P=
+alm Jumeirah - Jumeirah - Dubai - =D0=9E=D0=B1=D1=8A=D0=B5=D0=B4=D0=B8=D0=
+=BD=D0=B5=D0=BD=D0=BD=D1=8B=D0=B5 =D0=90=D1=80=D0=B0=D0=B1=D1=81=D0=BA=D0=
+=B8=D0=B5 =D0=AD=D0=BC=D0=B8=D1=80=D0=B0=D1=82=D1=8B</td></tr></table></td>=
+</tr><tr><td style=3D"padding-top:0"></td></tr></table></td><td class=3D"de=
+sktop-content" valign=3D"top" style=3D"width:50%"><img width=3D"312" height=
+=3D"auto" style=3D"border-radius:12px;-ms-interpolation-mode:bicubic;clear:=
+both;display:block;height:auto;max-height:358px;max-width:312px;outline:non=
+e;text-decoration:none;width:100%" src=3D"https://maps.googleapis.com/maps/=
+api/staticmap?size=3D312x358&scale=3D2&markers=3D%7Canchor%3Acenter%7Cicon%=
+3Ahttps%3A%2F%2Fd1a3f4spazzrp4.cloudfront.net%2Freceipt-new%2Forigin%402x.p=
+ng%7Cscale%3A2%7C25.10226%2C55.18367&markers=3D%7Canchor%3Acenter%7Cicon%3A=
+https%3A%2F%2Fd1a3f4spazzrp4.cloudfront.net%2Freceipt-new%2Fdestination%402=
+x.png%7Cscale%3A2%7C25.1103%2C55.1423&path=3Dcolor%3A0x000000FF%7Cweight%3A=
+4%7Cenc%3AaxexC%7D%60yoIaCyDeDlA%7EC%7CIxKcMhADnLdKfAtDo_%40%7EO%7DBrDgAlFk=
+%40rJrAdDzk%40%7Cq%40%7EEpHL%7EAgHdK%7BKUgCx%40eClCmAjIxBxI%5BbEiJlNmM%7EMc=
+ArDRpJoa%40%7Ej%40&style=3Dfeature%3Aadministrative.locality%7Celement%3Ala=
+bels.text%7Ccolor%3A0x556275&style=3Dfeature%3Aadministrative.locality%7Cel=
+ement%3Alabels.text.stroke%7Ccolor%3A0xe9edf3&style=3Dfeature%3Aadministrat=
+ive.neighborhood%7Celement%3Alabels.text.fill%7Ccolor%3A0x90a8dd&style=3Dfe=
+ature%3Alandscape%7Celement%3Ageometry.fill%7Ccolor%3A0xe6e9ec&style=3Dfeat=
+ure%3Alandscape.man_made%7Celement%3Ageometry.fill%7Ccolor%3A0xe6e9ec&style=
+=3Dfeature%3Alandscape.man_made%7Celement%3Ageometry.stroke%7Ccolor%3A0xe6e=
+9ec&style=3Dfeature%3Alandscape.natural.terrain%7Ccolor%3A0xe6e9ec%7Cvisibi=
+lity%3Aoff&style=3Dfeature%3Apoi%7Celement%3Ageometry.fill%7Ccolor%3A0xe6e9=
+ec&style=3Dfeature%3Apoi%7Celement%3Alabels.icon%7Csaturation%3A-100.0&styl=
+e=3Dfeature%3Apoi%7Celement%3Alabels.text.fill%7Ccolor%3A0x6890df%7Csaturat=
+ion%3A-65.0%7Clightness%3A-20.0&style=3Dfeature%3Apoi.park%7Celement%3Ageom=
+etry.fill%7Ccolor%3A0xa7dfb6&style=3Dfeature%3Apoi.park%7Celement%3Alabels.=
+text.fill%7Ccolor%3A0x5ea678%7Csaturation%3A-25.0&style=3Dfeature%3Aroad%7C=
+element%3Alabels.icon%7Csaturation%3A-30.0%7Clightness%3A10.0&style=3Dfeatu=
+re%3Aroad%7Celement%3Alabels.text.fill%7Ccolor%3A0x40484d&style=3Dfeature%3=
+Aroad.arterial%7Celement%3Ageometry.fill%7Ccolor%3A0xffffff&style=3Dfeature=
+%3Aroad.arterial%7Celement%3Ageometry.stroke%7Ccolor%3A0xffffff&style=3Dfea=
+ture%3Aroad.highway%7Celement%3Ageometry.fill%7Ccolor%3A0xa6b5db&style=3Dfe=
+ature%3Aroad.highway%7Celement%3Ageometry.stroke%7Ccolor%3A0x96acd0&style=
+=3Dfeature%3Aroad.highway.controlled_access%7Celement%3Ageometry.fill%7Ccol=
+or%3A0x8b9fd4&style=3Dfeature%3Aroad.highway.controlled_access%7Celement%3A=
+geometry.stroke%7Ccolor%3A0x7996c9&style=3Dfeature%3Aroad.local%7Celement%3=
+Ageometry.fill%7Ccolor%3A0xffffff&style=3Dfeature%3Aroad.local%7Celement%3A=
+geometry.stroke%7Ccolor%3A0xffffff&style=3Dfeature%3Atransit%7Celement%3Ala=
+bels.icon%7Csaturation%3A-65.0&style=3Dfeature%3Atransit.line%7Celement%3Ag=
+eometry.fill%7Ccolor%3A0x29b4e3%7Csaturation%3A-60.0%7Clightness%3A60.0&sty=
+le=3Dfeature%3Atransit.line%7Celement%3Ageometry.stroke%7Ccolor%3A0x29b4e3%=
+7Csaturation%3A-60.0%7Clightness%3A60.0&style=3Dfeature%3Atransit.station.a=
+irport%7Celement%3Ageometry.fill%7Ccolor%3A0xc9d4e3&style=3Dfeature%3Atrans=
+it.station.rail%7Celement%3Alabels.text%7Csaturation%3A-40.0%7Clightness%3A=
+5.0&style=3Dfeature%3Awater%7Celement%3Ageometry.fill%7Ccolor%3A0xacd5f5&ex=
+perience=3D0248ca25-92dc-4887-ba21-019614a3d187&key=3DAIzaSyDU50VAD4HVefGeU=
+pMlFxuCbsCvMrPzwZA&signature=3D0ydH0Lus82P8IG1SVbRH9aSTz48=3D"></td></tr></=
+table><table class=3D"mobile-content" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"16" style=3D"border:none;border-collapse:collapse;border-spacing:0=
+;mso-table-lspace:0;mso-table-rspace:0;width:100%;display:none;padding-top:=
+12px"><tr><td class=3D"mobile-content" style=3D"width:100%;display:none"><t=
+able class=3D"hidden" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"border:none;border-collapse:collapse;border-spacing:0;m=
+so-table-lspace:0;mso-table-rspace:0;table-layout:auto;width:100%"><tr><td =
+style=3D"padding-top:12px"></td></tr><tr><td class=3D"hidden" valign=3D"top=
+" width=3D"8" height=3D"18" style=3D"width:8px;height:18px;padding-left:16p=
+x"><img width=3D"8" height=3D"18" src=3D"https://tb-static.uber.com/prod/re=
+ceipts/cdn/receipts-v4/Pickup-1.png" border=3D"0" style=3D"-ms-interpolatio=
+n-mode:bicubic;clear:both;display:block;max-width:100%;outline:none;text-de=
+coration:none;width:8px;height:18px"></td><td class=3D"pickup-icon-2 hidden=
+" width=3D"2" style=3D"width:2px;background-color:#000" valign=3D"top"><img=
+ class=3D"hidden" src=3D"https://tb-static.uber.com/prod/receipts/cdn/recei=
+pts-v4/Pickup-2.png" width=3D"2" height=3D"18" border=3D"0" style=3D"-ms-in=
+terpolation-mode:bicubic;clear:both;display:block;max-width:100%;outline:no=
+ne;text-decoration:none;width:2px;height:18px;background-color:#fff"></td><=
+td class=3D"hidden" valign=3D"top" width=3D"8" height=3D"18" style=3D"width=
+:8px;height:18px"><img src=3D"https://tb-static.uber.com/prod/receipts/cdn/=
+receipts-v4/Pickup-3.png" width=3D"8" height=3D"18" border=3D"0" style=3D"-=
+ms-interpolation-mode:bicubic;clear:both;display:block;max-width:100%;outli=
+ne:none;text-decoration:none;width:8px;height:18px"></td><td class=3D"hidde=
+n" valign=3D"top" style=3D"padding-bottom:29px;padding-left:24px;text-align=
+:left"><table class=3D"hidden" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" width=3D"100%" align=3D"left" style=3D"border:none;border-collapse:c=
+ollapse;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;width:100%;m=
+argin-top:-5px"><tr><td class=3D"address-point-label" data-testid=3D"addres=
+s_point_0_time" valign=3D"top" align=3D"left" style=3D"color:#000;font-size=
+:1rem;line-height:1.25rem">7:01 PM</td></tr><tr><td class=3D"address-point-=
+desc" data-testid=3D"address_point_0_address" style=3D"color:#5e5e5e;font-s=
+ize:.875rem;line-height:1.25rem">Al Na'ayat St - Al Barsha First - Al Barsh=
+a - Dubai - =D0=9E=D0=B1=D1=8A=D0=B5=D0=B4=D0=B8=D0=BD=D0=B5=D0=BD=D0=BD=D1=
+=8B=D0=B5 =D0=90=D1=80=D0=B0=D0=B1=D1=81=D0=BA=D0=B8=D0=B5 =D0=AD=D0=BC=D0=
+=B8=D1=80=D0=B0=D1=82=D1=8B</td></tr></table></td></tr><tr><td class=3D"hid=
+den" width=3D"8" height=3D"18" style=3D"width:8px;height:18px;padding-left:=
+16px" valign=3D"top"><img src=3D"https://tb-static.uber.com/prod/receipts/c=
+dn/receipts-v4/Dropoff-1.png" width=3D"8" height=3D"18" border=3D"0" style=
+=3D"-ms-interpolation-mode:bicubic;clear:both;display:block;height:16px;max=
+-width:100%;outline:none;text-decoration:none;width:8px;height:18px"></td><=
+td class=3D"dropoff-icon-2 hidden" width=3D"2" style=3D"width:2px;backgroun=
+d-color:#fff" valign=3D"top"><img class=3D"hidden" src=3D"https://tb-static=
+=2Euber.com/prod/receipts/cdn/receipt=
+s-v4/Dropoff-2.png" width=3D"2" height=
+=3D"18" border=3D"0" style=3D"-ms-interpolation-mode:bicubic;clear:both;dis=
+play:block;height:18px;max-width:100%;outline:none;text-decoration:none;wid=
+th:2px"></td><td class=3D"hidden" width=3D"8" height=3D"18" style=3D"width:=
+8px;height:16px" valign=3D"top"><img src=3D"https://tb-static.uber.com/prod=
+/receipts/cdn/receipts-v4/Dropoff-3.png" border=3D"0" width=3D"8" height=3D=
+"18" style=3D"-ms-interpolation-mode:bicubic;clear:both;display:block;heigh=
+t:16px;max-width:100%;outline:none;text-decoration:none;width:8px;height:18=
+px"></td><td class=3D"hidden" valign=3D"top" style=3D"padding-bottom:12px;p=
+adding-left:24px;text-align:left"><table class=3D"hidden" border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" width=3D"100%" align=3D"left" style=3D"bord=
+er:none;border-collapse:collapse;border-spacing:0;mso-table-lspace:0;mso-ta=
+ble-rspace:0;width:100%;margin-top:-5px"><tr><td class=3D"address-point-lab=
+el" data-testid=3D"address_point_1_time" valign=3D"top" align=3D"left" styl=
+e=3D"color:#000;font-size:1rem;line-height:1.25rem">7:12 PM</td></tr><tr><t=
+d class=3D"address-point-desc" data-testid=3D"address_point_1_address" styl=
+e=3D"color:#5e5e5e;font-size:.875rem;line-height:1.25rem">Golden Mile 7 - 7=
+ Palm Jumeirah Rd - Palm Jumeirah - Jumeirah - Dubai - =D0=9E=D0=B1=D1=8A=
+=D0=B5=D0=B4=D0=B8=D0=BD=D0=B5=D0=BD=D0=BD=D1=8B=D0=B5 =D0=90=D1=80=D0=B0=
+=D0=B1=D1=81=D0=BA=D0=B8=D0=B5 =D0=AD=D0=BC=D0=B8=D1=80=D0=B0=D1=82=D1=8B</=
+td></tr></table></td></tr><tr><td style=3D"padding-top:0"></td></tr></table=
+></td></tr><tr><td class=3D"mobile-content" style=3D"width:100%;display:non=
+e"><img id=3D"map_0248ca25-92dc-4887-ba21-019614a3d187_wide" height=3D"auto=
+" width=3D"100%" border=3D"0" style=3D"-ms-interpolation-mode:bicubic;clear=
+:both;display:block;height:auto;max-width:100%;outline:none;text-decoration=
+:none;width:100%;border-radius:12px" src=3D"https://maps.googleapis.com/map=
+s/api/staticmap?size=3D312x358&scale=3D2&markers=3D%7Canchor%3Acenter%7Cico=
+n%3Ahttps%3A%2F%2Fd1a3f4spazzrp4.cloudfront.net%2Freceipt-new%2Forigin%402x=
+=2Epng%7Cscale%3A2%7C25.10226%2C55.183=
+67&markers=3D%7Canchor%3Acenter%7Cicon%=
+3Ahttps%3A%2F%2Fd1a3f4spazzrp4.cloudfront.net%2Freceipt-new%2Fdestination%4=
+02x.png%7Cscale%3A2%7C25.1103%2C55.1423&path=3Dcolor%3A0x000000FF%7Cweight%=
+3A4%7Cenc%3AaxexC%7D%60yoIaCyDeDlA%7EC%7CIxKcMhADnLdKfAtDo_%40%7EO%7DBrDgAl=
+Fk%40rJrAdDzk%40%7Cq%40%7EEpHL%7EAgHdK%7BKUgCx%40eClCmAjIxBxI%5BbEiJlNmM%7E=
+McArDRpJoa%40%7Ej%40&style=3Dfeature%3Aadministrative.locality%7Celement%3A=
+labels.text%7Ccolor%3A0x556275&style=3Dfeature%3Aadministrative.locality%7C=
+element%3Alabels.text.stroke%7Ccolor%3A0xe9edf3&style=3Dfeature%3Aadministr=
+ative.neighborhood%7Celement%3Alabels.text.fill%7Ccolor%3A0x90a8dd&style=3D=
+feature%3Alandscape%7Celement%3Ageometry.fill%7Ccolor%3A0xe6e9ec&style=3Dfe=
+ature%3Alandscape.man_made%7Celement%3Ageometry.fill%7Ccolor%3A0xe6e9ec&sty=
+le=3Dfeature%3Alandscape.man_made%7Celement%3Ageometry.stroke%7Ccolor%3A0xe=
+6e9ec&style=3Dfeature%3Alandscape.natural.terrain%7Ccolor%3A0xe6e9ec%7Cvisi=
+bility%3Aoff&style=3Dfeature%3Apoi%7Celement%3Ageometry.fill%7Ccolor%3A0xe6=
+e9ec&style=3Dfeature%3Apoi%7Celement%3Alabels.icon%7Csaturation%3A-100.0&st=
+yle=3Dfeature%3Apoi%7Celement%3Alabels.text.fill%7Ccolor%3A0x6890df%7Csatur=
+ation%3A-65.0%7Clightness%3A-20.0&style=3Dfeature%3Apoi.park%7Celement%3Age=
+ometry.fill%7Ccolor%3A0xa7dfb6&style=3Dfeature%3Apoi.park%7Celement%3Alabel=
+s.text.fill%7Ccolor%3A0x5ea678%7Csaturation%3A-25.0&style=3Dfeature%3Aroad%=
+7Celement%3Alabels.icon%7Csaturation%3A-30.0%7Clightness%3A10.0&style=3Dfea=
+ture%3Aroad%7Celement%3Alabels.text.fill%7Ccolor%3A0x40484d&style=3Dfeature=
+%3Aroad.arterial%7Celement%3Ageometry.fill%7Ccolor%3A0xffffff&style=3Dfeatu=
+re%3Aroad.arterial%7Celement%3Ageometry.stroke%7Ccolor%3A0xffffff&style=3Df=
+eature%3Aroad.highway%7Celement%3Ageometry.fill%7Ccolor%3A0xa6b5db&style=3D=
+feature%3Aroad.highway%7Celement%3Ageometry.stroke%7Ccolor%3A0x96acd0&style=
+=3Dfeature%3Aroad.highway.controlled_access%7Celement%3Ageometry.fill%7Ccol=
+or%3A0x8b9fd4&style=3Dfeature%3Aroad.highway.controlled_access%7Celement%3A=
+geometry.stroke%7Ccolor%3A0x7996c9&style=3Dfeature%3Aroad.local%7Celement%3=
+Ageometry.fill%7Ccolor%3A0xffffff&style=3Dfeature%3Aroad.local%7Celement%3A=
+geometry.stroke%7Ccolor%3A0xffffff&style=3Dfeature%3Atransit%7Celement%3Ala=
+bels.icon%7Csaturation%3A-65.0&style=3Dfeature%3Atransit.line%7Celement%3Ag=
+eometry.fill%7Ccolor%3A0x29b4e3%7Csaturation%3A-60.0%7Clightness%3A60.0&sty=
+le=3Dfeature%3Atransit.line%7Celement%3Ageometry.stroke%7Ccolor%3A0x29b4e3%=
+7Csaturation%3A-60.0%7Clightness%3A60.0&style=3Dfeature%3Atransit.station.a=
+irport%7Celement%3Ageometry.fill%7Ccolor%3A0xc9d4e3&style=3Dfeature%3Atrans=
+it.station.rail%7Celement%3Alabels.text%7Csaturation%3A-40.0%7Clightness%3A=
+5.0&style=3Dfeature%3Awater%7Celement%3Ageometry.fill%7Ccolor%3A0xacd5f5&ex=
+perience=3D0248ca25-92dc-4887-ba21-019614a3d187&key=3DAIzaSyDU50VAD4HVefGeU=
+pMlFxuCbsCvMrPzwZA&signature=3D0ydH0Lus82P8IG1SVbRH9aSTz48=3D"></td></tr></=
+table></td></tr></table><div class=3D"action-panel-wrapper mj-outlook-group=
+-fix" style=3D"margin-top:16px"><table dir=3D"ltr" class=3D"action-panel" a=
+lign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pr=
+esentation" width=3D"100%" style=3D"border-collapse:separate;border:2px sol=
+id #f3f3f3;border-radius:16px;border-collapse:separate"><tbody><tr><td clas=
+s=3D"action-panel-content" style=3D"width:100%;padding:16px"><table align=
+=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presen=
+tation" width=3D"100%"><tbody><tr><td data-testid=3D"driverInfo_title" clas=
+s=3D"action-panel-title" style=3D"padding-bottom:0;font-family:UberMoveBold=
+,Arial,sans-serif;font-weight:700;font-size:20px;line-height:28px;font-size=
+:1.25rem;line-height:1.75rem">You rode with Hasnain</td><td class=3D"action=
+-panel-rating" data-testid=3D"driverInfo_rating" valign=3D"top" style=3D"pa=
+dding-bottom:0;font-family:UberMoveMedium,Arial,sans-serif;font-weight:500;=
+font-size:16px;line-height:20px;font-size:1rem;line-height:1.25rem;width:25=
+px">4.93</td><td style=3D"padding-left:5px" width=3D"20" height=3D"20" vali=
+gn=3D"top"><img src=3D"https://tb-static.uber.com/prod/receipts/cdn/receipt=
+s-v4/rating_email.png" width=3D"20" height=3D"20" style=3D"height:20px;widt=
+h:20px;outline:none;text-decoration:none" border=3D"0" alt></td></tr></tbod=
+y></table></td></tr></tbody></table></div><div class=3D"panel-wrapper mj-ou=
+tlook-group-fix"><table class=3D"panel-content" align=3D"center" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"=
+><tbody><tr><td class=3D"panel-title" style=3D"width:100%;font-family:UberM=
+oveBold,Arial,sans-serif;font-weight:700;font-size:24px;line-height:32px;fo=
+nt-size:1.5rem;line-height:2rem;padding-top:16px;padding-bottom:16px"></td>=
+</tr><tr><td class=3D"panel-content" style=3D"width:100%"><div class=3D"add=
+itional-info-wrapper mj-outlook-group-fix" dir=3D"ltr"><table class=3D"addi=
+tional-info-item" align=3D"center" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td class=3D"addit=
+ional-info-label" style=3D"width:60%;font-family:UberMoveTextMedium,Arial,s=
+ans-serif;font-weight:500;font-size:16px;line-height:20px;font-size:1rem;li=
+ne-height:1.25rem;padding-right:16px">Want to review your trip history?</td=
+><td class=3D"additional-info-value" style=3D"width:40%;font-family:UberMov=
+eTextMedium,Arial,sans-serif;font-weight:500;font-size:16px;line-height:20p=
+x;font-size:1rem;line-height:1.25rem;text-align:right"><a href=3D"https://e=
+mail.mgt.uber.com/c/eJyUkU2O3CAQhU9jdoz4By9YRFH6ALmAVUA5TYQNATxS3z6aUdSrWXS=
+29UrvfVUvlozn3K4rJ8-E4iZJTcGxnSoFkjphLV0VU7sRHMwaSPJyddpEgp5bY6wUjnOy93pseE=
+Au_qwdW3ksil0B-1usB7n7hClaLpBrNKtVoGVwwogUnd5Z0Eiyt5ZZ6QzStKZAtZaOBsWABhGMj=
+typncdFsY-Mt6fz7xqe7C6C0HQVKVLlnKUBBKeMr4YrkIk7S4q_z9nGIr8t4raIW88J-3i6LeI2=
+e26DHJDPnxhz-_iNX-T3fo0C5_tYFHvAvdbPbfmDHDgG_MJtPhr62eEcEGeuJ5Sn9En3ym2k-69=
+iSMeIuc1t4tEKTOw-1qMVnJi2fxqZX83qdg3s_1HtdeY_F26v8r578TcAAP__mByz6g">My tri=
+ps</a></td></tr></tbody></table><div class=3D"divider-wrapper mj-outlook-gr=
+oup-fix"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" style=3D"border:none;border-collapse:collapse;border-spacing:0;mso-tab=
+le-lspace:0;mso-table-rspace:0;width:100%"><tbody><tr><td style=3D"padding-=
+top:16px;padding-bottom:16px"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%" align=3D"left" style=3D"border:none;border-collap=
+se:collapse;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;table-la=
+yout:fixed;width:100%"><tbody><tr><td class=3D"divider-line" valign=3D"top"=
+ align=3D"left" style=3D"font-size:1px;line-height:1px;background-color:#f3=
+f3f3">&nbsp;</td></tr></tbody></table></td></tr></tbody></table></div></div=
+></td></tr></tbody></table></div><div class=3D"action-panel-wrapper mj-outl=
+ook-group-fix" style=3D"margin-top:16px"><table dir=3D"ltr" align=3D"center=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" wi=
+dth=3D"100%"><tbody><tr><td class=3D"action-panel-content" valign=3D"top" a=
+lign=3D"top" style=3D"padding-right:16px;width:50%"><table class=3D"action-=
+panel" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" ro=
+le=3D"presentation" width=3D"100%" style=3D"border-collapse:separate;border=
+:2px solid #f3f3f3;border-radius:16px;padding:16px"><tbody><tr><td class=3D=
+"action-panel-title" style=3D"padding-bottom:12px;font-family:UberMoveBold,=
+Arial,sans-serif;font-weight:700;font-size:20px;line-height:28px;font-size:=
+1.25rem;line-height:1.75rem">Need help?</td></tr><tr><td class=3D"action-pa=
+nel-message" style=3D"padding-bottom:24px;font-family:UberMoveTextRegular,A=
+rial,sans-serif;font-weight:400;font-size:14px;line-height:20px;font-size:.=
+875rem;line-height:1.25rem">Our support team is happy to help with any conc=
+ern you might have.</td></tr><tr><td class=3D"action-panel-button" style=3D=
+"background:#f3f3f3;background-color:#f3f3f3;border-radius:8px;border-colla=
+pse:separate" align=3D"center"><a href=3D"https://email.mgt.uber.com/c/eJyU=
+kU2O3CAQhU9jdoz4_1mwiKL0AXIBq4BymggbgvFIfftoRlGvZtHZ1iu991W9VAsec72ukgMTips=
+sNQXHNqoUSOqEtdQrpjYjOBgfSQ7SO20SwcCtMVYKxznZRttX3KHUcLSBvT4Wxa6I4y21ndxDsh=
+skGWWOwAG5TQo9Y5LnqH30OpESrGVWOoM0-xyp1tLRqBjQKKLRiTu18bQo9pHx9nT-3eKT3SUQm=
+nqRE1XOWRpBcMq4N1yBzNxZUsN9zn4u8tsibou43bH2p9cibmSHcvzEVPrHU8Iiv4_rrHC8n4ti=
+D7i39rkof5AdzxN-4TofHcMccJyQZmkH1Kf0ifXKUWSEr2LIwISlz3Xi3itMHCG1vVecmNd_Gpl=
+fzdp6nTj-o9PrKH8uXF_lfQ_ibwAAAP__sqixUw" style=3D"text-align:center;width:1=
+00%;vertical-align:middle;text-decoration:none;pointer-events:none;display:=
+inline-block"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" style=3D"margin:0 auto"><tbody><tr><td wi=
+dth=3D"20" style=3D"padding-left:8px"><img src=3D"https://tb-static.uber.co=
+m/prod/receipts/cdn/receipts-v4/icon_support_email.png" height=3D"20" width=
+=3D"20" style=3D"-ms-interpolation-mode:bicubic;border:none;clear:both;disp=
+lay:inline-block;height:20px;max-width:100%;outline:none;text-decoration:no=
+ne;width:20px;vertical-align:middle"></td><td style=3D"padding-left:8px;pad=
+ding-bottom:10px;padding-top:10px;text-align:center;font-family:UberMoveTex=
+tMedium,Arial,sans-serif;font-weight:500;font-size:14px;line-height:16px;fo=
+nt-size:.875rem;line-height:1rem" align=3D"center" valign=3D"middle">Contac=
+t support</td></tr></tbody></table></a></td></tr></tbody></table></td><td c=
+lass=3D"action-panel-content" valign=3D"top" align=3D"top" style=3D"padding=
+-right:0;width:50%"><table class=3D"action-panel" align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"1=
+00%" style=3D"border-collapse:separate;border:2px solid #f3f3f3;border-radi=
+us:16px;padding:16px"><tbody><tr><td class=3D"action-panel-title" style=3D"=
+padding-bottom:12px;font-family:UberMoveBold,Arial,sans-serif;font-weight:7=
+00;font-size:20px;line-height:28px;font-size:1.25rem;line-height:1.75rem">F=
+orgot something?</td></tr><tr><td class=3D"action-panel-message" style=3D"p=
+adding-bottom:24px;font-family:UberMoveTextRegular,Arial,sans-serif;font-we=
+ight:400;font-size:14px;line-height:20px;font-size:.875rem;line-height:1.25=
+rem">If you lost a item in the car, please report it using the link below.<=
+/td></tr><tr><td class=3D"action-panel-button" style=3D"background:#f3f3f3;=
+background-color:#f3f3f3;border-radius:8px;border-collapse:separate" align=
+=3D"center"><a href=3D"https://email.mgt.uber.com/c/eJyUkU2O3CAUhE9jdozg8b9=
+gEUXpA-QC1gOe046wcTAeqW8f9Sjq1Swmy6Kkr4p6ua60j_m61hIFaGmLMhy9WLjWqLgH53jQQi=
+8WJNqQWIkqeGMzoyidtU6Bl5ItvW0zbbjWuLdOR31MWlyJ-ltuG7tHRFiAUgHUQWAxAReZjVRGk=
+oOiE1ujc8Ipb4mXUBI3RnmetECeIFmTpdeLzJMWz4y3F_l3S6_uPiMYHqBkrr13PCFILmSwUqMq=
+0jtW432M45zUtwluE9zuVI8X66knuBllVEiF-GIXzXUQgXvzlChSCIuHRGICNbMN1_0n5fV4Dhg=
+n9b1fZ8X9_Zy0eOC9tQ-o-sE2Ok_8RfN4HBRHx_3EPNa2Y31ZH1_4ygCsx89iWKdM6zHmQdtRcV=
+CPuW1HpUFl_uex8dlbm6-T-n_c_9rXPxfNX-37HuFvAAAA__9O9bzH" style=3D"text-align=
+:center;width:100%;vertical-align:middle;text-decoration:none;pointer-event=
+s:none;display:inline-block"><table align=3D"center" border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"margin:0 auto"><t=
+body><tr><td width=3D"20" style=3D"padding-left:8px"><img src=3D"https://tb=
+-static.uber.com/prod/receipts/cdn/receipts-v4/icon_report_email.png" heigh=
+t=3D"20" width=3D"20" style=3D"-ms-interpolation-mode:bicubic;border:none;c=
+lear:both;display:inline-block;height:20px;max-width:100%;outline:none;text=
+-decoration:none;width:20px;vertical-align:middle"></td><td style=3D"paddin=
+g-left:8px;padding-bottom:10px;padding-top:10px;text-align:center;font-fami=
+ly:UberMoveTextMedium,Arial,sans-serif;font-weight:500;font-size:14px;line-=
+height:16px;font-size:.875rem;line-height:1rem" align=3D"center" valign=3D"=
+middle">Report lost item</td></tr></tbody></table></a></td></tr></tbody></t=
+able></td></tr></tbody></table></div></td></tr></tbody></table></div><div c=
+lass=3D"footer mj-outlook-group-fix" style=3D"background:#000;background-co=
+lor:#000"><table class=3D"footer-table-row" align=3D"center" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"backgroun=
+d:#000;background-color:#000;width:100%"><tbody><tr><td dir=3D"ltr" class=
+=3D"footer-table-cell"><table class=3D"mobile-table" align=3D"center" borde=
+r=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"=
+width:100%;display:none"><tbody><tr><td class=3D"mobile-content" valign=3D"=
+top" align=3D"left" style=3D"display:none;white-space:nowrap;text-align:lef=
+t;padding-top:32px;padding-bottom:16px"><a style=3D"color:#fff;text-decorat=
+ion:none" href=3D"https://email.mgt.uber.com/c/eJyUkU1uHCEQhU_T7LD4h16wiKL4=
+ALlAq4CaDBENHRosze0jW1Fn48V4-17pva-qYslYxzZnTp4JxU2SmoJjN6oUSOqEtXRVTN2M4GD=
+WQJKXq9MmEvTcGmOlcJyTW2_7hjvk4mvreJTHotgM2F9i28ndg7bgBCgFXDrGI3chGeFCUkyA1Y=
+Jkby2z0hmkaU2Bai0dDYoBDSIYHblTNx4Xxd47Xq7k3y1c7C6C0HQVKVLlnKUBBKeMr4YrkIk7S=
+4q_j3Gci_y2iNdFvEKMbdZxxf2XyA65_sSYj_fz-EV-7_MsUN_ORbEH3Fv7mJc_yI7nCb9wG48D=
+_ehQT4gjtwrlsj4An1mPdP9ZDekYMR9jG7gfBQZ2H9t-FByYtn8eGZ9pbZsn9i98d9b8Z-L2LO-=
+bF38DAAD__6dctF4">My Account</a></td></tr><tr><td class=3D"mobile-content d=
+ivider-line" style=3D"display:none;font-size:1px;line-height:1px;background=
+-color:#292929">&nbsp;</td></tr><tr><td class=3D"mobile-content" valign=3D"=
+top" align=3D"left" style=3D"display:none;white-space:nowrap;text-align:lef=
+t;padding-top:16px;padding-bottom:16px"><a style=3D"color:#fff;text-decorat=
+ion:none" href=3D"https://email.mgt.uber.com/c/eJyUkU2O3CAQhU8DO0b8GfCCRRTF=
+B8gFrALK00TYOBh3q28f9SjyahYzW570ve9RsWTc-nyeOXkutTBJDQwcX5jWoJiT1rJRc70YKcC=
+MgSavRjeYSNELa4xV0glBl1bXGVfIxW-14V6eRPMzYHuLdaU3L4TWC9c4KonJWgSBlqPiQ8JR2x=
+Bp9tZyq5xBlsYU2DAox4LmwIIMZojC6UVEovmr4-0i_6nhcncR5MBGmSLTzlkWQArGxWiEBpWEs=
+7T4W-_7QdQPIicip8fjcaGInAq-QyFy2lu-Q3wSOZ0HtoPIia6Qt98Y8_76LU_Uz3YeBbb7QTR_=
+wq3WD4T6RVc8DnjHuT939L3BdkDsuW5QrujD9ytrafOf1dCGEfPe547rXqBj87Gue8GOaf6f0f7=
+ZW51fg75x7HPLf0-cv-p79_JfAAAA__-urblp">Privacy policy</a></td></tr><tr><td =
+class=3D"mobile-content divider-line" style=3D"display:none;font-size:1px;l=
+ine-height:1px;background-color:#292929">&nbsp;</td></tr><tr><td class=3D"m=
+obile-content" valign=3D"top" align=3D"left" style=3D"display:none;white-sp=
+ace:nowrap;text-align:left;padding-top:16px;padding-bottom:16px"><a style=
+=3D"color:#fff;text-decoration:none" href=3D"https://email.mgt.uber.com/c/e=
+JyUkUtu3DAQRE9D7mjwJ34WXARB5gC5gNAkWx4GlKhQlAdz-8BGoJUX9rYLXfW6K9WC25jPs-TA=
+pRYmq4mB4wvTGhRz0lrmNdeLkQKMjzQH5d1kEsUgrDFWSScEXXpbZ1yh1LC1jnt9Es3PiP0ltZX=
+eg-FTVs4IuaB3gFzFrDEarlz0Ri6SlmAtt8oZZNnnyKZJORY1BxZlNFMSTi8iEc3fM14u5z8tXu=
+wugZyYlzkx7ZxlEaRgXHgjNKgsnKU13MfYD6J-EHkj8vZ4PC4rIm8VX6ESeaMrlO03prK__yYQ9=
+bOfR4Xt7SCaP-He2seC-kVXPA54xXk8dwyjw3ZAGqVtUC_pg-4rt9EePouhHROWfcwD173CwB5S=
+W_eKA_P8X6Pjs1mbzwP7N6o9t_L3xPmrvG9B_gsAAP__ESOy1A">Terms and Conditions</a=
+></td></tr><tr><td class=3D"mobile-content divider-line" style=3D"display:n=
+one;font-size:1px;line-height:1px;background-color:#292929">&nbsp;</td></tr=
+><tr><td class=3D"mobile-content" valign=3D"top" align=3D"left" style=3D"di=
+splay:none;white-space:nowrap;text-align:left;padding-top:16px;padding-bott=
+om:16px"><table class=3D"mobile-table" align=3D"left" border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"display:none"><t=
+body><tr><td style=3D"padding-right:8px"><a href=3D"https://email.mgt.uber.=
+com/c/eJyUkU2O3CAQhU8DO1r8gxcsoih9gFzAKqCcJsHGwXhaffuoR1GvZjGz5aHvfVWVasFtz=
+OdZcuBSC5uVYeD5wrQGxbx0jk2a68VKAXaKNAc1eWMTxSCctU5JLwRdeltnXKHUsLWOe30Qzc-I=
+_ZLaSm9BeXCLTw4E2sg92EWKNElrIjqhvKElOMed8hZZnnJkxijPoubAoozWJOH1IhLR_NlxeZF=
+_t_hy9wmkYZPMiWnvHYsgBeNiskKDysI7WsNtjP0g6huRVyKv9_v9skDC2NqfJ47I65NM5JWuUL=
+afmMr-XE8g6ns_jwrb20E0f8Cttff_6gdd8TjgF87jsWMYHbYD0ihtg_qK3gU_Mx7t4aMa2jFh2=
+cc8cN0rDOwhtXWvODDP_zM6Pnpr83lg_8J1z638PXH-rO9bkP8CAAD__318tA4" style=3D"po=
+inter-events:none"><img src=3D"https://tb-static.uber.com/prod/receipts/cdn=
+/receipts-v4/icon_social_facebook.png" width=3D"30" height=3D"30" border=3D=
+"0" style=3D"-ms-interpolation-mode:bicubic;border:none;clear:both;display:=
+inline-block;height:30px;max-width:100%;outline:none;text-decoration:none;w=
+idth:30px"></a></td><td style=3D"padding-right:8px"><a href=3D"https://emai=
+l.mgt.uber.com/c/eJyUkUGO3CAQRU8DO1pQYMALFlGUPkAuYBVQniayjYPxtPr2UY-iXs1iZs=
+tH77-qSkuhrU_nWXKQYJTNehDo5SyMQS08OCdGI81sQaEdI89Bj36wiVNQzlqnwSvF51bXiVYsS=
+9hqo315MCPPSO2S6spvwUetJakxpuhHNURIBsCiVCar2UTPS3BOOu0tiTzmKIZBexGNRBEh2iEp=
+b2aVmJHPjsuL_KfGl7tPCIMYISdhvHciIigh1WiVQZ2Vd3wJt973g-kfDK4Mrvf7_VK2o-Nbw_X=
+JY3B9ohlc-Ypl-02p7M_9BKZ_tvNYcHs_mJEPvNX68V__4isdB77R1B87hd5wOzD1UjdcXtGH4V=
+fm4y18VsMbJSp7nzqt-4KdWkh13RfqlKf_Ge-fvdXpPKh947znVv6eNH3V9z3AvwAAAP__RJG0g=
+Q" style=3D"pointer-events:none"><img src=3D"https://tb-static.uber.com/pro=
+d/receipts/cdn/receipts-v4/icon_social_instagram.png" width=3D"30" height=
+=3D"30" border=3D"0" style=3D"-ms-interpolation-mode:bicubic;border:none;cl=
+ear:both;display:inline-block;height:30px;max-width:100%;outline:none;text-=
+decoration:none;width:30px"></a></td><td style=3D"padding-right:8px"><a hre=
+f=3D"https://email.mgt.uber.com/c/eJyUkc2O3CAQhJ_G3BjxZ34OHKIo-wCRcrYaaGeIs=
+HEw7GjePppVNKc9zF6rWlVfd8eSce_LGDl5JhTXSc4ULFupUiCpFcZQp5hateCgXSDJS2dnHQl6=
+brQ2UljOydrqtuAGufi9NjzKfVJsBGyXWDdy9SmGwJQBw6U1wa1Bz7BKq53kK7AAJHtjmJFWI00=
+uBTrP0tKgGNAggp4jt2rlcVLs0XF5Jv-p4cluI4iZOpEiVdYaGkBwyrjTXIFM3BpS_LX345zkt0=
+m8TeLtdrtd7nX0EfCR9hAV-xWwkQ3y_hNjPh7X8ZP83sZZYH8_J8XucK31Y17-IBueJ_zGpd8P9=
+L3BfkLsue5QntYH3yvbkeY_qyENI-ajLx23o0DH5mPdjoId0_LfI_0zrS7jxPaF5449_x24vMr7=
+7sW_AAAA__-jx7Qx" style=3D"pointer-events:none"><img src=3D"https://tb-stat=
+ic.uber.com/prod/receipts/cdn/receipts-v4/icon_social_youtube.png" width=3D=
+"30" height=3D"30" border=3D"0" style=3D"-ms-interpolation-mode:bicubic;bor=
+der:none;clear:both;display:inline-block;height:30px;max-width:100%;outline=
+:none;text-decoration:none;width:30px"></a></td></tr></tbody></table></td><=
+/tr></tbody></table></td></tr><tr><td dir=3D"ltr" class=3D"footer-table-cel=
+l" style=3D"padding-left:64px;padding-right:64px;padding-bottom:32px;paddin=
+g-top:32px"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" role=3D"presentation" style=3D"width:100%"><tbody><tr><td valign=
+=3D"top" align=3D"left" style=3D"white-space:nowrap;text-align:left"><span =
+data-testid=3D"company_name_address" class=3D"entity-info" style=3D"font-fa=
+mily:UberMoveTextRegular,Arial,sans-serif;font-weight:400;font-size:14px;li=
+ne-height:20px;font-size:.875rem;line-height:1.25rem;width:200px;white-spac=
+e:initial;display:inline-block;color:#a6a6a6">Uber B.V.<br>Burgerweeshuispa=
+d 301<br>1076 HR Amsterdam</span></td><td valign=3D"top" align=3D"right" st=
+yle=3D"text-align:right;white-space:nowrap"><table align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"w=
+idth:100%"><tbody><tr><td class=3D"desktop-content" valign=3D"top" align=3D=
+"left" style=3D"white-space:nowrap;text-align:right"><a href=3D"https://ema=
+il.mgt.uber.com/c/eJyUkU1uHCEQhU_T7LD4h16wiKL4ALlAq4CaDBENHRosze0jW1Fn48V4-=
+17pva-qYslYxzZnTp4JxU2SmoJjN6oUSOqEtXRVTN2M4GDWQJKXq9MmEvTcGmOlcJyTW2_7hjvk=
+4mvreJTHotgM2F9i28ndg7bgBCgFXDrGI3chGeFCUkyA1YJkby2z0hmkaU2Bai0dDYoBDSIYHbl=
+TNx4Xxd47Xq7k3y1c7C6C0HQVKVLlnKUBBKeMr4YrkIk7S4q_j3Gci_y2iNdFvEKMbdZxxf2XyA=
+65_sSYj_fz-EV-7_MsUN_ORbEH3Fv7mJc_yI7nCb9wG48D_ehQT4gjtwrlsj4An1mPdP9ZDekYM=
+R9jG7gfBQZ2H9t-FByYtn8eGZ9pbZsn9i98d9b8Z-L2LO-bF38DAAD__6dctF4" style=3D"co=
+lor:#fff;text-decoration:underline">My Account</a></td></tr><tr><td class=
+=3D"desktop-content" valign=3D"top" align=3D"left" style=3D"white-space:now=
+rap;text-align:right;padding-top:16px"><a href=3D"https://email.mgt.uber.co=
+m/c/eJyUkU2O3CAQhU8DO0b8GfCCRRTFB8gFrALK00TYOBh3q28f9SjyahYzW570ve9RsWTc-ny=
+eOXkutTBJDQwcX5jWoJiT1rJRc70YKcCMgSavRjeYSNELa4xV0glBl1bXGVfIxW-14V6eRPMzYH=
+uLdaU3L4TWC9c4KonJWgSBlqPiQ8JR2xBp9tZyq5xBlsYU2DAox4LmwIIMZojC6UVEovmr4-0i_=
+6nhcncR5MBGmSLTzlkWQArGxWiEBpWEs7T4W-_7QdQPIicip8fjcaGInAq-QyFy2lu-Q3wSOZ0H=
+toPIia6Qt98Y8_76LU_Uz3YeBbb7QTR_wq3WD4T6RVc8DnjHuT939L3BdkDsuW5QrujD9ytrafO=
+f1dCGEfPe547rXqBj87Gue8GOaf6f0f7ZW51fg75x7HPLf0-cv-p79_JfAAAA__-urblp" styl=
+e=3D"color:#fff;text-decoration:underline">Privacy policy</a></td></tr><tr>=
+<td class=3D"desktop-content" valign=3D"top" align=3D"left" style=3D"white-=
+space:nowrap;text-align:right;padding-top:16px"><a href=3D"https://email.mg=
+t.uber.com/c/eJyUkUtu3DAQRE9D7mjwJ34WXARB5gC5gNAkWx4GlKhQlAdz-8BGoJUX9rYLXf=
+W6K9WC25jPs-TApRYmq4mB4wvTGhRz0lrmNdeLkQKMjzQH5d1kEsUgrDFWSScEXXpbZ1yh1LC1j=
+nt9Es3PiP0ltZXeg-FTVs4IuaB3gFzFrDEarlz0Ri6SlmAtt8oZZNnnyKZJORY1BxZlNFMSTi8i=
+Ec3fM14u5z8tXuwugZyYlzkx7ZxlEaRgXHgjNKgsnKU13MfYD6J-EHkj8vZ4PC4rIm8VX6ESeaM=
+rlO03prK__yYQ9bOfR4Xt7SCaP-He2seC-kVXPA54xXk8dwyjw3ZAGqVtUC_pg-4rt9EePouhHR=
+OWfcwD173CwB5SW_eKA_P8X6Pjs1mbzwP7N6o9t_L3xPmrvG9B_gsAAP__ESOy1A" style=3D"=
+color:#fff;text-decoration:underline">Terms and Conditions</a></td></tr></t=
+body></table></td></tr><tr><td valign=3D"top" align=3D"left" style=3D"text-=
+align:left;white-space:nowrap;padding-top:16px"><img src=3D"https://tb-stat=
+ic.uber.com/prod/receipts/cdn/receipts-v4/uber_footer_icon.png" width=3D"74=
+" height=3D"44"></td><td valign=3D"bottom" align=3D"right" style=3D"text-al=
+ign:right;white-space:nowrap"><table align=3D"right" border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" role=3D"presentation"><tbody><tr><td class=3D"de=
+sktop-content" valign=3D"bottom" style=3D"padding-left:8px"><a href=3D"http=
+s://email.mgt.uber.com/c/eJyUkU2O3CAQhU8DO1r8gxcsoih9gFzAKqCcJsHGwXhaffuoR1=
+GvZjGz5aHvfVWVasFtzOdZcuBSC5uVYeD5wrQGxbx0jk2a68VKAXaKNAc1eWMTxSCctU5JLwRde=
+ltnXKHUsLWOe30Qzc-I_ZLaSm9BeXCLTw4E2sg92EWKNElrIjqhvKElOMed8hZZnnJkxijPoubA=
+oozWJOH1IhLR_NlxeZF_t_hy9wmkYZPMiWnvHYsgBeNiskKDysI7WsNtjP0g6huRVyKv9_v9skD=
+C2NqfJ47I65NM5JWuULafmMr-XE8g6ns_jwrb20E0f8Cttff_6gdd8TjgF87jsWMYHbYD0ihtg_=
+qK3gU_Mx7t4aMa2jFh2cc8cN0rDOwhtXWvODDP_zM6Pnpr83lg_8J1z638PXH-rO9bkP8CAAD__=
+318tA4" style=3D"pointer-events:none"><img src=3D"https://tb-static.uber.co=
+m/prod/receipts/cdn/receipts-v4/icon_social_facebook.png" width=3D"30" heig=
+ht=3D"30" border=3D"0" style=3D"-ms-interpolation-mode:bicubic;border:none;=
+clear:both;display:inline-block;height:30px;max-width:100%;outline:none;tex=
+t-decoration:none;width:30px"></a></td><td class=3D"desktop-content" valign=
+=3D"bottom" style=3D"padding-left:8px"><a href=3D"https://email.mgt.uber.co=
+m/c/eJyUkUGO3CAQRU8DO1pQYMALFlGUPkAuYBVQniayjYPxtPr2UY-iXs1iZstH77-qSkuhrU_=
+nWXKQYJTNehDo5SyMQS08OCdGI81sQaEdI89Bj36wiVNQzlqnwSvF51bXiVYsS9hqo315MCPPSO=
+2S6spvwUetJakxpuhHNURIBsCiVCar2UTPS3BOOu0tiTzmKIZBexGNRBEh2iEpb2aVmJHPjsuL_=
+KfGl7tPCIMYISdhvHciIigh1WiVQZ2Vd3wJt973g-kfDK4Mrvf7_VK2o-Nbw_XJY3B9ohlc-Ypl=
+-02p7M_9BKZ_tvNYcHs_mJEPvNX68V__4isdB77R1B87hd5wOzD1UjdcXtGH4Vfm4y18VsMbJSp=
+7nzqt-4KdWkh13RfqlKf_Ge-fvdXpPKh947znVv6eNH3V9z3AvwAAAP__RJG0gQ" style=3D"p=
+ointer-events:none"><img src=3D"https://tb-static.uber.com/prod/receipts/cd=
+n/receipts-v4/icon_social_instagram.png" width=3D"30" height=3D"30" border=
+=3D"0" style=3D"-ms-interpolation-mode:bicubic;border:none;clear:both;displ=
+ay:inline-block;height:30px;max-width:100%;outline:none;text-decoration:non=
+e;width:30px"></a></td><td class=3D"desktop-content" valign=3D"bottom" styl=
+e=3D"padding-left:8px"><a href=3D"https://email.mgt.uber.com/c/eJyUkc2O3CAQ=
+hJ_G3BjxZ34OHKIo-wCRcrYaaGeIsHEw7GjePppVNKc9zF6rWlVfd8eSce_LGDl5JhTXSc4ULFu=
+pUiCpFcZQp5hateCgXSDJS2dnHQl6brQ2UljOydrqtuAGufi9NjzKfVJsBGyXWDdy9SmGwJQBw6=
+U1wa1Bz7BKq53kK7AAJHtjmJFWI00uBTrP0tKgGNAggp4jt2rlcVLs0XF5Jv-p4cluI4iZOpEiV=
+dYaGkBwyrjTXIFM3BpS_LX345zkt0m8TeLtdrtd7nX0EfCR9hAV-xWwkQ3y_hNjPh7X8ZP83sZZ=
+YH8_J8XucK31Y17-IBueJ_zGpd8P9L3BfkLsue5QntYH3yvbkeY_qyENI-ajLx23o0DH5mPdjoI=
+d0_LfI_0zrS7jxPaF5449_x24vMr77sW_AAAA__-jx7Qx" style=3D"pointer-events:none=
+"><img src=3D"https://tb-static.uber.com/prod/receipts/cdn/receipts-v4/icon=
+_social_youtube.png" width=3D"30" height=3D"30" border=3D"0" style=3D"-ms-i=
+nterpolation-mode:bicubic;border:none;clear:both;display:inline-block;heigh=
+t:30px;max-width:100%;outline:none;text-decoration:none;width:30px"></a></t=
+d></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table>=
+</div></div></td></tr></tbody></table></td><td></td></tr></table><img width=
+=3D"1" height=3D"1" alt=3D"" src=3D"https://email.mgt.uber.com/o/eJyUkTvO2z=
+AQhE8jdvzBx_JVsApygVxAWJKrmIEkKhRlwLcPHASuXDjtDjDft5i8VtrHfF21RKFA2qINRy8WD=
+oCae-UcDyBgsUqiDYmVqIM3NjOK0lnrtPJSsqW3baYN6xr31ulYHxOIK1H_ym1jtxhEBrGk4DJ6=
+bawtPpHJQcEiHCQNrEbnhNPeEi-hJG6M9jyBQJ5UsiZLD4vME4gn4-vV_Kull7vPqAwPqmQO3ju=
+eUEkuZLASUBfpHduw7j8o1-P5c5z0t36dK-73cwLxwFtrz85Jf2cbnSf-pHk8Doqj435iHrXtuL=
+6iv9RPnFmP7zCsU6Z6jHnQdqw4qMfctmOlQWX-l7Hx7tbm66T-H5Nde_190fyp7z2qPwEAAP__z=
+ummGQ"></body></html>

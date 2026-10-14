@@ -1,0 +1,813 @@
+Received: from 10.222.148.10
+ by atlas124.free.mail.ne1.yahoo.com pod-id NONE with HTTPS; Wed, 26 Nov 2025 03:43:44 +0000
+Return-Path: <bounces+18856604-c5ab-ruslanvs=yahoo.com@mailserviceemailout1.namecheap.com>
+X-Originating-Ip: [149.72.140.72]
+Received-SPF: pass (domain of mailserviceemailout1.namecheap.com designates 149.72.140.72 as permitted sender)
+Authentication-Results: atlas124.free.mail.ne1.yahoo.com;
+ dkim=pass header.i=@namecheap.com header.s=s1 arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@sendgrid.info header.s=smtpapi arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=mailserviceemailout1.namecheap.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=REJECT,sp=REJECT) header.from=namecheap.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Wed, 26 Nov 2025 03:43:45 +0000
+X-YMailISG: 7NMtikkWLDtvN_PfXsdYt77bM5qSXV92Aqxxp75KgJoJYF_G
+ g8g.t3VbXYQcW_RpKz6ARKwpf2D6.3f0eLhYcvX2hL4DbGb4SOAVBAc1W3lg
+ VQe6ons0E9ly840AO9AadLUPJQD5nQ3UpvYyOtag5FLANfVY1EOfbVbi4MKD
+ mRX5aXdBeCv24P..RRUGNXBz9tq6JOoYsU0aCGwrUdxtstav4QxekW18WXHh
+ 9c7irKh1P8_sv47GL_hJbsXHO62tVs_5lrNV8e4rysTxXYefVTdkRFiyPtmq
+ QBjtKIqGTd6aNAPd5i7uoh_PhTSs3O8lC3CP3UvAyi9gYKjeh4vdPeYYhmdl
+ 1Qr_eOLW0ioG2Ozm21IqL6IcdPHeLV5YXkgOpM01uQ9FqB6jzx7vDvjW_iQz
+ gbpppRXmWQU0suDfsmrrYQXor4NGVvBlhQ8YS0VlcBNriXQ1UPq3Xt1fqQnc
+ WMKzPCPKOB4IlZNa3DxjK2V7zCTfwmorWl94.SOy1wAJGuqpyHO6T4b5mHOS
+ v7ATPHsWqWjWQYWNlETWuwzt2bdHLZi7hUSVr7Kdp6is.kIoy_5NRcJG6NdV
+ h_b6JIMAVxXSegWvqrHCNgPQBj0dRFgHgdRKaSiWUyQklv0UluKiPf2nrjLh
+ Jq6qrBMq6OIV_Tf7akC6Vmhk6O6xBd4.jsvl93buddsOGInW.aacFXvg4CUG
+ YhLV133tcPx9ldsABunu87M2DlUI4HHf7sTbx47oKwyC7EY8Tuc5UoyKelQw
+ M7Q69oe1y7oHgcgdKbKKWTwGk3J5_LWShW5l3ixsIFXS87k6hmHyD1kS9D1n
+ oSrJjc9UC.gUJ_vvCPN3I3GoMxFkYXQRvkiUruop5jPWQZEaZk3eOBleXXGx
+ 1DE0lVFehk8HPVrxn7cheobp6MslcCyUiD0jBFbG9OUgB2a3JNfwQh6tqW0o
+ qNEAyGOPbsy0D7XSBLtRepdZDnZXu39H9nFzl95YG.JaA0efJ68JsMfgcH4Q
+ 9YgjEXk7xueaWZO2aS3cdt59gGjeci7neFDEGqAAQLIDBjRj_RlMJadBrb6b
+ 4OGiZakwpz.OJKGkEGzc8NeEL4U_Tvw6azsvGQ2AEFHBRMkemkUsk5AXzf0r
+ QBspF8__wZ9wP_UNlPn69GFaGQIyeHdR0zIA_6VD1_qASwfqePhSIElbIUlx
+ yyy3GKFzGlJYUc.Uq8kCMKC9bQ8X4MU-
+Received: from 149.72.140.72 (EHLO o20.mailservice.namecheap.com)
+ by 10.222.148.10 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Wed, 26 Nov 2025 03:43:44 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=namecheap.com;
+	h=content-transfer-encoding:content-type:date:from:mime-version:subject:
+	to:cc:content-type:date:from:subject:to;
+	s=s1; bh=DNPqg87Wlej5VcNS+fUjXlSZAUBxZBc4ym0itAcViak=;
+	b=ND0yAukjfVt+PVGOfIIxsYYP5mkyBu1qhD/EFLNdocxTskCQWrWx38jEPMEkt45P8tFC
+	dSpeoE8ebIHSaTwME8XEotAnRiZ6P0tJxAxlykAYRCY5KMaxeTXXJX2iteY7v2aI67vO3j
+	mEF1/4jZaC7wK+PJysTSZJJHX0nofTgT/JVRTrzxYYTFBslq0FldEXVxll7K5qxUidTBTt
+	RTc2nT64HJ580i00eUwC0Hj6902QfMvQxc1VzKOHVufd5S+Ku8AF+zhzT1fYsIh9iHl5oO
+	gDrkrpNzqO/en18PRTjOhFICJba0MHvOWT8VuxyzVA+6O9+FSfECEHZ3N0IAbb1g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-transfer-encoding:content-type:date:from:mime-version:subject:
+	to:cc:content-type:date:from:subject:to;
+	s=smtpapi; bh=DNPqg87Wlej5VcNS+fUjXlSZAUBxZBc4ym0itAcViak=;
+	b=IAFhXGdLqn2EFpQADPi+JPfgamDXF/E5l6ARGliMjsyOJfgoXHTDN2QIKvNaTBHCRyqK
+	ZCvnY8fLYZGLIxRa8dGk5Q3t0taFeFRa4fkFZM45ZAwQ2DXKGGQ1TTjCEGItB+Ats1A3yt
+	5jPaf3456ytP2HLgRAi2s39bl9ERt2//M=
+Received: by recvd-6bf44c8976-zd5nf with SMTP id recvd-6bf44c8976-zd5nf-1-6926776D-19
+	2025-11-26 03:43:41.773755752 +0000 UTC m=+715528.176738232
+Received: from MTg4NTY2MDQ (unknown)
+	by geopod-ismtpd-18 (SG) with HTTP
+	id z90aS2n7Ss2kHKKzQC481Q
+	Wed, 26 Nov 2025 03:43:41.750 +0000 (UTC)
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Date: Wed, 26 Nov 2025 03:43:41 +0000 (UTC)
+From: Namecheap Renewals <renewals@namecheap.com>
+Mime-Version: 1.0
+Message-ID: <z90aS2n7Ss2kHKKzQC481Q@geopod-ismtpd-18>
+Subject: Ruslan, here's your auto-renewal notice
+X-SG-EID: 
+ =?us-ascii?Q?u001=2ELbfaLz1eb6pjGs=2FQMq5Wx8YREMxM6bKtOEe0O55hd5mR5JXrWzPOm8zZO?=
+ =?us-ascii?Q?GXEpUKOKl9e5HSFebV+rbq67ExHSEaCslnf5dSy?=
+ =?us-ascii?Q?Y0H2dmAMi3eZbyZVHdcGa3G+0XvG1it9QxDF=2F8R?=
+ =?us-ascii?Q?OK3G0oIsfhlwD7z+jhEC2NMFp8+OXQrrWrwQwJD?=
+ =?us-ascii?Q?GpjT6Bte1lFeSO6TdG8r9HMaffctUubLtr5jXin?=
+ =?us-ascii?Q?ADczCIzuGlX7qau+YE4m1ClEtxY09YUJonnIGRf?= =?us-ascii?Q?AUwq?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BgTkyK97hKPG2xXjmonhe2PMSg0T=2FjE5ymX1C?=
+ =?us-ascii?Q?CCZKOL+jmEQwrnp8QjdczLpxb4EYJGFaQ5YLR3Y?=
+ =?us-ascii?Q?Meh1JUQROttInfNWRidiCk0l+KV9=2FOQR6aCC75r?=
+ =?us-ascii?Q?dC9PBbo=2FjgkQgMT=2Fz2YUjKs1lGiNz1u+vlvHdSX?=
+ =?us-ascii?Q?Er7RT6OAjEXlcI0RL5o86W6Duy84AEezYphuTIY?=
+ =?us-ascii?Q?fCcmnaS7Z2mjg+D0YzDVjo=3D?=
+To: ruslanvs@yahoo.com
+X-Entity-ID: u001.5lCqLsX7ifpOSZ9fzJmK6A==
+Content-Length: 40317
+
+<!DOCTYPE html><html><head>
+<title>Namecheap</title>
+<meta charset=3D"utf-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1.=
+0">
+<meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+
+<style type=3D"text/css">
+ /* CUSTOM FONT */ =20
+@import url('https://fonts.googleapis.com/css?family=3DOpen+Sans:400,600,70=
+0');
+
+/* iOS BLUE LINKS */
+a[x-apple-data-detectors] { color: inherit !important; text-decoration: non=
+e !important; font-size: inherit !important; font-family: inherit !importan=
+t; font-weight: inherit !important; line-height: inherit !important; }
+
+.btn_orange { background: #fd4f00; background-image: -webkit-linear-gradien=
+t(top, #FD4F00, #E03821); background-image: -moz-linear-gradient(top, #FD4F=
+00, #E03821); background-image: -ms-linear-gradient(top, #FD4F00, #E03821);=
+ background-image: -o-linear-gradient(top, #FD4F00, #E03821); background-im=
+age: linear-gradient(to bottom, #FD4F00, #E03821); }
+
+.btn_orange:hover { background: #fd4f00; background-image: -webkit-linear-g=
+radient(top, #e03b2e, #d02a2d); background-image: -moz-linear-gradient(top,=
+ #e03b2e, #d02a2d); background-image: -ms-linear-gradient(top, #e03b2e, #d0=
+2a2d); background-image: -o-linear-gradient(top, #e03b2e, #d02a2d); backgro=
+und-image: linear-gradient(to bottom, #e03b2e, #d02a2d); text-decoration: n=
+one; }
+   =20
+.btn_green { background: #89c0bf; background-image: -webkit-linear-gradient=
+(top, #89c0bf, #6f9897); background-image: -moz-linear-gradient(top, #89c0b=
+f, #6f9897); background-image: -ms-linear-gradient(top, #89c0bf, #6f9897); =
+background-image: -o-linear-gradient(top, #89c0bf, #6f9897); background-ima=
+ge: linear-gradient(to bottom, #89c0bf, #6f9897); text-decoration: none; }=20
+   =20
+.btn_green:hover { background: #3cb0fd; background-image: -webkit-linear-gr=
+adient(top, #3cb0fd, #3498db); background-image: -moz-linear-gradient(top, =
+#3cb0fd, #3498db); background-image: -ms-linear-gradient(top, #3cb0fd, #349=
+8db); background-image: -o-linear-gradient(top, #3cb0fd, #3498db); backgrou=
+nd-image: linear-gradient(to bottom, #3cb0fd, #3498db); text-decoration: no=
+ne; }
+
+u + #body a { color: inherit; text-decoration: none; font-size: inherit; fo=
+nt-family: inherit; font-weight: inherit; line-height: inherit; }=20
+   =20
+* { -webkit-text-size-adjust: none; -webkit-text-resize: 100%; text-resize:=
+ 100%; }
+   =20
+</style>=20
+<style type=3D"text/css">
+/* CLIENT-SPECIFIC STYLES */
+body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: =
+100%; }=20
+table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }=20
+img { -ms-interpolation-mode: bicubic; }=20
+img { border: 0; height: auto; line-height: 100%; outline: none; text-decor=
+ation: none; }=20
+table { border-collapse: collapse !important; }=20
+body { height: 100% !important; margin: 0 auto !important; padding: 0 !impo=
+rtant; width: 100% !important; }=20
+
+/* GMAIL ZOOM FIX */=20
+.gmailfix { display: none; display: none!important; }
+   =20
+/* ANDROID CENTER FIX */
+div[style*=3D"margin: 16px 0;"] {
+	margin: 0 !important;}
+</style>
+<!--[if (mso)|(mso 16)]>
+<style type=3D"text/css">
+a {text-decoration: none;}
+</style>
+<![endif]-->
+<!--[if (mso)|(mso 16)]>
+<style type=3D"text/css">
+body, table, td, a, span { font-family: Arial, Helvetica, sans-serif !impor=
+tant; }
+a {text-decoration: none;}
+<![endif]-->
+<!--[if mso]>
+<style type=3D"text/css">
+.fo {font-family: Arial, sans-serif;}
+</style>
+<![endif]-->
+</head>
+<body style=3D"margin:0;padding:0; background: #F2F2F2;" bgcolor=3D"#F2F2F2=
+">
+
+<!--[if !mso]><!-->
+<div style=3D"display: none; max-height: 0px; overflow: hidden;">Payment wi=
+ll be taken from your selected credit card.</div>     =20
+   =20
+<div style=3D"display: none; max-height: 0px; overflow: hidden;">
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;&nbsp;=E2=80=8C&nbsp;=E2=
+=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=
+=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=
+=80=8C&nbsp;=E2=80=8C&nbsp;&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nb=
+sp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nb=
+sp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nb=
+sp;&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=
+=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=
+=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;&nbsp;=E2=80=8C&nb=
+sp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nb=
+sp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nb=
+sp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=
+=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=
+=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=
+=80=8C&nbsp;&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nb=
+sp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nb=
+sp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;</div>
+<!--<![endif]-->
+
+<table border=3D"0" width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" bgco=
+lor=3D"#F2F2F2">
+  <tbody><tr>
+    <td align=3D"center" valign=3D"top" bgcolor=3D"#F2F2F2" style=3D"paddin=
+g:0px 0px 0px;"><!--[if (gte mso 9)|(IE)]>
+ <table width=3D"600" align=3D"center" cellpadding=3D"0" cellspacing=3D"0" =
+border=3D"0">
+ <tr>
+ <td>
+<![endif]-->
+<!-- HEAD -->
+    <table align=3D"center" border=3D"0" width=3D"100%" cellpadding=3D"0" c=
+ellspacing=3D"0" bgcolor=3D"#ffffff" style=3D"width: 600px;">
+       <tbody><tr>
+          <td bgcolor=3D"#F2F2F2"><table align=3D"center" border=3D"0" widt=
+h=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"width: 600px;">
+       <tbody><tr>
+          <td><table width=3D"100%" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0">
+            <tbody><tr>
+              <td width=3D"50%"><table width=3D"100%" border=3D"0" cellspac=
+ing=3D"0" cellpadding=3D"0">
+                <tbody><tr>
+                  <td width=3D"50%" height=3D"20" style=3D"height: 20px;">&=
+nbsp;</td>
+                  <td width=3D"50%" height=3D"20" style=3D"height:20px;">&n=
+bsp;</td>
+                </tr>
+                <tr>
+                  <td align=3D"left">
+                    <table width=3D"100%" border=3D"0" cellspacing=3D"0" ce=
+llpadding=3D"0">
+                      <tbody><tr>
+                        <td align=3D"left" style=3D"padding: 0px 0px 0px 5p=
+x;" class=3D"logo-padding"><a href=3D"http://mailtrackemailout1.namecheap.c=
+om/ls/click?upn=3Du001.BDAwlczXp4OARplXHTzpzGyYDvcI-2B-2F-2FidI2oYwy4qf3Jfl=
+gHtkkjOm2uqrLHbqPJLPixlMklcH3G-2B-2FdijKf72KkZquVw3pffa-2FvXeIkc-2FopEAy6Pw=
+2Ch8ij6UqYShx3ny-2FEQ7Omst7oXb0Y2i68S1h1cEB6gaosDhY8ZRwLsm3stfiUAK2TFwrleHv=
+flPoo6Kss0_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h-2FtnIKNWycBVY-2B9g0=
+oMG-2BU4UTZOy3LfahMA-2FioC05lIE3UfKVcfsd1Y9wmVSbuqim0uPsMLQZ1lxuUWLdVRgptyd=
+FM0caF-2BFw7C-2F6NajfPcR1P3cqn9DsdkpGXPngW-2FYPrwgJ7p-2FzCUcVog-2B9kRF6BzM-=
+2BhlHy44M6mYnjIZRo46zfW14GZCU77-2F2AlHUZ52eUdtYDQ8OiWA6NFw2ch-2F5MidsbzjRBY=
+M7ClF8oxUuI7QL2NMScT7Hm8eSsBl0S0ESGzLcNkMoxdnB2EJZc4EXNWGuVRs6sZVOv5kzaSNh3=
+bvC2QwO8gjo91jvXa5qxn-2F1AkZVicoZVgbaN0Mh6vyvNJHIClAQRJaJN9mVUeyAkcILp6Zm2Q=
+oBqsrrkQiUxZe8tM-3D" target=3D"_blank"><img src=3D"https://mktg.namecheap.c=
+om/assets/common/logos/Namecheap-Logo-240x40px.png" alt=3D"Namecheap" width=
+=3D"220" height=3D"40" border=3D"0" style=3D"color:#de3723; font-family: He=
+lvetica, Arial, sans-serif; font-size: 16px; display: block; text-align:lef=
+t;" class=3D"logo"></a></td>
+                      </tr>
+                  </tbody></table></td>
+                  <td><table width=3D"100%" border=3D"0" cellspacing=3D"0" =
+cellpadding=3D"0" class=3D"mobile-hide">
+                    <tbody><tr>
+                      <td align=3D"right" style=3D"color:#A4A4A4; font-size=
+:16px; font-family: Arial, Helvetica, sans-serif; font-weight: 500; line-he=
+ight: 16px; padding: 22px 15px 4px 0px; text-decoration: none;"><a href=3D"=
+http://mailtrackemailout1.namecheap.com/ls/click?upn=3Du001.BDAwlczXp4OARpl=
+XHTzpzGyYDvcI-2B-2F-2FidI2oYwy4qf1cPciCS6CgUiZayUfRCFXti0PCKtBwkZKQp44zMItL=
+fUg4JzP4Cm58oDlBhnQfs59G9suJkMDALywWXacBclMJfw9tbXioWwFqGXrSKemkrtCeGSYLd3P=
+8e3r2DJySyieBkUw2RRk9MqKHc2Wb46UzjdQOOEFqCqe2-2Fl8Sqot-2FvQ-3D-3DQ-g5_1op4o=
+c6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h-2FtnIKNWycBVY-2B9g0oMG-2BU4UTZOy3Lf=
+ahMA-2FioC05lIE3UfKVcfsd1Y9wmVSbuqim0uPsMLQZ1lxuUWLdVRgptydFM0caF-2BFw7C-2F=
+6NajfPcR1P3cqn9DsdkpGXPngW-2FYPrwgJ7p-2FzCUcVog-2B9kRF6BzM-2BhlHy44M6mYnjIZ=
+Ro46zfW14GZCU77-2F2AlHUZ52eUffVvWXdW3SQKf9HnwD2mcKB5hA94ulrZB5oNYcErFZh0UYy=
+k-2FlI3NKA6G4ozM0jIa4As1L-2FicVbH2nVQ98jyQN5g2aYwwy4SyumRoBxJ8ucWkr8ERhbjva=
+GSIRcMEVXkh4tCEB1RNUjMW0BXXFR4a0buh1XW59Beyarodc-2Bgx-2BqYcDsa4hs-2FDe-2FkW=
+9bG4Ieug-3D" target=3D"_blank" style=3D"color:#A4A4A4; text-decoration: non=
+e;">My Account</a></td>
+                    </tr>
+                  </tbody></table></td>
+                </tr>
+                <tr>
+                  <td height=3D"18" align=3D"left" style=3D"height: 18px;">=
+&nbsp;</td>
+                  <td height=3D"18" align=3D"left" style=3D"height: 18px;">=
+&nbsp;</td>
+                </tr>
+              </tbody></table></td>
+            </tr>
+          </tbody></table></td>
+        </tr>
+</tbody></table></td>
+        </tr>
+      </tbody></table>
+<!-- HEADER -->
+      <table align=3D"center" border=3D"0" width=3D"100%" cellpadding=3D"0"=
+ cellspacing=3D"0" bgcolor=3D"#ffffff" style=3D"width: 600px;">
+        <tbody><tr>
+          <td bgcolor=3D"#5A6060"><table width=3D"100%" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"10">
+            <tbody><tr>
+              <td align=3D"center" style=3D"font-family: 'Open Sans', Arial=
+, Helvetica,  sans-serif; font-size: 26px; font-weight: 600; color:#FFFFFF;=
+ padding: 20px 10px 20px 10px;" class=3D"renew_heading"><span class=3D"fo">=
+Your Card is Ready for Auto-Renewal</span></td>
+            </tr>
+          </tbody></table></td>
+        </tr>
+      </tbody></table>
+      <!-- HERO -->
+      <table align=3D"center" border=3D"0" width=3D"100%" cellpadding=3D"0"=
+ cellspacing=3D"0" bgcolor=3D"#ffffff" style=3D"width: 600px;">
+        <tbody><tr>
+          <td bgcolor=3D"#FFFFFF"><table width=3D"100%" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0">
+              <tbody><tr>
+                <td align=3D"center" style=3D"padding: 24px 30px 18px 30px;=
+"><img src=3D"https://mktg.namecheap.com/transactional/renewal/auto_renewal=
+/Upcoming_Auto-Renewal_3_ActiveCC.png" width=3D"200" height=3D"134" border=
+=3D"0" style=3D"display:block; max-height:134px; max-width:200px; width:100=
+%;" class=3D"img-fluid"></td>
+              </tr>
+            </tbody></table></td>
+        </tr>
+      </tbody></table>
+<!-- INTRO -->
+      <table align=3D"center" border=3D"0" width=3D"100%" cellpadding=3D"0"=
+ cellspacing=3D"0" bgcolor=3D"#ffffff" style=3D"width: 600px;">
+        <tbody><tr>
+          <td bgcolor=3D"#FFFFFF"><table width=3D"100%" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0">
+              <tbody><tr>
+                <td align=3D"left" style=3D"color:#4A4A4A; font-family: Ari=
+al, Helvetica,  sans-serif; font-size: 15px; line-height: 24px; padding: 0p=
+x 40px 15px 40px;" class=3D"salutation_padding"><strong>Hi Ruslan,</strong>=
+</td>
+              </tr>
+              <tr>
+                <td align=3D"left" class=3D"last-padding" style=3D"color:#4=
+A4A4A; font-family: Arial, Helvetica,  sans-serif; font-size: 15px; line-he=
+ight: 24px; padding: 0px 40px 30px 40px;">We thought you'd like to know tha=
+t the following products are set to auto-renew between December 02 and Dece=
+mber 31.</td>
+              </tr>
+          </tbody></table></td>
+        </tr>
+      </tbody></table>
+ <!-- AUTO-RENEWAL DETAILS -->
+      <table align=3D"center" border=3D"0" width=3D"100%" cellpadding=3D"0"=
+ cellspacing=3D"0" bgcolor=3D"#ffffff" style=3D"width: 600px;">
+        <tbody><tr>
+          <td bgcolor=3D"#FFFFFF"><table width=3D"100%" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0">
+              <tbody><tr>
+                <td align=3D"left" style=3D"color:#4A4A4A; font-family: 'Op=
+en Sans', Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 600; =
+padding: 0px 40px 18px 40px;" class=3D"renew_subheading"><span class=3D"fo"=
+>Auto-Renewal Details</span></td>
+              </tr>
+              <tr>
+                <td style=3D"padding: 0px 40px 30px 40px;" class=3D"package=
+-padding">
+                  <table width=3D"100%" border=3D"0" cellspacing=3D"0" cell=
+padding=3D"0">
+                    <tbody><tr>=20
+                      <td bgcolor=3D"#dcdcdc" style=3D"padding: 0px;"><tabl=
+e width=3D"520" border=3D"1" cellpadding=3D"4" cellspacing=3D"1">
+                        <tbody><tr>
+                          <td width=3D"260" align=3D"center" bgcolor=3D"#f3=
+f3f3" style=3D"border: 1px solid #dcdcdc; color:#4A4A4A; font-family: Arial=
+, Helvetica, sans-serif; font-size: 13px; font-weight: 700; line-height: 22=
+px; padding: 10px 0px 10px 0px; width: 260px;">Product Name</td>
+                          <td width=3D"140" align=3D"center" bgcolor=3D"#f3=
+f3f3" style=3D"border: 1px solid #dcdcdc; color:#4A4A4A; font-family: Arial=
+, Helvetica, sans-serif; font-size: 13px; font-weight: 700; line-height: 22=
+px; padding: 10px 0px 10px 0px; width: 130px;">Expiration Date</td>
+                          <td width=3D"140" align=3D"center" bgcolor=3D"#f3=
+f3f3" style=3D"border: 1px solid #dcdcdc; color:#4A4A4A; font-family: Arial=
+, Helvetica, sans-serif; font-size: 13px; font-weight: 700; line-height: 22=
+px; padding: 10px 0px 10px 0px; width: 130px;">Renewal Cost</td>
+                        </tr><!--  -->
+                        <tr>
+                            <td align=3D"center" bgcolor=3D"#FFFFFF" style=
+=3D"border: 1px solid #dcdcdc; color:#4A4A4A; font-family: Arial, Helvetica=
+, sans-serif; font-size: 13px; font-weight: 600; line-height: 22px; padding=
+: 10px 0px 10px 0px;"><a href=3D"" style=3D"color:#4A4A4A; text-decoration:=
+ none;">rtest1.com</a></td>
+                          <td align=3D"center" bgcolor=3D"#FFFFFF" style=3D=
+"border: 1px solid #dcdcdc; color:#4A4A4A; font-family: Arial, Helvetica, s=
+ans-serif; font-size: 13px; font-weight: 600; line-height: 22px; padding: 1=
+0px 0px 10px 0px;">Jan 1, 2026</td>
+                          <td align=3D"center" bgcolor=3D"#FFFFFF" style=3D=
+"border: 1px solid #dcdcdc; color:#4A4A4A; font-family: Arial, Helvetica, s=
+ans-serif; font-size: 13px; font-weight: 600; line-height: 22px; padding: 1=
+0px 0px 10px 0px;">$18.68</td>
+                        </tr><!--  -->
+                        <tr>
+                          <td colspan=3D"2" align=3D"center" bgcolor=3D"#f3=
+f3f3" style=3D"border: 1px solid #dcdcdc; color:#4A4A4A; font-family: Arial=
+, Helvetica, sans-serif; font-size: 13px; font-weight: 700; line-height: 22=
+px; padding: 10px 0px 10px 0px;">Your total renewal cost will be:</td>
+                          <td align=3D"center" bgcolor=3D"#f3f3f3" style=3D=
+"border: 1px solid #dcdcdc; color:#4A4A4A; font-family: Arial, Helvetica, s=
+ans-serif; font-size: 13px; font-weight: 600; line-height: 22px; padding: 1=
+0px 0px 10px 0px;">$18.68</td>
+                        </tr>
+                      =20
+                      </tbody></table></td>
+                    </tr>
+                  </tbody></table>
+                </td>
+              </tr>
+            </tbody></table></td>
+        </tr>
+      </tbody></table>
+<!-- UPDATE CREDIT CARD -->
+      <table align=3D"center" border=3D"0" width=3D"100%" cellpadding=3D"0"=
+ cellspacing=3D"0" bgcolor=3D"#ffffff" style=3D"width: 600px;">
+        <tbody><tr>
+          <td bgcolor=3D"#FFFFFF"><table width=3D"100%" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0">
+              <tbody>
+                  <tr>
+                <td align=3D"left" class=3D"last-padding" style=3D"color:#4=
+A4A4A; font-family: Arial, Helvetica,  sans-serif; font-size: 15px; line-he=
+ight: 24px; padding: 0px 40px 20px 40px;">We will try to auto-renew your do=
+main 30 days before it expires and your Namecheap account will be charged f=
+irst. If we find that there are insufficient funds available, we will then =
+try your default payment card.</td>
+              </tr>
+				  <!--  -->
+                  <tr>
+                <td align=3D"left" class=3D"last-padding" style=3D"color:#4=
+A4A4A; font-family: Arial, Helvetica,  sans-serif; font-size: 15px; line-he=
+ight: 24px; padding: 0px 40px 30px 40px;">If your account balance is empty,=
+ or there are issues with your card, the renewal will not happen.</td>
+              </tr>
+                  <tr>
+                <td align=3D"left" style=3D"color:#4A4A4A; font-family: 'Op=
+en Sans', Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 600; =
+padding: 0px 40px 18px 40px;" class=3D"renew_subheading"><span class=3D"fo"=
+>Please note</span></td>
+              </tr>
+                  <tr>
+                <td align=3D"left" class=3D"last-padding" style=3D"color:#4=
+A4A4A; font-family: Arial, Helvetica,  sans-serif; font-size: 15px; line-he=
+ight: 24px; padding: 0px 40px 20px 40px;">As mentioned above, if there are =
+insufficient funds in your account, your default payment card will be charg=
+ed.</td>
+              </tr>
+                  <tr>
+                <td align=3D"left" class=3D"last-padding" style=3D"color:#4=
+A4A4A; font-family: Arial, Helvetica,  sans-serif; font-size: 15px; line-he=
+ight: 24px; padding: 0px 40px 20px 40px;">You have selected the card (MC **=
+** 4378) for auto-renewal payments. We'll attempt to charge your total bala=
+nce of $18.68 on the day of renewal.</td>
+              </tr>
+              <tr>
+                <td align=3D"left" class=3D"last-padding" style=3D"color:#4=
+A4A4A; font-family: Arial, Helvetica,  sans-serif; font-size: 15px; line-he=
+ight: 24px; padding: 0px 40px 0px 40px;">
+If you need to edit or update your credit card, you can do so easily from w=
+ithin your account.</td>
+              </tr>
+          </tbody></table></td>
+        </tr>
+      </tbody></table>
+<!-- CALL TO ACTION -->
+      <table align=3D"center" border=3D"0" width=3D"100%" cellpadding=3D"0"=
+ cellspacing=3D"0" bgcolor=3D"#ffffff" style=3D"width: 600px;">
+        <tbody><tr>
+          <td bgcolor=3D"#FFFFFF"><table width=3D"100%" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0">
+              <tbody><tr>
+                <td style=3D"padding: 24px 40px 14px 40px;"><table width=3D=
+"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0">
+                  <tbody><tr>
+                    <td align=3D"center"><table border=3D"0" cellspacing=3D=
+"0" cellpadding=3D"0">
+              <tbody><tr>
+                <td align=3D"center" style=3D"-webkit-border-radius: 4px; -=
+moz-border-radius: 4px; border-radius: 4px;" bgcolor=3D"#fd4f00" class=3D"b=
+tn_orange"><a href=3D"http://mailtrackemailout1.namecheap.com/ls/click?upn=
+=3Du001.BDAwlczXp4OARplXHTzpzCgIV6fbOHhsYi5BOf7H4H1kV3Z5GXPoBcfL3ru8DGUbhk2=
+yZywt-2BBx-2BUG9Lk-2FMKrVhrzpiHsi09MkghMPX3BNKd-2FAp6BlafmzkmnRD3GljhSWboSS=
+5EA6-2Brh7jg6rVtkZB-2B-2FQlxQXp3QaUvZik83FAPtGUwzseozoYFz-2Fegn33j-2BrkXKYH=
+leg4gG3HaTxoKEGpG5kBlS7J04HYKQL0jTe8-3Dqc9-_1op4oc6LZimqujS8hUAGO4UexLC-2F7=
+ZOqSAfMvSlq8h-2FtnIKNWycBVY-2B9g0oMG-2BU4UTZOy3LfahMA-2FioC05lIE3UfKVcfsd1Y=
+9wmVSbuqim0uPsMLQZ1lxuUWLdVRgptydFM0caF-2BFw7C-2F6NajfPcR1P3cqn9DsdkpGXPngW=
+-2FYPrwgJ7p-2FzCUcVog-2B9kRF6BzM-2BhlHy44M6mYnjIZRo46zfW14GZCU77-2F2AlHUZ52=
+eUcfHSXIyqZ8bmy9q6lE-2BM2-2Bk9BOueKeoe1-2FEWL-2F-2FvdalzcsvPaLVOvhfwwrsgbIt=
+0HH5MvwH1yUL5W16hwV6XxF6IWmaRvNWRmWSnOJR6-2FqNBHIx1oYKkjsRS81iQijBigl-2BcjY=
+ZoXM88gXbKgVOjRUWwcLK4zs9s5fTtZraXJx3oP5Ufint3W3hz47MFFzTUg-3D" target=3D"_=
+blank" style=3D"font-size: 18px; font-family: Arial, Helvetica, sans-serif;=
+ color: #ffffff; text-decoration: none; font-style: normal; font-weight: 70=
+0; -webkit-border-radius: 4px; -moz-border-radius: 4px; border-radius: 4px;=
+ padding: 8px 18px 9px 18px; border: 1px solid #e0452f; display: inline-blo=
+ck;" class=3D"btn">Update Credit Card</a></td>
+                </tr>
+      </tbody></table></td>
+                  </tr>
+                </tbody></table></td>
+              </tr>
+            </tbody></table></td>
+        </tr>
+      </tbody></table>
+               <!-- IMPORTANT START -->
+     <!--    -->
+<!-- CALL TO ACTION -->     =20
+<table align=3D"center" border=3D"0" width=3D"100%" cellpadding=3D"0" cells=
+pacing=3D"0" bgcolor=3D"#ffffff" style=3D"width: 600px;">
+        <tbody><tr>
+          <td bgcolor=3D"#FFFFFF"><table width=3D"100%" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0">
+            <tbody><tr>
+              <td style=3D"padding: 30px 30px 0px 30px;"><table width=3D"10=
+0%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0">
+                <tbody><tr>
+                  <td><table width=3D"180" border=3D"0" align=3D"left" cell=
+padding=3D"0" cellspacing=3D"0">
+                    <tbody><tr>
+                      <td align=3D"center" valign=3D"top" style=3D"padding-=
+bottom: 5px;"><table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadd=
+ing=3D"0">
+                        <tbody><tr>
+                          <td align=3D"center"><a href=3D"http://mailtracke=
+mailout1.namecheap.com/ls/click?upn=3Du001.BDAwlczXp4OARplXHTzpzGyYDvcI-2B-=
+2F-2FidI2oYwy4qf0EBZVshGqXA88hPH3BzHCEh7XH1i8tP8-2FbJwvafBIctC1luCYsOelg6eN=
+wnmt6WnXzq0YIAzGPTE7huVKmTyXL5vA-2FPbWSH713u1IW2WfJ8yRDcxWNm-2B1uI83ozQ0sHS=
+iiM7dS-2FhIpJ0fqtSQVg9KlLGt8YV-2BKUbrsaVW2S30uYQP1hGWWAKsb0QVZF3QdX3k-3Dib9=
+7_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h-2FtnIKNWycBVY-2B9g0oMG-2BU4U=
+TZOy3LfahMA-2FioC05lIE3UfKVcfsd1Y9wmVSbuqim0uPsMLQZ1lxuUWLdVRgptydFM0caF-2B=
+Fw7C-2F6NajfPcR1P3cqn9DsdkpGXPngW-2FYPrwgJ7p-2FzCUcVog-2B9kRF6BzM-2BhlHy44M=
+6mYnjIZRo46zfW14GZCU77-2F2AlHUZ52eUcXzQl-2Flc4qEwUagg3X81aEFG5kTanDjaHF3Gyx=
+G-2BK9rlepgOi72Pv1jw-2FPOSZ5pMbaQ2uwCOSwwM9e7y6zawbFLASprV-2FrhwAtNd-2BVDkN=
+U8e3MlDNfpAbihMRcukRXeGIPDwYPy9CMFxYaxWA62mbzzlKY4RHNnwf9ZuwSSx8xFIwvxD1Zgh=
+wDQ-2B4ptngxybk-3D" target=3D"_blank"><img src=3D"https://mktg.namecheap.co=
+m/transactional/renewal/hosting/Assets/icon-why-namecheap.png" alt=3D"" bor=
+der=3D"0" width=3D"62" height=3D"55" style=3D"font-family: Arial, Helvetica=
+, sans-serif; font-size: 20px; color:#5c2f91; font-style:normal; text-align=
+:center;"></a></td>
+                          </tr>
+                        <tr>
+                          <td align=3D"center" style=3D"font-family: Arial,=
+ Helvetica, sans-serif; font-size: 15px; line-height:20px; font-weight:700;=
+ color:#7B7676; padding: 18px 15px 25px 15px;"><a style=3D"color:#7B7676;; =
+text-decoration: none;" href=3D"http://mailtrackemailout1.namecheap.com/ls/=
+click?upn=3Du001.BDAwlczXp4OARplXHTzpzGyYDvcI-2B-2F-2FidI2oYwy4qf0EBZVshGqX=
+A88hPH3BzHCEh7XH1i8tP8-2FbJwvafBIctC1luCYsOelg6eNwnmt6WnXzq0YIAzGPTE7huVKmT=
+yXL5vA-2FPbWSH713u1IW2WfJ8-2B5jP54vYlZIHDmtiLpjs6Iba0XtvB9iCj-2FdMP1G-2FlNa=
+B-2BQr2ExJVqe2LRDBSi6Clf-2BfVfIxE8rEYc-2Faz0TCBlg-3DIEab_1op4oc6LZimqujS8hU=
+AGO4UexLC-2F7ZOqSAfMvSlq8h-2FtnIKNWycBVY-2B9g0oMG-2BU4UTZOy3LfahMA-2FioC05l=
+IE3UfKVcfsd1Y9wmVSbuqim0uPsMLQZ1lxuUWLdVRgptydFM0caF-2BFw7C-2F6NajfPcR1P3cq=
+n9DsdkpGXPngW-2FYPrwgJ7p-2FzCUcVog-2B9kRF6BzM-2BhlHy44M6mYnjIZRo46zfW14GZCU=
+77-2F2AlHUZ52eUdD6JVftEhd7WTf3zfdOfWgxSdYnqeQdsPzDKa-2F3eUDhNu4VGcN3YhU7-2F=
+9EAufkHicBp4zhW5V-2BF4xjBHlYzY6FPPYzcwZ2vawj-2BqwyPUKLUg40yQWx5am0jgJkCiDUv=
+udZkLFRZ0jKttWVbkHHHSQp-2BOjvkrseeCFfrwKGteNWGMxpjQSRn-2FGpLcgsqmu0DSM-3D" =
+target=3D"_blank">WHY NAMECHEAP</a></td>
+                        </tr>
+                        </tbody></table></td>
+                      </tr>
+                    </tbody></table>
+                    <!--[if mso]></td><td><![endif]-->
+                    <table width=3D"180" border=3D"0" align=3D"right" cellp=
+adding=3D"0" cellspacing=3D"0">
+                      <tbody><tr>
+                        <td align=3D"center" valign=3D"top" style=3D"paddin=
+g-bottom: 5px;"><table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpa=
+dding=3D"0">
+                          <tbody><tr>
+                            <td align=3D"center" valign=3D"middle"><a href=
+=3D"http://mailtrackemailout1.namecheap.com/ls/click?upn=3Du001.BDAwlczXp4O=
+ARplXHTzpzGyYDvcI-2B-2F-2FidI2oYwy4qf1cPciCS6CgUiZayUfRCFXti0PCKtBwkZKQp44z=
+MItLfUg4JzP4Cm58oDlBhnQfs59G9suJkMDALywWXacBclMJfw9tbXioWwFqGXrSKemkrj-2BHZ=
+brSCR42wsPAMUWfwfqNZV2wlVRP0Z9k3DiafCMH-2BV9U3Bp4rr1LerfS9-2FtXSA-3D-3DN-Fv=
+_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h-2FtnIKNWycBVY-2B9g0oMG-2BU4UT=
+ZOy3LfahMA-2FioC05lIE3UfKVcfsd1Y9wmVSbuqim0uPsMLQZ1lxuUWLdVRgptydFM0caF-2BF=
+w7C-2F6NajfPcR1P3cqn9DsdkpGXPngW-2FYPrwgJ7p-2FzCUcVog-2B9kRF6BzM-2BhlHy44M6=
+mYnjIZRo46zfW14GZCU77-2F2AlHUZ52eUcjHrG5qxXNg-2Bhi5GARprgM-2BUndB34ByuCUS4f=
+x58A8ZygqV9hgss9SoqpRspTzDg7b51qS4BWGUQQKVfZ8kVhnnrtCr0qRs3MtA9lacoMj8xU5Fx=
+oiv7zSVj1MBZfwYn7NZIQyV-2F4nvPRv7r7ScYC9c-2F5Nhi0j8BnOuxqSZxiYaKgRHLFS-2FXT=
+CJZR4WKIaec0-3D" target=3D"_blank"><img src=3D"https://mktg.namecheap.com/t=
+ransactional/renewal/hosting/Assets/icon-account-login.png" alt=3D"" border=
+=3D"0" width=3D"56" height=3D"55" style=3D"font-family: Arial, Helvetica, s=
+ans-serif; font-size: 20px; color:#5c2f91; font-style:normal; text-align:ce=
+nter;"></a></td>
+                            </tr>
+                          <tr>
+                            <td align=3D"center" style=3D"font-family: Aria=
+l, Helvetica, sans-serif; font-size: 15px; line-height:20px; font-weight:70=
+0; color:#7B7676; padding: 18px 15px 25px 15px;"><a style=3D"color:#7B7676;=
+; text-decoration: none;" href=3D"http://mailtrackemailout1.namecheap.com/l=
+s/click?upn=3Du001.BDAwlczXp4OARplXHTzpzGyYDvcI-2B-2F-2FidI2oYwy4qf1cPciCS6=
+CgUiZayUfRCFXti0PCKtBwkZKQp44zMItLfUg4JzP4Cm58oDlBhnQfs59G9suJkMDALywWXacBc=
+lMJfw9tbXioWwFqGXrSKemkrnPj0Juy25-2BhCJkKiBf6ewOyx08cJlVmN2SGKEwCrY8CueUFcA=
+ol00iXWjK5-2BmQ69Q-3D-3D-e6A_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h-2=
+FtnIKNWycBVY-2B9g0oMG-2BU4UTZOy3LfahMA-2FioC05lIE3UfKVcfsd1Y9wmVSbuqim0uPsM=
+LQZ1lxuUWLdVRgptydFM0caF-2BFw7C-2F6NajfPcR1P3cqn9DsdkpGXPngW-2FYPrwgJ7p-2Fz=
+CUcVog-2B9kRF6BzM-2BhlHy44M6mYnjIZRo46zfW14GZCU77-2F2AlHUZ52eUduUOHpuWtyqQH=
+oUEhEzCpZ7-2F7KoJFzXjDOpXQu2-2Fffp4PqV7mdpNcia6Kj6q6Lj2EupIjHBpIMPtaNwH-2FL=
+Ge6PolTe2QKhol5Z2Cv9UqbELM9meC41WK-2BGPfOF-2Ba8iVzuXH-2Bmho4ygOysCnsnd7Nyxp=
+Pm0dVouNaBaFo9W0s8rVftRzAglM7u5i-2BUftWG7C4c-3D" target=3D"_blank">MY ACCOU=
+NT</a></td>
+                          </tr>
+                          </tbody></table></td>
+                        </tr>
+                      </tbody></table>
+                    <!--[if mso]></td><td><![endif]-->
+                    <table width=3D"180" border=3D"0" align=3D"right" cellp=
+adding=3D"0" cellspacing=3D"0">
+                      <tbody><tr>
+                        <td align=3D"center" valign=3D"top" style=3D"paddin=
+g-bottom: 5px;"><table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpa=
+dding=3D"0">
+                          <tbody><tr>
+                            <td align=3D"center" valign=3D"middle"><a href=
+=3D"http://mailtrackemailout1.namecheap.com/ls/click?upn=3Du001.BDAwlczXp4O=
+ARplXHTzpzGyYDvcI-2B-2F-2FidI2oYwy4qf2dvOWJ5NxgkwgmCRsr3E7H-2B77JI1dyr-2BK2=
+889FnYeoA-2BklycDmlBM9-2B1-2FEE-2FDKTwXc6dgIlW-2BhM3KhHxUWv6p-2BLztuLPc-2BI=
+Xk9zR0PvOEuiT-2BdD6FYk9jKJsy6F3eppK69XbyVaX-2BDYjRz5Zu5LxSs641EgT8OKUDpXVRJ=
+MGMA-2Bv40fHzVp3cJcRkIJFohhPs-3Djy7v_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAfM=
+vSlq8h-2FtnIKNWycBVY-2B9g0oMG-2BU4UTZOy3LfahMA-2FioC05lIE3UfKVcfsd1Y9wmVSbu=
+qim0uPsMLQZ1lxuUWLdVRgptydFM0caF-2BFw7C-2F6NajfPcR1P3cqn9DsdkpGXPngW-2FYPrw=
+gJ7p-2FzCUcVog-2B9kRF6BzM-2BhlHy44M6mYnjIZRo46zfW14GZCU77-2F2AlHUZ52eUe2p9s=
+hActnYwpL3H0u2eiNIPkZYlHBbqHZ0SjPV4TYArp6-2FTxRIRhTht4BSDLeId8d6zHXYa-2F2ha=
+XhFOmR2Gwi71tgXXygHKRU04lBEUDEbgBwxQ7ePi-2BFqL-2F8b9UbAm-2FQIl45O-2BkHb7GtD=
+EIUtYNo-2BYGBROjXcfUn3PTNfQtZNlrJ6SRpRSlcN7NxFS-2FOEU8-3D" target=3D"_blank=
+"><img src=3D"https://mktg.namecheap.com/transactional/renewal/hosting/Asse=
+ts/icon-customer-support.png" alt=3D"" border=3D"0" width=3D"55" height=3D"=
+55" style=3D"font-family: Arial, Helvetica, sans-serif; font-size: 20px; co=
+lor:#5c2f91; font-style:normal; text-align:center;"></a></td>
+                            </tr>
+                          <tr>
+                            <td align=3D"center" style=3D"font-family: Aria=
+l, Helvetica, sans-serif; font-size: 15px; line-height:20px; font-weight:70=
+0; color:#7B7676; padding: 18px 15px 25px 15px;"><a style=3D"color:#7B7676;=
+; text-decoration: none;" href=3D"http://mailtrackemailout1.namecheap.com/l=
+s/click?upn=3Du001.BDAwlczXp4OARplXHTzpzGyYDvcI-2B-2F-2FidI2oYwy4qf2dvOWJ5N=
+xgkwgmCRsr3E7H-2B77JI1dyr-2BK2889FnYeoA-2BklycDmlBM9-2B1-2FEE-2FDKTwXc6dgIl=
+W-2BhM3KhHxUWv6p-2BLztuLPc-2BIXk9zR0PvOEuifMeLWeldC5y34C5Gjs1TIyFAW0WpMLE7F=
+Wv2TSIkbGp6wgbLW76RJoInYTjoOWs-2FIa4FpTTmf8IV4NeScHuflM-3DiHLm_1op4oc6LZimq=
+ujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h-2FtnIKNWycBVY-2B9g0oMG-2BU4UTZOy3LfahMA-2F=
+ioC05lIE3UfKVcfsd1Y9wmVSbuqim0uPsMLQZ1lxuUWLdVRgptydFM0caF-2BFw7C-2F6NajfPc=
+R1P3cqn9DsdkpGXPngW-2FYPrwgJ7p-2FzCUcVog-2B9kRF6BzM-2BhlHy44M6mYnjIZRo46zfW=
+14GZCU77-2F2AlHUZ52eUcsDsF-2FIIqVRJ4r1TJVK71wMEC-2F0PA95vdyEU-2BG62SXT8JVsV=
+YtK34uKl1hLBvrk9RQdaGRXkPSLQ1JMjAbQfLE9mCyDcHpUUkEWMSvahE99rABPXcFaygP3iey3=
+kjl4TboHh1A-2BLW35FmdGC3afMSXro-2BfLZRCKhjqdiRII6iKNQ5rk5T3-2F9C1cwCrIZIXYm=
+8-3D" target=3D"_blank">SUPPORT CENTER</a></td>
+                          </tr>
+                          </tbody></table></td>
+                        </tr>
+                      </tbody></table>
+					 </td>
+                  </tr>
+                </tbody></table></td>
+            </tr>
+          </tbody></table></td>
+        </tr>
+      </tbody></table>
+ <!-- FOOTER -->
+						<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" class=3D"fluid" style=3D"max-width:600px; width:100%">
+						=09
+								<tbody><tr>
+									<td bgcolor=3D"#F2F2F2">
+									<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"w=
+idth:100%">
+									=09
+										=20
+  <tbody><tr>
+    <td align=3D"center" bgcolor=3D"#F2F2F2" style=3D"color: #A4A4A4; font-=
+family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 18px; p=
+adding: 30px 20px 6px 20px;"><a href=3D"http://mailtrackemailout1.namecheap=
+.com/ls/click?upn=3Du001.BDAwlczXp4OARplXHTzpzGyYDvcI-2B-2F-2FidI2oYwy4qf3S=
+T051OQBsexvIUdyZzGZ0VU0fmlPrf0LsGXdHrS-2BPplp8px9vjAkVCQLRHQ-2BNnsObSe0wziB=
+xeBoPVDzol45fRqZLNjLVPihj7DbjlxblXBvBQBTwkL646Pah5vtcdV3EgktYCph1r8RIKjsbDA=
+ZtDuFF47iMXvMOsJrOX3FoJw-3D-3DEMoo_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMvS=
+lq8h-2FtnIKNWycBVY-2B9g0oMG-2BU4UTZOy3LfahMA-2FioC05lIE3UfKVcfsd1Y9wmVSbuqi=
+m0uPsMLQZ1lxuUWLdVRgptydFM0caF-2BFw7C-2F6NajfPcR1P3cqn9DsdkpGXPngW-2FYPrwgJ=
+7p-2FzCUcVog-2B9kRF6BzM-2BhlHy44M6mYnjIZRo46zfW14GZCU77-2F2AlHUZ52eUdY2NEZI=
+s-2BbfV7eiguQ5-2FQ4iSXtGotwHIQOQ1d7O6hws15O8oxaJ8M-2BylSX6lt4A5lx-2BLJ3l3V2=
+17dcOODBCH6Wo1xyHzFtoWrQDGXtYMqGlD5fYw9bTHDqgFc95HPdc-2B-2FYePTX0Gv4EqsiP-2=
+B9VGFmZ-2FeczV-2BRsKqHAw-2F8J1vo74o5NnG4O5ZH1VOi3-2BahU3R4-3D" target=3D"_b=
+lank" style=3D"text-decoration:underline; color:#A4A4A4;">About Us</a> | <a=
+ href=3D"http://mailtrackemailout1.namecheap.com/ls/click?upn=3Du001.BDAwlc=
+zXp4OARplXHTzpzGyYDvcI-2B-2F-2FidI2oYwy4qf1K1aF2pRT-2BgniO3X-2FMrfhhWcelkCP=
+7fRzg6qYH6X45eQ9G9Ki4pc5kd58sToQkCnshq3tCEdLNeKXegkBKG59neasl0VsMifcZY0t6oU=
+XPgFZCS-2BjvcClCkJI2dj0sJ5jzaQ0i7OD4x-2FGuIH5rEMZgp2WHcWawCZZu9X7jvqS3Mg-3D=
+-3DFq1F_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h-2FtnIKNWycBVY-2B9g0oMG=
+-2BU4UTZOy3LfahMA-2FioC05lIE3UfKVcfsd1Y9wmVSbuqim0uPsMLQZ1lxuUWLdVRgptydFM0=
+caF-2BFw7C-2F6NajfPcR1P3cqn9DsdkpGXPngW-2FYPrwgJ7p-2FzCUcVog-2B9kRF6BzM-2Bh=
+lHy44M6mYnjIZRo46zfW14GZCU77-2F2AlHUZ52eUdC0N6XKLBReyMHO6HU0F-2BzmofQhsvjKp=
+4gjNWea3TTyFsEoC-2Fww7lwiMvxu83m8BYlCo9OdyyOoZbYwqB7K9BE2I8qstW46z4EnFUsGlh=
+vje8FJmmIqwXwuHTFN6pTsvNtJKwAccFkOqpekxYMYJjJIiksbqXMBMyzUkD9uql9du-2F4AAZ4=
+kmAnfz7VQOfvo7k-3D" target=3D"_blank" style=3D"text-decoration:underline; c=
+olor:#A4A4A4;">Support</a> | <a href=3D"http://mailtrackemailout1.namecheap=
+.com/ls/click?upn=3Du001.BDAwlczXp4OARplXHTzpzGyYDvcI-2B-2F-2FidI2oYwy4qf2m=
+WII0pbOYV-2F-2BqaCveUxqswjqnRgGYwZljhNYIHr41KNq4mSGu-2Bz1oJfeZ0zA1Gho7xHtcG=
+zEMlU7-2B-2B6WXbxKiS0QFAUUXVHsISjyVljjq3OsOwzXZ5kq7ttoRaGOozP86iZrN0btkxOga=
+JQwfIjbXT-2FSa9pWNbmZr6GxDSQM7Any-2BvOBNSYKSMQKnz2AOdbY-3D_LsA_1op4oc6LZimq=
+ujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h-2FtnIKNWycBVY-2B9g0oMG-2BU4UTZOy3LfahMA-2F=
+ioC05lIE3UfKVcfsd1Y9wmVSbuqim0uPsMLQZ1lxuUWLdVRgptydFM0caF-2BFw7C-2F6NajfPc=
+R1P3cqn9DsdkpGXPngW-2FYPrwgJ7p-2FzCUcVog-2B9kRF6BzM-2BhlHy44M6mYnjIZRo46zfW=
+14GZCU77-2F2AlHUZ52eUfOTfLRCa-2Bo4x2A951Tz4s73z2oX1zLgtBtlv0nFw1YFPvTmRSz8d=
+65bida5FvH3at6LW93UibmDLNSiL5lFFlAvMVF4mS4LjQDLqGgitdOJhyfhFdD5a6j0RnUFf26g=
+JXotp9ApQVoz1Gq7RFg0L5QA-2FUcW8uDw6ru5dhey6xFzyvOJYzQ0ycymD8TnBwpT5Q-3D" ta=
+rget=3D"_blank" style=3D"text-decoration:underline; color:#A4A4A4;">Privacy=
+ Policy</a> | <a href=3D"http://mailtrackemailout1.namecheap.com/ls/click?u=
+pn=3Du001.BDAwlczXp4OARplXHTzpzGyYDvcI-2B-2F-2FidI2oYwy4qf2hJMpmgho1CQtoJ-2=
+FSc8SXYdE0Smv1Bz-2Bdsnrj9Iok3GPGoEQgOH2o6CcDFjOg4IdR3Q-2ByonKlfr4-2FER83ZEc=
+N-2B7d9cKQG-2F4DLzYzSqugMXZMrRRRPWSHm25A0IZUn4fR-2F12yt1qgvCZtIOT-2BsoDXM9Z=
+s107-2Fj1o-2FVN40zsYCLPgQ-3D-3DZmf9_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMv=
+Slq8h-2FtnIKNWycBVY-2B9g0oMG-2BU4UTZOy3LfahMA-2FioC05lIE3UfKVcfsd1Y9wmVSbuq=
+im0uPsMLQZ1lxuUWLdVRgptydFM0caF-2BFw7C-2F6NajfPcR1P3cqn9DsdkpGXPngW-2FYPrwg=
+J7p-2FzCUcVog-2B9kRF6BzM-2BhlHy44M6mYnjIZRo46zfW14GZCU77-2F2AlHUZ52eUc-2Bei=
+1Ob-2BltgyVtcVSARTn-2BKCaFrz33jlnuqZ65JTAW6GTVb6uDW9r5qkW5VfyndcojLuSkh8E0B=
+Iv2ppikDjN5ljL6jk6eci0z-2FcbHgR1R8603twhMlmMb7humHHiVWKHBlMblwC-2FByAtY721t=
+b2c8HWmgSkEwHH0pZuLt8A0eSotKoC7IY1p5aY6qSX41jqc-3D" target=3D"_blank" style=
+=3D"text-decoration:underline; color:#A4A4A4;">Terms &amp; Conditions</a>&n=
+bsp;|&nbsp;<a href=3D"http://mailtrackemailout1.namecheap.com/ls/click?upn=
+=3Du001.BDAwlczXp4OARplXHTzpzGyYDvcI-2B-2F-2FidI2oYwy4qf1cPciCS6CgUiZayUfRC=
+FXti0PCKtBwkZKQp44zMItLfUg4JzP4Cm58oDlBhnQfs59G9suJkMDALywWXacBclMJfw9tbXio=
+WwFqGXrSKemkrg0O8EordTfcMqLlc-2F-2BVjJHx8X4V-2FuGEpulmyrBfjMgS9r3TMhD73DALD=
+LRdsTPfCw-3D-3DUykX_1op4oc6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h-2FtnIKNWyc=
+BVY-2B9g0oMG-2BU4UTZOy3LfahMA-2FioC05lIE3UfKVcfsd1Y9wmVSbuqim0uPsMLQZ1lxuUW=
+LdVRgptydFM0caF-2BFw7C-2F6NajfPcR1P3cqn9DsdkpGXPngW-2FYPrwgJ7p-2FzCUcVog-2B=
+9kRF6BzM-2BhlHy44M6mYnjIZRo46zfW14GZCU77-2F2AlHUZ52eUeq-2Bpz2dXS0y89OVbVci4=
+fdSQQR3l55Hf1o1hTQIrCcIPeC4HtiZjeiK2gqtgqPZB75h0NAEfAuhnOWMUDKqAEpmIjxAwoKl=
+RuXZhCydYR4A0bfubeg-2Fn3MSaRWn7WDkTQ-2F5UMehyTAcX28N44Lz8hJfzIjZ2C-2FWAHpNy=
+SpTDS2QXO2hnXuAmJOFOJfTjUjHZg-3D" target=3D"_blank" style=3D"text-decoratio=
+n:underline; color:#A4A4A4;">Account Login</a></td>
+  </tr>
+   <tr>
+										    <td align=3D"center" bgcolor=3D"#F2F2F2" style=3D"color: #A4A=
+4A4; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-heigh=
+t: 18px; padding: 10px 20px 0px 20px;"><a href=3D"" target=3D"_blank" style=
+=3D"color:#A4A4A4; text-decoration:none;">4600 East Washington Street, Suit=
+e 305, Phoenix,&nbsp;AZ&nbsp;85034,&nbsp;USA</a></td>
+									      </tr>
+  <tr>
+    <td align=3D"center" bgcolor=3D"#F2F2F2" style=3D"color:#A4A4A4; font-f=
+amily: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 18px; te=
+xt-decoration: none; padding: 0px 20px 25px 20px;">Copyright =C2=A9 2025 <a=
+ href=3D"http://mailtrackemailout1.namecheap.com/ls/click?upn=3Du001.BDAwlc=
+zXp4OARplXHTzpzGyYDvcI-2B-2F-2FidI2oYwy4qf3JflgHtkkjOm2uqrLHbqPJLPixlMklcH3=
+G-2B-2FdijKf72KkZquVw3pffa-2FvXeIkc-2ForTHhcF43ubQxbmVpkb-2FpPnsbdfWtKEXfFk=
+vtj8C-2BDFH1AEPwlGkxetpm806Sf2q7BC5Rk8vSMgo3dRp6XxKog6tXks_1op4oc6LZimqujS8=
+hUAGO4UexLC-2F7ZOqSAfMvSlq8h-2FtnIKNWycBVY-2B9g0oMG-2BU4UTZOy3LfahMA-2FioC0=
+5lIE3UfKVcfsd1Y9wmVSbuqim0uPsMLQZ1lxuUWLdVRgptydFM0caF-2BFw7C-2F6NajfPcR1P3=
+cqn9DsdkpGXPngW-2FYPrwgJ7p-2FzCUcVog-2B9kRF6BzM-2BhlHy44M6mYnjIZRo46zfW14GZ=
+CU77-2F2AlHUZ52eUdLEb7F00WRH0D6AwmFPO9E5f5wbeaaAClgBMh4sISdf-2FLUWo0c7f82Sj=
+KGoUv1gWO5DJcQq5wiENl50-2B1sNftA2wFsYZcIRK4hUB9qsBho4CqJVR4EnfZRPDJ9BtKH-2F=
+9cYX-2F-2BsJNVEPzOg424pC-2BJuIJhZVWWJpw8i6BLubmQYPNmZ-2BkRUdOos-2B7rBCM7Zcp=
+4-3D" target=3D"_blank" style=3D"text-decoration:none; color:#A4A4A4;">Name=
+cheap.com</a></td>
+  </tr>
+        <tr>
+    <td align=3D"center" bgcolor=3D"#F2F2F2" style=3D"padding: 0px 20px 25p=
+x 20px;"><a href=3D"http://mailtrackemailout1.namecheap.com/ls/click?upn=3D=
+u001.BDAwlczXp4OARplXHTzpzGyYDvcI-2B-2F-2FidI2oYwy4qf3JflgHtkkjOm2uqrLHbqPJ=
+LPixlMklcH3G-2B-2FdijKf72KkZquVw3pffa-2FvXeIkc-2ForTHhcF43ubQxbmVpkb-2FpPns=
+bdfWtKEXfFkvtj8C-2BDFH1AEPwlGkxetpm806Sf2q7BC5Rk8vSMgo3dRp6XxKog6ycNt_1op4o=
+c6LZimqujS8hUAGO4UexLC-2F7ZOqSAfMvSlq8h-2FtnIKNWycBVY-2B9g0oMG-2BU4UTZOy3Lf=
+ahMA-2FioC05lIE3UfKVcfsd1Y9wmVSbuqim0uPsMLQZ1lxuUWLdVRgptydFM0caF-2BFw7C-2F=
+6NajfPcR1P3cqn9DsdkpGXPngW-2FYPrwgJ7p-2FzCUcVog-2B9kRF6BzM-2BhlHy44M6mYnjIZ=
+Ro46zfW14GZCU77-2F2AlHUZ52eUfj1Ci64Rq-2F-2B3l8NMkRvORWh7vBdNocQWfUhkOvkSXfr=
+U2jKg-2BaTiMHEHw62L3wnH2SLDh-2FnAkHgsa8RN9-2BWn-2BjjSgXi2xwltwwnd28g8-2BnBp=
+fkgDtou-2F5oyFFofFLvb6WfFfEecsks39rZYZMn1BK-2FvtU60MX2JRBfIV-2FIPTKvlP91YYU=
+maqQ39mBYLqO4CCw-3D" target=3D"_blank"><img src=3D"https://mktg.namecheap.c=
+om/assets/common/logos/Namecheap-N-100x56.png" height=3D"22" width=3D"40" b=
+order=3D"0" style=3D"display: block;"></a></td>
+ </tr>
+									=09
+									</tbody></table>
+									</td>
+								</tr>
+						=09
+						</tbody></table>
+
+      <!--[if (gte mso 9)|(IE)]>
+ </td>
+ </tr>
+ </table>
+<![endif]-->=20
+     </td>
+  </tr>
+</tbody></table>
+<!-- DomainMetadata=3D{"UserName":"ruslanvs","Email":"ruslanvs@yahoo.com","=
+Domains":["rtest1.com"]} -->
+
+<img src=3D"http://mailtrackemailout1.namecheap.com/wf/open?upn=3Du001.nIBB=
+knBz1LAQdJ97rIm3qhsxFoLmCYLfG2DYm0uaVJKO1NdtpmQbAlFH1Tb3Xv89D4QoDOVwNEmMGFg=
+2ZNj00UPXkj-2Fej5k-2Bg1zfY21-2B4oDRGr-2BeTVkXqVVWf736cf401eifxel5SC5wevwMv2=
+SL5e5q6zhz1zr37VKfM1xHzLcQATriODi-2BwBkU4F-2FSpMs1T9HjmUklzEQxNt0OALeDiHXNt=
+dSemmw-2Bv-2BVmHnfAhAFFal1gJTyonvBaWLdTHKZq6KANpAh1-2B8ADVZa2P4E0EikFY4YkBA=
+t4oFLM66mfzsj2CSNmSe3iWpwRtHWp5FNGYW31mR5RuLtqnEF07sSS6zPfo4n-2BoMSvH-2BP6I=
+j-2FJXC2msXCKiGMNQuHlZ4IJBKCqkkNCOd6CvrNnhpOWg4RudCCs-2FTswf3tmZon95L5oQSE-=
+3D" alt=3D"" width=3D"1" height=3D"1" border=3D"0" style=3D"height:1px !imp=
+ortant;width:1px !important;border-width:0 !important;margin-top:0 !importa=
+nt;margin-bottom:0 !important;margin-right:0 !important;margin-left:0 !impo=
+rtant;padding-top:0 !important;padding-bottom:0 !important;padding-right:0 =
+!important;padding-left:0 !important;"/></body></html>

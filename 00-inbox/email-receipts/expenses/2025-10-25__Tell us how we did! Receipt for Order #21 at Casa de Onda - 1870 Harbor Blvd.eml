@@ -1,0 +1,423 @@
+Received: from 10.217.130.81
+ by atlas112.free.mail.ne1.yahoo.com pod-id NONE with HTTPS; Sat, 25 Oct 2025 22:09:34 +0000
+Return-Path: <bounces+901678-41c5-ruslanvs=yahoo.com@outgoing.toasttab.com>
+X-Originating-Ip: [159.183.115.102]
+Received-SPF: pass (domain of outgoing.toasttab.com designates 159.183.115.102 as permitted sender)
+Authentication-Results: atlas112.free.mail.ne1.yahoo.com;
+ dkim=pass header.i=@toasttab.com header.s=s1 arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@sendgrid.info header.s=smtpapi arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=outgoing.toasttab.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=NONE) header.from=toasttab.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Sat, 25 Oct 2025 22:09:34 +0000
+X-YMailISG: CQ7IQfoWLDs_.tYqS7jIWgAGZ0jgcZyLqceVWK5wVNKsJK0n
+ nUqUWT9KCVekk2nzipe0riU5l_aQK2SXlsz92wwMHLimCfrI_uYrkg8bhbqe
+ nidBReM6GE0QAZ0JFqGg.5NIeiT79x053aq26NGh1njLmCGT6_2l_GsvMHy3
+ wSZUdR2hxab7cbI6vYVj5stLnSo_VmwB4dDd_foxrs2Z4qxkgEn7UW2IC_I0
+ uyryUedh41mipR4sN2dIOn.J6ztfoU0rwPccnyWqnexMIeTlWVBufHJppS6u
+ EwpLWoV2pvjIkcfS1hG.fCeq31FN0QTBMLtqsGLoiaiDMrPdSFUZqBE6ZJTD
+ DB2vFkRS6_stdJ9vojBVXaq1wNecYlniUn2UmUyjq_YTBCHA00uOIHduXR1x
+ vLHSaSxYONWZgDa.soFMkS96MTH7Hs29HDxdT.93mssHPKtFWSUFr0yKBm8h
+ .lGnezaDpGEhSrsVBaLoOX2VZfe_7OC7X3qRBUwB4YqzZiZcbR5D70VLHwgi
+ GlePERCc6VO8VQ77XcsgXmIK_eMpsodsr8WeptGOEodzvLYFOpPbsyrlrTsM
+ xtOOx6iHGyG1yUl0cKqqckbDEmVpPK9psmxZI7mGCkruDG6uwOU6sTBflsBh
+ Plgu0FC99SIMacR5TixKI.BsWxg5W2_fLd72FgLpR3V9zPJl35KA38hb4Zj7
+ Dq7ifEaRR887KC_4oK7tZbEZnZooQlUiwYo8VlpaC7trLRnDMrj9VrX6S4yi
+ rIcCiqEwuly81v0Je8QKEmZYEq3n77aNV6QPw.rHLEenBcqO3nQOiAz.mO6i
+ IXDgIYaeDc7O6AIOqCjH4QggR_5fEIl7nmDJVph9OCKH4Eqy.Owcc7mk5VMK
+ LFnWiX5FcKeF7ltjReqFWE3WCzX1iQSF_JlMcaF_fBFtFo_VWVUo.nKJm642
+ OPZV4XGyPMKd5WluOG6OHFRXqt5O9VtOrynHuVnfbZ.AmeZ9lFE8H4DXU501
+ o2L2ri8Fw.gmCu1u0lrn3GzqcXphnrKTgSSHU56DqXRooLkSN1dafo.Q4KAw
+ _5ZIUqJ3FQHYWIKTTGVLg_j0PJGgBhXfiuo8tm5E.FDCBngSmUaGkWvtg8F4
+ Si98NOtNrfMXCDuQWOW1DrTx2F0s58dLJLTSWwYDCBLLVes8ittT5QkeWBT.
+ Gz91Y8efYd1z6IZ2fsNGXyUi_M4qszCXMEUFncjxevm9bEew.bEP_BVsug--
+Received: from 159.183.115.102 (EHLO o3.ptr6552.outgoing.toasttab.com)
+ by 10.217.130.81 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Sat, 25 Oct 2025 22:09:34 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=toasttab.com;
+	h=date:from:subject:mime-version:reply-to:to:content-type:cc:
+	content-type:date:from:subject:to;
+	s=s1; bh=Mbzjxa1f8Ck1kw+vKA2XwqB0Pi91nanFsjmU4v113aw=;
+	b=lu5hVt9h1WDdHPai4W/PDiZCSemJ2K7qiR2gkhumFdyQoL5FYp5iRw1SGpgi0RGC+4+c
+	aN3fNA+IkJckRUu9Wf4ET4mcMYB5k5EXSkp8aCaHyckIO5GkNsU67FSxdx9WC8J22woG3j
+	Rd24QwU+RwL9bYqg+soFXk31Abk3opljpXOiWWg2cMXLSqLRDXTWE2i8LDmbEPiknpA0Hn
+	r4PyHeb5IZVZB0+3NUMNIagk12lt2X6SZcz8Nfh3z4auqeOZFKBL2qmLJGSGdoN/+KSXmP
+	MN9PvReWiAfCQ/FkxN89up5STddE22OPZaqs4Jx/iOu4r+Zlsl+qQBf+H+J7EKWQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=date:from:subject:mime-version:reply-to:to:content-type:cc:
+	content-type:date:from:subject:to;
+	s=smtpapi; bh=Mbzjxa1f8Ck1kw+vKA2XwqB0Pi91nanFsjmU4v113aw=;
+	b=jiINmOMK/RFKG5lrQpHbZHix6HHfvjpyiiJt/3r8SagxU3Hxat7fCHt8tMLLWu4G88nY
+	1ZoKVlqQ0xIn8up9jjrpKBqb5g48XuGmEUpAXL//pz6oZ0H2vWwARqOCXeFawuPQSUXWxI
+	CURfknlqRcE+Dzw3vMaHMfemFpWuewjcI=
+Received: by recvd-7d74d6c89d-t6pr4 with SMTP id recvd-7d74d6c89d-t6pr4-1-68FD4A9D-27
+	2025-10-25 22:09:33.367514047 +0000 UTC m=+12375349.032024557
+Received: from ip-10-0-63-153.ec2.internal (unknown)
+	by geopod-ismtpd-14 (SG) with ESMTP id WylVE5ALQhSRe_MT57yYvg
+	for <ruslanvs@yahoo.com>; Sat, 25 Oct 2025 22:09:33.322 +0000 (UTC)
+Date: Sat, 25 Oct 2025 22:09:33 +0000 (UTC)
+From: Casa de Onda - 1870 Harbor Blvd <no-reply@toasttab.com>
+Message-ID: <704810707.259.1761430173105@ip-10-0-63-153.ec2.internal>
+Subject: Tell us how we did! Receipt for Order #21 at Casa de Onda - 1870
+ Harbor Blvd
+MIME-Version: 1.0
+Reply-To: no-reply@toasttab.com
+X-SG-EID: 
+ =?us-ascii?Q?u001=2ECmMpulIQT70r4lxDsREJbKCneKVwRFslh=2FgK=2FNenJz0O2Bw3WU8uOXwbr?=
+ =?us-ascii?Q?1Of3I8nUpOfyrD+lC9fkjOIA6IfsMOsnasQdQ8Y?=
+ =?us-ascii?Q?KNopDCJBUTwEbfm7Qd0OsKjO7Kx3G7wrpsBXpIy?=
+ =?us-ascii?Q?BAcqPcq8vhxccE6zfeU09eggOvArNE4BCJB=2Fc7P?=
+ =?us-ascii?Q?xZvym8=2FbE+kdBuGCYugdRmSJ75Immc65OkRY9Yr?=
+ =?us-ascii?Q?LSRufp=2FzBEhuKEW=2FIlBOZLgOu8JStm54iwuezRo?=
+ =?us-ascii?Q?xj3QfoutYFPioKKugm=2FaTlDzgQ=3D=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3Btr4N6vYwla+qsCLH7p4v+n3SKgtOiYc=2FYMrZ?=
+ =?us-ascii?Q?UUcSux+FvzFWSmriHre6M1OsEh51A=3D=3D?=
+To: ruslanvs@yahoo.com
+X-Entity-ID: u001.oBl5R5oYWSgPLTOL8vpbAw==
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_258_616916027.1761430173104"
+Content-Length: 18558
+
+------=_Part_258_616916027.1761430173104
+Content-Type: text/html; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body style="padding:0;margin:0;">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#CECECE" >
+    <tbody>
+    <tr>
+ <td colspan="1">
+  <table width="1" cellspacing="0" cellpadding="0" border="0">
+   <tbody>
+    <tr>
+     <td>
+      <div style="min-height:10px;font-size:10px;line-height:10px">&nbsp;</div>
+     </td>
+    </tr>
+   </tbody>
+  </table>
+ </td>
+</tr>    <tr>
+        <td align="center" style="padding:0 10px;">
+            <p style="width:100%;">
+            <span style="padding:0 10px;">
+            Thank you for your order.  Below is a receipt for your recent visit to Casa de Onda.<br/>
+            <a href="https://www.toasttab.com/receipts/1f3dJSBNRn-MLBR7YMUbQA/qTckYgPTFz9xz">trouble viewing this email?</a>
+            </span>
+            </p>
+            <br/>
+
+
+            <table width="300" cellspacing="0" cellpadding="0" border="0" style="border-collapse: collapse; border-spacing: 0;">
+                <tr>
+                    <td>
+                        <img src="https://toasttab.s3.amazonaws.com/static-content/emails/receipt-torn-edge-top-300.png" height="4" width="300" style="display: block;" />
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" bgcolor="#FFFFFF" style="background-color: #FFFFFF; padding: 10px;">
+                        <table width="280" cellspacing="0" cellpadding="0" border="0" bgcolor="#FFFFFF" style="border-collapse: collapse">
+                                        <tr>
+      <td colspan="2" align="center" style="text-align:center;">
+        <img src="http://toasttab.s3.amazonaws.com/restaurants/restaurant-245522000000000000/receipt-logo_1749956187_400.png" alt="Casa de Onda" title="Casa de Onda" style="max-height: 60px; max-width: 80%;margin: 0 auto;" /><br/><br/>
+      </td>
+    </tr>
+                                                                          <tr>
+          <td colspan="2" align="center" style="text-align:center;">Welcome to Casa de Onda<br/>Good vibes only!<br/>Friends, family, y delicioso comida.</td>
+        </tr>
+                                                                    <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">Server: Garrett Silva S</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">Check #21</td>
+          <td class="right" align="right" style="text-align:right;">Table 103</td>
+        </tr>
+                                                              <tr>
+          <td style="">Guest Count: 2</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">Ordered:</td>
+          <td class="right" align="right" style="text-align:right;">10/25/25 2:33 PM</td>
+        </tr>
+                                                              <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                              <tr class="guest-feedback" style="background-color: #3da6b4; color: #fff;">
+<td colspan="5" valign="center" style="text-align:center; padding: 8px 0; border-left: 20px solid #3da6b4; border-right: 20px solid #3da6b4;">
+<p style="font-size:18px">How was your visit?</p>
+<div style="display:flex;gap:3px;justify-content:center;"><a href="https://www.toasttab.com/casa-de-onda/feedback/d5fddd25-204d-467f-8c2c-147b60c51b40/6d64a222-6fdf-4dee-aef1-581cef99c264/364dd4e6-102c-4132-8a61-50eddb849380/179f5577-5cce-46c1-8634-e225e4a40662/?rating=NEGATIVE" style="text-decoration: none">
+<figure class='iconRound' style="background-color: #2e7c87; border-radius: 50%; box-sizing: border-box; height: 50px; padding: 5px; width: 50px; display: inline-block; margin: 0 0px 8px;">
+<img src="https://cdn.toasttab.com/bob-release-436-7/images/feedback/star.png" alt='Negative Rating' />
+</figure>
+</a>
+<a href="https://www.toasttab.com/casa-de-onda/feedback/d5fddd25-204d-467f-8c2c-147b60c51b40/6d64a222-6fdf-4dee-aef1-581cef99c264/364dd4e6-102c-4132-8a61-50eddb849380/179f5577-5cce-46c1-8634-e225e4a40662/?rating=SOMEWHAT_NEGATIVE" style="text-decoration: none">
+<figure class='iconRound' style="background-color: #2e7c87; border-radius: 50%; box-sizing: border-box; height: 50px; padding: 5px; width: 50px; display: inline-block; margin: 0 0px 8px;">
+<img src="https://cdn.toasttab.com/bob-release-436-7/images/feedback/star.png" alt='Somewhat_negative Rating' />
+</figure>
+</a>
+<a href="https://www.toasttab.com/casa-de-onda/feedback/d5fddd25-204d-467f-8c2c-147b60c51b40/6d64a222-6fdf-4dee-aef1-581cef99c264/364dd4e6-102c-4132-8a61-50eddb849380/179f5577-5cce-46c1-8634-e225e4a40662/?rating=PASSIVE" style="text-decoration: none">
+<figure class='iconRound' style="background-color: #2e7c87; border-radius: 50%; box-sizing: border-box; height: 50px; padding: 5px; width: 50px; display: inline-block; margin: 0 0px 8px;">
+<img src="https://cdn.toasttab.com/bob-release-436-7/images/feedback/star.png" alt='Passive Rating' />
+</figure>
+</a>
+<a href="https://www.toasttab.com/casa-de-onda/feedback/d5fddd25-204d-467f-8c2c-147b60c51b40/6d64a222-6fdf-4dee-aef1-581cef99c264/364dd4e6-102c-4132-8a61-50eddb849380/179f5577-5cce-46c1-8634-e225e4a40662/?rating=SOMEWHAT_POSITIVE" style="text-decoration: none">
+<figure class='iconRound' style="background-color: #2e7c87; border-radius: 50%; box-sizing: border-box; height: 50px; padding: 5px; width: 50px; display: inline-block; margin: 0 0px 8px;">
+<img src="https://cdn.toasttab.com/bob-release-436-7/images/feedback/star.png" alt='Somewhat_positive Rating' />
+</figure>
+</a>
+<a href="https://www.toasttab.com/casa-de-onda/feedback/d5fddd25-204d-467f-8c2c-147b60c51b40/6d64a222-6fdf-4dee-aef1-581cef99c264/364dd4e6-102c-4132-8a61-50eddb849380/179f5577-5cce-46c1-8634-e225e4a40662/?rating=POSITIVE" style="text-decoration: none">
+<figure class='iconRound' style="background-color: #2e7c87; border-radius: 50%; box-sizing: border-box; height: 50px; padding: 5px; width: 50px; display: inline-block; margin: 0 0px 8px;">
+<img src="https://cdn.toasttab.com/bob-release-436-7/images/feedback/star.png" alt='Positive Rating' />
+</figure>
+</a></div>
+<p style="font-size:12px;font-style:italic;line-height:1;">The restaurant tracks feedback and may reach out using the contact info you previously provided.</p>
+</td>
+</tr>
+
+                                                                            <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">1 Asada Vampiro Tacos</td>
+          <td class="right" align="right" style="text-align:right;">$24.00</td>
+        </tr>
+                                                              <tr>
+          <td style="">&nbsp;Add Rice &amp; Beans</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">1 Lobster Tacos</td>
+          <td class="right" align="right" style="text-align:right;">$26.00</td>
+        </tr>
+                                                              <tr>
+          <td style="">&nbsp;Add Rice &amp; Beans</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">1 Onda Nachos</td>
+          <td class="right" align="right" style="text-align:right;">$13.00</td>
+        </tr>
+                                                              <tr>
+          <td style="">4% Charge Fee (4.00%)</td>
+          <td class="right" align="right" style="text-align:right;">$2.52</td>
+        </tr>
+                                                              <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">Subtotal</td>
+          <td class="right" align="right" style="text-align:right;">$65.52</td>
+        </tr>
+                                                              <tr>
+          <td style="">Tax</td>
+          <td class="right" align="right" style="text-align:right;">$5.07</td>
+        </tr>
+                                                              <tr>
+          <td style="">Tip</td>
+          <td class="right" align="right" style="text-align:right;">$13.10</td>
+        </tr>
+                                                              <tr>
+          <td style="">Total</td>
+          <td class="right" align="right" style="text-align:right;">$83.69</td>
+        </tr>
+                                                              <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">Input Type</td>
+          <td class="right" align="right" style="text-align:right;">C (EMV Chip Read)</td>
+        </tr>
+                                                              <tr>
+          <td style="">VISA DEBIT</td>
+          <td class="right" align="right" style="text-align:right;">xxxxxxxx5837</td>
+        </tr>
+                                                              <tr>
+          <td style="">Time</td>
+          <td class="right" align="right" style="text-align:right;">3:07 PM</td>
+        </tr>
+                                                              <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">Transaction Type</td>
+          <td class="right" align="right" style="text-align:right;">Sale</td>
+        </tr>
+                                                              <tr>
+          <td style="">Authorization</td>
+          <td class="right" align="right" style="text-align:right;">Approved</td>
+        </tr>
+                                                              <tr>
+          <td style="">Approval Code</td>
+          <td class="right" align="right" style="text-align:right;">114508</td>
+        </tr>
+                                                              <tr>
+          <td style="">Payment ID</td>
+          <td class="right" align="right" style="text-align:right;">FkXHCpsz9zRT</td>
+        </tr>
+                                                              <tr>
+          <td style="">Application ID</td>
+          <td class="right" align="right" style="text-align:right;">A0000000031010</td>
+        </tr>
+                                                              <tr>
+          <td style="">Application Label</td>
+          <td class="right" align="right" style="text-align:right;">VISA DEBIT</td>
+        </tr>
+                                                              <tr>
+          <td style="">Terminal ID</td>
+          <td class="right" align="right" style="text-align:right;">211755016057d2a1</td>
+        </tr>
+                                                              <tr>
+          <td style="">Card Reader</td>
+          <td class="right" align="right" style="text-align:right;">BBPOS</td>
+        </tr>
+                                                        <tr>
+          <td colspan="2" align="center" style="text-align:center;">RUSLAN SUVOROV</td>
+        </tr>
+                                                                    <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                              <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                        <tr>
+          <td colspan="2" align="center" style="text-align:center;">Casa de Onda<br/>1870 Harbor Boulevard<br/>Costa Mesa, CA 92627</td>
+        </tr>
+                                                                    <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+                                                        <tr>
+          <td colspan="2" align="center" style="text-align:center;">Thank you for joining us.<br/>Please come again soon!</td>
+        </tr>
+                                                                    <tr>
+          <td style="">&nbsp;</td>
+          <td class="right" align="right" style="text-align:right;"></td>
+        </tr>
+          
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="https://toasttab.s3.amazonaws.com/static-content/emails/receipt-torn-edge-bottom-300.png" height="4" width="300" style="display: block;"/>
+                    </td>
+                </tr>
+                            <tr>
+                    <td>
+                        <div style="border-radius: 5px">
+    <table width="100%" style="background-color: rgb(27, 93, 172); margin-top: 15px; border-radius: 5px">
+        <tr style="height: 55px">
+            <td style="padding-left:14px; padding-top: 2px">
+                <img src="http://toasttab.s3.amazonaws.com/static-content/emails/receipt-star-icon.png" width="30px"/>
+            </td>
+            <td>
+                <span style="color:white">Never miss a reward</span>
+            </td>
+            <td align="right" style="padding-right:15px; text-align: right">
+                            <a href="https://www.toasttab.com/casa-de-onda/rewardsSignup?fromReceipt=true"
+                   style="text-decoration: none">
+             <span style="border-radius: 10px; background: rgb(0, 48, 98);  padding: 10px;  color: white;">
+                 Sign up
+             </span>
+                </a>
+                                    </td>
+        </tr>
+    </table>
+</div>
+                    </td>
+                </tr>
+                                                    <tr>
+                    <td>
+                        <div style="border-radius:5px; background-color:#fff; padding:16px; text-align:center; margin:15px 0px;">
+    <p style="font-size:16px; font-weight:bold; color:#000; padding:0px; margin:0px;">Download the Local by Toast app</p>
+    <p style="font-size:14px; font-weight:regular; color:#fc6322; padding:0px; margin:0px;">Food you love without the wait.</p>
+    <a href="https://toasttakeout.page.link/receipt?ibi=com.toasttab.consumer&isi=1362180579&ofl=https://toasttakeout.com/" >
+        <img src="https://cdn.toasttab.com/static/5a369dcc320fe33f72c75c63631f83cb89ab9fa7/images/guest/app-store-cta-v2.png" width="250px;" height="auto" style="padding-top:15px;" alt="Download the Local by Toast on App Store or Google Play" title="Download the Local by Toast on App Store or Google Play" aria-label="Download the Local by Toast on App Store or Google Play"/>
+    </a>
+</div>
+                    </td>
+                </tr>
+                        </table>
+
+        </td>
+    </tr>
+    <tr>
+ <td colspan="1">
+  <table width="1" cellspacing="0" cellpadding="0" border="0">
+   <tbody>
+    <tr>
+     <td>
+      <div style="min-height:10px;font-size:10px;line-height:10px">&nbsp;</div>
+     </td>
+    </tr>
+   </tbody>
+  </table>
+ </td>
+</tr>    </tbody>
+</table>
+
+
+<table width="100%" align="center" border="0" cellpadding="0" cellspacing="0" bgcolor="#202020"
+       style="border-collapse: collapse; width: 100% !important; font-family: Calibre, Helvetica, Arial, sans-serif;">
+    <tbody>
+    <tr>
+        <td height="35" style="font-size: 0;">&nbsp;</td>
+    </tr>
+
+    <tr>
+        <td align="center" height="25">
+            <a href="https://pos.toasttab.com/?utm_source=receipts&amp;amp;utm_medium=product" target="_blank">
+                <img height="18"
+                     src="https://cdn.toasttab.com/static/d14223d504785b2a25ff24bbdee793e87f76a055/images/powered_by_toast_logo_transparent.png"
+                     style="display: block; margin: 0 auto;"
+                     alt="Toast Logo"
+                />
+            </a>
+        </td>
+    </tr>
+
+    <tr>
+        <td align="center" height="20"
+            style="font-size: 13px; line-height: 18px; letter-spacing: 0.3px; color: #9a9a9a;">
+            &#169; Toast, Inc. 2025. All Rights Reserved.
+        </td>
+    </tr>
+
+    <tr>
+        <td align="center" height="20"
+            style="font-size: 13px; line-height: 18px; letter-spacing: 0.3px; color: #9a9a9a;">
+            <a href="https://pos.toasttab.com/privacy/" target="_blank"
+               style="text-decoration: underline; text-underline-position: under; color: #9a9a9a;">Privacy Statement</a> | <a
+                href="https://pos.toasttab.com/terms-of-service/" target="_blank"
+                style="text-decoration: underline; text-underline-position: under; color: #9a9a9a;"> Terms of Service</a>
+        </td>
+    </tr>
+
+    <tr>
+        <td height="35" style="font-size: 0;">Sat Oct 25 22:09:33 UTC 2025</td>
+    </tr>
+    </tbody>
+</table>
+
+<img src="https://click.toasttab.com/wf/open?upn=u001.nIBBknBz1LAQdJ97rIm3qhsxFoLmCYLfG2DYm0uaVJJQHrMOIBB72GAnpC-2BSAN4Hb-2Bbh0r5fzqmFw7QgfwuPKZ1P2DjpnRnqRdLxK8brlEKyo14OaVtIacW2cixb4Ex1e0UKeka2lHaDevTM9V0QSs-2Bqf3Nl6JeNHvzzbK8qLrWSAXnVpW-2FUgHylomLdSJwfLkR0m8-2F-2FGhpHhXU6EclM5GkVrQ8wLGY9b-2FJgmTS2M8CkVe6b-2BslHmNM0BKf4azvY" alt="" width="1" height="1" border="0" style="height:1px !important;width:1px !important;border-width:0 !important;margin-top:0 !important;margin-bottom:0 !important;margin-right:0 !important;margin-left:0 !important;padding-top:0 !important;padding-bottom:0 !important;padding-right:0 !important;padding-left:0 !important;"/></body>
+</html>
+
+------=_Part_258_616916027.1761430173104--

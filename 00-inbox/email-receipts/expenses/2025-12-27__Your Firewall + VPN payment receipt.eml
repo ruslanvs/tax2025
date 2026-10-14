@@ -1,0 +1,724 @@
+Received: from 127.0.0.1
+ by atlas-production.v2-mail-prod1-gq1.omega.yahoo.com pod-id atlas--production-gq1-588f549b8f-7mfpf.gq1.yahoo.com with HTTP; Sat, 27 Dec 2025 05:10:12 +0000
+Return-Path: <bounces+7372939-87af-ruslanvs=yahoo.com@em9572.brave.com>
+X-Originating-Ip: [168.245.46.117]
+Received-SPF: pass (domain of em9572.brave.com designates 168.245.46.117 as permitted sender)
+Authentication-Results: atlas-production.v2-mail-prod1-gq1.omega.yahoo.com;
+ dkim=pass header.i=@brave.com header.s=s1 arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@sendgrid.info header.s=smtpapi arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=em9572.brave.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=REJECT) header.from=brave.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Sat, 27 Dec 2025 05:10:12 +0000
+X-YMailISG: BMgW3n0WLDuAXwTr8Ts.zex6JLfDQ6c1UJPyKNBJZHsPAoYw
+ VH2qe8UXkKrz02Rr_zaj44nHcL78tW8XaQ05P3M..DUX01K3MAtAhRuSeQZG
+ o8MtzmmlBWWFoGArqd7DK3NxzC_EQYRmVadtyDkYOp6VlMGK.qxyHvBLgyfF
+ pE3TcxwnopM5i80F7gOcOAoU7nro88VJ_oOPEU8fxwTKs.drwbT4R1ukzU9d
+ c.ilmliZI9ORrygDvXrTyD63hwWnhDWxnZR59JhmVCWs42x1JiZdAY5d6K6G
+ KpufmXNeG2JafYMzQE59jgYWq1lQAGim8_rkjoG7vzzgtG6wl3hQmJ9Evpha
+ tRaZMD69QlW7J1YoVO1ZO_aLZHlhq6lLx2KMijgRoIR_mkQ4tqvgvxodZP1I
+ ngJN3brPAk2fj7aWqMrO_FyRWBByoEoJ6mQti.VPThUwIN21Egtnx0ulYEXe
+ YuJi.YnUvM0Iuez1o.GNmJtCE5yHSOwqSvk1lOsEtzClVpRdQDQwzTG1jZaq
+ aKnFBP3fNPLJgUd3jX8f.vK4hsVwVLHvumULMitcLbpdOKXrU1v2.xR3H3bG
+ MCmdp9JEEw.K_UxEGJ0DPq9CIogebMt1te2cwNMjkOX43TjVRcjeiWVyzwPX
+ X5sNBrTdYjh4eh0QMrQhKIfME8i36SEGnU46DTTTkWG1QmxTNe6hiceSIcpO
+ 0.OfM7xmLXhtLhDKm9av6k2RSwyFZeF_vKxrTzGZMt.QTq1_6BhMiYIpvEPi
+ yJkN9fjSeaqZqsNwx1BCh1NoTp9bAqhNiA3zLvogrcsnUe1DM.yZ4e9k2QQD
+ USoH.4_xH1unr8ike4_f06YIkRbTwCPvSpak4DPO2uWHdlEtSJD2zWvqp532
+ tJb6blrMLqKFjh9bch64ESM9wBrpix5Tyqw2QygDpOms9dsfLe_lPAgQ1w8z
+ QEOupOC0QSSCWj_xI3iG7UwRij35vRqZ4elAH8APnPPu3ojuI_LOeOZO3Nod
+ acsKKDKKz02y5AryJrz5iJJ_U0JusF66R_XDrYbr.mMprTe1E7Qxx6uYcwL2
+ 1Riq6FP4fUQLtiG7xBlJPztONVXbWH98BqU3gsASp6u7MxItztYBeU7mmOlD
+ UjKU2dO8mK40XrBZ0.QujerFbwA1v5.zDJ9AEOe2TVpnyH6otXvJwz2ZnDwT
+ KwN9RWdzdZVDLgNYgQU78aYqkl4O
+Received: from 168.245.46.117 (EHLO o16824546x117.outbound-mail.sendgrid.net)
+ by 10.253.62.159 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Sat, 27 Dec 2025 05:10:12 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=brave.com;
+	h=content-type:date:from:mime-version:subject:to:cc:content-type:date:
+	from:subject:to;
+	s=s1; bh=cKpLNX175t3XkJI5SJIkE6L+QOcD/iUnqlE2jXmHPig=;
+	b=lTiuG6E//7vZJ4OxYjDQKxcBgHZFDkf2Et/BlWPa1zhlHzOtfacjcExw50DwoHtH5g0Q
+	xybBYDUs+cYOST9Pp6QEw9J4Qa+EFASChUs+JpeMif6AGfwoKq0hyWz+ugwhTtVy2ib+9r
+	hnRHBhJGEc2f1WUOX5MqNM6wK7ydvCW1zGsSg+YjXIx5WJUg12uxVDBxkvCyiTrYnDMljy
+	TiDkn41xg6omq9nqZNRY2QNEuKNTWHJSi5FOaZVXEYwxStR1yGnJKIRLbnJfP2EK4RqSZr
+	B+ALChngKmiav8yom7cMrW8yfmZ/GpqtrqpvSurOFVLU5UFt1UtoB4exH8tQMNJw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:to:cc:content-type:date:
+	from:subject:to;
+	s=smtpapi; bh=cKpLNX175t3XkJI5SJIkE6L+QOcD/iUnqlE2jXmHPig=;
+	b=hP7Z5/0duneXeJdwiB7hdX9JzLl4OQLwyjgMi2IPB4zYEouDUGSy17mZ7IYpslVZNNSx
+	7jYkBdWL77vLphyqNsenzQQsW191ay9Q7Ts8f9P1iLKA2/vY0PBPNhBAQaIMubiP68nBM3
+	b69UCBGIQsqF67D1ozPdAGq+ASy/QxTqU=
+Received: by recvd-67dddcc6fc-txqqb with SMTP id recvd-67dddcc6fc-txqqb-1-694F6A33-B
+	2025-12-27 05:10:11.41727654 +0000 UTC m=+803237.948033781
+Received: from NzM3MjkzOQ (unknown)
+	by geopod-ismtpd-2 (SG) with HTTP
+	id 7ggx8cLfQe2gMlMQK9kQ2g
+	Sat, 27 Dec 2025 05:10:11.382 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=b869fffd811ac190ce9eb865c5972067a1672a08769cfa9bc8c1b3432e1f
+Date: Sat, 27 Dec 2025 05:10:11 +0000 (UTC)
+From: Brave Software <noreply@brave.com>
+Mime-Version: 1.0
+Message-ID: <7ggx8cLfQe2gMlMQK9kQ2g@geopod-ismtpd-2>
+Subject: Your Firewall + VPN payment receipt
+X-SG-EID: 
+ =?us-ascii?Q?u001=2E6VwfqrJ=2FnsR932pFhSTszCohCFmlu5maw1cCSigWUQ=2F5eKD69cgoZWRJy?=
+ =?us-ascii?Q?iceuTFynlP47+5LnEop1UU+04y6p6MBiGDIQw4G?=
+ =?us-ascii?Q?vuWYWuccnWB3CgDDt=2F38KsUnDx0hBmjsY3AVjfg?=
+ =?us-ascii?Q?65vfz7O9+TpQUMC00FCiYGP8IV7amJc34jlHM3R?=
+ =?us-ascii?Q?ZwtmRAkCiJOP+YprAdwfp7gZNHJGZKd7nItHBvj?=
+ =?us-ascii?Q?QHkJjJMNC9EnT=2FRcBzhkOU=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprDsPyUTnMagHRCjb?=
+ =?us-ascii?Q?=2F65GublEZiW0x=2FFySiYyOFCwVvL2wmLPzSK8ZG6?=
+ =?us-ascii?Q?bT8vLiaZVV2gCxfGmIx2jYR7MMS5yiVR2svyWeZ?=
+ =?us-ascii?Q?yc6CzNVxKk9MS5tB7G7oeAWSWOOhCagmKefg=3D?=
+To: "ruslanvs@yahoo.com" <ruslanvs@yahoo.com>
+X-Entity-ID: u001.NfT2QJLNEtJ5ovyZnM9Irg==
+Content-Length: 31463
+
+--b869fffd811ac190ce9eb865c5972067a1672a08769cfa9bc8c1b3432e1f
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+( https://brave.com )
+
+Hello ruslanvs@yahoo.com,
+---------------
+
+=E2=80=8D
+
+Thanks for being a Firewall + VPN subscriber!
+
+Your subscription benefits are:
+
+=E2=80=8D
+   =20
+
+map[amountPaid:9.99 USD currentBalance:0 USD datePaid:December 27, 2025 inv=
+oiceNumber:X2FGEDRV-0002 name:ruslanvs@yahoo.com periodEnd:January 27, 2026=
+ periodStart:December 27, 2025 planName:Firewall + VPN productFeatures:[Blo=
+ck trackers on any app Protect up to 10 devices Unlimited with speeds up to=
+ 500mbps Desktop, Android, &amp; iOS] productName:Firewall + VPN sgParamete=
+rs:map[templateID:d-4ba7a74d732b4e6fb083dc13fb755d57 templateName:3 version=
+ID:0e510fc6-11d9-4e4c-8a57-c8eaee85029b]]
+
+=E2=80=8D
+
+Your plan details:
+
+=E2=80=8D
+
+Amount: 9.99 USD Date: December 27, 2025 Invoice number: X2FGEDRV-0002 Plan=
+: Firewall + VPN Subscription period: December 27, 2025 / January 27, 2026
+
+=E2=80=8D
+
+Charges on your credit card statement will appear as "Brave".
+
+You can manage your subscription anytime at https://account.brave.com/accou=
+nt ( https://account.brave.com/account/ ).
+
+=E2=80=8D
+
+For any questions, our support team is available by submitting a ticket her=
+e. ( https://support.brave.com/hc/en-us/requests/new?ticket_form_id=3D36000=
+3078831 )
+
+=E2=80=8D
+
+Thank you for choosing Brave!
+
+=E2=80=8D
+
+Brave Support Team
+
+Copyright =C2=A9 2025 Brave Software Inc.
+
+580 Howard St. Unit 402, San Francisco, CA 94105
+
+=E2=80=8D
+
+All rights reserved | Privacy Policy ( https://brave.com/privacy/website/ )=
+ | Terms of Use ( https://brave.com/terms-of-use/ )
+
+=E2=80=8D
+
+Download Brave ( https://brave.com/download/ ) | Contact Support ( https://=
+community.brave.com/ ) | Unsubscribe ( https:///unsubscribe?unsubscribeId=
+=3D )
+
+=E2=80=8D
+
+( https://www.reddit.com/r/brave_browser/ ) ( https://x.com/brave ) ( https=
+://www.facebook.com/BraveSoftware/ ) ( https://www.youtube.com/bravesoftwar=
+e )
+--b869fffd811ac190ce9eb865c5972067a1672a08769cfa9bc8c1b3432e1f
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=us-ascii
+Mime-Version: 1.0
+
+<!DOCTYPE html>
+<html lang=3D"en" xmlns:v=3D"urn:schemas-microsoft-com:vml" data-theme=3D"l=
+ight" style=3D"font-size: 16px; line-height: 24px; letter-spacing: -0.23px;=
+ font-weight: 400; font-family: system-ui, -apple-system, BlinkMacSystemFon=
+t, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif,ui-sans-serif,system-ui=
+,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto Co=
+lor Emoji'; color: #1b1b1f">
+<head>
+  <meta charset=3D"utf-8">
+  <meta name=3D"x-apple-disable-message-reformatting">
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1">
+  <meta name=3D"format-detection" content=3D"telephone=3Dno, date=3Dno, add=
+ress=3Dno, email=3Dno, url=3Dno">
+  <meta name=3D"color-scheme" content=3D"light dark">
+  <meta name=3D"supported-color-schemes" content=3D"light dark">
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings xmlns:o=3D"urn:schemas-microsoft-com:office=
+:office">
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <style>
+    td,th,div,p,a,h1,h2,h3,h4,h5,h6 {font-family: "Segoe UI", sans-serif; m=
+so-line-height-rule: exactly; border-collapse: collapse;}
+  </style>
+  <![endif]-->
+  <title>Thanks for being a Firewall + VPN subscriber</title>
+  <style>
+    a {
+      color: #434fcf;
+    }
+    @media (prefers-color-scheme: dark) {
+      html,
+      body {
+        color: #e3e3e8 !important;
+      }
+      a {
+        color: #bdc2ff !important;
+      }
+    }
+    @media (max-width: 600px) {
+      .sm-mt-l {
+        margin-top: 12px !important;
+      }
+      .sm-w-full {
+        width: 100% !important;
+      }
+    }
+    @media (prefers-color-scheme: light) {
+      .light-block {
+        display: block !important;
+      }
+      .light-hidden {
+        display: none !important;
+      }
+      .light-text-light-text-tertiary {
+        color: #76767a !important;
+      }
+    }
+    @media (prefers-color-scheme: dark) {
+      .dark-block {
+        display: block !important;
+      }
+      .dark-inline-block {
+        display: inline-block !important;
+      }
+      .dark-hidden {
+        display: none !important;
+      }
+      .dark-border-dark-divider-subtle {
+        border-color: #303034 !important;
+      }
+      .dark-bg-dark-container-background {
+        background-color: #1b1b1f !important;
+      }
+      .dark-bg-dark-page-background {
+        background-color: #111114 !important;
+      }
+      .dark-text-dark-text-primary {
+        color: #e3e3e8 !important;
+      }
+      .dark-text-dark-text-tertiary {
+        color: #909094 !important;
+      }
+    }
+    .and-_td-first-of-type-pl-xl td:first-of-type {
+      padding-left: 16px !important;
+    }
+    .and-_td-last-of-type-pr-xl td:last-of-type {
+      padding-right: 16px !important;
+    }
+    .and-_tr-not-last-of-type_td-border-0 tr:not(:last-of-type) td {
+      border-width: 0px !important;
+    }
+    .and-_tr-not-last-of-type_td-border-b tr:not(:last-of-type) td {
+      border-bottom-width: 1px !important;
+    }
+    .and-_tr-not-last-of-type_td-border-bottom-style-solid tr:not(:last-of-=
+type) td {
+      border-bottom-style: solid !important;
+    }
+  </style>
+</head>
+<body class=3D"dark-bg-dark-page-background" style=3D"font-size: 16px; line=
+-height: 24px; letter-spacing: -0.23px; font-weight: 400; font-family: syst=
+em-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Ar=
+ial, sans-serif,ui-sans-serif,system-ui,sans-serif,'Apple Color Emoji','Seg=
+oe UI Emoji','Segoe UI Symbol','Noto Color Emoji'; color: #1b1b1f; margin: =
+0; width: 100%; background-color: #fafafb; padding: 0; -webkit-font-smoothi=
+ng: antialiased; word-break: break-word">
+  <div role=3D"article" aria-roledescription=3D"email" aria-label=3D"Thanks=
+ for being a Firewall + VPN subscriber" lang=3D"en">
+    <table class=3D"dark-bg-dark-page-background" style=3D"font-size: 16px;=
+ line-height: 24px; letter-spacing: -0.23px; font-weight: 400; width: 100%;=
+ background-color: #fafafb; font-family: ui-sans-serif, system-ui, -apple-s=
+ystem, 'Segoe UI', sans-serif" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+none">
+      <tr>
+        <td>
+          <table style=3D"font-size: 16px; line-height: 24px; letter-spacin=
+g: -0.23px; font-weight: 400; font-family: system-ui, -apple-system, BlinkM=
+acSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif,ui-sans-seri=
+f,system-ui,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbo=
+l','Noto Color Emoji'; width: 100%" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"none">
+            <tr>
+              <td style=3D"width: 100%">
+                <table align=3D"center" class=3D"email-body_inner sm-mt-l d=
+ark-bg-dark-container-background sm-w-full dark-border-dark-divider-subtle"=
+ role=3D"presentation" style=3D"font-size: 16px; line-height: 24px; letter-=
+spacing: -0.23px; font-weight: 400; font-family: system-ui, -apple-system, =
+BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif,ui-san=
+s-serif,system-ui,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI=
+ Symbol','Noto Color Emoji'; margin-left: auto; margin-right: auto; margin-=
+top: 48px; width: 600px; border-top-left-radius: 16px; border-top-right-rad=
+ius: 16px; border-bottom-width: 0; border-left-width: 1px; border-right-wid=
+th: 1px; border-top-width: 1px; border-style: solid; border-color: #e3e3e8;=
+ background-color: #ffffff; border-bottom-style: none" cellpadding=3D"0" ce=
+llspacing=3D"0">
+                  <tr>
+                    <td align=3D"center" style=3D"padding-top: 48px; line-h=
+eight: 1">
+                      <a href=3D"https://brave.com" style=3D"color: #434fcf=
+">
+                        <div class=3D"dark-hidden light-hidden" style=3D"di=
+splay: block">
+                          <img width=3D"144" height=3D"48" src=3D"https://a=
+ccount.brave.com/images/email/brave-288x96.png" alt=3D"Brave.com logo" styl=
+e=3D"max-width: 100%; vertical-align: middle">
+                        </div>
+                        <div class=3D"dark-hidden light-block" style=3D"dis=
+play: none">
+                          <img width=3D"144" height=3D"48" src=3D"https://a=
+ccount.brave.com/images/email/brave-dark-288x96.png" alt=3D"Brave.com logo"=
+ style=3D"max-width: 100%; vertical-align: middle">
+                        </div>
+                        <div class=3D"dark-block" style=3D"display: none">
+                          <img width=3D"144" height=3D"48" src=3D"https://a=
+ccount.brave.com/images/email/brave-white-288x96.png" alt=3D"Brave.com logo=
+" style=3D"max-width: 100%; vertical-align: middle">
+                        </div>
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td class=3D"email-body" style=3D"width: 100%">
+                <table align=3D"center" class=3D"email-body_inner dark-bg-d=
+ark-container-background sm-w-full dark-border-dark-divider-subtle" style=
+=3D"font-size: 16px; line-height: 24px; letter-spacing: -0.23px; font-weigh=
+t: 400; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe U=
+I', Roboto, Helvetica, Arial, sans-serif,ui-sans-serif,system-ui,sans-serif=
+,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto Color Emoji';=
+ margin-left: auto; margin-right: auto; width: 600px; border-bottom-width: =
+0; border-left-width: 1px; border-right-width: 1px; border-top-width: 0; bo=
+rder-style: solid; border-color: #e3e3e8; background-color: #ffffff; paddin=
+g-top: 32px; padding-bottom: 32px; border-bottom-style: none; border-top-st=
+yle: none" cellpadding=3D"0" cellspacing=3D"0" role=3D"none">
+                  <tr>
+                    <td style=3D"padding-left: 40px; padding-right: 40px">
+                      <h3 style=3D"margin: 0">Hello ruslanvs@yahoo.com,</h3=
+>
+                      <div role=3D"separator" style=3D"line-height: 24px">&=
+zwj;</div>
+                      <p style=3D"padding: 0; margin: 0; font-weight: 700">=
+Thanks for being a Firewall + VPN subscriber!</p>
+                      <p style=3D"padding: 0; margin: 0">Your subscription =
+benefits are:</p>
+                      <div role=3D"separator" style=3D"line-height: 16px">&=
+zwj;</div>
+                      <table style=3D"font-size: 16px; line-height: 24px; l=
+etter-spacing: -0.23px; font-weight: 400; font-family: system-ui, -apple-sy=
+stem, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif,=
+ui-sans-serif,system-ui,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Se=
+goe UI Symbol','Noto Color Emoji'; width: 100%; table-layout: auto" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"none">
+                        <tbody>
+                            <tr>
+                              <td style=3D"padding-bottom: 8px">
+                                <table class=3D"dark-bg-dark-page-backgroun=
+d" style=3D"font-size: 16px; line-height: 24px; letter-spacing: -0.23px; fo=
+nt-weight: 400; font-family: system-ui, -apple-system, BlinkMacSystemFont, =
+'Segoe UI', Roboto, Helvetica, Arial, sans-serif,ui-sans-serif,system-ui,sa=
+ns-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto Color=
+ Emoji'; width: 100%; table-layout: auto; border-radius: 8px; background-co=
+lor: #fafafb; padding-left: 16px; padding-right: 16px; padding-top: 8px; pa=
+dding-bottom: 8px" cellpadding=3D"0" cellspacing=3D"0" role=3D"none">
+                                  <tbody>
+                                    <tr>
+                                      <td width=3D"20" valign=3D"middle" st=
+yle=3D"padding-right: 8px; line-height: 1">
+                                        <img width=3D"20" height=3D"20" src=
+=3D"https://account.brave.com/images/email/check-normal.png" style=3D"max-w=
+idth: 100%; vertical-align: middle; display: block" alt>
+                                      </td>
+                                      <td valign=3D"middle">Block trackers =
+on any app</td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td style=3D"padding-bottom: 8px">
+                                <table class=3D"dark-bg-dark-page-backgroun=
+d" style=3D"font-size: 16px; line-height: 24px; letter-spacing: -0.23px; fo=
+nt-weight: 400; font-family: system-ui, -apple-system, BlinkMacSystemFont, =
+'Segoe UI', Roboto, Helvetica, Arial, sans-serif,ui-sans-serif,system-ui,sa=
+ns-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto Color=
+ Emoji'; width: 100%; table-layout: auto; border-radius: 8px; background-co=
+lor: #fafafb; padding-left: 16px; padding-right: 16px; padding-top: 8px; pa=
+dding-bottom: 8px" cellpadding=3D"0" cellspacing=3D"0" role=3D"none">
+                                  <tbody>
+                                    <tr>
+                                      <td width=3D"20" valign=3D"middle" st=
+yle=3D"padding-right: 8px; line-height: 1">
+                                        <img width=3D"20" height=3D"20" src=
+=3D"https://account.brave.com/images/email/check-normal.png" style=3D"max-w=
+idth: 100%; vertical-align: middle; display: block" alt>
+                                      </td>
+                                      <td valign=3D"middle">Protect up to 1=
+0 devices</td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td style=3D"padding-bottom: 8px">
+                                <table class=3D"dark-bg-dark-page-backgroun=
+d" style=3D"font-size: 16px; line-height: 24px; letter-spacing: -0.23px; fo=
+nt-weight: 400; font-family: system-ui, -apple-system, BlinkMacSystemFont, =
+'Segoe UI', Roboto, Helvetica, Arial, sans-serif,ui-sans-serif,system-ui,sa=
+ns-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto Color=
+ Emoji'; width: 100%; table-layout: auto; border-radius: 8px; background-co=
+lor: #fafafb; padding-left: 16px; padding-right: 16px; padding-top: 8px; pa=
+dding-bottom: 8px" cellpadding=3D"0" cellspacing=3D"0" role=3D"none">
+                                  <tbody>
+                                    <tr>
+                                      <td width=3D"20" valign=3D"middle" st=
+yle=3D"padding-right: 8px; line-height: 1">
+                                        <img width=3D"20" height=3D"20" src=
+=3D"https://account.brave.com/images/email/check-normal.png" style=3D"max-w=
+idth: 100%; vertical-align: middle; display: block" alt>
+                                      </td>
+                                      <td valign=3D"middle">Unlimited with =
+speeds up to 500mbps</td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td style=3D"padding-bottom: 8px">
+                                <table class=3D"dark-bg-dark-page-backgroun=
+d" style=3D"font-size: 16px; line-height: 24px; letter-spacing: -0.23px; fo=
+nt-weight: 400; font-family: system-ui, -apple-system, BlinkMacSystemFont, =
+'Segoe UI', Roboto, Helvetica, Arial, sans-serif,ui-sans-serif,system-ui,sa=
+ns-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto Color=
+ Emoji'; width: 100%; table-layout: auto; border-radius: 8px; background-co=
+lor: #fafafb; padding-left: 16px; padding-right: 16px; padding-top: 8px; pa=
+dding-bottom: 8px" cellpadding=3D"0" cellspacing=3D"0" role=3D"none">
+                                  <tbody>
+                                    <tr>
+                                      <td width=3D"20" valign=3D"middle" st=
+yle=3D"padding-right: 8px; line-height: 1">
+                                        <img width=3D"20" height=3D"20" src=
+=3D"https://account.brave.com/images/email/check-normal.png" style=3D"max-w=
+idth: 100%; vertical-align: middle; display: block" alt>
+                                      </td>
+                                      <td valign=3D"middle">Desktop, Androi=
+d, &amp; iOS</td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </td>
+                            </tr>
+                        </tbody>
+                      </table>
+                      <div role=3D"separator" style=3D"line-height: 8px">&z=
+wj;</div>
+                      <p style=3D"padding: 0; margin: 0; font-weight: 700">=
+Your plan details:</p>
+                      <div role=3D"separator" style=3D"line-height: 16px">&=
+zwj;</div>
+                      <table class=3D"dark-border-dark-divider-subtle and-_=
+td-first-of-type-pl-xl and-_td-last-of-type-pr-xl and-_tr-not-last-of-type_=
+td-border-0 and-_tr-not-last-of-type_td-border-b and-_tr-not-last-of-type_t=
+d-border-bottom-style-solid" style=3D"font-size: 16px; line-height: 24px; l=
+etter-spacing: -0.23px; font-weight: 400; font-family: system-ui, -apple-sy=
+stem, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif,=
+ui-sans-serif,system-ui,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Se=
+goe UI Symbol','Noto Color Emoji'; width: 100%; table-layout: auto; border-=
+top-left-radius: 12px; border-bottom-left-radius: 12px; border-top-right-ra=
+dius: 12px; border-bottom-right-radius: 12px; border-width: 1px; border-sty=
+le: solid; border-color: #e3e3e8" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"none">
+                        <tbody>
+                          <tr>
+                            <td class=3D"light-text-light-text-tertiary dar=
+k-text-dark-text-tertiary dark-border-dark-divider-subtle" style=3D"border-=
+color: #e3e3e8; color: #76767a; border-style: none; padding-top: 12px; padd=
+ing-bottom: 12px; padding-left: 16px; border-width: 0; border-bottom-width:=
+ 1px; border-bottom-style: solid">Amount:</td>
+                            <td class=3D"dark-border-dark-divider-subtle" s=
+tyle=3D"border-color: #e3e3e8; border-style: none; padding-top: 12px; paddi=
+ng-bottom: 12px; padding-right: 16px; border-width: 0; border-bottom-width:=
+ 1px; border-bottom-style: solid">9.99 USD</td>
+                          </tr>
+                          <tr>
+                            <td class=3D"light-text-light-text-tertiary dar=
+k-text-dark-text-tertiary dark-border-dark-divider-subtle" style=3D"border-=
+color: #e3e3e8; color: #76767a; border-style: none; padding-top: 12px; padd=
+ing-bottom: 12px; padding-left: 16px; border-width: 0; border-bottom-width:=
+ 1px; border-bottom-style: solid">Date:</td>
+                            <td class=3D"dark-border-dark-divider-subtle" s=
+tyle=3D"border-color: #e3e3e8; border-style: none; padding-top: 12px; paddi=
+ng-bottom: 12px; padding-right: 16px; border-width: 0; border-bottom-width:=
+ 1px; border-bottom-style: solid">December 27, 2025</td>
+                          </tr>
+                          <tr>
+                            <td class=3D"light-text-light-text-tertiary dar=
+k-text-dark-text-tertiary dark-border-dark-divider-subtle" style=3D"border-=
+color: #e3e3e8; color: #76767a; border-style: none; padding-top: 12px; padd=
+ing-bottom: 12px; padding-left: 16px; border-width: 0; border-bottom-width:=
+ 1px; border-bottom-style: solid">Invoice number:</td>
+                            <td class=3D"dark-border-dark-divider-subtle" s=
+tyle=3D"border-color: #e3e3e8; border-style: none; padding-top: 12px; paddi=
+ng-bottom: 12px; padding-right: 16px; border-width: 0; border-bottom-width:=
+ 1px; border-bottom-style: solid">X2FGEDRV-0002</td>
+                          </tr>
+                          <tr>
+                            <td class=3D"light-text-light-text-tertiary dar=
+k-text-dark-text-tertiary dark-border-dark-divider-subtle" style=3D"border-=
+color: #e3e3e8; color: #76767a; border-style: none; padding-top: 12px; padd=
+ing-bottom: 12px; padding-left: 16px; border-width: 0; border-bottom-width:=
+ 1px; border-bottom-style: solid">Plan:</td>
+                            <td class=3D"dark-border-dark-divider-subtle" s=
+tyle=3D"border-color: #e3e3e8; border-style: none; padding-top: 12px; paddi=
+ng-bottom: 12px; padding-right: 16px; border-width: 0; border-bottom-width:=
+ 1px; border-bottom-style: solid">Firewall + VPN</td>
+                          </tr>
+                          <tr>
+                            <td class=3D"light-text-light-text-tertiary dar=
+k-text-dark-text-tertiary" style=3D"color: #76767a; border-style: none; pad=
+ding-top: 12px; padding-bottom: 12px; padding-left: 16px">Subscription peri=
+od:</td>
+                            <td style=3D"border-style: none; padding-top: 1=
+2px; padding-bottom: 12px; padding-right: 16px">December 27, 2025 / January=
+ 27, 2026</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <div role=3D"separator" style=3D"line-height: 16px">&=
+zwj;</div>
+                      <p style=3D"padding: 0; margin: 0; font-weight: 500">=
+Charges on your credit card statement will appear as "Brave".</p>
+                    </td>
+                  </tr>
+                </table>
+                <table align=3D"center" class=3D"email-body_inner dark-bg-d=
+ark-container-background sm-w-full dark-border-dark-divider-subtle" style=
+=3D"font-size: 16px; line-height: 24px; letter-spacing: -0.23px; font-weigh=
+t: 400; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe U=
+I', Roboto, Helvetica, Arial, sans-serif,ui-sans-serif,system-ui,sans-serif=
+,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto Color Emoji';=
+ margin-left: auto; margin-right: auto; width: 600px; border-bottom-right-r=
+adius: 16px; border-bottom-left-radius: 16px; border-bottom-width: 1px; bor=
+der-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border=
+-style: solid; border-color: #e3e3e8; background-color: #ffffff; padding-bo=
+ttom: 64px; padding-top: 32px" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+none">
+                  <tr>
+                    <td style=3D"padding-left: 40px; padding-right: 40px">
+                      <p style=3D"padding: 0; margin: 0">You can manage you=
+r subscription anytime at <a href=3D"https://account.brave.com/account/" st=
+yle=3D"color: #434fcf">https://account.brave.com/account</a>.</p>
+                      <div role=3D"separator" style=3D"line-height: 16px">&=
+zwj;</div>
+                      <p style=3D"padding: 0; margin: 0">For any questions,=
+ our support team is available by submitting a ticket <a href=3D"https://su=
+pport.brave.com/hc/en-us/requests/new?ticket_form_id=3D360003078831" style=
+=3D"color: #434fcf">here.</a></p>
+                      <div role=3D"separator" style=3D"line-height: 16px">&=
+zwj;</div>
+                      <p style=3D"padding: 0; margin: 0">Thank you for choo=
+sing Brave!</p>
+                      <div role=3D"separator" style=3D"line-height: 1em">&z=
+wj;</div>
+                      <p class=3D"dark-text-dark-text-tertiary" style=3D"pa=
+dding: 0; margin: 0; font-size: 16px; line-height: 24px; letter-spacing: -0=
+.23px; font-weight: 600; font-family: system-ui, -apple-system, BlinkMacSys=
+temFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif,ui-sans-serif,sys=
+tem-ui,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','N=
+oto Color Emoji'; color: #76767a">Brave Support Team</p>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <table align=3D"center" class=3D"sm-w-full" role=3D"present=
+ation" style=3D"font-size: 16px; line-height: 24px; letter-spacing: -0.23px=
+; font-weight: 400; font-family: system-ui, -apple-system, BlinkMacSystemFo=
+nt, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif,ui-sans-serif,system-u=
+i,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto C=
+olor Emoji'; margin-left: auto; margin-right: auto; width: 600px; padding-t=
+op: 40px; padding-bottom: 40px; text-align: center" cellpadding=3D"0" cells=
+pacing=3D"0">
+                  <tr>
+                    <td class=3D"dark-text-dark-text-tertiary" align=3D"cen=
+ter" style=3D"font-size: 12px; line-height: 18px; letter-spacing: -0.08px; =
+font-weight: 400; font-family: system-ui, -apple-system, BlinkMacSystemFont=
+, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif,ui-sans-serif,system-ui,=
+sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto Col=
+or Emoji'; color: #76767a">
+                      <p class=3D"dark-text-dark-text-primary" style=3D"pad=
+ding: 0; margin: 0; mso-line-height-rule: exactly; display: inline-block; p=
+adding-bottom: 4px; line-height: 30px; color: #1b1b1f">
+                        Copyright &copy; 2025 <img alt=3D"Brave logo" src=
+=3D"https://account.brave.com/images/email/brave-41x40.png" width=3D"20" he=
+ight=3D"20" style=3D"max-width: 100%; vertical-align: middle; mso-line-heig=
+ht-rule: exactly; padding-left: 4px; padding-right: 4px; line-height: 20px"=
+> Brave Software Inc.
+                      </p>
+                      <p style=3D"padding: 0; margin: 0">
+                        580 Howard St. Unit 402, San Francisco, CA 94105
+                      </p>
+                      <div role=3D"separator" style=3D"line-height: 24px">&=
+zwj;</div>
+                      <p style=3D"padding: 0; margin: 0">
+                        <span>All rights reserved</span> | <a class=3D"dark=
+-text-dark-text-tertiary" href=3D"https://brave.com/privacy/website/" style=
+=3D"color: #76767a">Privacy Policy</a> | <a class=3D"dark-text-dark-text-te=
+rtiary" href=3D"https://brave.com/terms-of-use/" style=3D"color: #76767a">T=
+erms of Use</a>
+                      </p>
+                      <div role=3D"separator" style=3D"line-height: 4px">&z=
+wj;</div>
+                      <p style=3D"padding: 0; margin: 0">
+                        <a class=3D"dark-text-dark-text-tertiary" href=3D"h=
+ttps://brave.com/download/" style=3D"color: #76767a">Download Brave</a> | <=
+a class=3D"dark-text-dark-text-tertiary" href=3D"https://community.brave.co=
+m/" style=3D"color: #76767a">Contact Support</a> | <a class=3D"dark-text-da=
+rk-text-tertiary" href=3D"https:///unsubscribe?unsubscribeId=3D" style=3D"c=
+olor: #76767a">Unsubscribe</a>
+                      </p>
+                      <div role=3D"separator" style=3D"line-height: 12px">&=
+zwj;</div>
+                      <table cellpadding=3D"12" role=3D"presentation" style=
+=3D"font-size: 16px; line-height: 24px; letter-spacing: -0.23px; font-weigh=
+t: 400; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe U=
+I', Roboto, Helvetica, Arial, sans-serif,ui-sans-serif,system-ui,sans-serif=
+,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto Color Emoji'"=
+ cellspacing=3D"0">
+                        <tr>
+                          <td>
+                            <a href=3D"https://www.reddit.com/r/brave_brows=
+er/" style=3D"color: #434fcf; mso-line-height-rule: exactly; display: inlin=
+e-block; line-height: 20px; text-decoration: none">
+                              <span class=3D"dark-hidden" width=3D"20" heig=
+ht=3D"20" style=3D"display: inline-block"><img alt=3D"Brave Reddit" src=3D"=
+https://account.brave.com/images/email/reddit-40x40.png" width=3D"20" heigh=
+t=3D"20" style=3D"max-width: 100%; vertical-align: middle; display: inline-=
+block"></span>
+                              <span class=3D"dark-inline-block" width=3D"20=
+" height=3D"20" style=3D"display: none"><img alt=3D"Brave Reddit" src=3D"ht=
+tps://account.brave.com/images/email/reddit-dark-40x40.png" width=3D"20" he=
+ight=3D"20" style=3D"max-width: 100%; vertical-align: middle; display: inli=
+ne-block"></span>
+                            </a>
+                          </td>
+                          <td>
+                            <a href=3D"https://x.com/brave" style=3D"color:=
+ #434fcf; mso-line-height-rule: exactly; display: inline-block; line-height=
+: 20px; text-decoration: none">
+                              <span class=3D"dark-hidden" width=3D"20" heig=
+ht=3D"20" style=3D"display: inline-block"><img alt=3D"Brave X" src=3D"https=
+://account.brave.com/images/email/x-40x40.png" width=3D"20" height=3D"20" s=
+tyle=3D"max-width: 100%; vertical-align: middle; display: inline-block"></s=
+pan>
+                              <span class=3D"dark-inline-block" width=3D"20=
+" height=3D"20" style=3D"display: none"><img alt=3D"Brave X" src=3D"https:/=
+/account.brave.com/images/email/x-dark-40x40.png" width=3D"20" height=3D"20=
+" style=3D"max-width: 100%; vertical-align: middle; display: inline-block">=
+</span>
+                            </a>
+                          </td>
+                          <td>
+                            <a href=3D"https://www.facebook.com/BraveSoftwa=
+re/" style=3D"color: #434fcf; mso-line-height-rule: exactly; display: inlin=
+e-block; line-height: 20px; text-decoration: none">
+                              <span class=3D"dark-hidden" width=3D"20" heig=
+ht=3D"20" style=3D"display: inline-block"><img alt=3D"Brave Facebook" src=
+=3D"https://account.brave.com/images/email/facebook-40x40.png" width=3D"20"=
+ height=3D"20" style=3D"max-width: 100%; vertical-align: middle; display: i=
+nline-block"></span>
+                              <span class=3D"dark-inline-block" width=3D"20=
+" height=3D"20" style=3D"display: none"><img alt=3D"Brave Facebook" src=3D"=
+https://account.brave.com/images/email/facebook-dark-40x40.png" width=3D"20=
+" height=3D"20" style=3D"max-width: 100%; vertical-align: middle; display: =
+inline-block"></span>
+                            </a>
+                          </td>
+                          <td>
+                            <a href=3D"https://www.youtube.com/bravesoftwar=
+e" style=3D"color: #434fcf; mso-line-height-rule: exactly; display: inline-=
+block; line-height: 20px; text-decoration: none">
+                              <span class=3D"dark-hidden" width=3D"20" heig=
+ht=3D"20" style=3D"display: inline-block"><img alt=3D"Brave YouTube" src=3D=
+"https://account.brave.com/images/email/youtube-40x40.png" width=3D"20" hei=
+ght=3D"20" style=3D"max-width: 100%; vertical-align: middle; display: inlin=
+e-block"></span>
+                              <span class=3D"dark-inline-block" width=3D"20=
+" height=3D"20" style=3D"display: none"><img alt=3D"Brave YouTube" src=3D"h=
+ttps://account.brave.com/images/email/youtube-dark-40x40.png" width=3D"20" =
+height=3D"20" style=3D"max-width: 100%; vertical-align: middle; display: in=
+line-block"></span>
+                            </a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>
+--b869fffd811ac190ce9eb865c5972067a1672a08769cfa9bc8c1b3432e1f--

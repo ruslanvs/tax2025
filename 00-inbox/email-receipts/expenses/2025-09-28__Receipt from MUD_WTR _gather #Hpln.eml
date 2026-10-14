@@ -1,0 +1,1170 @@
+Received: from 127.0.0.1
+ by atlas-production.v2-mail-prod1-gq1.omega.yahoo.com pod-id atlas--production-gq1-5f7844cdf6-vwzk5.gq1.yahoo.com with HTTP; Sun, 28 Sep 2025 21:10:23 +0000
+Return-Path: <0101019992299542-3419b076-0830-400a-9f11-8b6ffe41a771-000000@amazonses.messaging.squareup.com>
+X-Originating-Ip: [54.240.27.221]
+Received-SPF: pass (domain of amazonses.messaging.squareup.com designates 54.240.27.221 as permitted sender)
+Authentication-Results: atlas-production.v2-mail-prod1-gq1.omega.yahoo.com;
+ dkim=pass header.i=@messaging.squareup.com header.s=zkmtl6gy2hsfdpedstduzebbkq3duxs4 arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@amazonses.com header.s=gdwg2y3kokkkj5a55z2ilkup5wp5hhxx arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=amazonses.messaging.squareup.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=REJECT) header.from=messaging.squareup.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Sun, 28 Sep 2025 21:10:23 +0000
+X-YMailISG: YiO11qUWLDsfDlcE02ZAsbfoo8zpHPqHN0hrZ9EW3Ak8wwMF
+ QhIChbbTbiKPVMo_2NL0MlKyTiGuDq4wmJ2PYNH4kPiDwbLEyoLkNBrRLBiR
+ MgRJxOSe8sg2y4LeeO244deCNolfQDdiovbKtNzd.TXcd7l0iFYni69FjbxI
+ 9J5kPBCbf96AYgAmyyBAoChGiCr.JMYnMLA6QzRwq1oZjgCfQlopLvmcVMfQ
+ QxL31Jj9cwj3XchLDCEHpfEBKqY6XWAyXNpHhhkX7j0EzA1yAiESW4IxqPEj
+ efySnna4lbj8qAWqgtnMWiFErUK0lscc7v2t.kBQMA5KjQiuKggu_b2mRFMo
+ OTyxRP03nqUw4LXSf643Uj4yyRdjmtRH6.RLS7ulMD2gMf5nlpmiDPcgWz.J
+ pRT4WcpihtwT7u_qvRP5XPfFp9niCiUakYQ9M1m1aUZfGMhTuRhBDQu4YA5X
+ 3VkzD8Jh.fDU_DxZWBYY_FRU5qInjYPxZEaC38qXEczlTLZ04UsuoEbj2sOL
+ ySq_WSIOE1mKAgdOYX.m3xnPfoLGyhRPh_IDoEycEpL5vOKioFSl2rsRHp4O
+ bq6UdGYhaZpsSbZ0lPcvKVo12v6twbVr6UiOxr.jUTavMm29mDgyEhNx3BU0
+ WC7_Ce41ClDSTl9Hp6zRnRvISUUdxnvT.x7eCWLycCuliNKfOsSC_8Jc5RkL
+ IlVihU4gltrbL7QfQ6onK2OC6uuITI0UP7BDTWZ.z_T18JmqjgwfD4xZW_Hy
+ CuM_bDfzOhSiWhUwMgs6ADJlv42QnV1zwa1gP9_nX1CqP5hsUGyXV5BQpjlM
+ 2ByiQ2GZC97Nt0MWS21YAHGel3YuUCJEsbi37UDxiZIeE_QGtyqKadcpWF.i
+ TfL6v4Cy6uQj5HwuFWsQS3mcfJsjKPLEMMH8jgG2u.uFGhlfhGY7goiIZx2x
+ cPNMsCfc7YEmdJRhZnrmFHXrZFVjppXrQiK9vADUsLDKnbg9c1ZzC3wFDHjT
+ CDpdQ0XIErww1.rf7LlWhVEruSbcmNoXyFr9szW2tfWp1.Hx1OpDs5jquIwi
+ N6vWBt5PJSsYuLRl5O0zzsu87TbVUUg2bIBtv5TwkjENf3ZHZ5yKxnldyjC8
+ _cU5QhsC_zFtx8dwDDaYX34Kbm9.oPrZRXUH.ZNg6fBkX1524KGjxNcYwO0v
+ abOt7SbYXFNHSAkbIo5YT0uAVn9VOFmJuPQvIUbziq6WxrMJHHoswc11yd7t
+ KZKvXaqjkND4ox5EE3Lt4FN0VlPHXA--
+Received: from 54.240.27.221 (EHLO a27-221.smtp-out.us-west-2.amazonses.com)
+ by 10.253.234.150 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Sun, 28 Sep 2025 21:10:23 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zkmtl6gy2hsfdpedstduzebbkq3duxs4; d=messaging.squareup.com;
+	t=1759093822;
+	h=Date:From:Reply-To:To:Message-ID:References:Subject:MIME-Version:Content-Type;
+	bh=6ELoVExiKQthWXDVLWXSqNzwe2enHHMqJ+Lcpb8WyB0=;
+	b=rWnKbQBFERjDTYA47fNOQtjNl3oyGWynCxvTLAmcrfRS8tu/mRrl2WWwQg6otMqe
+	ODaiBKh/xW427MIX4BN5gz6ZisQOpJu5c3/4ZfuUhxJ8VY7HNCzXUS/5NgcwtBHhbqD
+	5AgJDVYZTleKM2IRy0TJ+IBuh13pX3Ofon59wYMc=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=gdwg2y3kokkkj5a55z2ilkup5wp5hhxx; d=amazonses.com; t=1759093822;
+	h=Date:From:Reply-To:To:Message-ID:References:Subject:MIME-Version:Content-Type:Feedback-ID;
+	bh=6ELoVExiKQthWXDVLWXSqNzwe2enHHMqJ+Lcpb8WyB0=;
+	b=NZI6Ircz8ZJVhULyQkCtEpUVV/pLc7DIzfumtU/JrTWksX2BM3E73B/XSVOS3yDj
+	HqYT+OceWuQmKhUhXR5h48HzYgYM78xk32u2GKOZg3GZIz/REK0lJWm1nXTXZd0DyXN
+	85IBYC33upMLavmlukhqioW+ter1M4h8bqRYzk1I=
+Date: Sun, 28 Sep 2025 21:10:22 +0000
+From: "MUD\\WTR :gather" <messenger@messaging.squareup.com>
+Reply-To: 
+	"MUD\\WTR :gather via Square" <CAESQhIAGjRyX21memVxNGRtbnkzdmM0a3dndnl3Z3JraGo1bWhvNWNnbTVmZWl3Y2lqYmF3NHRrMmxlIghkaWFsb2d1ZSIguECcIsrzum3XTd4O+vRGSGFuttqmIGuOdnZfdMA/j88=@reply2.squareup.com>
+To: ruslanvs@yahoo.com
+Message-ID: <0101019992299542-3419b076-0830-400a-9f11-8b6ffe41a771-000000@us-west-2.amazonses.com>
+References: <messenger+1371570341@messaging.squareup.com>
+Subject: Receipt from MUD\WTR :gather #Hpln
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_2081851_1613175327.1759093822775"
+X-EMS-Request-ID: 67689aea-75d4-47e5-8a6e-ad5a9e89d92b
+X-ERS-Token: CGcQx5CN4c6wy6KoARifmpKL0YOSypgB
+Feedback-ID: ::1.us-west-2.Ys0TtaV3ThrL9KaebebAtwQ8vYTqz4B6QHfonsV/uOw=:AmazonSES
+X-SES-Outgoing: 2025.09.28-54.240.27.221
+Content-Length: 79423
+
+------=_Part_2081851_1613175327.1759093822775
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Reply to this email to leave feedback for MUD\WTR :gather
+You paid $20.38 with your Visa ending in 5837 to MUD\WTR :gather on Sep 28 2025 at 2:10 PM.
+
+View your full receipt:
+https://squareup.com/r/arHpln7QqV5qcEGOXwtFgJDXHHAnMZY
+
+Your full receipt has more information about your payment to MUD\WTR :gather.
+
+https://squareup.com
+
+
+------=_Part_2081851_1613175327.1759093822775
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US" style=3D"background-color: #f2f4f5;"><head><meta conte=
+nt=3D"width=3Ddevice-width" name=3D"viewport"><meta content=3D"telephone=3D=
+no" name=3D"format-detection"><meta content=3D"text/html;charset=3Dutf-8" h=
+ttp-equiv=3D"Content-Type"><title>Square Receipt</title><style type=3D"text=
+/css">@font-face{font-family:"SQMarket";src:url("https://squareup.com/jp/pu=
+blic-fonts/sqmarket/sqmarket-light.eot");src:url("https://squareup.com/jp/p=
+ublic-fonts/sqmarket/sqmarket-light.eot?#iefix") format("embedded-opentype"=
+),url("https://dl6rt3mwcjzxg.cloudfront.net/assets/sqmarket/sqmarket-light.=
+woff") format("woff"),url("https://dl6rt3mwcjzxg.cloudfront.net/assets/sqma=
+rket/sqmarket-light.ttf") format("truetype");font-weight:300;font-style:nor=
+mal;mso-font-alt:Arial}@font-face{font-family:"SQMarket";src:url("https://s=
+quareup.com/jp/public-fonts/sqmarket/sqmarket-regular.eot");src:url("https:=
+//squareup.com/jp/public-fonts/sqmarket/sqmarket-regular.eot?#iefix") forma=
+t("embedded-opentype"),url("https://dl6rt3mwcjzxg.cloudfront.net/assets/sqm=
+arket/sqmarket-regular.woff") format("woff"),url("https://dl6rt3mwcjzxg.clo=
+udfront.net/assets/sqmarket/sqmarket-regular.ttf") format("truetype");font-=
+weight:400;font-style:normal;mso-font-alt:Arial}@font-face{font-family:"SQM=
+arket";src:url("https://squareup.com/jp/public-fonts/sqmarket/sqmarket-medi=
+um.eot");src:url("https://squareup.com/jp/public-fonts/sqmarket/sqmarket-me=
+dium.eot?#iefix") format("embedded-opentype"),url("https://dl6rt3mwcjzxg.cl=
+oudfront.net/assets/sqmarket/sqmarket-medium.woff") format("woff"),url("htt=
+ps://dl6rt3mwcjzxg.cloudfront.net/assets/sqmarket/sqmarket-medium.ttf") for=
+mat("truetype");font-weight:500;font-style:normal;mso-font-alt:Arial}@font-=
+face{font-family:"SQMarket";src:url("https://squareup.com/jp/public-fonts/s=
+qmarket/sqmarket-bold.eot");src:url("https://squareup.com/jp/public-fonts/s=
+qmarket/sqmarket-bold.eot?#iefix") format("embedded-opentype"),url("https:/=
+/dl6rt3mwcjzxg.cloudfront.net/assets/sqmarket/sqmarket-bold.woff") format("=
+woff"),url("https://dl6rt3mwcjzxg.cloudfront.net/assets/sqmarket/sqmarket-b=
+old.ttf") format("truetype");font-weight:700;font-style:normal;mso-font-alt=
+:Arial}
+@media (max-width: 480px){.receipt-top-edge-white{display:inline !important=
+}.receipt-top-edge-gray{display:none !important}.receipt-content-wrapper{ma=
+rgin-top:0px !important}}
+</style><style>body {
+font-family: SQMarket, HelveticaNeue, "Helvetica Neue", Helvetica, Arial, s=
+ans-serif; font-size: 14px; line-height: 30px; color: #3d454d; font-weight:=
+ normal;
+}
+body {
+background-color: #f2f4f5;
+}
+body {
+-webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; width:=
+ 100% !important; -ms-text-size-adjust: 100%; padding: 0; margin: 0;
+}
+body {
+min-height: 400px; margin: 0; padding: 0;
+}
+body.sensitive-data p {
+color: #3d454d;
+}
+body.sensitive-data .p {
+color: #3d454d;
+}
+body.sensitive-data .replyable-header-wrapper .p {
+color: #3d454d;
+}
+body.sensitive-data .table-footer .p {
+color: #3d454d;
+}
+body.sensitive-data .table-footer a {
+color: #3d454d;
+}
+body.sensitive-data .table-footer .footer-link a {
+color: #3d454d;
+}
+body.sensitive-data .td-receipt-address .last-location {
+color: #3d454d;
+}
+body.sensitive-data .item-modifier-name .p {
+color: #3d454d;
+}
+body.sensitive-data .td-cash-amount .p {
+color: #3d454d;
+}
+body.sensitive-data .non-taxable-items .p {
+color: #3d454d;
+}
+body.sensitive-data .refund-date .p {
+color: #3d454d;
+}
+body.sensitive-data .td-payment-card .p {
+color: #3d454d;
+}
+body.sensitive-data .table-return-policy .p {
+color: #3d454d;
+}
+body.sensitive-data .table-custom-text .p {
+color: #3d454d;
+}
+body.sensitive-data .table-date-and-tenders .p {
+color: #3d454d;
+}
+body.sensitive-data .table-date-and-tenders a {
+color: #3d454d;
+}
+body.sensitive-data .register-upsell-tile .register-upsell-tile-header {
+color: #3d454d;
+}
+body.sensitive-data .register-upsell-tile .register-upsell-tile-body {
+color: #3d454d;
+}
+</style></head><body style=3D'font-family: SQMarket, HelveticaNeue, "Helvet=
+ica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 30px=
+; color: #3d454d; font-weight: normal; -webkit-font-smoothing: antialiased;=
+ -webkit-text-size-adjust: 100%; width: 100% !important; -ms-text-size-adju=
+st: 100%; min-height: 400px; margin-top: 0; margin-right: 0; margin-bottom:=
+ 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; pa=
+dding-left: 0;' bgcolor=3D"#f2f4f5"><div class=3D"preheader" style=3D"font-=
+size: 0; max-height: 0; overflow: hidden; display: none; mso-hide: all;">Re=
+ceipt for $20.38 at MUD\WTR :gather on Sep 28 2025 at 2:10 PM.</div><div cl=
+ass=3D"pseudo-body ExternalClass" style=3D"min-height: 400px; background-co=
+lor: #f2f4f5 !important; width: 100%; -premailer-width: 100%; line-height: =
+100%;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pres=
+entation" width=3D"100%" style=3D"border: 0; border-collapse: collapse; bor=
+der-spacing: 0; border-top-width: 0; border-right-width: 0; border-bottom-w=
+idth: 0; border-left-width: 0;"><tr><td align=3D"center" style=3D"line-heig=
+ht: 0px; font-size: 0px; border-collapse: collapse; padding-top: 0; padding=
+-right: 0; padding-bottom: 0; padding-left: 0;" valign=3D"top"><!--[if (gte=
+ mso 9)|(IE)]> <table align=3D"center" border=3D"0" cellspacing=3D"0" cellp=
+adding=3D"0" width=3D"375"> <tr> <td align=3D"center" valign=3D"top" width=
+=3D"375"> <![endif]--><table border=3D"0" cellspacing=3D"0" cellpadding=3D"=
+0" role=3D"presentation" class=3D"table-container-section automatic-receipt=
+-wrapper" style=3D"border: 0; border-collapse: collapse; border-spacing: 0;=
+ width: 100%; min-width: 100%; border-top-width: 0; border-right-width: 0; =
+border-bottom-width: 0; border-left-width: 0;" bgcolor=3D"white" width=3D"1=
+00%"><tr><td align=3D"center" valign=3D"top" style=3D"line-height: 0px; fon=
+t-size: 0px; border-collapse: collapse; padding-top: 0; padding-right: 0; p=
+adding-bottom: 0; padding-left: 0;"><table role=3D"presentation" style=3D"b=
+order: 0; border-collapse: collapse; border-spacing: 0; border-top-width: 0=
+; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" cel=
+lpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"td-automatic-receipt-bann=
+er" style=3D'line-height: 21px; font-size: 14px; border-collapse: collapse;=
+ color: #6E6E6E; font-family: SQMarket, HelveticaNeue, "Helvetica Neue", He=
+lvetica, Arial, sans-serif; font-weight: normal; letter-spacing: 0.2px; pad=
+ding-top: 12px; padding-right: 16px; padding-bottom: 12px; padding-left: 16=
+px;' align=3D"center">Square automatically sends receipts to the email addr=
+ess you used at any Square seller.=C2=A0<a class=3D"automatic-receipt-link"=
+ id=3D"automatic-receipt-learn-more" aria-label=3D"learn more about automat=
+ic receipts" href=3D"https://a.squareupmessaging.com/CL0/https:%2F%2Fsquare=
+up.com%2Freceipts%2Fpt%2FHpln7QqV5qcEGOXwtFgJDXHHAnMZY%3Fevent_key=3Demail_=
+click%26link_title=3Demail.payment_receipt.automatic_receipt.ongoing.link_t=
+ext/1/0101019992299542-3419b076-0830-400a-9f11-8b6ffe41a771-000000/Y2SkDCyy=
+b_kG5WK_It551xiXVvj6zRpvz_stwdzzVtU=3D424" style=3D"color: #005AD9; text-de=
+coration: underline !important;">Learn more</a></td></tr></table></td></tr>=
+</table><table align=3D"center" class=3D"receipt-content-wrapper receipt-co=
+ntent-wrapper--000409" role=3D"presentation" style=3D"border: 0; border-col=
+lapse: collapse; border-spacing: 0; text-align: left; margin-left: auto; ma=
+rgin-right: auto; margin-top: 16px; width: 100%; min-width: 320px; max-widt=
+h: 375px; border-top-width: 0; border-right-width: 0; border-bottom-width: =
+0; border-left-width: 0;" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0=
+"><tr><td align=3D"center" style=3D"line-height: 0px; font-size: 0px; borde=
+r-collapse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; =
+padding-left: 0;"><table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" r=
+ole=3D"presentation" class=3D"merchant-header-wrapper" style=3D"border: 0; =
+border-collapse: collapse; border-spacing: 0; overflow: hidden; width: 100%=
+; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; borde=
+r-left-width: 0;" width=3D"100%"><tr><td align=3D"center" valign=3D"top" cl=
+ass=3D"" style=3D"line-height: 0px; font-size: 0px; border-collapse: collap=
+se; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">=
+<table class=3D"merchant-header" role=3D"presentation" style=3D'font-family=
+: SQMarket, HelveticaNeue, "Helvetica Neue", Helvetica, Arial, sans-serif; =
+font-size: 14px; line-height: 30px; color: #3d454d; font-weight: normal; bo=
+rder: 0; border-collapse: collapse; border-spacing: 0; table-layout: fixed;=
+ width: 100%; height: 100%; word-wrap: break-word; border-top-width: 0; bor=
+der-right-width: 0; border-bottom-width: 0; border-left-width: 0;' width=3D=
+"100%" height=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D=
+"center" style=3D"line-height: 0px; font-size: 0px; border-collapse: collap=
+se; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">=
+<table align=3D"center" cellpadding=3D"0" cellspacing=3D"0" role=3D"present=
+ation" width=3D"70" style=3D"border: 0; border-collapse: collapse; border-s=
+pacing: 0; border-top-width: 0; border-right-width: 0; border-bottom-width:=
+ 0; border-left-width: 0;"><tr><td align=3D"center" class=3D"merchant-heade=
+r-top" style=3D"line-height: 0px; font-size: 0px; border-collapse: collapse=
+; width: 100%; padding-top: 0; padding-right: 0; padding-bottom: 0; padding=
+-left: 0;" valign=3D"middle" bgcolor=3D"#000409" width=3D"100%"><!--[if mso=
+]> <v:rect xmlns:v=3D"urn:schemas-microsoft-com:vml" stroked=3D"false" fill=
+ed=3D"false" style=3D"mso-width-percent: 1000; position:absolute; top:52; l=
+eft:0;"> <v:textbox inset=3D"0,0,0,0"> <![endif]--><div class=3D"faux_absol=
+ute" style=3D"max-height: 0; position: relative; opacity: 0.999;"><div clas=
+s=3D"profile_image_position" style=3D"margin-top: 52px; margin-left: 0em; d=
+isplay: inline-block;">      <!--[if mso]><span style=3D"border: 3px solid =
+#ffffff;"><![endif]-->
+        <img width=3D"64" height=3D"64" border=3D"0" alt=3D"Merchant logo" =
+style=3D"border-top-width: 3px; border-right-width: 3px; border-bottom-widt=
+h: 3px; border-left-width: 3px; border-top-color: #ffffff; border-right-col=
+or: #ffffff; border-bottom-color: #ffffff; border-left-color: #ffffff; bord=
+er-top-style: solid; border-right-style: solid; border-bottom-style: solid;=
+ border-left-style: solid; border-radius: 11px; background-color: #000408;"=
+ src=3D"https://square-web-production-f.squarecdn.com/files/af2cf32b753aead=
+7125f453f66b2be45537b5442/original.jpeg?width=3D128&amp;height=3D128&amp;en=
+able=3Dupscale&amp;fit=3Dcrop&amp;quality=3D100&amp;format=3Dpng">
+      <!--[if mso]></span><![endif]-->
+</div></div><!--[if mso]> </v:textbox> </v:rect> <![endif]--></td></tr></ta=
+ble></td></tr><tr role=3D"presentation"><td width=3D"100%" height=3D"87" co=
+lspan=3D"1" style=3D"line-height: 0; font-size: 0; border-collapse: collaps=
+e; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;" b=
+gcolor=3D"#000409"> </td></tr><tr role=3D"presentation"><td width=3D"100%" =
+height=3D"43" colspan=3D"1" style=3D"line-height: 0; font-size: 0; border-c=
+ollapse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; pad=
+ding-left: 0;" bgcolor=3D"#ffffff"> </td></tr><tr><td align=3D"center" clas=
+s=3D"merchant-header__name" style=3D'line-height: 26px; font-size: 16px; bo=
+rder-collapse: collapse; color: #3d454d; font-family: SQMarket, HelveticaNe=
+ue, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: bold; lett=
+er-spacing: 0.2px; padding-top: 0; padding-right: 0; padding-bottom: 0; pad=
+ding-left: 0;' bgcolor=3D"white">MUD\WTR :gather</td></tr></table></td></tr=
+></table><table class=3D"table-container-section" role=3D"presentation" sty=
+le=3D"border: 0; border-collapse: collapse; border-spacing: 0; width: 100%;=
+ min-width: 100%; border-top-width: 0; border-right-width: 0; border-bottom=
+-width: 0; border-left-width: 0;" bgcolor=3D"white" width=3D"100%" cellpadd=
+ing=3D"0" cellspacing=3D"0"><tr role=3D"presentation"><td width=3D"100%" he=
+ight=3D"13" colspan=3D"1" style=3D"line-height: 0; font-size: 0; border-col=
+lapse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; paddi=
+ng-left: 0;"> </td></tr><tr><td align=3D"center" style=3D"line-height: 0px;=
+ font-size: 0px; border-collapse: collapse; padding-top: 0; padding-right: =
+0; padding-bottom: 0; padding-left: 0;"><table role=3D"presentation" style=
+=3D"border: 0; border-collapse: collapse; border-spacing: 0; border-top-wid=
+th: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;=
+" cellpadding=3D"0" cellspacing=3D"0"><tr><td width=3D"39" style=3D"line-he=
+ight: 0px; font-size: 0px; border-collapse: collapse; padding-top: 0; paddi=
+ng-right: 0; padding-bottom: 0; padding-left: 0;"></td></tr><tr><td width=
+=3D"297" style=3D"line-height: 0px; font-size: 0px; border-collapse: collap=
+se; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">=
+<table class=3D"feedback-tile-box" role=3D"presentation" style=3D"border: 0=
+; border-collapse: collapse; border-spacing: 0; width: 100%; border-radius:=
+ 6px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; b=
+order-left-width: 0;" bgcolor=3D"#f8f9fa" width=3D"100%" cellpadding=3D"0" =
+cellspacing=3D"0"><tr role=3D"presentation"><td width=3D"100%" height=3D"21=
+" colspan=3D"1" style=3D"line-height: 0; font-size: 0; border-collapse: col=
+lapse; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0=
+;"> </td></tr><tr><td style=3D"line-height: 0px; font-size: 0px; border-col=
+lapse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; paddi=
+ng-left: 0;"><table class=3D"table-feedback-choices" role=3D"presentation" =
+style=3D"border: 0; border-collapse: collapse; border-spacing: 24px 0; tabl=
+e-layout: fixed; width: 100%; border-top-width: 0; border-right-width: 0; b=
+order-bottom-width: 0; border-left-width: 0;" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0"><tr><td class=3D"choice feedback-positive" style=3D"l=
+ine-height: 0px; font-size: 0px; border-collapse: collapse; padding-top: 0;=
+ padding-right: 9px; padding-bottom: 0; padding-left: 0;" align=3D"right" v=
+align=3D"middle"><a id=3D"question-positive" href=3D"https://a.squareupmess=
+aging.com/CL0/https:%2F%2Fsquareup.com%2Freceipts%2Fpt%2FHpln7QqV5qcEGOXwtF=
+gJDXHHAnMZY%3Fevent_key=3Demail_click%26link_title=3Dicon.feedback_tile.pos=
+itive_url/1/0101019992299542-3419b076-0830-400a-9f11-8b6ffe41a771-000000/Ew=
+r0UaS3iWliG5eE1pTyC0IUlkcGwhD_BnOdaBInA1Y=3D424" style=3D"vertical-align: m=
+iddle; display: block; width: 100%; -premailer-width: 100%; height: 100%; -=
+premailer-height: 100%;"><div><img alt=3D"Leave positive feedback" title=3D=
+"Leave positive feedback" width=3D"56" height=3D"56" border=3D"0" src=3D"ht=
+tps://receipts-production-f.squarecdn.com/receipts/assets/feedback-positive=
+-09773e374d247d8a044ade582bd9eec927c595e44c9cf8111209bbb57b55ab22.png?width=
+=3D56&amp;height=3D56&amp;canvas=3D56,56&amp;format=3Dpng" style=3D"vertica=
+l-align: middle; display: inline-block;"></div></a></td><td class=3D"choice=
+ feedback-negative" style=3D"line-height: 0px; font-size: 0px; border-colla=
+pse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; padding=
+-left: 9px;" align=3D"left" valign=3D"middle"><a id=3D"question-negative" h=
+ref=3D"https://a.squareupmessaging.com/CL0/https:%2F%2Fsquareup.com%2Frecei=
+pts%2Fpt%2FHpln7QqV5qcEGOXwtFgJDXHHAnMZY%3Fevent_key=3Demail_click%26link_t=
+itle=3Dicon.feedback_tile.negative_url/1/0101019992299542-3419b076-0830-400=
+a-9f11-8b6ffe41a771-000000/6TBtGTi7uC9tfp3_2tJGZu6nQZMUnXmSXIHR-TQEDRk=3D42=
+4" style=3D"vertical-align: middle; display: block; width: 100%; -premailer=
+-width: 100%; height: 100%; -premailer-height: 100%;"><div><img alt=3D"Leav=
+e negative feedback" title=3D"Leave negative feedback" width=3D"56" height=
+=3D"56" border=3D"0" src=3D"https://receipts-production-f.squarecdn.com/rec=
+eipts/assets/feedback-negative-587d1eda2f91ac786e117237de356e331f499767f5fc=
+0148d411b463909b2399.png?width=3D56&amp;height=3D56&amp;canvas=3D56,56&amp;=
+format=3Dpng" style=3D"vertical-align: middle; display: inline-block;"></di=
+v></a></td></tr></table></td></tr><tr role=3D"presentation"><td width=3D"10=
+0%" height=3D"13" colspan=3D"1" style=3D"line-height: 0; font-size: 0; bord=
+er-collapse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0;=
+ padding-left: 0;"> </td></tr><tr><td class=3D"question-text" style=3D"line=
+-height: 0px; font-size: 0px; border-collapse: collapse; width: 100%; paddi=
+ng-top: 0; padding-right: 43px; padding-bottom: 0; padding-left: 43px;" ali=
+gn=3D"center" width=3D"100%"><div style=3D'font-family: SQMarket, Helvetica=
+Neue-Medium, "Helvetica Neue Medium", Helvetica-Bold, Helvetica, Arial, san=
+s-serif; font-weight: 500; font-size: 12px; line-height: 18px; color: #3d45=
+4d;'>Let MUD\WTR :gather know how your experience was</div></td></tr><tr ro=
+le=3D"presentation"><td width=3D"100%" height=3D"22" colspan=3D"1" style=3D=
+"line-height: 0; font-size: 0; border-collapse: collapse; padding-top: 0; p=
+adding-right: 0; padding-bottom: 0; padding-left: 0;"> </td></tr></table></=
+td></tr><tr><td width=3D"39" style=3D"line-height: 0px; font-size: 0px; bor=
+der-collapse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0=
+; padding-left: 0;"></td></tr></table></td></tr><tr role=3D"presentation"><=
+td width=3D"100%" height=3D"6" colspan=3D"1" style=3D"line-height: 0; font-=
+size: 0; border-collapse: collapse; padding-top: 0; padding-right: 0; paddi=
+ng-bottom: 0; padding-left: 0;"> </td></tr></table><main><table class=3D"ta=
+ble-container-section table-payment-header " role=3D"presentation" style=3D=
+"border: 0; border-collapse: collapse; border-spacing: 0; width: 100%; min-=
+width: 100%; border-top-width: 0; border-right-width: 0; border-bottom-widt=
+h: 0; border-left-width: 0;" bgcolor=3D"white" width=3D"100%" cellpadding=
+=3D"0" cellspacing=3D"0"><tr role=3D"presentation"><td width=3D"100%" heigh=
+t=3D"24" colspan=3D"1" style=3D'line-height: 0; font-size: 0; font-family: =
+SQMarket, HelveticaNeue, "Helvetica Neue", Helvetica, Arial, sans-serif; co=
+lor: #3d454d; font-weight: normal; border-collapse: collapse; padding-top: =
+0; padding-right: 0; padding-bottom: 0; padding-left: 0;'> </td></tr><tr><t=
+d align=3D"center" style=3D'font-family: SQMarket, HelveticaNeue, "Helvetic=
+a Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 30px; =
+color: #3d454d; font-weight: normal; border-collapse: collapse; padding-top=
+: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;'><div class=3D"h=
+1 language-en currency-USD" style=3D'font-family: SQMarket, HelveticaNeue-M=
+edium, "Helvetica Neue Medium", Helvetica-Bold, Helvetica, Arial, sans-seri=
+f; font-weight: 500; color: #3d454d; font-size: 64px; line-height: 64px; wh=
+ite-space: nowrap;' align=3D"center"><div class=3D"p currency" style=3D"whi=
+te-space: nowrap;"><span class=3D"money-currency-symbol" style=3D'font-fami=
+ly: SQMarket, HelveticaNeue-Medium, "Helvetica Neue Medium", Helvetica-Bold=
+, Helvetica, Arial, sans-serif; font-weight: 500; font-size: 26px; vertical=
+-align: super; line-height: 1;'>$</span><span class=3D"money-whole">20</spa=
+n><span class=3D"money-decimal-mark">.</span><span class=3D"money-decimal">=
+38</span></div></div></td></tr><tr role=3D"presentation"><td width=3D"100%"=
+ height=3D"8" colspan=3D"1" style=3D'line-height: 0; font-size: 0; font-fam=
+ily: SQMarket, HelveticaNeue, "Helvetica Neue", Helvetica, Arial, sans-seri=
+f; color: #3d454d; font-weight: normal; border-collapse: collapse; padding-=
+top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;'> </td></tr><=
+/table><table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" class=3D"tab=
+le-container-section" role=3D"presentation" style=3D"border: 0; border-coll=
+apse: collapse; border-spacing: 0; width: 100%; min-width: 100%; border-top=
+-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width=
+: 0;" bgcolor=3D"white" width=3D"100%"><tr><td bgcolor=3D"#ffffff" width=3D=
+"16" style=3D"line-height: 0px; font-size: 0px; border-collapse: collapse; =
+padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"><img=
+ width=3D"16" height=3D"1" border=3D"0" alt=3D"" style=3D"line-height: 0; f=
+ont-size: 0;" src=3D"https://d26s32y0mgz2yl.cloudfront.net/receipts/assets/=
+spacer-17af9e65317bbbfbbd0bcdc729f14faadf37cd08cf30cc0fe0b72443e78cbffb.png=
+"></td><td style=3D"line-height: 0px; font-size: 0px; border-collapse: coll=
+apse; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;=
+"><table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" role=3D"presentat=
+ion" class=3D"table-container-section table-payment-info" style=3D"border: =
+0; border-collapse: separate; border-spacing: 0; width: 100%; min-width: 10=
+0%; word-wrap: break-word; border-top-width: 0; border-right-width: 0; bord=
+er-bottom-width: 0; border-left-width: 0;" bgcolor=3D"white" width=3D"100%"=
+><tr><td align=3D"center" valign=3D"top" style=3D"line-height: 0px; font-si=
+ze: 0px; border-collapse: collapse; padding-top: 0; padding-right: 0; paddi=
+ng-bottom: 0; padding-left: 0;"></td></tr><tr role=3D"presentation"><td wid=
+th=3D"100%" height=3D"8" colspan=3D"1" style=3D"line-height: 0; font-size: =
+0; border-collapse: collapse; padding-top: 0; padding-right: 0; padding-bot=
+tom: 0; padding-left: 0;"> </td></tr><tr><td width=3D"100%" height=3D"3.5" =
+colspan=3D"3" style=3D"line-height: 0px; font-size: 0px; border-collapse: c=
+ollapse; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left:=
+ 0;"> </td></tr><tr><td colspan=3D"3" style=3D"border-top-width: 1px; borde=
+r-top-color: #e0e1e2; border-top-style: dashed; line-height: 0px; font-size=
+: 0px; border-collapse: collapse; padding-top: 0; padding-right: 0; padding=
+-bottom: 0; padding-left: 0;" height=3D"1"><img width=3D"1" height=3D"1" bo=
+rder=3D"0" alt=3D"" style=3D"line-height: 0; font-size: 0;" src=3D"https://=
+d26s32y0mgz2yl.cloudfront.net/receipts/assets/spacer-17af9e65317bbbfbbd0bcd=
+c729f14faadf37cd08cf30cc0fe0b72443e78cbffb.png"></td></tr><tr><td width=3D"=
+100%" height=3D"11" colspan=3D"3" style=3D"line-height: 0px; font-size: 0px=
+; border-collapse: collapse; padding-top: 0; padding-right: 0; padding-bott=
+om: 0; padding-left: 0;"> </td></tr><tr class=3D"item-row"><td align=3D"lef=
+t" class=3D"half-col-left payment-info-item" valign=3D"top" style=3D"line-h=
+eight: 0px; font-size: 0px; border-collapse: collapse; width: 70%; max-widt=
+h: 305px; word-break: break-word; padding-top: 0; padding-right: 0; padding=
+-bottom: 0; padding-left: 0;" width=3D"70%"><h2 class=3D"p item-name" style=
+=3D'font-family: SQMarket, HelveticaNeue, "Helvetica Neue", Helvetica, Aria=
+l, sans-serif; font-size: 14px; line-height: 21px; color: #3d454d; font-wei=
+ght: 500; letter-spacing: 0.2px; margin-top: 0; margin-right: 0; margin-bot=
+tom: 0; margin-left: 0; padding-top: 8px; padding-right: 0; padding-bottom:=
+ 8px; padding-left: 0;'>Original</h2></td><td align=3D"right" class=3D"half=
+-col-right" valign=3D"top" style=3D"line-height: 0px; font-size: 0px; borde=
+r-collapse: collapse; width: 30%; padding-top: 0; padding-right: 0; padding=
+-bottom: 0; padding-left: 0;" width=3D"30%"><div class=3D"p currency" style=
+=3D'font-family: SQMarket, HelveticaNeue, "Helvetica Neue", Helvetica, Aria=
+l, sans-serif; font-size: 14px; line-height: 21px; color: #3d454d; font-wei=
+ght: 500; letter-spacing: 0.2px; white-space: nowrap; margin-top: 0; margin=
+-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 8px; padding-righ=
+t: 0; padding-bottom: 8px; padding-left: 0;'>$8.00</div></td></tr><tr><td a=
+lign=3D"left" class=3D"half-col-left payment-info-item" style=3D"line-heigh=
+t: 0px; font-size: 0px; border-collapse: collapse; width: 70%; max-width: 3=
+05px; word-break: break-word; padding-top: 0; padding-right: 0; padding-bot=
+tom: 0; padding-left: 0;" width=3D"70%"><div align=3D"left" class=3D"item-m=
+odifier-name" style=3D"padding-left: 6px; padding-right: 6px; color: #3d454=
+d;"><div class=3D"p item-description" style=3D'color: #3d454d; font-family:=
+ SQMarket, HelveticaNeue, "Helvetica Neue", Helvetica, Arial, sans-serif; f=
+ont-size: 14px; font-weight: normal; letter-spacing: 0.2px; line-height: 21=
+px; padding-top: -0.5px; padding-right: 0; padding-bottom: -0.5px; padding-=
+left: 0;'>16oz, Latte</div></div></td></tr><tr><td align=3D"left" class=3D"=
+full-col item-modifier-name" colspan=3D"2" style=3D"line-height: 0px; font-=
+size: 0px; border-collapse: collapse; width: 100%; color: #3d454d; padding-=
+top: 0; padding-right: 6px; padding-bottom: 0; padding-left: 6px;" width=3D=
+"100%"><div class=3D"p" style=3D'font-family: SQMarket, HelveticaNeue, "Hel=
+vetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 2=
+1px; color: #3d454d; font-weight: normal; letter-spacing: 0.2px; margin-top=
+: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: -0.5px=
+; padding-right: 0; padding-bottom: -0.5px; padding-left: 0;'>pistachio mil=
+k </div></td></tr><tr><td align=3D"left" class=3D"full-col item-modifier-na=
+me" colspan=3D"2" style=3D"line-height: 0px; font-size: 0px; border-collaps=
+e: collapse; width: 100%; color: #3d454d; padding-top: 0; padding-right: 6p=
+x; padding-bottom: 0; padding-left: 6px;" width=3D"100%"><div class=3D"p" s=
+tyle=3D'font-family: SQMarket, HelveticaNeue, "Helvetica Neue", Helvetica, =
+Arial, sans-serif; font-size: 14px; line-height: 21px; color: #3d454d; font=
+-weight: normal; letter-spacing: 0.2px; margin-top: 0; margin-right: 0; mar=
+gin-bottom: 0; margin-left: 0; padding-top: -0.5px; padding-right: 0; paddi=
+ng-bottom: -0.5px; padding-left: 0;'>No Coconut Creamer </div></td></tr><tr=
+><td align=3D"left" class=3D"full-col item-modifier-name" colspan=3D"2" sty=
+le=3D"line-height: 0px; font-size: 0px; border-collapse: collapse; width: 1=
+00%; color: #3d454d; padding-top: 0; padding-right: 6px; padding-bottom: 0;=
+ padding-left: 6px;" width=3D"100%"><div class=3D"p" style=3D'font-family: =
+SQMarket, HelveticaNeue, "Helvetica Neue", Helvetica, Arial, sans-serif; fo=
+nt-size: 14px; line-height: 21px; color: #3d454d; font-weight: normal; lett=
+er-spacing: 0.2px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin=
+-left: 0; padding-top: -0.5px; padding-right: 0; padding-bottom: -0.5px; pa=
+dding-left: 0;'>Date syrup </div></td></tr><tr><td align=3D"left" class=3D"=
+full-col item-modifier-name" colspan=3D"2" style=3D"line-height: 0px; font-=
+size: 0px; border-collapse: collapse; width: 100%; color: #3d454d; padding-=
+top: 0; padding-right: 6px; padding-bottom: 0; padding-left: 6px;" width=3D=
+"100%"><div class=3D"p" style=3D'font-family: SQMarket, HelveticaNeue, "Hel=
+vetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 2=
+1px; color: #3d454d; font-weight: normal; letter-spacing: 0.2px; margin-top=
+: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: -0.5px=
+; padding-right: 0; padding-bottom: -0.5px; padding-left: 0;'>Light Sweet <=
+/div></td></tr><tr class=3D"item-row"><td align=3D"left" class=3D"half-col-=
+left payment-info-item" valign=3D"top" style=3D"line-height: 0px; font-size=
+: 0px; border-collapse: collapse; width: 70%; max-width: 305px; word-break:=
+ break-word; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-l=
+eft: 0;" width=3D"70%"><h2 class=3D"p item-name" style=3D'font-family: SQMa=
+rket, HelveticaNeue, "Helvetica Neue", Helvetica, Arial, sans-serif; font-s=
+ize: 14px; line-height: 21px; color: #3d454d; font-weight: 500; letter-spac=
+ing: 0.2px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: =
+0; padding-top: 8px; padding-right: 0; padding-bottom: 8px; padding-left: 0=
+;'>Spicy Cacao</h2></td><td align=3D"right" class=3D"half-col-right" valign=
+=3D"top" style=3D"line-height: 0px; font-size: 0px; border-collapse: collap=
+se; width: 30%; padding-top: 0; padding-right: 0; padding-bottom: 0; paddin=
+g-left: 0;" width=3D"30%"><div class=3D"p currency" style=3D'font-family: S=
+QMarket, HelveticaNeue, "Helvetica Neue", Helvetica, Arial, sans-serif; fon=
+t-size: 14px; line-height: 21px; color: #3d454d; font-weight: 500; letter-s=
+pacing: 0.2px; white-space: nowrap; margin-top: 0; margin-right: 0; margin-=
+bottom: 0; margin-left: 0; padding-top: 8px; padding-right: 0; padding-bott=
+om: 8px; padding-left: 0;'>$8.00</div></td></tr><tr><td align=3D"left" clas=
+s=3D"half-col-left payment-info-item" style=3D"line-height: 0px; font-size:=
+ 0px; border-collapse: collapse; width: 70%; max-width: 305px; word-break: =
+break-word; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-le=
+ft: 0;" width=3D"70%"><div align=3D"left" class=3D"item-modifier-name" styl=
+e=3D"padding-left: 6px; padding-right: 6px; color: #3d454d;"><div class=3D"=
+p item-description" style=3D'color: #3d454d; font-family: SQMarket, Helveti=
+caNeue, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; fo=
+nt-weight: normal; letter-spacing: 0.2px; line-height: 21px; padding-top: -=
+0.5px; padding-right: 0; padding-bottom: -0.5px; padding-left: 0;'>Coconut =
+creamer, cacao, hot honey, maple, oat milk, salt &amp; Cayenne</div></div><=
+/td></tr><tr><td align=3D"left" class=3D"half-col-left payment-info-item" s=
+tyle=3D"line-height: 0px; font-size: 0px; border-collapse: collapse; width:=
+ 70%; max-width: 305px; word-break: break-word; padding-top: 0; padding-rig=
+ht: 0; padding-bottom: 0; padding-left: 0;" width=3D"70%"><div align=3D"lef=
+t" class=3D"item-modifier-name" style=3D"padding-left: 6px; padding-right: =
+6px; color: #3d454d;"><div class=3D"p item-description" style=3D'color: #3d=
+454d; font-family: SQMarket, HelveticaNeue, "Helvetica Neue", Helvetica, Ar=
+ial, sans-serif; font-size: 14px; font-weight: normal; letter-spacing: 0.2p=
+x; line-height: 21px; padding-top: -0.5px; padding-right: 0; padding-bottom=
+: -0.5px; padding-left: 0;'>16oz, Latte</div></div></td></tr><tr><td align=
+=3D"left" class=3D"full-col item-modifier-name" colspan=3D"2" style=3D"line=
+-height: 0px; font-size: 0px; border-collapse: collapse; width: 100%; color=
+: #3d454d; padding-top: 0; padding-right: 6px; padding-bottom: 0; padding-l=
+eft: 6px;" width=3D"100%"><div class=3D"p" style=3D'font-family: SQMarket, =
+HelveticaNeue, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 1=
+4px; line-height: 21px; color: #3d454d; font-weight: normal; letter-spacing=
+: 0.2px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; =
+padding-top: -0.5px; padding-right: 0; padding-bottom: -0.5px; padding-left=
+: 0;'>pistachio milk </div></td></tr><tr><td align=3D"left" class=3D"full-c=
+ol item-modifier-name" colspan=3D"2" style=3D"line-height: 0px; font-size: =
+0px; border-collapse: collapse; width: 100%; color: #3d454d; padding-top: 0=
+; padding-right: 6px; padding-bottom: 0; padding-left: 6px;" width=3D"100%"=
+><div class=3D"p" style=3D'font-family: SQMarket, HelveticaNeue, "Helvetica=
+ Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 21px; c=
+olor: #3d454d; font-weight: normal; letter-spacing: 0.2px; margin-top: 0; m=
+argin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: -0.5px; padd=
+ing-right: 0; padding-bottom: -0.5px; padding-left: 0;'>hot honey </div></t=
+d></tr><tr><td align=3D"left" class=3D"full-col item-modifier-name" colspan=
+=3D"2" style=3D"line-height: 0px; font-size: 0px; border-collapse: collapse=
+; width: 100%; color: #3d454d; padding-top: 0; padding-right: 6px; padding-=
+bottom: 0; padding-left: 6px;" width=3D"100%"><div class=3D"p" style=3D'fon=
+t-family: SQMarket, HelveticaNeue, "Helvetica Neue", Helvetica, Arial, sans=
+-serif; font-size: 14px; line-height: 21px; color: #3d454d; font-weight: no=
+rmal; letter-spacing: 0.2px; margin-top: 0; margin-right: 0; margin-bottom:=
+ 0; margin-left: 0; padding-top: -0.5px; padding-right: 0; padding-bottom: =
+-0.5px; padding-left: 0;'>Date syrup </div></td></tr></table></td><td bgcol=
+or=3D"#ffffff" width=3D"16" style=3D"line-height: 0px; font-size: 0px; bord=
+er-collapse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0;=
+ padding-left: 0;"><img width=3D"16" height=3D"1" border=3D"0" alt=3D"" sty=
+le=3D"line-height: 0; font-size: 0;" src=3D"https://d26s32y0mgz2yl.cloudfro=
+nt.net/receipts/assets/spacer-17af9e65317bbbfbbd0bcdc729f14faadf37cd08cf30c=
+c0fe0b72443e78cbffb.png"></td></tr></table><table border=3D"0" cellspacing=
+=3D"0" cellpadding=3D"0" class=3D"table-container-section" role=3D"presenta=
+tion" style=3D"border: 0; border-collapse: collapse; border-spacing: 0; wid=
+th: 100%; min-width: 100%; border-top-width: 0; border-right-width: 0; bord=
+er-bottom-width: 0; border-left-width: 0;" bgcolor=3D"white" width=3D"100%"=
+><tr><td bgcolor=3D"#ffffff" width=3D"16" style=3D"line-height: 0px; font-s=
+ize: 0px; border-collapse: collapse; padding-top: 0; padding-right: 0; padd=
+ing-bottom: 0; padding-left: 0;"><img width=3D"16" height=3D"1" border=3D"0=
+" alt=3D"" style=3D"line-height: 0; font-size: 0;" src=3D"https://d26s32y0m=
+gz2yl.cloudfront.net/receipts/assets/spacer-17af9e65317bbbfbbd0bcdc729f14fa=
+adf37cd08cf30cc0fe0b72443e78cbffb.png"></td><td style=3D"line-height: 0px; =
+font-size: 0px; border-collapse: collapse; padding-top: 0; padding-right: 0=
+; padding-bottom: 0; padding-left: 0;"><table border=3D"0" cellspacing=3D"0=
+" cellpadding=3D"0" role=3D"presentation" class=3D"table-container-section =
+table-payment-info" style=3D"border: 0; border-collapse: separate; border-s=
+pacing: 0; width: 100%; min-width: 100%; word-wrap: break-word; border-top-=
+width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width:=
+ 0;" bgcolor=3D"white" width=3D"100%"><tr><td align=3D"center" valign=3D"to=
+p" style=3D"line-height: 0px; font-size: 0px; border-collapse: collapse; pa=
+dding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"></td><=
+/tr><tr role=3D"presentation"><td width=3D"100%" height=3D"8" colspan=3D"1"=
+ style=3D"line-height: 0; font-size: 0; border-collapse: collapse; padding-=
+top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"> </td></tr><=
+tr><td width=3D"100%" height=3D"11" colspan=3D"3" style=3D"line-height: 0px=
+; font-size: 0px; border-collapse: collapse; padding-top: 0; padding-right:=
+ 0; padding-bottom: 0; padding-left: 0;"> </td></tr><tr><td colspan=3D"3" s=
+tyle=3D"border-top-width: 1px; border-top-color: #e0e1e2; border-top-style:=
+ dashed; line-height: 0px; font-size: 0px; border-collapse: collapse; paddi=
+ng-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;" height=3D=
+"1"><img width=3D"1" height=3D"1" border=3D"0" alt=3D"" style=3D"line-heigh=
+t: 0; font-size: 0;" src=3D"https://d26s32y0mgz2yl.cloudfront.net/receipts/=
+assets/spacer-17af9e65317bbbfbbd0bcdc729f14faadf37cd08cf30cc0fe0b72443e78cb=
+ffb.png"></td></tr><tr><td width=3D"100%" height=3D"11" colspan=3D"3" style=
+=3D"line-height: 0px; font-size: 0px; border-collapse: collapse; padding-to=
+p: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"> </td></tr><tr=
+><td align=3D"left" class=3D"half-col-left" style=3D"line-height: 0px; font=
+-size: 0px; border-collapse: collapse; width: 70%; padding-top: 0; padding-=
+right: 0; padding-bottom: 0; padding-left: 0;" width=3D"70%"><div class=3D"=
+p" style=3D'font-family: SQMarket, HelveticaNeue, "Helvetica Neue", Helveti=
+ca, Arial, sans-serif; font-size: 14px; line-height: 21px; color: #3d454d; =
+font-weight: normal; letter-spacing: 0.2px; margin-top: 0; margin-right: 0;=
+ margin-bottom: 0; margin-left: 0; padding-top: -0.5px; padding-right: 0; p=
+adding-bottom: -0.5px; padding-left: 0;'>Purchase Subtotal</div></td><td al=
+ign=3D"right" class=3D"half-col-right" style=3D"line-height: 0px; font-size=
+: 0px; border-collapse: collapse; width: 30%; padding-top: 0; padding-right=
+: 0; padding-bottom: 0; padding-left: 0;" width=3D"30%"><div class=3D"p cur=
+rency" style=3D'font-family: SQMarket, HelveticaNeue, "Helvetica Neue", Hel=
+vetica, Arial, sans-serif; font-size: 14px; line-height: 21px; color: #3d45=
+4d; font-weight: normal; letter-spacing: 0.2px; white-space: nowrap; margin=
+-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: -0=
+.5px; padding-right: 0; padding-bottom: -0.5px; padding-left: 0;'>$16.00</d=
+iv></td></tr><tr><td align=3D"left" class=3D"half-col-left" style=3D"line-h=
+eight: 0px; font-size: 0px; border-collapse: collapse; width: 70%; padding-=
+top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;" width=3D"70%=
+"><div class=3D"p" style=3D'font-family: SQMarket, HelveticaNeue, "Helvetic=
+a Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 21px; =
+color: #3d454d; font-weight: normal; letter-spacing: 0.2px; margin-top: 0; =
+margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: -0.5px; pad=
+ding-right: 0; padding-bottom: -0.5px; padding-left: 0;'>Sales Tax (10.75%)=
+</div></td><td align=3D"right" class=3D"half-col-right" style=3D"line-heigh=
+t: 0px; font-size: 0px; border-collapse: collapse; width: 30%; padding-top:=
+ 0; padding-right: 0; padding-bottom: 0; padding-left: 0;" width=3D"30%"><d=
+iv class=3D"p currency" style=3D'font-family: SQMarket, HelveticaNeue, "Hel=
+vetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 2=
+1px; color: #3d454d; font-weight: normal; letter-spacing: 0.2px; white-spac=
+e: nowrap; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0=
+; padding-top: -0.5px; padding-right: 0; padding-bottom: -0.5px; padding-le=
+ft: 0;'>$1.72</div></td></tr><tr><td align=3D"left" class=3D"half-col-left"=
+ style=3D"line-height: 0px; font-size: 0px; border-collapse: collapse; widt=
+h: 70%; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: =
+0;" width=3D"70%"><div class=3D"p" style=3D'font-family: SQMarket, Helvetic=
+aNeue, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; lin=
+e-height: 21px; color: #3d454d; font-weight: normal; letter-spacing: 0.2px;=
+ margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-=
+top: -0.5px; padding-right: 0; padding-bottom: -0.5px; padding-left: 0;'>Ti=
+p</div></td><td align=3D"right" class=3D"half-col-right" style=3D"line-heig=
+ht: 0px; font-size: 0px; border-collapse: collapse; width: 30%; padding-top=
+: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;" width=3D"30%"><=
+div class=3D"p currency" style=3D'font-family: SQMarket, HelveticaNeue, "He=
+lvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: =
+21px; color: #3d454d; font-weight: normal; letter-spacing: 0.2px; white-spa=
+ce: nowrap; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: =
+0; padding-top: -0.5px; padding-right: 0; padding-bottom: -0.5px; padding-l=
+eft: 0;'>$2.66</div></td></tr><tr><td width=3D"100%" height=3D"11" colspan=
+=3D"3" style=3D"line-height: 0px; font-size: 0px; border-collapse: collapse=
+; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"> <=
+/td></tr><tr><td colspan=3D"3" style=3D"border-top-width: 1px; border-top-c=
+olor: #e0e1e2; border-top-style: dashed; line-height: 0px; font-size: 0px; =
+border-collapse: collapse; padding-top: 0; padding-right: 0; padding-bottom=
+: 0; padding-left: 0;" height=3D"1"><img width=3D"1" height=3D"1" border=3D=
+"0" alt=3D"" style=3D"line-height: 0; font-size: 0;" src=3D"https://d26s32y=
+0mgz2yl.cloudfront.net/receipts/assets/spacer-17af9e65317bbbfbbd0bcdc729f14=
+faadf37cd08cf30cc0fe0b72443e78cbffb.png"></td></tr><tr><td width=3D"100%" h=
+eight=3D"11" colspan=3D"3" style=3D"line-height: 0px; font-size: 0px; borde=
+r-collapse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; =
+padding-left: 0;"> </td></tr><tr class=3D"tr-payment-total"><td align=3D"le=
+ft" class=3D"half-col-left" style=3D"line-height: 0px; font-size: 0px; bord=
+er-collapse: collapse; width: 70%; padding-top: 0; padding-right: 0; paddin=
+g-bottom: 0; padding-left: 0;" width=3D"70%"><div class=3D"p purchase-total=
+" style=3D'font-family: SQMarket, HelveticaNeue, "Helvetica Neue", Helvetic=
+a, Arial, sans-serif; font-size: 14px; line-height: 21px; color: #3d454d; f=
+ont-weight: bold; letter-spacing: 0.2px; white-space: nowrap; margin-top: 0=
+; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: -0.5px; p=
+adding-right: 0; padding-bottom: -0.5px; padding-left: 0;'>Total</div></td>=
+<td align=3D"right" class=3D"half-col-right" style=3D"line-height: 0px; fon=
+t-size: 0px; border-collapse: collapse; width: 30%; padding-top: 0; padding=
+-right: 0; padding-bottom: 0; padding-left: 0;" width=3D"30%"><div class=3D=
+"p currency purchase-total" style=3D'font-family: SQMarket, HelveticaNeue, =
+"Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-heigh=
+t: 21px; color: #3d454d; font-weight: bold; letter-spacing: 0.2px; white-sp=
+ace: nowrap; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left:=
+ 0; padding-top: -0.5px; padding-right: 0; padding-bottom: -0.5px; padding-=
+left: 0;'>$20.38</div></td></tr></table></td><td bgcolor=3D"#ffffff" width=
+=3D"16" style=3D"line-height: 0px; font-size: 0px; border-collapse: collaps=
+e; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"><=
+img width=3D"16" height=3D"1" border=3D"0" alt=3D"" style=3D"line-height: 0=
+; font-size: 0;" src=3D"https://d26s32y0mgz2yl.cloudfront.net/receipts/asse=
+ts/spacer-17af9e65317bbbfbbd0bcdc729f14faadf37cd08cf30cc0fe0b72443e78cbffb.=
+png"></td></tr></table><table border=3D"0" cellspacing=3D"0" cellpadding=3D=
+"0" class=3D"table-container-section" role=3D"presentation" style=3D"border=
+: 0; border-collapse: collapse; border-spacing: 0; width: 100%; min-width: =
+100%; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; b=
+order-left-width: 0;" bgcolor=3D"white" width=3D"100%"><tr><td bgcolor=3D"#=
+ffffff" width=3D"16" style=3D"line-height: 0px; font-size: 0px; border-coll=
+apse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; paddin=
+g-left: 0;"><img width=3D"16" height=3D"1" border=3D"0" alt=3D"" style=3D"l=
+ine-height: 0; font-size: 0;" src=3D"https://d26s32y0mgz2yl.cloudfront.net/=
+receipts/assets/spacer-17af9e65317bbbfbbd0bcdc729f14faadf37cd08cf30cc0fe0b7=
+2443e78cbffb.png"></td><td style=3D"line-height: 0px; font-size: 0px; borde=
+r-collapse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; =
+padding-left: 0;"><table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" r=
+ole=3D"presentation" class=3D"table-container-section table-payment-info" s=
+tyle=3D"border: 0; border-collapse: separate; border-spacing: 0; width: 100=
+%; min-width: 100%; word-wrap: break-word; border-top-width: 0; border-righ=
+t-width: 0; border-bottom-width: 0; border-left-width: 0;" bgcolor=3D"white=
+" width=3D"100%"><tr><td align=3D"center" valign=3D"top" style=3D"line-heig=
+ht: 0px; font-size: 0px; border-collapse: collapse; padding-top: 0; padding=
+-right: 0; padding-bottom: 0; padding-left: 0;"></td></tr><tr><td align=3D"=
+center" class=3D"full-col td-signature" colspan=3D"2" style=3D"line-height:=
+ 0px; font-size: 0px; border-collapse: collapse; width: 100%; padding-top: =
+0; padding-right: 0; padding-bottom: 0; padding-left: 0;" width=3D"100%"><i=
+mg alt=3D"Customer's signature for payment" style=3D"max-height: 100px; mar=
+gin-bottom: -10px; width: 160px;" src=3D"https://squareup.com/signature/Hpl=
+n7QqV5qcEGOXwtFgJDXHHAnMZY.png" width=3D"160"></td></tr><tr role=3D"present=
+ation"><td width=3D"100%" height=3D"16" colspan=3D"2" style=3D"line-height:=
+ 0; font-size: 0; border-collapse: collapse; padding-top: 0; padding-right:=
+ 0; padding-bottom: 0; padding-left: 0;"> </td></tr></table></td><td bgcolo=
+r=3D"#ffffff" width=3D"16" style=3D"line-height: 0px; font-size: 0px; borde=
+r-collapse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; =
+padding-left: 0;"><img width=3D"16" height=3D"1" border=3D"0" alt=3D"" styl=
+e=3D"line-height: 0; font-size: 0;" src=3D"https://d26s32y0mgz2yl.cloudfron=
+t.net/receipts/assets/spacer-17af9e65317bbbfbbd0bcdc729f14faadf37cd08cf30cc=
+0fe0b72443e78cbffb.png"></td></tr></table><table class=3D"table-container-s=
+ection table-merchant-info" role=3D"presentation" style=3D"border: 0; borde=
+r-collapse: collapse; border-spacing: 0; width: 100%; min-width: 100%; tabl=
+e-layout: fixed; word-wrap: break-word; border-top-width: 0; border-right-w=
+idth: 0; border-bottom-width: 0; border-left-width: 0;" bgcolor=3D"white" w=
+idth=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"center" =
+class=3D"td-map-container" tabindex=3D"0" valign=3D"top" style=3D"line-heig=
+ht: 0px; font-size: 0px; border-collapse: collapse; width: 100%; padding-to=
+p: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;" width=3D"100%"=
+><img align=3D"center" alt=3D"Map of merchant location" border=3D"0" class=
+=3D"merchant-info__map" src=3D"https://maps.googleapis.com/maps/api/staticm=
+ap?center=3D34.003088,-118.484206&amp;key=3DAIzaSyDhriZ70jprHDXxs_d7RRJTVPu=
+80Fp_qnw&amp;markers=3Dicon:https://d26s32y0mgz2yl.cloudfront.net/receipts/=
+assets/map-pins/map-pin-140924-546476-7ddd86e11a722496c41d82606aeffb0a92c57=
+6bf9d64d0c8e4ecb81bda32577b.png%7Cscale:2%7C34.003088,-118.484206&amp;scale=
+=3D2&amp;size=3D375x120&amp;style=3Dfeature:poi%7Cvisibility:off&amp;style=
+=3Dfeature:transit%7Cvisibility:off&amp;style=3Dsaturation:-100&amp;style=
+=3Dlightness:0&amp;zoom=3D16&amp;signature=3Dcmp0VQ07q13aieq9j6An7Whj1ro=3D=
+" width=3D"375" style=3D"display: block; max-width: 375px; width: 100%; max=
+-height: 120px;"></td></tr><tr role=3D"presentation"><td width=3D"100%" hei=
+ght=3D"24" colspan=3D"1" style=3D"line-height: 0; font-size: 0; border-coll=
+apse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; paddin=
+g-left: 0;"> </td></tr><tr><td align=3D"center" class=3D"td-receipt-address=
+" style=3D"line-height: 0px; font-size: 0px; border-collapse: collapse; pad=
+ding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"><div cl=
+ass=3D"p receipt-profile-name" style=3D'font-family: SQMarket, HelveticaNeu=
+e-Medium, "Helvetica Neue Medium", Helvetica-Bold, Helvetica, Arial, sans-s=
+erif; font-size: 14px; line-height: 23px; color: #3d454d; font-weight: 500;=
+ letter-spacing: 0.2px; text-decoration: none; margin-top: 0; margin-right:=
+ 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; pad=
+ding-bottom: 0; padding-left: 0;' align=3D"center">MUD\WTR :gather</div><di=
+v class=3D"p receipt-address" style=3D'font-family: SQMarket, HelveticaNeue=
+, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-hei=
+ght: 23px; color: #3d454d; font-weight: normal; letter-spacing: 0.2px; text=
+-decoration: none; margin-top: 0; margin-right: 0; margin-bottom: 0; margin=
+-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left=
+: 0;' align=3D"center"><div class=3D"p receipt-address" x-apple-data-detect=
+ors=3D"false" style=3D'color: #3d454d; font-family: SQMarket, HelveticaNeue=
+, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; font-wei=
+ght: normal; letter-spacing: 0.2px; line-height: 23px; text-decoration: non=
+e;' align=3D"center">2515 Main St</div><div class=3D"p receipt-address" x-a=
+pple-data-detectors=3D"false" style=3D'color: #3d454d; font-family: SQMarke=
+t, HelveticaNeue, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size=
+: 14px; font-weight: normal; letter-spacing: 0.2px; line-height: 23px; text=
+-decoration: none;' align=3D"center">SANTA MONICA, CA 90405</div></div></td=
+></tr><tr role=3D"presentation"><td width=3D"100%" height=3D"16" colspan=3D=
+"1" style=3D"line-height: 0; font-size: 0; border-collapse: collapse; paddi=
+ng-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"> </td></t=
+r><tr><td align=3D"center" style=3D"line-height: 0px; font-size: 0px; borde=
+r-collapse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; =
+padding-left: 0;"><table align=3D"center" role=3D"presentation" style=3D"bo=
+rder: 0; border-collapse: collapse; border-spacing: 0; border-top-width: 0;=
+ border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" cell=
+padding=3D"0" cellspacing=3D"0"><tr><td class=3D"td-social-link" id=3D"rece=
+ipt-instagram-url" style=3D"line-height: 0px; font-size: 0px; border-collap=
+se: collapse; height: 32px; width: 56px; padding-top: 0; padding-right: 0; =
+padding-bottom: 0; padding-left: 0;" align=3D"center" valign=3D"middle" wid=
+th=3D"56" height=3D"32"><a href=3D"https://a.squareupmessaging.com/CL0/http=
+s:%2F%2Fsquareup.com%2Freceipts%2Fpt%2FHpln7QqV5qcEGOXwtFgJDXHHAnMZY%3Feven=
+t_key=3Demail_click%26link_title=3Dicon.instagram_url/1/0101019992299542-34=
+19b076-0830-400a-9f11-8b6ffe41a771-000000/HGwP2qWBoJRnC5zdELj-y4hasXJ9rU6Me=
+iL0Q_5xCCw=3D424" style=3D"vertical-align: middle;"><img width=3D"32" heigh=
+t=3D"32" border=3D"0" alt=3D"Seller's instagram" src=3D"https://d26s32y0mgz=
+2yl.cloudfront.net/receipts/assets/2025-icons/logos/instagram-gradient-0702=
+a443520360fc946490154df1381424de9332218be7a6635fe63e3f2987bf.png" style=3D"=
+display: inline-block; vertical-align: middle;"></a></td><td class=3D"td-so=
+cial-link" id=3D"receipt-website-url" style=3D"line-height: 0px; font-size:=
+ 0px; border-collapse: collapse; height: 32px; width: 56px; padding-top: 0;=
+ padding-right: 0; padding-bottom: 0; padding-left: 0;" align=3D"center" va=
+lign=3D"middle" width=3D"56" height=3D"32"><a href=3D"https://a.squareupmes=
+saging.com/CL0/https:%2F%2Fsquareup.com%2Freceipts%2Fpt%2FHpln7QqV5qcEGOXwt=
+FgJDXHHAnMZY%3Fevent_key=3Demail_click%26link_title=3Dicon.website_url/1/01=
+01019992299542-3419b076-0830-400a-9f11-8b6ffe41a771-000000/uXTEsbS6_W1QRIUk=
+UVIugUbRVhVzYqkokxAEh9BXEMY=3D424" style=3D"vertical-align: middle;"><img w=
+idth=3D"32" height=3D"32" border=3D"0" style=3D"opacity: 0.7; display: inli=
+ne-block; vertical-align: middle;" alt=3D"Seller's website" src=3D"https://=
+d26s32y0mgz2yl.cloudfront.net/receipts/assets/2025-icons/logos/website-0640=
+4fddf2ab8101a0169eb2d6f45f98e4602370648f285d6ad93429052168d8.png"></a></td>=
+</tr></table></td></tr><tr role=3D"presentation"><td width=3D"100%" height=
+=3D"20" colspan=3D"1" style=3D"line-height: 0; font-size: 0; border-collaps=
+e: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-l=
+eft: 0;"> </td></tr></table><table style=3D"border: 0; border-collapse: col=
+lapse; border-spacing: 0; border-top-width: 0; border-right-width: 0; borde=
+r-bottom-width: 0; border-left-width: 0;" cellpadding=3D"0" cellspacing=3D"=
+0"><tr><td colspan=3D"2" height=3D"1" style=3D"line-height: 0px; font-size:=
+ 0px; border-collapse: collapse; padding-top: 0; padding-right: 0; padding-=
+bottom: 0; padding-left: 0;"> </td></tr></table><table border=3D"0" cellspa=
+cing=3D"0" cellpadding=3D"0" class=3D"table-container-section" role=3D"pres=
+entation" style=3D"border: 0; border-collapse: collapse; border-spacing: 0;=
+ width: 100%; min-width: 100%; border-top-width: 0; border-right-width: 0; =
+border-bottom-width: 0; border-left-width: 0;" bgcolor=3D"white" width=3D"1=
+00%"><tr><td bgcolor=3D"#ffffff" width=3D"16" style=3D"line-height: 0px; fo=
+nt-size: 0px; border-collapse: collapse; padding-top: 0; padding-right: 0; =
+padding-bottom: 0; padding-left: 0;"><img width=3D"16" height=3D"1" border=
+=3D"0" alt=3D"" style=3D"line-height: 0; font-size: 0;" src=3D"https://d26s=
+32y0mgz2yl.cloudfront.net/receipts/assets/spacer-17af9e65317bbbfbbd0bcdc729=
+f14faadf37cd08cf30cc0fe0b72443e78cbffb.png"></td><td style=3D"line-height: =
+0px; font-size: 0px; border-collapse: collapse; padding-top: 0; padding-rig=
+ht: 0; padding-bottom: 0; padding-left: 0;"><table border=3D"0" cellspacing=
+=3D"0" cellpadding=3D"0" role=3D"presentation" class=3D"table-container-sec=
+tion table-date-and-tenders" style=3D"border: 0; border-collapse: collapse;=
+ border-spacing: 0; width: 100%; min-width: 100%; border-top-width: 0; bord=
+er-right-width: 0; border-bottom-width: 0; border-left-width: 0;" bgcolor=
+=3D"white" width=3D"100%"><tr><td align=3D"center" valign=3D"top" style=3D"=
+line-height: 0px; font-size: 0px; border-collapse: collapse; width: 140px; =
+padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;" widt=
+h=3D"140"></td></tr><tr role=3D"presentation"><td width=3D"100%" height=3D"=
+16" colspan=3D"1" style=3D"line-height: 0; font-size: 0; border-collapse: c=
+ollapse; width: 140px; padding-top: 0; padding-right: 0; padding-bottom: 0;=
+ padding-left: 0;" valign=3D"top"> </td></tr><tr><td align=3D"left" class=
+=3D"half-col-left" style=3D"line-height: 0px; font-size: 0px; border-collap=
+se: collapse; width: 140px; padding-top: 0; padding-right: 0; padding-botto=
+m: 0; padding-left: 0;" valign=3D"top" width=3D"140"><div class=3D"p" style=
+=3D'font-family: SQMarket, HelveticaNeue, "Helvetica Neue", Helvetica, Aria=
+l, sans-serif; font-size: 14px; line-height: 21px; color: #6E6E6E; font-wei=
+ght: normal; vertical-align: top; letter-spacing: 0.2px; margin-top: 0; mar=
+gin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 3.5px; padding=
+-right: 0; padding-bottom: 3.5px; padding-left: 0;'>Visa 5837 (Chip)</div><=
+div class=3D"p card-icon" style=3D'font-family: SQMarket, HelveticaNeue, "H=
+elvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height:=
+ 21px; color: #6E6E6E; font-weight: normal; vertical-align: top; letter-spa=
+cing: 0.2px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left:=
+ 0; padding-top: 3px; padding-right: 0; padding-bottom: 3.5px; padding-left=
+: 0;'><img width=3D"40" height=3D"16" border=3D"0" valign=3D"bottom" style=
+=3D"display: block; vertical-align: top;" alt=3D"" src=3D"https://d26s32y0m=
+gz2yl.cloudfront.net/receipts/assets/tender-visa-446ebc11f043b6a4987f590961=
+3431320ed9646022ec246f8b54733a0c3cc665.png"></div><div class=3D"p name_on_c=
+ard" style=3D'font-family: SQMarket, HelveticaNeue, "Helvetica Neue", Helve=
+tica, Arial, sans-serif; font-size: 14px; line-height: 21px; color: #6E6E6E=
+; font-weight: normal; vertical-align: top; letter-spacing: 0.2px; margin-t=
+op: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 3.5p=
+x; padding-right: 0; padding-bottom: 3.5px; padding-left: 0;'>RUSLAN SUVORO=
+V</div></td><td align=3D"right" class=3D"half-col-right" style=3D"line-heig=
+ht: 0px; font-size: 0px; border-collapse: collapse; width: 140px; padding-t=
+op: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;" valign=3D"top=
+" width=3D"140"><div class=3D"p td-payment-time" x-apple-data-detectors=3D"=
+false" style=3D'font-family: SQMarket, HelveticaNeue, "Helvetica Neue", Hel=
+vetica, Arial, sans-serif; font-size: 14px; line-height: 21px; color: #6E6E=
+6E; font-weight: normal; vertical-align: top; letter-spacing: 0.2px; white-=
+space: nowrap; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-lef=
+t: 0; padding-top: 3.5px; padding-right: 0; padding-bottom: 3.5px; padding-=
+left: 0;'>Sep 28 2025 at 2:10 PM</div><div aria-label=3D"Receipt number" cl=
+ass=3D"p" style=3D'font-family: SQMarket, HelveticaNeue, "Helvetica Neue", =
+Helvetica, Arial, sans-serif; font-size: 14px; line-height: 21px; color: #6=
+E6E6E; font-weight: normal; vertical-align: top; letter-spacing: 0.2px; mar=
+gin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top:=
+ 3.5px; padding-right: 0; padding-bottom: 3.5px; padding-left: 0;'>#Hpln</d=
+iv><div class=3D"p" style=3D'font-family: SQMarket, HelveticaNeue, "Helveti=
+ca Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 21px;=
+ color: #6E6E6E; font-weight: normal; vertical-align: top; letter-spacing: =
+0.2px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; pa=
+dding-top: 3.5px; padding-right: 0; padding-bottom: 3.5px; padding-left: 0;=
+'>Auth code: 198723</div></td></tr><tr><td align=3D"left" class=3D"half-col=
+-left" colspan=3D"2" style=3D"line-height: 0px; font-size: 0px; border-coll=
+apse: collapse; width: 140px; padding-top: 0; padding-right: 0; padding-bot=
+tom: 0; padding-left: 0;" valign=3D"top" width=3D"140"></td></tr><tr><td wi=
+dth=3D"100%" height=3D"11" colspan=3D"3" style=3D"line-height: 0px; font-si=
+ze: 0px; border-collapse: collapse; width: 140px; padding-top: 0; padding-r=
+ight: 0; padding-bottom: 0; padding-left: 0;" valign=3D"top"> </td></tr><tr=
+><td colspan=3D"3" style=3D"border-top-width: 1px; border-top-color: #e0e1e=
+2; border-top-style: dashed; line-height: 0px; font-size: 0px; border-colla=
+pse: collapse; width: 140px; padding-top: 0; padding-right: 0; padding-bott=
+om: 0; padding-left: 0;" height=3D"1" valign=3D"top" width=3D"140"><img wid=
+th=3D"1" height=3D"1" border=3D"0" alt=3D"" style=3D"line-height: 0; font-s=
+ize: 0; vertical-align: top;" src=3D"https://d26s32y0mgz2yl.cloudfront.net/=
+receipts/assets/spacer-17af9e65317bbbfbbd0bcdc729f14faadf37cd08cf30cc0fe0b7=
+2443e78cbffb.png"></td></tr><tr><td width=3D"100%" height=3D"11" colspan=3D=
+"3" style=3D"line-height: 0px; font-size: 0px; border-collapse: collapse; w=
+idth: 140px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-l=
+eft: 0;" valign=3D"top"> </td></tr><tr class=3D"payment-tenders"><td align=
+=3D"left" class=3D"half-col-left" style=3D"line-height: 0px; font-size: 0px=
+; border-collapse: collapse; width: 140px; padding-top: 0; padding-right: 0=
+; padding-bottom: 0; padding-left: 0;" valign=3D"top" width=3D"140"><div cl=
+ass=3D"p" style=3D'font-family: SQMarket, HelveticaNeue, "Helvetica Neue", =
+Helvetica, Arial, sans-serif; font-size: 14px; line-height: 21px; color: #6=
+E6E6E; font-weight: normal; vertical-align: top; letter-spacing: 0.2px; mar=
+gin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top:=
+ 3.5px; padding-right: 0; padding-bottom: 3.5px; padding-left: 0;'>AID: <sp=
+an>A0000000980840</span></div></td><td align=3D"right" class=3D"half-col-ri=
+ght" style=3D"line-height: 0px; font-size: 0px; border-collapse: collapse; =
+width: 140px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-=
+left: 0;" valign=3D"top" width=3D"140"></td></tr></table></td><td bgcolor=
+=3D"#ffffff" width=3D"16" style=3D"line-height: 0px; font-size: 0px; border=
+-collapse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; p=
+adding-left: 0;"><img width=3D"16" height=3D"1" border=3D"0" alt=3D"" style=
+=3D"line-height: 0; font-size: 0;" src=3D"https://d26s32y0mgz2yl.cloudfront=
+.net/receipts/assets/spacer-17af9e65317bbbfbbd0bcdc729f14faadf37cd08cf30cc0=
+fe0b72443e78cbffb.png"></td></tr></table><table role=3D"presentation" style=
+=3D"border: 0; border-collapse: collapse; border-spacing: 0; border-top-wid=
+th: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;=
+" cellpadding=3D"0" cellspacing=3D"0"><tr><td colspan=3D"2" height=3D"1" st=
+yle=3D"line-height: 0px; font-size: 0px; border-collapse: collapse; padding=
+-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"> </td></tr>=
+</table><table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" class=3D"ta=
+ble-container-section" role=3D"presentation" style=3D"border: 0; border-col=
+lapse: collapse; border-spacing: 0; width: 100%; min-width: 100%; border-to=
+p-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-widt=
+h: 0;" bgcolor=3D"white" width=3D"100%"><tr><td bgcolor=3D"#ffffff" width=
+=3D"16" style=3D"line-height: 0px; font-size: 0px; border-collapse: collaps=
+e; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"><=
+img width=3D"16" height=3D"1" border=3D"0" alt=3D"" style=3D"line-height: 0=
+; font-size: 0;" src=3D"https://d26s32y0mgz2yl.cloudfront.net/receipts/asse=
+ts/spacer-17af9e65317bbbfbbd0bcdc729f14faadf37cd08cf30cc0fe0b72443e78cbffb.=
+png"></td><td style=3D"line-height: 0px; font-size: 0px; border-collapse: c=
+ollapse; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left:=
+ 0;"><table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" role=3D"presen=
+tation" class=3D"table-container-section table-return-policy" style=3D"bord=
+er: 0; border-collapse: collapse; border-spacing: 0; width: 100%; min-width=
+: 100%; table-layout: fixed; word-wrap: break-word; border-top-width: 0; bo=
+rder-right-width: 0; border-bottom-width: 0; border-left-width: 0;" bgcolor=
+=3D"white" width=3D"100%"><tr><td align=3D"center" valign=3D"top" style=3D"=
+line-height: 0px; font-size: 0px; border-collapse: collapse; padding-top: 0=
+; padding-right: 0; padding-bottom: 0; padding-left: 0;"></td></tr><tr role=
+=3D"presentation"><td width=3D"100%" height=3D"20" colspan=3D"1" style=3D"l=
+ine-height: 0; font-size: 0; border-collapse: collapse; padding-top: 0; pad=
+ding-right: 0; padding-bottom: 0; padding-left: 0;"> </td></tr><tr><td clas=
+s=3D"full_col" colspan=3D"2" style=3D"line-height: 0px; font-size: 0px; bor=
+der-collapse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0=
+; padding-left: 0;"><div class=3D"p" style=3D'font-family: SQMarket, Helvet=
+icaNeue, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; l=
+ine-height: 21px; color: #3d454d; font-weight: normal; letter-spacing: 0.2p=
+x; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; paddin=
+g-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;'>Return Pol=
+icy: <span class=3D"p" style=3D'color: #3d454d; font-family: SQMarket, Helv=
+eticaNeue, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px;=
+ font-weight: normal; letter-spacing: 0.2px; line-height: 21px;'>We gladly =
+accept returns on all orders of unopened, unworn, and undamaged items withi=
+n 30 days of the purchase date. We also accept claims of malfunctioning Mud=
+ Whip frothers within 1 year of the purchase date.</span></div></td></tr><t=
+r role=3D"presentation"><td width=3D"100%" height=3D"20" colspan=3D"1" styl=
+e=3D"line-height: 0; font-size: 0; border-collapse: collapse; padding-top: =
+0; padding-right: 0; padding-bottom: 0; padding-left: 0;"> </td></tr></tabl=
+e></td><td bgcolor=3D"#ffffff" width=3D"16" style=3D"line-height: 0px; font=
+-size: 0px; border-collapse: collapse; padding-top: 0; padding-right: 0; pa=
+dding-bottom: 0; padding-left: 0;"><img width=3D"16" height=3D"1" border=3D=
+"0" alt=3D"" style=3D"line-height: 0; font-size: 0;" src=3D"https://d26s32y=
+0mgz2yl.cloudfront.net/receipts/assets/spacer-17af9e65317bbbfbbd0bcdc729f14=
+faadf37cd08cf30cc0fe0b72443e78cbffb.png"></td></tr></table><table role=3D"p=
+resentation" style=3D"border: 0; border-collapse: collapse; border-spacing:=
+ 0; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; bor=
+der-left-width: 0;" cellpadding=3D"0" cellspacing=3D"0"><tr><td colspan=3D"=
+2" height=3D"1" style=3D"line-height: 0px; font-size: 0px; border-collapse:=
+ collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-lef=
+t: 0;"> </td></tr></table><table border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" class=3D"table-container-section" role=3D"presentation" style=3D"bor=
+der: 0; border-collapse: collapse; border-spacing: 0; width: 100%; min-widt=
+h: 100%; border-top-width: 0; border-right-width: 0; border-bottom-width: 0=
+; border-left-width: 0;" bgcolor=3D"white" width=3D"100%"><tr><td bgcolor=
+=3D"#ffffff" width=3D"16" style=3D"line-height: 0px; font-size: 0px; border=
+-collapse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; p=
+adding-left: 0;"><img width=3D"16" height=3D"1" border=3D"0" alt=3D"" style=
+=3D"line-height: 0; font-size: 0;" src=3D"https://d26s32y0mgz2yl.cloudfront=
+.net/receipts/assets/spacer-17af9e65317bbbfbbd0bcdc729f14faadf37cd08cf30cc0=
+fe0b72443e78cbffb.png"></td><td style=3D"line-height: 0px; font-size: 0px; =
+border-collapse: collapse; padding-top: 0; padding-right: 0; padding-bottom=
+: 0; padding-left: 0;"><table border=3D"0" cellspacing=3D"0" cellpadding=3D=
+"0" role=3D"presentation" class=3D"table-container-section table-custom-tex=
+t" style=3D"border: 0; border-collapse: collapse; border-spacing: 0; width:=
+ 100%; min-width: 100%; table-layout: fixed; word-wrap: break-word; border-=
+top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-wi=
+dth: 0;" bgcolor=3D"white" width=3D"100%"><tr><td align=3D"center" valign=
+=3D"top" style=3D"line-height: 0px; font-size: 0px; border-collapse: collap=
+se; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">=
+</td></tr><tr role=3D"presentation"><td width=3D"100%" height=3D"20" colspa=
+n=3D"1" style=3D"line-height: 0; font-size: 0; border-collapse: collapse; p=
+adding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"> </td=
+></tr><tr><td class=3D"full_col" colspan=3D"2" style=3D"line-height: 0px; f=
+ont-size: 0px; border-collapse: collapse; padding-top: 0; padding-right: 0;=
+ padding-bottom: 0; padding-left: 0;"><div class=3D"p" style=3D'font-family=
+: SQMarket, HelveticaNeue-Medium, "Helvetica Neue Medium", Helvetica-Bold, =
+Helvetica, Arial, sans-serif; font-size: 14px; line-height: 21px; color: #3=
+d454d; font-weight: 500; letter-spacing: 0.2px; margin-top: 0; margin-right=
+: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; pa=
+dding-bottom: 0; padding-left: 0;' align=3D"center"> <span class=3D"p" styl=
+e=3D'color: #3d454d; font-family: SQMarket, HelveticaNeue-Medium, "Helvetic=
+a Neue Medium", Helvetica-Bold, Helvetica, Arial, sans-serif; font-size: 14=
+px; font-weight: 500; letter-spacing: 0.2px; line-height: 21px; text-align:=
+ center;'>Check out our Mudwtrgather instagram for upcoming events!</span><=
+/div></td></tr><tr role=3D"presentation"><td width=3D"100%" height=3D"20" c=
+olspan=3D"1" style=3D"line-height: 0; font-size: 0; border-collapse: collap=
+se; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">=
+ </td></tr></table></td><td bgcolor=3D"#ffffff" width=3D"16" style=3D"line-=
+height: 0px; font-size: 0px; border-collapse: collapse; padding-top: 0; pad=
+ding-right: 0; padding-bottom: 0; padding-left: 0;"><img width=3D"16" heigh=
+t=3D"1" border=3D"0" alt=3D"" style=3D"line-height: 0; font-size: 0;" src=
+=3D"https://d26s32y0mgz2yl.cloudfront.net/receipts/assets/spacer-17af9e6531=
+7bbbfbbd0bcdc729f14faadf37cd08cf30cc0fe0b72443e78cbffb.png"></td></tr></tab=
+le><table class=3D"table-receipt-bottom-edge" role=3D"presentation" style=
+=3D"border: 0; border-collapse: collapse; border-spacing: 0; border-top-wid=
+th: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;=
+" bgcolor=3D"#f2f4f5" cellpadding=3D"0" cellspacing=3D"0"><tr><td valign=3D=
+"top" style=3D"line-height: 0px; font-size: 0px; border-collapse: collapse;=
+ padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"><im=
+g alt=3D"" width=3D"375" height=3D"4" class=3D"receipt-bottom-edge" src=3D"=
+https://d26s32y0mgz2yl.cloudfront.net/receipts/assets/receipt-bottom-edge-9=
+546851a9ee332ff84de94e1862dc33629fdbd525713db3affdd72287acb5ae7.png" style=
+=3D"border-top-width: 0; border-right-width: 0; border-bottom-width: 0; bor=
+der-left-width: 0; display: block; max-width: 375px; width: 100%;"></td></t=
+r></table><table align=3D"center" class=3D"table-container-section table-pr=
+ogram register-upsell-tile" role=3D"presentation" style=3D"border: 0; borde=
+r-collapse: collapse; border-spacing: 0; width: 100%; min-width: 100%; heig=
+ht: 120px; border-top-width: 0; border-right-width: 0; border-bottom-width:=
+ 0; border-left-width: 0;" bgcolor=3D"#f2f4f5" width=3D"100%" height=3D"120=
+" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"center" class=3D"reg=
+ister-upsell-tile-header" style=3D'line-height: 21px; font-size: 14px; bord=
+er-collapse: collapse; color: #3d454d; font-family: SQMarket, HelveticaNeue=
+-Medium, "Helvetica Neue Medium", Helvetica-Bold, Helvetica, Arial, sans-se=
+rif; font-weight: 500; letter-spacing: 0.2px; padding-top: 24px; padding-ri=
+ght: 45px; padding-bottom: 2px; padding-left: 45px;'>Run your own business?=
+</td></tr><tr><td align=3D"center" class=3D"register-upsell-tile-body" styl=
+e=3D'line-height: 21px; font-size: 14px; border-collapse: collapse; color: =
+#6E6E6E; font-family: SQMarket, HelveticaNeue, "Helvetica Neue", Helvetica,=
+ Arial, sans-serif; font-weight: normal; letter-spacing: 0.2px; padding-top=
+: 0; padding-right: 45px; padding-bottom: 12px; padding-left: 45px;'>Start =
+using Square and process $1,000 in sales for free.</td></tr><tr><td align=
+=3D"center" class=3D"register-upsell-tile-button" style=3D"line-height: 16p=
+x; font-size: 12px; border-collapse: collapse; padding-top: 0; padding-righ=
+t: 0; padding-bottom: 24px; padding-left: 0;" valign=3D"top">            <d=
+iv class=3D"primary-button"><!--[if mso]>
+              <v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:=
+w=3D"urn:schemas-microsoft-com:office:word" href=3D"https://squareup.com/re=
+ceipts/pt/Hpln7QqV5qcEGOXwtFgJDXHHAnMZY?event_key=3Demail_click&link_title=
+=3Dregister_upsell_tile.button&ut=3DMUDWTR0002" style=3D"height:40px;v-text=
+-anchor:middle;width:200px;" arcsize=3D"13%" stroke=3D"true" strokeweight=
+=3D"1px" strokecolor=3D"#808080" fillcolor=3D"#808080">
+                <w:anchorlock/>
+                <center style=3D"color:#000000;font-family:SQMarket, Helvet=
+icaNeue-Medium, 'Helvetica Neue Medium', Helvetica-Bold, Helvetica, Arial, =
+sans-serif;font-size:14px;font-weight:bold;">
+                  Get Started with Square
+                </center>
+              </v:roundrect><![endif]-->
+              <a href=3D"https://a.squareupmessaging.com/CL0/https:%2F%2Fsq=
+uareup.com%2Freceipts%2Fpt%2FHpln7QqV5qcEGOXwtFgJDXHHAnMZY%3Fevent_key=3Dem=
+ail_click%26link_title=3Dregister_upsell_tile.button%26ut=3DMUDWTR0002/1/01=
+01019992299542-3419b076-0830-400a-9f11-8b6ffe41a771-000000/gdAVneXohw7hZWYJ=
+N0FhawO5aNw0ROQrQhO70EF-3u8=3D424" class=3D"primary-button__link " id=3D"" =
+style=3D'background-color: #808080; color: #000000; mso-hide: all; border-r=
+adius: 5px; display: inline-block; font-size: 14px; height: 40px; letter-sp=
+acing: 0.3px; line-height: 40px; padding-left: 24px; padding-right: 24px; w=
+hite-space: nowrap; font-family: SQMarket, HelveticaNeue-Medium, "Helvetica=
+ Neue Medium", Helvetica-Bold, Helvetica, Arial, sans-serif; font-weight: 5=
+00; text-decoration: none; border-top-width: 1px; border-right-width: 1px; =
+border-bottom-width: 1px; border-left-width: 1px; border-top-color: #808080=
+; border-right-color: #808080; border-bottom-color: #808080; border-left-co=
+lor: #808080; border-top-style: solid; border-right-style: solid; border-bo=
+ttom-style: solid; border-left-style: solid;'>Get Started with Square</a>
+</div></td></tr><tr><td class=3D"footer-line-break" style=3D"line-height: 1=
+6px; font-size: 12px; border-collapse: collapse; height: 1px; display: bloc=
+k; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;" b=
+gcolor=3D"#e0e2e3" height=3D"1"></td></tr></table><table class=3D"table-foo=
+ter" role=3D"contentinfo" style=3D"border: 0; border-collapse: collapse; bo=
+rder-spacing: 0; border-top-width: 0; border-right-width: 0; border-bottom-=
+width: 0; border-left-width: 0;" bgcolor=3D"#f2f4f5" cellpadding=3D"0" cell=
+spacing=3D"0"><tr role=3D"presentation"><td width=3D"100%" height=3D"24" co=
+lspan=3D"1" style=3D"line-height: 0; font-size: 0; border-collapse: collaps=
+e; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"> =
+</td></tr><tr><td align=3D"center" valign=3D"top" style=3D"line-height: 0px=
+; font-size: 0px; border-collapse: collapse; padding-top: 0; padding-right:=
+ 0; padding-bottom: 0; padding-left: 0;"></td></tr><tr role=3D"presentation=
+"><td width=3D"100%" height=3D"10" colspan=3D"1" style=3D"line-height: 0; f=
+ont-size: 0; border-collapse: collapse; padding-top: 0; padding-right: 0; p=
+adding-bottom: 0; padding-left: 0;"> </td></tr><tr><td align=3D"center" val=
+ign=3D"top" style=3D"line-height: 0px; font-size: 0px; border-collapse: col=
+lapse; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0=
+;"><a id=3D"receipt-square-logo" href=3D"https://a.squareupmessaging.com/CL=
+0/https:%2F%2Fsquareup.com%2Freceipts%2Fpt%2FHpln7QqV5qcEGOXwtFgJDXHHAnMZY%=
+3Fevent_key=3Demail_click%26link_title=3Dicon.homepage_url/1/01010199922995=
+42-3419b076-0830-400a-9f11-8b6ffe41a771-000000/jBdlXghEZlr3df0ZyTn8USb--wwY=
+h4Ue2KHUEUhLXmg=3D424" style=3D"color: #6E6E6E; -webkit-text-decoration: no=
+rmal !important; text-decoration: normal !important;"><img width=3D"24" hei=
+ght=3D"24" border=3D"0" alt=3D"Square homepage" src=3D"https://d26s32y0mgz2=
+yl.cloudfront.net/receipts/assets/square_logo_44px-c15d63dcce42392fe7249dd9=
+0945fdb230326693ad4b97796cb64ec93f0553e4.png"></a></td></tr><tr role=3D"pre=
+sentation"><td width=3D"100%" height=3D"30" colspan=3D"1" style=3D"line-hei=
+ght: 0; font-size: 0; border-collapse: collapse; padding-top: 0; padding-ri=
+ght: 0; padding-bottom: 0; padding-left: 0;"> </td></tr><tr><td align=3D"ce=
+nter" valign=3D"top" style=3D"line-height: 0px; font-size: 0px; border-coll=
+apse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; paddin=
+g-left: 0;"><div class=3D"receipt-settings" style=3D'color: #3d454d; font-f=
+amily: SQMarket, HelveticaNeue, "Helvetica Neue", Helvetica, Arial, sans-se=
+rif; font-size: 14px; font-weight: bold; letter-spacing: 0.2px; line-height=
+: 21px;'>Receipt Settings</div></td></tr><tr role=3D"presentation"><td widt=
+h=3D"100%" height=3D"5" colspan=3D"1" style=3D"line-height: 0; font-size: 0=
+; border-collapse: collapse; padding-top: 0; padding-right: 0; padding-bott=
+om: 0; padding-left: 0;"> </td></tr><tr><td align=3D"center" valign=3D"top"=
+ style=3D"line-height: 0px; font-size: 0px; border-collapse: collapse; padd=
+ing-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"><div cla=
+ss=3D"p footer-link buyer-portal" style=3D'font-family: SQMarket, Helvetica=
+Neue, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 12px; line=
+-height: 18px; color: #6E6E6E; font-weight: normal; letter-spacing: 0.2px; =
+width: 320px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left=
+: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;'=
+><div class=3D"not-your-receipt" style=3D"width: 120px; display: inline-blo=
+ck;"><a target=3D"_parent" id=3D"not-your-receipt" href=3D"https://a.square=
+upmessaging.com/CL0/https:%2F%2Fsquareup.com%2Freceipts%2Frt%2FarHpln7QqV5q=
+cEGOXwtFgJDXHHAnMZY%3Fevent_key=3Demail_click%26link_title=3Demail.payment_=
+receipt.not_your_receipt/1/0101019992299542-3419b076-0830-400a-9f11-8b6ffe4=
+1a771-000000/mKFOpBWt5RhokFOg7ofLsvFD-v2UqU9pfhQx-n-o9Ho=3D424" style=3D"co=
+lor: #3d454d; text-decoration: underline !important; width: 100%; -webkit-t=
+ext-decoration: normal !important;">Not your receipt?</a> </div><a target=
+=3D"_parent" id=3D"turn-off-automatic-receipts" href=3D"https://a.squareupm=
+essaging.com/CL0/https:%2F%2Fsquareup.com%2Freceipts%2Frt%2FarHpln7QqV5qcEG=
+OXwtFgJDXHHAnMZY%3Fevent_key=3Demail_click%26link_title=3Demail.payment_rec=
+eipt.turn_off_automatic_receipts/1/0101019992299542-3419b076-0830-400a-9f11=
+-8b6ffe41a771-000000/VMO-m58OE8gYdPXM8c6g0cHsCIsnfEBxW1Ru7wokMlU=3D424" sty=
+le=3D"color: #3d454d; text-decoration: underline !important; width: 100%; f=
+lex: 0 50%; -webkit-text-decoration: normal !important;">Turn off automatic=
+ receipts</a> <div style=3D"width: 120px; display: inline-block;"><a target=
+=3D"_parent" id=3D"manage-preferences" href=3D"https://a.squareupmessaging.=
+com/CL0/https:%2F%2Fsquareup.com%2Freceipts%2Frt%2FarHpln7QqV5qcEGOXwtFgJDX=
+HHAnMZY%3Fevent_key=3Demail_click%26link_title=3Demail.manage_preferences_l=
+ink/1/0101019992299542-3419b076-0830-400a-9f11-8b6ffe41a771-000000/pfi7If4e=
+dMCm_hwXyFTB4888A0GSvB_t1qMh35XbQ_4=3D424" style=3D"color: #3d454d; text-de=
+coration: underline !important; width: 100%; -webkit-text-decoration: norma=
+l !important;">Manage preferences</a> </div></div></td></tr><tr role=3D"pre=
+sentation"><td width=3D"100%" height=3D"20" colspan=3D"1" style=3D"line-hei=
+ght: 0; font-size: 0; border-collapse: collapse; padding-top: 0; padding-ri=
+ght: 0; padding-bottom: 0; padding-left: 0;"> </td></tr><tr><td align=3D"ce=
+nter" valign=3D"top" style=3D"line-height: 0px; font-size: 0px; border-coll=
+apse: collapse; padding-top: 0; padding-right: 0; padding-bottom: 0; paddin=
+g-left: 0;"><div><div class=3D"p" style=3D'color: #6E6E6E; font-family: SQM=
+arket, HelveticaNeue, "Helvetica Neue", Helvetica, Arial, sans-serif; font-=
+size: 12px; font-weight: normal; letter-spacing: 0.2px; line-height: 18px;'=
+>=C2=A9 2025 Square <a id=3D"privacy-policy" href=3D"https://a.squareupmess=
+aging.com/CL0/https:%2F%2Fsquareup.com%2Freceipts%2Fpt%2FHpln7QqV5qcEGOXwtF=
+gJDXHHAnMZY%3Fevent_key=3Demail_click%26link_title=3Demail.privacy_policy/1=
+/0101019992299542-3419b076-0830-400a-9f11-8b6ffe41a771-000000/AHMtum-q0ZEug=
+OvCpfxmCVQLJJrF3CVDElTASGoJffE=3D424" style=3D"color: #6E6E6E; -webkit-text=
+-decoration: normal !important; text-decoration: normal !important;">Privac=
+y Policy</a></div></div></td></tr><tr><td align=3D"center" valign=3D"top" s=
+tyle=3D"line-height: 0px; font-size: 0px; border-collapse: collapse; paddin=
+g-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"><div class=
+=3D"p" style=3D'font-family: SQMarket, HelveticaNeue, "Helvetica Neue", Hel=
+vetica, Arial, sans-serif; font-size: 12px; line-height: 18px; color: #6E6E=
+6E; font-weight: normal; letter-spacing: 0.2px; margin-top: 0; margin-right=
+: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; pa=
+dding-bottom: 0; padding-left: 0;'>1955 Broadway, Suite 600</div><div class=
+=3D"p" style=3D'font-family: SQMarket, HelveticaNeue, "Helvetica Neue", Hel=
+vetica, Arial, sans-serif; font-size: 12px; line-height: 18px; color: #6E6E=
+6E; font-weight: normal; letter-spacing: 0.2px; margin-top: 0; margin-right=
+: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; pa=
+dding-bottom: 0; padding-left: 0;'>Oakland, CA 94612</div></td></tr><tr rol=
+e=3D"presentation"><td width=3D"100%" height=3D"20" colspan=3D"1" style=3D"=
+line-height: 0; font-size: 0; border-collapse: collapse; padding-top: 0; pa=
+dding-right: 0; padding-bottom: 0; padding-left: 0;"> </td></tr></table></m=
+ain></td></tr></table><!--[if (gte mso 9)|(IE)]> </td> </tr> </table> <![en=
+dif]--></td></tr></table></div><img alt=3D"" src=3D"http://a.squareupmessag=
+ing.com/CI0/0101019992299542-3419b076-0830-400a-9f11-8b6ffe41a771-000000/MH=
+XivpXzs_5Y1gCFTjuc4-wr9sX-uxdkcThIUBdnq4o=3D424" style=3D"display: none; wi=
+dth: 1px; height: 1px;">
+</body></html>
+
+------=_Part_2081851_1613175327.1759093822775--
