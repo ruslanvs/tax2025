@@ -75,8 +75,13 @@ headers of each message against Mail's record and the body against the MIME
 boundary the headers declare, because Mail sometimes returns another
 message's body when a mailbox's index is stale; on a mismatch it stops and
 the mailbox needs Mailbox > Rebuild in Mail before a rerun. The 2025
-receipts from the Yahoo `Expenses/2025` box live in `00-inbox/email-receipts/`
-until they are sorted.
+receipts from the Yahoo `Expenses/2025` box are filed by whose expense they
+are under `10-sources/<owner>/receipts/email/` (`ruslan` for his business
+stack, `elisa` for hers, `shared` for the household, trips and anything
+split between the two of them; a receipt that mixes one person's business
+item with personal items stays with that person and the rule's share does
+the split); donation receipts go to `10-sources/shared/donation-receipts/`.
+A receipt whose owner is not decided yet would wait in `00-inbox/`.
 
 ### unified-transactions.csv conventions
 

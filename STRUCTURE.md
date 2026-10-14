@@ -7,7 +7,8 @@
 ├── 00-inbox/                      files awaiting sorting
 ├── 10-sources/                    everything the pipeline reads; written once, never generated
 │   ├── tools/
-│   │   └── extract_statement_transactions.py   one-time: fills export gaps from PDF statements
+│   │   ├── extract_statement_transactions.py   one-time: fills export gaps from PDF statements
+│   │   └── export_mail_mailbox.js              one-time: exports an Apple Mail mailbox as .eml receipts
 │   ├── ruslan/ | elisa/ | shared/
 │   │   ├── accounts/<institution-kind-last4>/
 │   │   │   ├── csv/                   downloaded bank export (always used as-is)
@@ -16,6 +17,7 @@
 │   │   ├── manual-transactions.csv   transactions found in neither export nor statement fill
 │   │   ├── tax-forms/             W-2, 1099, 1095, ...
 │   │   ├── receipts/              supporting evidence for specific transactions (e.g. receipts/medical/)
+│   │   │   └── email/             receipts exported from Mail, filed by whose expense they are
 │   │   ├── donation-receipts/     (shared) support for donations found in the transaction data
 │   │   └── manual-donations.csv   (shared) donations with a receipt but no bank line
 ├── 20-unified-transactions/       stage 1

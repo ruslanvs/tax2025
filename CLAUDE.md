@@ -99,6 +99,28 @@ Do not use any memory directory outside the repository.
   and boundary and stops on a mismatch. Emoji are stripped from names because
   Box refuses to sync them.
 
+- 2026-10-13: Email expense receipts filed by owner into
+  `10-sources/<owner>/receipts/email/` using 2024's `rules_manual.csv` shares
+  as the guide (1/0 -> ruslan, 0/1 -> elisa, split between the two or
+  household -> shared). Final count: 78 ruslan (AWS, Auth0, Anthropic, Box,
+  Namecheap, Apple developer and services, Hello Interview, LeetCode, Costco
+  membership, Incorporating Services, Armil Velos SEO, TurboTax, 1Password,
+  Cursor, Zed, Brave, Cloudflare, AbeBooks DDIA book, Micro Center), 4 elisa
+  (elisasalamova.com and cakepossible.com domains, stamp layout), 156 shared
+  (utilities, Cox, T-Mobile, SST and Tower loans, Expedia and hotels, Spirit
+  and flydubai, Uber and Lyft, parking, cafes, Dr. Breen, ActBlue). The
+  2025-01-30 CAIR-LA summary went to `donation-receipts/` (now 14 files).
+  User decisions after the first pass: Micro Center 2025-09-07 is Ruslan's
+  only for the TP-Link powerline adapter (tx_id rule, share 0.5455 of the
+  pre-tax subtotal); cakepossible.com (Namecheap renewal 2025-07-13) is
+  Elisa's, like elisasalamova.com; both Elisa domains have tx_id rules with
+  elisa_share 1 over the Namecheap default. HAY CONEXION ($2.50
+  stamps-maker.com stamp layout download, bank line STAMPS-MAKER.COM) is
+  Elisa's,
+  under the new class `biz-other-misc` (Schedule C line 27a, one-off items
+  that fit no other subcategory). `00-inbox/email-receipts/` is now empty
+  and gone.
+
 ## Facts for later stages
 
 - Citi loan 3314 statement of 2026-01-27 states $3,458.37 interest paid in 2025.
@@ -106,13 +128,33 @@ Do not use any memory directory outside the repository.
 
 ## Next steps
 
-1. Review counterparty names with the user; add rules for anything that
-   matters from `unmatched-descriptions.csv`.
-2. Review `40-classification/classified-transactions.csv` with the user top
-   to bottom: unreviewed (321 rows, mostly unmatched descriptions and persons
-   paid by Zelle), then the `unclear` questions (international wires, Fullscript
-   and Dandelion payouts, Apex Energetics, foreign trips, Islamic Center,
-   T-Mobile shares), then confirm the 2024-derived business rules (hotels and
-   cafes 50/50, card interest as business).
-3. `50-totals/`: numbers for TurboTax, donations reconciled with receipts and
+1. Email receipts (design agreed in principle 2026-10-13, not built). The
+   .eml files are filed under `10-sources/<owner>/receipts/email/` (238) and
+   `donation-receipts/` (14) (exported with
+   `10-sources/tools/export_mail_mailbox.js`); the Brave test
+   email parses cleanly with the stdlib `email` module and `pdftotext` for
+   attachments and matches tx `f27288e51e14` by amount, card `#4378` and date.
+   Plan: add `40-classification/manual-receipts.csv` (`receipt,date,vendor,amount,item,
+   tx_id,note`), drafted by Claude per file and reviewed by the user, blank
+   `tx_id` = no bank line yet; the script validates (file exists, tx_id
+   exists, amounts agree, one receipt per transaction unless noted), adds a
+   `receipt` column to both classified outputs, writes
+   `receipts-without-transaction.csv` (to find the bank line or add a row to
+   `manual-transactions.csv` with the receipt as evidence) and
+   `relevant-without-receipt.csv` (tax-relevant rows lacking a receipt,
+   biggest first). Receipts decide classes through `tx_id` rules whose note
+   cites the receipt. Medical and donation receipts can use the same table.
+2. Classification review with the user: run the three stages and read the
+   stage 3 verdict (last run: 262 unreviewed, 291 unclear, 20 TODO). Order:
+   unreviewed (mostly the 152 unnamed descriptions, many from the Istanbul,
+   Spain and Dubai trips), then the `unclear` questions (international wires,
+   Fullscript and Dandelion payouts, Apex Energetics, foreign trips, Islamic
+   Center, T-Mobile shares), then the 20 TODO rules (hotels 50/50 from 2024,
+   card interest as business, Stripe gross vs net, Box split).
+3. Trips: attribution was tried (window + signature regexes, then an explicit
+   tx_id list) and dropped as not worth it for the return; revisit only when
+   the mileage deduction needs trips with dates and miles. The user said all
+   2025 trips in the data were business trips (Arizona Jan, Istanbul+Spain
+   Jul, Bay Area Jul, Arizona+Nevada Aug, Desert Hot Springs Sep, Dubai Dec).
+4. `50-totals/`: numbers for TurboTax, donations reconciled with receipts and
    `manual-donations.csv`.
