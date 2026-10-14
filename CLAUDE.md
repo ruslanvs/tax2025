@@ -81,6 +81,13 @@ Do not use any memory directory outside the repository.
   per-person business shares, overrides by `tx_id`. First cut of 329 rules
   from 2024 intent: 964 tax-relevant rows, 1054 not relevant, 431 excluded,
   292 unclear, 321 unreviewed.
+- 2026-10-13: Rules unified: one file, one shape (five optional predicates
+  counterparty / pattern / account / direction / tx_id), one principle: the
+  most specific matching rule wins (predicate count; tx_id outranks all; a
+  counterparty rule wins ties; remaining ties must agree or error). The
+  separate overrides file is gone; `class_rule` in the output renders the
+  winning rule's predicates with values. Verified identical classes to the
+  tiered version before switching.
 
 ## Facts for later stages
 
