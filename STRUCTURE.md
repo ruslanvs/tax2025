@@ -32,10 +32,13 @@
 ├── 40-classification/             stage 3
 │   ├── manual-classes.csv         hand-maintained: allowed classes and the TurboTax line each feeds
 │   ├── manual-classification-rules.csv  hand-maintained: predicates (counterparty, pattern, account, direction, tx_id) -> class, shares
+│   ├── manual-receipts.csv        hand-maintained (first draft by Claude): receipt file -> tx_id, with amount, item, note
 │   ├── classify_transactions.py
-│   ├── classified-transactions.csv   generated: the review file, review columns + class + shares
+│   ├── classified-transactions.csv   generated: the review file, review columns + class + shares + receipt
 │   ├── classified-transactions-by-date.csv  generated: same rows sorted by date, then counterparty
-│   └── unreviewed-counterparties.csv generated: what still has no class
+│   ├── unreviewed-counterparties.csv generated: what still has no class
+│   ├── receipts.csv               generated: every receipt row, paired or not, with its transaction beside it
+│   └── relevant-without-receipt.csv  generated: tax-relevant rows above their class's receipt_from with no receipt, by class then vendor total
 └── 50-totals/                     stage 4 (planned)
     ├── totals.py
     └── ...                        generated numbers for TurboTax, donations reconciled with receipts

@@ -121,32 +121,65 @@ Do not use any memory directory outside the repository.
   that fit no other subcategory). `00-inbox/email-receipts/` is now empty
   and gone.
 
+- 2026-10-14: Receipts stage built inside stage 3: `manual-receipts.csv`
+  (`receipt,date,vendor,amount,item,tx_id,note`, one row per receipt and
+  transaction pair) validated by `classify_transactions.py`, which adds a
+  `receipt` column to both classified outputs and writes
+  `receipts.csv` and `relevant-without-receipt.csv`. The
+  draft was generated once from the 252 .eml files with scratch scripts
+  (amount within -10..+35 days of the email plus a vendor check; Expedia by
+  itinerary number in the bank description; Uber and flydubai by AED to USD
+  at ~0.272; AWS invoices by month since the email has no amount): 261 rows,
+  237 pairings with 191 transactions, 24 receipts without a bank line (10 SST
+  and 1 Tower statement notices, 3 receipts for 2024 donations, 2 SoCalGas
+  bills and 2 SCE credit balances with no debit, 1 SCE rate notice, 1
+  Cloudflare correspondence, 4 December bills paid in January 2026). The
+  Jan 1 Expedia email has an empty body in the export (paired by itinerary
+  number). Casa de Onda named on the way (user: biz-meals 50/50). A receipt
+  is not a decision: classes still come from rules only.
+- 2026-10-14: `manual-classes.csv` gained `receipt_from`, the amount from
+  which a class expects a receipt (blank = never): 75 for most business
+  expenses (IRS $75 rule, Pub 463), 0 for lodging and medical, 250 for
+  donations, blank for income, taxes paid, rent, loan and card interest,
+  mileage, customer refunds (Stripe record). `relevant-without-receipt.csv`
+  applies it and sorts by class order, counterparty total desc, date: 149
+  rows instead of 840. Cold review 2026-10-14 added: missing receipts file
+  is an error, transaction date must be within -10..+40 days of the receipt
+  (`date differs:` escape), a differs-prefix with no difference is an error.
+- 2026-10-14: .eml beats a PDF export of an email as the source of record:
+  it keeps exact headers, both bodies and the attachments byte for byte and
+  parses with the stdlib; a PDF is a render for humans. Extract attachments
+  on demand instead of exporting PDFs by hand.
+
 ## Facts for later stages
 
+- Receipt thresholds for tax year 2025, verified 2026-10-14 against the
+  2025 editions on irs.gov: $75 for non-lodging business expenses (Treas.
+  Reg. §1.274-5(c)(2)(iii)(A); Pub 463 ch. 5 "your expense, other than
+  lodging, is less than $75"); lodging always; medical no threshold (Pub
+  502 "keep records"); donations $250 for a written acknowledgment (IRC
+  §170(f)(8), Topic 506), bank record below. Table with wording in README
+  "Receipt thresholds, tax year 2025". Pub 463 for 2025 is the edition
+  marked "For use in preparing 2025 Returns".
 - Citi loan 3314 statement of 2026-01-27 states $3,458.37 interest paid in 2025.
 - Citi exports cover only the last 18 months; download them early next year.
 
 ## Next steps
 
-1. Email receipts (design agreed in principle 2026-10-13, not built). The
-   .eml files are filed under `10-sources/<owner>/receipts/email/` (238) and
-   `donation-receipts/` (14) (exported with
-   `10-sources/tools/export_mail_mailbox.js`); the Brave test
-   email parses cleanly with the stdlib `email` module and `pdftotext` for
-   attachments and matches tx `f27288e51e14` by amount, card `#4378` and date.
-   Plan: add `40-classification/manual-receipts.csv` (`receipt,date,vendor,amount,item,
-   tx_id,note`), drafted by Claude per file and reviewed by the user, blank
-   `tx_id` = no bank line yet; the script validates (file exists, tx_id
-   exists, amounts agree, one receipt per transaction unless noted), adds a
-   `receipt` column to both classified outputs, writes
-   `receipts-without-transaction.csv` (to find the bank line or add a row to
-   `manual-transactions.csv` with the receipt as evidence) and
-   `relevant-without-receipt.csv` (tax-relevant rows lacking a receipt,
-   biggest first). Receipts decide classes through `tx_id` rules whose note
-   cites the receipt. Medical and donation receipts can use the same table.
+1. Receipt pairs review with the user (built 2026-10-14, draft not yet
+   reviewed): read `40-classification/receipts.csv` top to
+   bottom (24 unpaired rows first, then the pairs; the ones with a note are
+   the judgment calls: T-Mobile July bill vs autopay, Mill Rose Inn quote vs
+   charge, Hotel Caza OneKeyCash, Box declined attempt, Costco and Cursor
+   without an amount, Uber and flydubai AED). Then the non-email receipts
+   (`shared/receipts/medical/*.pdf`, `elisa/receipts/*.pdf`,
+   `ruslan/receipts/*.pdf`, the two trip folders in `00-inbox/`) can join
+   the same table. `relevant-without-receipt.csv` (149 rows: 54 lodging, 80
+   medical, the rest home office and meals over $75) shows where evidence is
+   still missing; a receipt is optional.
 2. Classification review with the user: run the three stages and read the
-   stage 3 verdict (last run: 262 unreviewed, 291 unclear, 20 TODO). Order:
-   unreviewed (mostly the 152 unnamed descriptions, many from the Istanbul,
+   stage 3 verdict (last run: 261 unreviewed, 291 unclear, 20 TODO). Order:
+   unreviewed (mostly the 151 unnamed descriptions, many from the Istanbul,
    Spain and Dubai trips), then the `unclear` questions (international wires,
    Fullscript and Dandelion payouts, Apex Energetics, foreign trips, Islamic
    Center, T-Mobile shares), then the 20 TODO rules (hotels 50/50 from 2024,

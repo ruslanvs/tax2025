@@ -212,6 +212,57 @@ first. The first cut of rules carries the 2024 decisions over
 and marks everything 2024 cannot answer as `unclear` with the question in
 the note.
 
+#### Receipts
+
+`manual-receipts.csv` pairs receipts with transactions, one row per (receipt,
+transaction): `receipt` (path under `10-sources/`), `date` (the date the
+receipt states; for an email the sender's local day, which can be one day
+before the UTC day in the file name), `vendor`, `amount` (what the receipt
+says was paid, in USD; blank when it states none), `item`, `tx_id` (blank =
+no bank line) and `note`. A receipt may pair with several transactions and a
+transaction may have several receipts (a bill and its autopay notice, a
+Stripe receipt and the vendor's own); the `receipt` column of the classified
+outputs then lists them separated by ` | `. The script checks that the file
+exists, the `tx_id` is in the data, the amount equals the transaction's
+unless the note starts with `amount differs:`, and the transaction is dated
+between 10 days before and 40 days after the receipt unless the note starts
+with `date differs:`; a prefix whose difference does not exist is an error
+too, so stale notes cannot linger. A row without a `tx_id` needs a note
+saying why. The first draft was written by Claude from
+the email receipts (amount and date matching, Expedia by itinerary number,
+Dubai rides by AED to USD) and is reviewed by hand like any other manual
+file. Receipts never change a class: they are evidence, and a decision taken
+because of one is a `tx_id` rule whose note cites it. Not having a receipt
+disqualifies nothing.
+
+Both classified outputs carry a `receipt` column. Two reports show the
+pairing from each side: `receipts.csv` lists every receipt
+row with its transaction's date, counterparty, amount, account and class
+(rows without a transaction first), and `relevant-without-receipt.csv` lists
+the tax-relevant transactions that no receipt names and whose class expects
+one at that amount. The class list's `receipt_from` column holds the amount
+from which a receipt is expected, blank meaning never. The report sorts by
+class in list order, then by the counterparty's total descending, then by
+date, so one vendor's missing receipts sit together.
+
+##### Receipt thresholds, tax year 2025
+
+| `receipt_from` | Classes | Rule |
+|---|---|---|
+| 75 | business expenses other than lodging | Treas. Reg. §1.274-5(c)(2)(iii)(A): documentary evidence is required for "any other expenditure of $75 or more". Publication 463 (2025 edition, "For use in preparing 2025 Returns"), chapter 5, Documentary evidence: no receipt needed when "your expense, other than lodging, is less than $75", but a record of amount, date, place and business purpose is still required; the bank line plus the rule note supply it |
+| 0 | `biz-travel-lodging` | same regulation and chapter: documentary evidence is required for "any expenditure for lodging while traveling away from home", whatever the amount |
+| 0 | `ded-medical-*` except transport | Publication 502 (2025 edition) sets no dollar threshold, only "you should keep records of your medical and dental expenses to support your deduction"; the project keeps every one |
+| 75 | `ded-medical-transport` | parking and mileage for medical visits; no threshold in Publication 502, the $75 convention is applied by analogy |
+| 250 | `ded-donations` | IRC §170(f)(8), IRS Topic 506: a contemporaneous written acknowledgment is required for a contribution of $250 or more; below that §170(f)(17) requires a bank record or a written communication naming the organization, the amount and the date, which the bank line gives |
+| blank | income, taxes paid, rent, loan and card interest, mileage, customer refunds, refunds of principal, transfers | evidenced by the W-2, 1099s, statements, the lease, the trip log or the Stripe record, not by receipts |
+
+Strictly, §274(d) and the regulation cover travel, gifts and listed
+property; applying the $75 line to every business expense class is this
+project's convention, chosen on 2026-10-14, and any class can be made
+stricter by lowering its number. Receipts that exist are still paired
+whatever the amount; the threshold only decides what the missing-receipt
+report lists.
+
 #### When is classification done?
 
 Run the three stages and read the last line of stage 3:

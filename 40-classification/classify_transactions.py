@@ -5,7 +5,9 @@ Reads ../30-counterparties/transactions-by-counterparty.csv and two hand-maintai
 files next to this script:
 
 - manual-classes.csv                the closed list of classes (class, kind, category,
-                                    subcategory, form, note); any other class is an error.
+                                    subcategory, form, receipt_from, note); any other class
+                                    is an error. receipt_from is the amount from which the
+                                    class expects a receipt (blank = never).
 - manual-classification-rules.csv   the rules. Every rule has the same shape: a set of
                                     predicates, all optional but at least one required, plus
                                     the class, the business shares and a note.
@@ -30,6 +32,22 @@ files next to this script:
     together at most 1; the remainder is personal); other classes must leave them blank.
     A rule whose note starts with "TODO" is a provisional decision.
 
+- manual-receipts.csv               receipts paired with transactions, one row per
+                                    (receipt, transaction): receipt (path under 10-sources),
+                                    date (the date the receipt states, the sender's local day
+                                    for an email; the file name prefix is the UTC day and may
+                                    differ by one), vendor, amount (what the receipt says was
+                                    paid, in USD; blank when it states none), item, tx_id
+                                    (blank = no bank line) and note. A receipt may pair with
+                                    several transactions (one row each) and a transaction may
+                                    have several receipts. The file must exist, the tx_id
+                                    must be in the data, amount must equal the transaction's
+                                    unless the note starts with "amount differs:", and the
+                                    transaction must be dated within RECEIPT_WINDOW days of
+                                    the receipt unless the note starts with "date differs:";
+                                    either prefix is itself an error when nothing differs. A
+                                    row without tx_id needs a note saying why.
+
 Writes, next to this script:
 
 - classified-transactions.csv     stage 2 review columns (minus the stage 2 rule) + class,
@@ -46,6 +64,23 @@ Writes, next to this script:
                                   its neighbours of the same days, such as trips.
 - unreviewed-counterparties.csv   counterparties with rows that have no class yet, biggest
                                   first.
+- receipts.csv                    every manual-receipts row, paired or not, with its
+                                  transaction's date, counterparty, amount, account and class
+                                  beside it when there is one; rows without a transaction
+                                  first, then by date.
+- relevant-without-receipt.csv    tax-relevant transactions that no receipt names and whose
+                                  class expects one at that amount (manual-classes.csv
+                                  `receipt_from`: the amount from which a receipt is expected,
+                                  blank = never, e.g. 75 for most business expenses after the
+                                  IRS $75 rule, 0 for lodging and medical, 250 for donations;
+                                  below it the bank line is evidence enough). Sorted by class
+                                  in list order, then by the counterparty's total descending,
+                                  then by date, so one vendor's missing receipts sit together.
+
+Both classified outputs carry a `receipt` column listing the receipts paired with the row,
+several separated by " | ".
+Receipts never change a class; they are evidence, and a decision taken because of one is a
+tx_id rule whose note cites it. Not having a receipt disqualifies nothing.
 
 A rule that never wins a row is a warning (stale, or fully shadowed by more specific rules).
 A tx_id rule that never wins, or a tx_id not in the data, is an error: a decision about one
@@ -61,6 +96,7 @@ import csv
 import re
 import sys
 from collections import defaultdict
+from datetime import date
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -72,13 +108,22 @@ RULES_FILE = STAGE_DIR / "manual-classification-rules.csv"
 OUTPUT_FILE = STAGE_DIR / "classified-transactions.csv"
 BY_DATE_FILE = STAGE_DIR / "classified-transactions-by-date.csv"
 UNREVIEWED_FILE = STAGE_DIR / "unreviewed-counterparties.csv"
+RECEIPTS_FILE = STAGE_DIR / "manual-receipts.csv"
+RECEIPTS_OUT_FILE = STAGE_DIR / "receipts.csv"
+WITHOUT_RECEIPT_FILE = STAGE_DIR / "relevant-without-receipt.csv"
+SOURCES_DIR = ROOT / "10-sources"
 
-CLASS_COLUMNS = ["class", "kind", "category", "subcategory", "form", "note"]
+CLASS_COLUMNS = ["class", "kind", "category", "subcategory", "form", "receipt_from", "note"]
 PREDICATES = ["counterparty", "pattern", "account", "direction", "tx_id"]
 RULE_COLUMNS = PREDICATES + ["class", "ruslan_share", "elisa_share", "note"]
 UNREVIEWED_COLUMNS = ["counterparty", "count", "total_out", "total_in", "accounts"]
+RECEIPT_COLUMNS = ["receipt", "date", "vendor", "amount", "item", "tx_id", "note"]
+RECEIPTS_OUT_COLUMNS = RECEIPT_COLUMNS + ["tx_date", "tx_counterparty", "tx_amount", "tx_account", "tx_class"]
+AMOUNT_DIFFERS = "amount differs:"
+DATE_DIFFERS = "date differs:"
+RECEIPT_WINDOW = (-10, 40)                              # days from receipt date to transaction date
 OUTPUT_COLUMNS = ["counterparty", "class", "description", "amount", "date", "account", "owner", "direction",
-                  "ruslan_share", "elisa_share", "class_rule", "tx_id"]
+                  "ruslan_share", "elisa_share", "class_rule", "tx_id", "receipt"]
 
 KINDS = ["business", "business-income", "income", "payment", "deduction", "exclude", "not-relevant", "unclear"]
 SHARE_KINDS = {"business", "business-income"}           # classes that need a Ruslan/Elisa split
@@ -119,8 +164,17 @@ def load_classes():
             raise StageError(f"{CLASSES_FILE.name} line {line}: duplicate class {row['class']!r}")
         if row["kind"] not in KINDS:
             raise StageError(f"{CLASSES_FILE.name} line {line}: kind must be one of {KINDS}, got {row['kind']!r}")
+        if row["receipt_from"] and not re.fullmatch(r"\d+(\.\d\d)?", row["receipt_from"]):
+            raise StageError(f"{CLASSES_FILE.name} line {line}: receipt_from must be an amount or blank, got {row['receipt_from']!r}")
+        row["_order"] = len(classes)
         classes[row["class"]] = row
     return classes
+
+
+def needs_receipt(row, classes):
+    """True when the class expects a receipt from this amount on (blank receipt_from = never)."""
+    threshold = classes[row["class"]]["receipt_from"] if row["class"] else ""
+    return bool(threshold) and abs(Decimal(row["amount"])) >= Decimal(threshold)
 
 
 def parse_share(text, where):
@@ -234,11 +288,54 @@ def describe(rule):
     return " ".join(parts)
 
 
-def write_rows(path, rows):
+def write_rows(path, rows, columns=OUTPUT_COLUMNS):
     with open(path, "w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=OUTPUT_COLUMNS, extrasaction="ignore")
+        writer = csv.DictWriter(fh, fieldnames=columns, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def load_receipts(by_id):
+    """Read manual-receipts.csv and check every row against the files and the transactions."""
+    receipts, seen = [], set()
+    for line, row in read_table(RECEIPTS_FILE, RECEIPT_COLUMNS):
+        where = f"{RECEIPTS_FILE.name} line {line}"
+        path = Path(row["receipt"])
+        if path.is_absolute() or ".." in path.parts or not (SOURCES_DIR / path).is_file():
+            raise StageError(f"{where}: receipt must be an existing file under 10-sources, got {row['receipt']!r}")
+        try:
+            receipt_date = date.fromisoformat(row["date"])
+        except ValueError:
+            raise StageError(f"{where}: date {row['date']!r} is not YYYY-MM-DD")
+        if row["amount"] and not (re.fullmatch(r"\d+\.\d\d", row["amount"]) and Decimal(row["amount"]) > 0):
+            raise StageError(f"{where}: amount {row['amount']!r} must be positive whole cents or blank")
+        key = (row["receipt"], row["tx_id"])
+        if key in seen:
+            raise StageError(f"{where}: duplicate of an earlier row for the same receipt and tx_id")
+        seen.add(key)
+        if not row["tx_id"]:
+            if not row["note"]:
+                raise StageError(f"{where}: no tx_id and no note; say why there is no bank line")
+            receipts.append(row)
+            continue
+        tx = by_id.get(row["tx_id"])
+        if tx is None:
+            raise StageError(f"{where}: tx_id {row['tx_id']} is not in the data")
+        amount_differs = bool(row["amount"]) and Decimal(row["amount"]) != abs(Decimal(tx["amount"]))
+        if amount_differs and not row["note"].startswith(AMOUNT_DIFFERS):
+            raise StageError(f"{where}: receipt amount {row['amount']} differs from the transaction's "
+                             f"{tx['amount']}; if that is right, start the note with {AMOUNT_DIFFERS!r}")
+        if row["note"].startswith(AMOUNT_DIFFERS) and not amount_differs:
+            raise StageError(f"{where}: note says {AMOUNT_DIFFERS!r} but the amounts agree; drop the prefix")
+        days = (date.fromisoformat(tx["date"]) - receipt_date).days
+        date_differs = not RECEIPT_WINDOW[0] <= days <= RECEIPT_WINDOW[1]
+        if date_differs and not row["note"].startswith(DATE_DIFFERS):
+            raise StageError(f"{where}: transaction {tx['tx_id']} is dated {tx['date']}, {days:+d} days from the "
+                             f"receipt, outside {RECEIPT_WINDOW}; if that is right, start the note with {DATE_DIFFERS!r}")
+        if row["note"].startswith(DATE_DIFFERS) and not date_differs:
+            raise StageError(f"{where}: note says {DATE_DIFFERS!r} but the dates are within {RECEIPT_WINDOW}; drop the prefix")
+        receipts.append(row)
+    return receipts
 
 
 def state_of(row, classes):
@@ -259,10 +356,11 @@ def main():
     if not reader.fieldnames:
         raise StageError(f"{INPUT_FILE.relative_to(ROOT)} is empty")
     needed = [c for c in OUTPUT_COLUMNS if c not in reader.fieldnames
-              and c not in ("class", "ruslan_share", "elisa_share", "class_rule")]
+              and c not in ("class", "ruslan_share", "elisa_share", "class_rule", "receipt")]
     if needed:
         raise StageError(f"stage 2 output lacks columns {needed}")
-    ids = {r["tx_id"] for r in rows}
+    by_id = {r["tx_id"]: r for r in rows}
+    ids = set(by_id)
     unknown = sorted(r["tx_id"] for r in rules if r["tx_id"] and r["tx_id"] not in ids)
     if unknown:
         raise StageError(f"{RULES_FILE.name}: tx_ids not in the data: {unknown}")
@@ -275,6 +373,24 @@ def main():
         row["elisa_share"] = rule["elisa_share"] if rule else ""
         row["class_rule"] = describe(rule) if rule else ""
         row["_state"] = state_of(row, classes)
+        row["receipt"] = ""
+
+    receipts = load_receipts(by_id)
+    for receipt in receipts:
+        if receipt["tx_id"]:
+            tx = by_id[receipt["tx_id"]]
+            tx["receipt"] = f"{tx['receipt']} | {receipt['receipt']}" if tx["receipt"] else receipt["receipt"]
+            receipt.update(tx_date=tx["date"], tx_counterparty=tx["counterparty"], tx_amount=tx["amount"],
+                           tx_account=tx["account"], tx_class=tx["class"])
+    receipts.sort(key=lambda r: (bool(r["tx_id"]), r["date"], r["receipt"], r["tx_id"]))
+    write_rows(RECEIPTS_OUT_FILE, receipts, RECEIPTS_OUT_COLUMNS)
+    without = [r for r in rows if r["_state"] == "relevant" and not r["receipt"] and needs_receipt(r, classes)]
+    totals = defaultdict(Decimal)
+    for r in without:
+        totals[(r["class"], r["counterparty"])] += abs(Decimal(r["amount"]))
+    without.sort(key=lambda r: (classes[r["class"]]["_order"], -totals[(r["class"], r["counterparty"])],
+                                r["counterparty"].casefold(), r["date"], r["_position"]))
+    write_rows(WITHOUT_RECEIPT_FILE, without, [c for c in OUTPUT_COLUMNS if c != "receipt"])
 
     rows.sort(key=lambda r: (STATE_ORDER[r["_state"]], r["class"] if r["_state"] == "relevant" else "",
                              r["counterparty"].casefold(), r["counterparty"], r["_position"]))
@@ -318,7 +434,13 @@ def main():
     todo = [f"line {r['line']}" for r in rules if r["todo"]]
     if todo:
         print(f"TODO notes: {len(todo)} rules {todo}")
-    print(f"Wrote {OUTPUT_FILE.relative_to(ROOT)}, {BY_DATE_FILE.relative_to(ROOT)} and {UNREVIEWED_FILE.relative_to(ROOT)}")
+    paired = [r for r in receipts if r["tx_id"]]
+    print(f"Receipts: {len(receipts)} rows for {len({r['receipt'] for r in receipts})} files; "
+          f"{len(paired)} pairings with {len({r['tx_id'] for r in paired})} transactions; "
+          f"{len({r['receipt'] for r in receipts if not r['tx_id']})} receipts without a transaction; "
+          f"{len(without)} tax-relevant rows that expect a receipt and have none")
+    print(f"Wrote {OUTPUT_FILE.relative_to(ROOT)}, {BY_DATE_FILE.relative_to(ROOT)}, {UNREVIEWED_FILE.relative_to(ROOT)}, "
+          f"{RECEIPTS_OUT_FILE.relative_to(ROOT)} and {WITHOUT_RECEIPT_FILE.relative_to(ROOT)}")
     open_items = counts["unreviewed"] + counts["unclear"] + len(todo) + warnings
     if open_items:
         print(f"Classification OPEN: {counts['unreviewed']} unreviewed rows, {counts['unclear']} unclear rows, "
