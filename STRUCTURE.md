@@ -31,7 +31,8 @@
 │   ├── manual-classes.csv         hand-maintained: allowed classes and the TurboTax line each feeds
 │   ├── manual-classification-rules.csv  hand-maintained: predicates (counterparty, pattern, account, direction, tx_id) -> class, shares
 │   ├── classify_transactions.py
-│   ├── classified-transactions.csv   generated: the single review file, review columns + class + shares
+│   ├── classified-transactions.csv   generated: the review file, review columns + class + shares
+│   ├── classified-transactions-by-date.csv  generated: same rows sorted by date, then counterparty
 │   └── unreviewed-counterparties.csv generated: what still has no class
 └── 50-totals/                     stage 4 (planned)
     ├── totals.py

@@ -181,10 +181,14 @@ stage 2 rule, which stays in the stage 2 file) plus `class`, the shares and
 `class_rule` (the winning rule's predicates with values),
 sorted for review: unreviewed rows first, then `unclear`, then the
 tax-relevant classes grouped by class, then `not-relevant`, then `exclude`;
-within a group by counterparty, then in stage 2 order. This is the one file
-to review; fix names in the stage 2 rules and classes in the stage 3 rules,
-then rerun both. `unreviewed-counterparties.csv` lists what still has no
-class, biggest first. The first cut of rules carries the 2024 decisions over
+within a group by counterparty, then in stage 2 order. This is the file to
+review; its companion `classified-transactions-by-date.csv` holds the same
+rows and columns sorted by date, then counterparty, then stage 1 order
+(owner, account, the bank's intra-day order), for spending best judged next
+to its neighbours of the same days, such as trips. Fix names in the stage 2
+rules and classes in the stage 3 rules, then rerun both.
+`unreviewed-counterparties.csv` lists what still has no class, biggest
+first. The first cut of rules carries the 2024 decisions over
 (home office shares 12.61% / 7.66%, offsite-session cafes and domestic hotels
 50/50, Ruslan's software stack, 2024's personal categories as `not-relevant`)
 and marks everything 2024 cannot answer as `unclear` with the question in

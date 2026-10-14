@@ -40,6 +40,10 @@ Writes, next to this script:
                                   rows first, then `unclear`, then the tax-relevant classes
                                   grouped by class, then `not-relevant`, then `exclude`;
                                   within a group by counterparty, then in stage 2 order.
+- classified-transactions-by-date.csv  the same rows and columns sorted by date, then
+                                  counterparty, then stage 1 order (owner, account, the
+                                  bank's intra-day order): spending best judged next to
+                                  its neighbours of the same days, such as trips.
 - unreviewed-counterparties.csv   counterparties with rows that have no class yet, biggest
                                   first.
 
@@ -66,6 +70,7 @@ INPUT_FILE = ROOT / "30-counterparties" / "transactions-by-counterparty.csv"
 CLASSES_FILE = STAGE_DIR / "manual-classes.csv"
 RULES_FILE = STAGE_DIR / "manual-classification-rules.csv"
 OUTPUT_FILE = STAGE_DIR / "classified-transactions.csv"
+BY_DATE_FILE = STAGE_DIR / "classified-transactions-by-date.csv"
 UNREVIEWED_FILE = STAGE_DIR / "unreviewed-counterparties.csv"
 
 CLASS_COLUMNS = ["class", "kind", "category", "subcategory", "form", "note"]
@@ -229,6 +234,13 @@ def describe(rule):
     return " ".join(parts)
 
 
+def write_rows(path, rows):
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=OUTPUT_COLUMNS, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def state_of(row, classes):
     if not row["class"]:
         return "unreviewed"
@@ -244,6 +256,8 @@ def main():
     with open(INPUT_FILE, newline="", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
         rows = list(reader)
+    if not reader.fieldnames:
+        raise StageError(f"{INPUT_FILE.relative_to(ROOT)} is empty")
     needed = [c for c in OUTPUT_COLUMNS if c not in reader.fieldnames
               and c not in ("class", "ruslan_share", "elisa_share", "class_rule")]
     if needed:
@@ -264,10 +278,9 @@ def main():
 
     rows.sort(key=lambda r: (STATE_ORDER[r["_state"]], r["class"] if r["_state"] == "relevant" else "",
                              r["counterparty"].casefold(), r["counterparty"], r["_position"]))
-    with open(OUTPUT_FILE, "w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=OUTPUT_COLUMNS, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
+    write_rows(OUTPUT_FILE, rows)
+    by_date = lambda r: (r["date"], r["counterparty"].casefold(), r["counterparty"], r["_position"])
+    write_rows(BY_DATE_FILE, sorted(rows, key=by_date))
 
     groups = defaultdict(lambda: {"count": 0, "out": Decimal(0), "in": Decimal(0), "accounts": set()})
     for r in rows:
@@ -305,7 +318,7 @@ def main():
     todo = [f"line {r['line']}" for r in rules if r["todo"]]
     if todo:
         print(f"TODO notes: {len(todo)} rules {todo}")
-    print(f"Wrote {OUTPUT_FILE.relative_to(ROOT)} and {UNREVIEWED_FILE.relative_to(ROOT)}")
+    print(f"Wrote {OUTPUT_FILE.relative_to(ROOT)}, {BY_DATE_FILE.relative_to(ROOT)} and {UNREVIEWED_FILE.relative_to(ROOT)}")
     open_items = counts["unreviewed"] + counts["unclear"] + len(todo) + warnings
     if open_items:
         print(f"Classification OPEN: {counts['unreviewed']} unreviewed rows, {counts['unclear']} unclear rows, "
