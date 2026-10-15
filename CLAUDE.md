@@ -302,6 +302,41 @@ Do not use any memory directory outside the repository.
   `amount differs:`; the import tool checks the whole batch before
   writing.
 
+- 2026-10-14: Sweep to minimise the manual review. Stage 30: the last 98
+  unmatched description groups named (every transaction now has a
+  counterparty; buckets `Vending machines`, `Chase Account 3191`,
+  `Citi transfer (unidentified)` added). Stage 40, by precedent: every
+  meal on a business trip -> `biz-meals` 50/50 (47 vendors, no TODO, the
+  user has decided every trip meal that way so far); local cafes and
+  restaurants -> `biz-meals` 50/50 (31 vendors, offsite-session precedent:
+  Bluestone Lane, Parakeet, Milligram...); groceries, ice cream, shops,
+  entertainment, car service, vending, refunded orders -> `not-relevant`
+  (33 incl. Delta and local parking); foreign pharmacies -> medical pharmacy
+  TODO; supplements on the Schwab account -> `unclear` with the Fullscript
+  question; trip-city parking and ParkMobile Berkeley -> `biz-vehicle-
+  parking` 50/50 by pattern, local parking not-relevant TODO; Islamic
+  Center lines with donation receipts (ICOI.NET, Irvine Masjid) ->
+  `ded-donations` by pattern, the recurring debits stay unclear with a
+  sharper question; Apple Developer Program -> `biz-legal-memberships` by
+  tx_id; LeetCode and Pearson -> `biz-legal-advice` like Hello Interview
+  (TODO); T-Mobile -> `biz-communication-phone` 25/25 like Cox (TODO);
+  Turkish Airlines -> `biz-travel-transport` 50/50; Emirates and flydubai
+  the same with a TODO on the family tickets; Delta (a child's ticket) ->
+  not-relevant TODO. Cold review the same day: every rule Claude drafted
+  carries the TODO prefix, trip meals and trip parking included (the
+  trips themselves are still TODO, so the meals must not be firmer than
+  the trips); the trip meals hiding under 2024 "eating out" rules were
+  caught (Troya Tiburon, Seeds, Healthyish Republic, Lele Cake, plus
+  Chipotle and Salt & Straw by tx_id for their trip rows); the Islamic
+  Center pattern rule is worded as a channel decision (ICOI.NET and the
+  Masjid app are the giving channels), not a receipt decision; Mood Up
+  Gida is its own name; the Sacramento lot joined the parking bucket; the
+  Kleppmann book became a professional-books draft like LeetCode. Result:
+  0 unreviewed, 282 unclear rows in 59 counterparties, 146 TODO rules (20
+  from 2024, 126 drafts); business $130,631 spent, Ruslan $44,728, Elisa
+  $33,356, provisional, of which the Emirates draft alone puts $5,822
+  per person into the totals until its share is set.
+
 ## Facts for later stages
 
 - Receipt thresholds for tax year 2025, verified 2026-10-14 against the
@@ -319,23 +354,56 @@ Do not use any memory directory outside the repository.
 
 1. Receipt pairs review with the user (built 2026-10-14, draft not yet
    reviewed): read `40-classification/receipts.csv` top to
-   bottom (24 unpaired rows first, then the pairs; the ones with a note are
+   bottom (27 unpaired rows first, then the pairs; the ones with a note are
    the judgment calls: T-Mobile July bill vs autopay, Mill Rose Inn quote vs
    charge, Hotel Caza OneKeyCash, Box declined attempt, Costco and Cursor
    without an amount, Uber and flydubai AED; the trip folders' 29 rows are
    paired too). Then the remaining non-email receipts
    (`shared/receipts/medical/*.pdf`, `elisa/receipts/*.pdf`,
    `ruslan/receipts/*.pdf`) can join the same table.
-   `relevant-without-receipt.csv` (122 rows, mostly medical and the
-   lodging paid at properties) shows where evidence is still missing; a
-   receipt is optional.
-2. Classification review with the user: run the three stages and read the
-   stage 40 verdict (last run: 261 unreviewed, 286 unclear, 20 TODO). Order:
-   unreviewed (mostly the 151 unnamed descriptions, many from the Istanbul,
-   Spain and Dubai trips), then the `unclear` questions (international wires,
-   Fullscript and Dandelion payouts, Apex Energetics, foreign trips, Islamic
-   Center, T-Mobile shares), then the 20 TODO rules (hotels 50/50 from 2024,
-   card interest as business, Stripe gross vs net, Box split).
+   `relevant-without-receipt.csv` (155 rows: lodging, medical, and the
+   meals over $75 the sweep made business) shows where evidence is still
+   missing; a receipt is optional.
+2. Classification review with the user, in this order (everything is a
+   rule in `manual-classification-rules.csv`; `classification.log` lists the
+   TODO rules, `classified-transactions.csv` the unclear rows first):
+   a. Money in from individuals, one decision per source: incoming wires
+      (Alzhan Imashev $23,650, Roman Rubtsov $11,514, Baurzhan
+      Kurmangaziyev $9,522, Nuriya Adilbekova $7,741, Ivan Ditkun $3,700,
+      Yerkezhan Akhay $3,023, Yaroslav Mayboroda $2,700, Kamila Syzdykova
+      $2,466, Marat Akhayev $1,600, Aigul Nurmakhanova $1,233), Zelle on the
+      Schwab account (Ekaterina Konovalova $3,460, Galina Shubik $2,140,
+      Maxim Korablev $625, Lyudmyla Maltseva $250, Tatiana Li $200,
+      Christina Yi $30, Bagila Orazaliyeva net +$240), PayPal transfers
+      $9,023, Dandelion payouts $3,620, cash deposits $4,962, mobile check
+      deposits $228, Unum $1,275: income, gifts or repayments? Wire fees
+      follow the wires.
+   b. Money out, unexplained: Victor Babalau wires $14,016; transfers to
+      Chase accounts 1123 / 2921 / 9711 / 3191 ($5,681); Citi "Transfer
+      to" $3,700; Zelle to 713-992-7565 $1,000; checks $200; Viktoriia
+      Korneeva $90.
+   c. Elisa's practice: Apex Energetics $10,886 (supplements vs seminars,
+      by transaction), Fullscript $8,603 out and payouts in, Easyship
+      $1,820, EGL Ship $709, Uline $38, the Schwab supplement vendors
+      ($2,150 across Queen of the Thrones, P-Sciences, Get Nektr,
+      Ketone-IQ, Sanare Lab, FenbenLab, Kono Nutrition, Renue By Science),
+      Spotlight Humanity $107, Amprenta $300.
+   d. Islamic Center of Irvine recurring debits $5,510: tuition/classes or
+      donations (the receipted lines are already donations).
+   e. Flights: Qatar Airways $8,586, Spirit $293, Southwest $193, eDreams
+      $26 (whose trips?); Emirates and flydubai shares (family tickets on
+      the Dubai business trip); Delta (Sofiya's ticket).
+   f. Devices: Apple Store $1,167 (the 04-03 line looks like the iPhone 16
+      in `elisa/receipts/`), Micro Center $490 (June).
+   g. California DMV $379: business share of the registration.
+   h. The 146 TODO rules in `classification.log`: 20 from 2024 (hotels
+      50/50 per trip, Stripe gross vs net, Box split, card interest) and
+      126 drafts from the sweep (trip meals and trip parking, local cafes
+      as meals, personal-by-precedent merchants, foreign pharmacies,
+      LeetCode, Pearson and the Kleppmann book, T-Mobile 25/25, Emirates
+      and flydubai, Delta). Dropping the TODO prefix accepts a draft;
+      changing the class rejects it; "accept all trip meals" or similar
+      is enough for Claude to strip the prefixes in bulk.
 3. Trip attribution of transactions (which spending belongs to which trip)
    was tried and dropped as not worth it for the return; the trips file now
    covers what the mileage deduction needs. The user said all 2025 trips in
@@ -353,7 +421,14 @@ Do not use any memory directory outside the repository.
    are personal; the four trip taxis (Istanbul, Roses, Esplugues,
    Vallirana) are `biz-travel-transport` 50/50; the local meals (Finney's
    Crafthouse, Sisterita, Palace Hotel, RH Newport Beach, Kabab City,
-   Shutters, Milligram) are `biz-meals` 50/50; Uber (all 2025 rides are
+   Shutters, Milligram) are `biz-meals` 50/50; Eureka! is business only
+   for its three receipted visits (SLO Jul 19, Berkeley Sep 18 and Oct 18,
+   by tx_id), the other 21 visits are personal; Parakeet Cafe is business
+   for the receipted visits and for every visit under the $75 receipt
+   threshold, personal for the four unreceipted visits over it (by
+   tx_id); Zaytoon is business for all 8 visits (user 2026-10-14, revised
+   twice);
+   Uber (all 2025 rides are
    the Dubai trip) is `biz-travel-transport` 50/50 by default, and the five
    Lyft rides with trip receipts (LAX Jul 11, California Jul 18, San
    Francisco and Santa Clara Sep 18, LAX Dec 18) by tx_id while the Lyft
