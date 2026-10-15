@@ -264,6 +264,44 @@ Do not use any memory directory outside the repository.
   transfer net keeps stage 50 PROVISIONAL; a manual CSV cell spanning
   lines is an error.
 
+- 2026-10-14: 53 receipt photos ported (52 kept, see below). `10-sources/tools/import_receipt_photos.py`
+  writes compressed copies (2000 px, q80, EXIF kept; 153 MB -> 21 MB) to
+  `shared/receipts/photos/` and `photos.csv` (time taken with offset, GPS,
+  device, sizes, original SHA-1). User's decision: originals are not needed,
+  the copies must only be legible to a reader or an LLM, and all 53 were
+  read from the copies. Every photo got a row in `manual-receipts.csv` (55
+  rows: two photos carry two checks each); 49 photos pair with a bank line,
+  foreign ones by the AED / EUR / TL figure in the note. Four do not: a DMV
+  registration card for another registered owner (not ours), the
+  Empuriabrava rental registration slip (no amount), a cropped Azure Palm
+  cafe slip whose line is covered by another photo, and Kofemania Moscow
+  (no card line). 25 stage 30 names added for the vendors on the photos
+  (Istanbul and Barcelona taxis and restaurants, Las Vegas, Sedona,
+  Scottsdale, Lake Havasu, Bakersfield, San Jose, Palm Springs, Dubai);
+  the user then classified them the same day (see the next entry).
+  Observations for the review: the Bluestone Lane tip
+  of 02-16 never posted (card $34.32 vs slip $44.32, photographed twice);
+  the Wynn cafe slips show $160.07 per check against $110.07 on the folios;
+  receipts print Apple Pay device numbers (2490 = Citi 4226, 0332 = Schwab
+  155, 7548 = Chase 2373). The user deleted the inbox originals the same
+  day; `original_sha1` now only identifies what each copy came from.
+- 2026-10-14: Photo vendors classified by the user: the trip restaurants
+  (Istanbul, Catalonia, Las Vegas, Sedona, Scottsdale, Lake Havasu,
+  Bakersfield, San Jose, Palm Springs, Dubai) and the local meals (Finney's
+  Crafthouse, Sisterita, Palace Hotel, RH Newport Beach, Kabab City,
+  Shutters, Milligram) are `biz-meals` 50/50 (Zinque moved from
+  not-relevant); the four foreign taxis and Uber (all 2025 rides are the
+  Dubai trip) are `biz-travel-transport` 50/50, plus five Lyft rides with
+  trip receipts by tx_id; Yotel Istanbul Airport is `biz-travel-lodging`;
+  First Choice Hearing Aid (was medical) and the USPS passport fees are
+  personal. Cold review: the two Istanbul taxi slips had been paired to
+  the wrong lines (fixed by the TL rate the other Istanbul receipts
+  imply); the photographed Azure Palm cafe checks and the Bright Angel
+  dinner are `biz-meals` by tx_id since the hotel rules would have made
+  them lodging; the Wynn cafe rows carry their $160.07 under
+  `amount differs:`; the import tool checks the whole batch before
+  writing.
+
 ## Facts for later stages
 
 - Receipt thresholds for tax year 2025, verified 2026-10-14 against the
@@ -308,7 +346,25 @@ Do not use any memory directory outside the repository.
    09-12) has no receipt (user noted it); Expedia 73275912952075 (charged
    and refunded 2025-10-17) has no download. `relevant-without-receipt.csv`
    lists both.
-5. Trips review with the user: `10-sources/shared/manual-trips.csv`, trip
+5. Photo receipts review with the user: the trip restaurants (Istanbul,
+   Catalonia, Las Vegas, Sedona, Scottsdale, Lake Havasu, Bakersfield, San
+   Jose, Palm Springs, Dubai) are `biz-meals` 50/50 (user 2026-10-14, Zinque
+   moved from not-relevant); First Choice Hearing and the USPS passport fees
+   are personal; the four trip taxis (Istanbul, Roses, Esplugues,
+   Vallirana) are `biz-travel-transport` 50/50; the local meals (Finney's
+   Crafthouse, Sisterita, Palace Hotel, RH Newport Beach, Kabab City,
+   Shutters, Milligram) are `biz-meals` 50/50; Uber (all 2025 rides are
+   the Dubai trip) is `biz-travel-transport` 50/50 by default, and the five
+   Lyft rides with trip receipts (LAX Jul 11, California Jul 18, San
+   Francisco and Santa Clara Sep 18, LAX Dec 18) by tx_id while the Lyft
+   default stays not-relevant; Yotel Istanbul Airport (Jul 2, EUR 135) is
+   `biz-travel-lodging` 50/50; Parakeet Cafe, Zaytoon and Eureka! are
+   `biz-meals` 50/50 vendor-wide (user 2026-10-14, the latter two moved
+   from the 2024 not-relevant rules); the photo of another owner's DMV
+   registration card was removed as irrelevant (user 2026-10-14; 52 photos
+   remain). Open from the photos: the small Azure Palm lines ($7.05, $13.05), the Maswik cafe
+   and the Grand Canyon gift shops still sit under lodging rules.
+6. Trips review with the user: `10-sources/shared/manual-trips.csv`, trip
    by trip. Known gaps the hotels do not reveal: the July trip has no stay
    for the night of Jul 22 although Jul 23 was spent in Elk Grove and Jul
    24 in Fresno (receipts), so the legs after Hyatt Centric need stops; the
@@ -316,12 +372,12 @@ Do not use any memory directory outside the repository.
    and Sedona. Also fix the 2024-derived rules that class Grand Canyon
    dining and gift shops and Havasu Adventure Co as lodging. 2024 had
    15,596 business miles over 38 trips, split equally.
-6. Transfers do not net: `50-totals/transfers-net.csv` shows -14,443.52
+7. Transfers do not net: `50-totals/transfers-net.csv` shows -14,443.52
    over 199 `excl-transfer` rows (Elisa Salamova +47,411 and Ruslan's
    own-transfer bucket -50,316 are the big ones, so the generic buckets hide
    counter-accounts outside the data or mis-paired halves). Resolve before
    trusting the exclusion.
-7. `50-totals/` (first cut built 2026-10-14): decide what the medical
+8. `50-totals/` (first cut built 2026-10-14): decide what the medical
    deduction needs (by provider? by class? with the HSA 1099-SA?), whether
    business income (Stripe gross vs net) joins, and whether the W-2, 1099
    and loan-interest figures should be listed next to the bank cross-checks.

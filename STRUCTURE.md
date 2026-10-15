@@ -9,7 +9,8 @@
 │   ├── tools/
 │   │   ├── extract_statement_transactions.py   one-time: fills export gaps from PDF statements
 │   │   ├── export_mail_mailbox.js              one-time: exports an Apple Mail mailbox as .eml receipts
-│   │   └── draft_trips.py                      one-time: drafts manual-trips.csv from the hotel stays (Nominatim + OSRM via curl)
+│   │   ├── draft_trips.py                      one-time: drafts manual-trips.csv from the hotel stays (Nominatim + OSRM via curl)
+│   │   └── import_receipt_photos.py            one-time: files photographed receipts as compressed copies + photos.csv (exiftool, ImageMagick)
 │   ├── ruslan/ | elisa/ | shared/
 │   │   ├── accounts/<institution-kind-last4>/
 │   │   │   ├── csv/                   downloaded bank export (always used as-is)
@@ -22,6 +23,8 @@
 │   │   ├── receipts/              supporting evidence for specific transactions (e.g. receipts/medical/)
 │   │   │   ├── email/             receipts exported from Mail, filed by whose expense they are
 │   │   │   ├── expedia/           (shared) receipts downloaded from Expedia, <check-in>__<itinerary>__<hotel>.pdf
+│   │   │   ├── photos/            (shared) photographed receipts, compressed with EXIF kept, <date taken>__<name>.jpg
+│   │   │   ├── photos.csv         (shared) one row per photo: time taken, GPS, device, sizes, original SHA-1
 │   │   │   └── trips/<yyyy-mm-place>/  folios, paper receipts and tickets of one trip
 │   │   ├── donation-receipts/     (shared) support for donations found in the transaction data
 │   │   └── manual-donations.csv   (shared) donations with a receipt but no bank line

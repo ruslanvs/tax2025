@@ -108,7 +108,16 @@ tickets) sit beside them, one folder per trip under
 Expedia receipts downloaded from the Expedia site live in
 `shared/receipts/expedia/` as `<check-in>__<itinerary>__<hotel>.pdf`; they
 are the receipt of record for a booking and replace the Expedia confirmation
-emails, which are not kept. A file whose bytes equal an attachment of a
+emails, which are not kept. Photographed paper receipts live in
+`shared/receipts/photos/` as `<date taken>__<original name>.jpg`, compressed
+copies (at most 2000 px on the long side, JPEG quality 80, EXIF kept) made
+once by `10-sources/tools/import_receipt_photos.py`, which also writes
+`shared/receipts/photos.csv`: one row per photo with the time taken and its
+offset, latitude, longitude, device, size before and after, and the SHA-1 of
+the original. The originals are not kept (decision 2026-10-14: a receipt has
+to be legible, and the copies are; the SHA-1 identifies the source a copy
+was made from). The tool needs exiftool and ImageMagick (`brew install
+exiftool imagemagick`) and checks every photo before writing anything. A file whose bytes equal an attachment of a
 filed email is a copy and is not kept either, the email being the source of
 record; stage 40 stops when a listed file duplicates an attachment of a
 listed email (files not in `manual-receipts.csv` are not checked). Two documents about the same
