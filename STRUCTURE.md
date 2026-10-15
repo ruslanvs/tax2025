@@ -40,10 +40,11 @@
 │   └── counterparties.log                 generated: what the run printed
 ├── 40-classification/             stage 40
 │   ├── manual-classes.csv         hand-maintained: allowed classes and the TurboTax line each feeds
-│   ├── manual-classification-rules.csv  hand-maintained: predicates (counterparty, pattern, account, direction, tx_id) -> class, shares
+│   ├── manual-classification-rules.csv  hand-maintained: predicates (counterparty, pattern, account, direction, tx_id) -> class, formulas (=amount*0.5)
 │   ├── manual-receipts.csv        hand-maintained (first draft by Claude): receipt file -> tx_id, with amount, item, note
+│   ├── manual-notes.csv           hand-maintained: free-form notes for the record, per transaction and/or receipt file
 │   ├── classify_transactions.py
-│   ├── classified-transactions.csv   generated: the review file, review columns + class + shares + receipt
+│   ├── classified-transactions.csv   generated: the review file, review columns + class, formulas and amounts, receipt, notes
 │   ├── classified-transactions-by-date.csv  generated: same rows sorted by date, then counterparty
 │   ├── unreviewed-counterparties.csv generated: what still has no class
 │   ├── receipts.csv               generated: every receipt row, paired or not, with its transaction beside it
@@ -54,7 +55,7 @@
     ├── business-by-person.csv        generated: one row, each person's business total
     ├── business-by-category.csv      generated: business spend per TurboTax category
     ├── business-by-subcategory.csv   generated: one row per business class with its form line
-    ├── business-by-counterparty.csv  generated: business spend per class and counterparty, with each person's share
+    ├── business-by-counterparty.csv  generated: business spend per class and counterparty, with each person's amount
     ├── donations-by-counterparty.csv generated: donations per charity, with receipt and manual-donation counts
     ├── medical-by-counterparty.csv   generated: medical spend per class and provider (first cut)
     ├── transfers-net.csv             generated: excl-transfer rows netted per counterparty (should be zero)

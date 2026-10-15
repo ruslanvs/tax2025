@@ -10,7 +10,7 @@ files next to this script:
                                     class expects a receipt (blank = never).
 - manual-classification-rules.csv   the rules. Every rule has the same shape: a set of
                                     predicates, all optional but at least one required, plus
-                                    the class, the business shares and a note.
+                                    the class, each person's business formula and a note.
 
     Predicates: counterparty (exact stage 30 name), pattern (regex on the description),
     account (regex on the account folder), direction (in/out), tx_id (one transaction).
@@ -19,7 +19,7 @@ files next to this script:
     One principle decides between matching rules: THE MOST SPECIFIC RULE WINS, where
     specificity is the number of predicates set, and tx_id outranks everything. Among
     equally specific rules, one that names a counterparty wins outright over one that
-    does not; rules still tied after that must agree on class and shares, otherwise the
+    does not; rules still tied after that must agree on class and formulas, otherwise the
     run stops.
 
     So: "Chipotle -> not-relevant" (1) is the everyday default; "Stripe, direction=in ->
@@ -28,8 +28,13 @@ files next to this script:
     legal and is tested against every row; note that such a rule with two predicates
     outranks every one-predicate counterparty default it happens to match.
 
-    Business and business-income classes carry the Ruslan/Elisa business shares (0..1,
-    together at most 1; the remainder is personal); other classes must leave them blank.
+    Business and business-income classes carry each person's business amount as a formula
+    over the transaction's absolute amount: "=amount*0.5", "=amount*0.1261", or absolute
+    dollars from a receipt such as "=(179.99+120.00+119.99)*1.0775" (allowed only on a
+    tx_id rule, since it would otherwise hit every row of a vendor). Numbers, amount,
+    + - * / and parentheses, nothing else; evaluated in Decimal. The results, positive and
+    together at most the amount, are written per row as ruslan_amount / elisa_amount;
+    other classes must leave the formula cells blank.
     A rule whose note starts with "TODO" is a provisional decision.
 
 - manual-receipts.csv               receipts paired with transactions, one row per
@@ -49,11 +54,20 @@ files next to this script:
                                     row without tx_id needs a note saying why. A listed file
                                     whose bytes equal an attachment of a listed .eml is an
                                     error: the email is the source of record, drop the copy.
+                                    Every file under a receipts/ or donation-receipts/ folder
+                                    (CSV files and dotfiles aside) must have a row.
+- manual-notes.csv                  tx_id, receipt, note: free-form notes for the record on a
+                                    transaction and/or a receipt file (at least one of the
+                                    two, which must exist). One note per thing: a transaction
+                                    with a tx_id rule is annotated in that rule's note, any
+                                    other transaction or a receipt file here; a
+                                    manual-receipts.csv row says only what the pairing needs.
 
 Writes, next to this script:
 
 - classified-transactions.csv     stage 30 review columns (minus the stage 30 rule) + class,
-                                  shares and class_rule (the winning rule, rendered as its
+                                  the share formulas, ruslan_amount / elisa_amount (their
+                                  results) and class_rule (the winning rule, rendered as its
                                   predicates with values,
                                   e.g. "counterparty=Stripe direction=in"; long patterns are
                                   cut to a searchable prefix), sorted for review: unreviewed
@@ -79,8 +93,10 @@ Writes, next to this script:
                                   in list order, then by the counterparty's total descending,
                                   then by date, so one vendor's missing receipts sit together.
 
-Both classified outputs carry a `receipt` column listing the receipts paired with the row,
-several separated by " | ".
+Both classified outputs carry a `receipt` column listing the receipts paired with the row
+and a `notes` column with the winning tx_id rule's note (a decided transaction's one note,
+kept with its formula) followed by the manual-notes.csv notes on it, several separated by
+" | "; receipts.csv carries the notes on each file the same way.
 Receipts never change a class; they are evidence, and a decision taken because of one is a
 tx_id rule whose note cites it. Not having a receipt disqualifies nothing.
 
@@ -94,15 +110,17 @@ TODO notes or warnings remain) or COMPLETE.
 Usage: python3 40-classification/classify_transactions.py
 """
 
+import ast
 import csv
 import email
 import hashlib
 import re
 import sys
+import unicodedata
 from email import policy
 from collections import defaultdict
 from datetime import date
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from pathlib import Path
 
 STAGE_DIR = Path(__file__).resolve().parent
@@ -116,22 +134,27 @@ UNREVIEWED_FILE = STAGE_DIR / "unreviewed-counterparties.csv"
 RECEIPTS_FILE = STAGE_DIR / "manual-receipts.csv"
 RECEIPTS_OUT_FILE = STAGE_DIR / "receipts.csv"
 WITHOUT_RECEIPT_FILE = STAGE_DIR / "relevant-without-receipt.csv"
+NOTES_FILE = STAGE_DIR / "manual-notes.csv"
 SOURCES_DIR = ROOT / "10-sources"
 
 CLASS_COLUMNS = ["class", "kind", "category", "subcategory", "form", "receipt_from", "note"]
 PREDICATES = ["counterparty", "pattern", "account", "direction", "tx_id"]
-RULE_COLUMNS = PREDICATES + ["class", "ruslan_share", "elisa_share", "note"]
+RULE_COLUMNS = PREDICATES + ["class", "ruslan_formula", "elisa_formula", "note"]
 UNREVIEWED_COLUMNS = ["counterparty", "count", "total_out", "total_in", "accounts"]
 RECEIPT_COLUMNS = ["receipt", "date", "vendor", "amount", "item", "tx_id", "note"]
-RECEIPTS_OUT_COLUMNS = RECEIPT_COLUMNS + ["tx_date", "tx_counterparty", "tx_amount", "tx_account", "tx_class"]
+RECEIPTS_OUT_COLUMNS = RECEIPT_COLUMNS + ["tx_date", "tx_counterparty", "tx_amount", "tx_account", "tx_class", "notes"]
+NOTE_COLUMNS = ["tx_id", "receipt", "note"]
 AMOUNT_DIFFERS = "amount differs:"
 DATE_DIFFERS = "date differs:"
 RECEIPT_WINDOW = (-10, 40)                              # days from receipt date to transaction date
 OUTPUT_COLUMNS = ["counterparty", "class", "description", "amount", "date", "account", "owner", "direction",
-                  "ruslan_share", "elisa_share", "class_rule", "tx_id", "receipt"]
+                  "ruslan_formula", "elisa_formula", "ruslan_amount", "elisa_amount", "class_rule", "tx_id", "receipt", "notes"]
 
 KINDS = ["business", "business-income", "income", "payment", "deduction", "exclude", "not-relevant", "unclear"]
 SHARE_KINDS = {"business", "business-income"}           # classes that need a Ruslan/Elisa split
+PEOPLE = ["ruslan", "elisa"]
+AMOUNT_PLACES = Decimal("0.000001")                      # filed amounts are written to 6 places; stage 50 rounds once per group
+FORMULA_NODES = (ast.Expression, ast.BinOp, ast.UnaryOp, ast.Add, ast.Sub, ast.Mult, ast.Div, ast.USub, ast.Load)
 TAX_RELEVANT_KINDS = {"business", "business-income", "income", "payment", "deduction"}
 STATE_ORDER = {"unreviewed": 0, "unclear": 1, "relevant": 2, "not-relevant": 3, "exclude": 4}
 TX_ID_WEIGHT = 100                                      # a tx_id predicate outranks any combination of others
@@ -208,35 +231,64 @@ def needs_receipt(row, classes):
     return bool(threshold) and abs(Decimal(row["amount"])) >= Decimal(threshold)
 
 
-def parse_share(text, where):
+def parse_formula(text, where):
+    """Compile a formula cell: "=" then an expression over `amount` with numbers, + - * / and
+    parentheses. Returns (tree, uses_amount); None for a blank cell."""
     if text == "":
         return None
+    if not text.startswith("="):
+        raise StageError(f"{where}: formula {text!r} must start with '=', e.g. =amount*0.5")
+    if not re.fullmatch(r"[\d\s.+\-*/()]*", text[1:].replace("amount", "")):   # no hex, exponents, _ or comments
+        raise StageError(f"{where}: formula {text!r} may only use numbers, amount, + - * / and parentheses")
     try:
-        value = Decimal(text)
-    except InvalidOperation:
-        raise StageError(f"{where}: share {text!r} is not a number")
-    if value.is_nan() or not 0 <= value <= 1:
-        raise StageError(f"{where}: share {text!r} must be between 0 and 1")
-    return value
+        tree = ast.parse(text[1:].strip(), mode="eval")
+    except SyntaxError as error:
+        raise StageError(f"{where}: cannot parse formula {text!r}: {error.msg}")
+    uses_amount = False
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and node.id == "amount":
+            uses_amount = True
+        elif isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            pass
+        elif not isinstance(node, FORMULA_NODES):
+            raise StageError(f"{where}: formula {text!r} may only use numbers, amount, + - * / and parentheses")
+    return tree, uses_amount
 
 
-def check_shares(row, classes, where):
-    """Validate the shares against the class kind; return them normalised as strings."""
+def evaluate(node, amount):
+    """Evaluate a parsed formula in Decimal for one transaction's absolute amount."""
+    if isinstance(node, ast.Expression):
+        return evaluate(node.body, amount)
+    if isinstance(node, ast.Constant):
+        return Decimal(repr(node.value))                 # the literal as typed, not a binary float
+    if isinstance(node, ast.Name):
+        return amount
+    if isinstance(node, ast.UnaryOp):
+        return -evaluate(node.operand, amount)
+    left, right = evaluate(node.left, amount), evaluate(node.right, amount)
+    if isinstance(node.op, ast.Add):
+        return left + right
+    if isinstance(node.op, ast.Sub):
+        return left - right
+    if isinstance(node.op, ast.Mult):
+        return left * right
+    return left / right
+
+
+def check_formulas(row, classes, where):
+    """Validate the formula cells against the class kind; return each person's compiled formula."""
     kind = classes[row["class"]]["kind"]
-    ruslan = parse_share(row["ruslan_share"], where)
-    elisa = parse_share(row["elisa_share"], where)
-    if kind in SHARE_KINDS:
-        total = (ruslan or 0) + (elisa or 0)
-        if total <= 0:
-            raise StageError(f"{where}: class {row['class']!r} ({kind}) needs a Ruslan and/or Elisa share")
-        if total > 1:
-            raise StageError(f"{where}: shares add up to {total}, more than 1")
-    elif ruslan is not None or elisa is not None:
-        raise StageError(f"{where}: class {row['class']!r} ({kind}) must not have shares")
-
-    def fmt(value):
-        return "" if value is None else format(value.normalize(), "f")
-    return fmt(ruslan), fmt(elisa)
+    cells = [row[f"{p}_formula"] for p in PEOPLE]
+    if kind not in SHARE_KINDS:
+        if any(cells):
+            raise StageError(f"{where}: class {row['class']!r} ({kind}) must not have formulas")
+        return dict.fromkeys(PEOPLE)
+    if not any(cells):
+        raise StageError(f"{where}: class {row['class']!r} ({kind}) needs a Ruslan and/or Elisa formula")
+    formulas = [parse_formula(cell, where) for cell in cells]
+    if not row["tx_id"] and any(f and not f[1] for f in formulas):
+        raise StageError(f"{where}: a formula without amount is absolute dollars and needs a tx_id rule")
+    return {p: f[0] if f else None for p, f in zip(PEOPLE, formulas)}
 
 
 def load_rules(classes):
@@ -256,9 +308,9 @@ def load_rules(classes):
         seen.add(key)
         if row["tx_id"] and any(r["tx_id"] == row["tx_id"] for r in rules):
             raise StageError(f"{where}: a second rule for tx_id {row['tx_id']}; one transaction, one decision")
-        ruslan, elisa = check_shares(row, classes, where)
         rules.append({
-            "line": line, "class": row["class"], "ruslan_share": ruslan, "elisa_share": elisa,
+            "line": line, "class": row["class"], "formulas": check_formulas(row, classes, where),
+            "ruslan_formula": row["ruslan_formula"], "elisa_formula": row["elisa_formula"],
             **{p: row[p] for p in PREDICATES},
             "pattern_re": compile_optional(row["pattern"], where, "pattern"),
             "account_re": compile_optional(row["account"], where, "account"),
@@ -302,8 +354,8 @@ def pick_rule(row, index):
         return None
     best = max((r["specificity"], bool(r["counterparty"])) for r in matches)
     top = [r for r in matches if (r["specificity"], bool(r["counterparty"])) == best]
-    if len({(r["class"], r["ruslan_share"], r["elisa_share"]) for r in top}) > 1:
-        detail = ", ".join(f"line {r['line']} -> {r['class']} {r['ruslan_share']}/{r['elisa_share']}" for r in top)
+    if len({(r["class"], r["ruslan_formula"], r["elisa_formula"]) for r in top}) > 1:
+        detail = ", ".join(f"line {r['line']} -> {r['class']} {r['ruslan_formula']}/{r['elisa_formula']}" for r in top)
         raise StageError(f"tx {row['tx_id']} ({row['description']!r}) matches equally specific rules that disagree: {detail}")
     top[0]["hits"] += 1
     return top[0]
@@ -325,6 +377,29 @@ def write_rows(path, rows, columns=OUTPUT_COLUMNS):
         writer = csv.DictWriter(fh, fieldnames=columns, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def load_notes(by_id, receipts):
+    """Read manual-notes.csv: free-form notes on a transaction and/or a receipt file, for the
+    record. Returns them per tx_id and per receipt path."""
+    listed = {r["receipt"] for r in receipts}
+    by_tx, by_receipt, seen = defaultdict(list), defaultdict(list), set()
+    for line, row in read_table(NOTES_FILE, NOTE_COLUMNS):
+        where = f"{NOTES_FILE.name} line {line}"
+        if not row["note"] or not (row["tx_id"] or row["receipt"]):
+            raise StageError(f"{where}: a note and a tx_id and/or a receipt are required")
+        if tuple(row.values()) in seen:
+            raise StageError(f"{where}: duplicate of an earlier row")
+        seen.add(tuple(row.values()))
+        if row["tx_id"]:
+            if row["tx_id"] not in by_id:
+                raise StageError(f"{where}: tx_id {row['tx_id']} is not in the data")
+            by_tx[row["tx_id"]].append(row["note"])
+        if row["receipt"]:
+            if row["receipt"] not in listed:
+                raise StageError(f"{where}: receipt {row['receipt']!r} is not a row of {RECEIPTS_FILE.name}, spelled as there")
+            by_receipt[row["receipt"]].append(row["note"])
+    return by_tx, by_receipt
 
 
 def load_receipts(by_id):
@@ -369,7 +444,25 @@ def load_receipts(by_id):
             raise StageError(f"{where}: note says {DATE_DIFFERS!r} but the dates are within {RECEIPT_WINDOW}; drop the prefix")
         receipts.append(row)
     check_attachment_copies(receipts)
+    check_unlisted_receipts(receipts)
     return receipts
+
+
+def check_unlisted_receipts(receipts):
+    """Every file in a receipts folder must have a row, or it silently counts for nothing."""
+    def key(name):                                       # APFS ignores case and Unicode normalization
+        return unicodedata.normalize("NFC", name).casefold()
+    listed = {key(r["receipt"]) for r in receipts}
+    unlisted = []
+    for path in sorted(SOURCES_DIR.rglob("*")):
+        rel = path.relative_to(SOURCES_DIR)
+        if (path.is_file() and not path.name.startswith(".") and path.suffix.lower() != ".csv"
+                and any(key(p) in ("receipts", "donation-receipts") for p in rel.parts[:-1])
+                and key(rel.as_posix()) not in listed):
+            unlisted.append(rel.as_posix())
+    if unlisted:
+        raise StageError(f"{len(unlisted)} receipt file(s) not in {RECEIPTS_FILE.name}; add a row for each "
+                         f"(blank tx_id with a note if there is no bank line): " + "; ".join(unlisted))
 
 
 def check_attachment_copies(receipts):
@@ -408,7 +501,7 @@ def main():
     if not reader.fieldnames:
         raise StageError(f"{INPUT_FILE.relative_to(ROOT)} is empty")
     needed = [c for c in OUTPUT_COLUMNS if c not in reader.fieldnames
-              and c not in ("class", "ruslan_share", "elisa_share", "class_rule", "receipt")]
+              and c not in ("class", "ruslan_formula", "elisa_formula", "ruslan_amount", "elisa_amount", "class_rule", "receipt", "notes")]
     if needed:
         raise StageError(f"stage 30 output lacks columns {needed}")
     by_id = {r["tx_id"]: r for r in rows}
@@ -416,19 +509,35 @@ def main():
     unknown = sorted(r["tx_id"] for r in rules if r["tx_id"] and r["tx_id"] not in ids)
     if unknown:
         raise StageError(f"{RULES_FILE.name}: tx_ids not in the data: {unknown}")
+    receipts = load_receipts(by_id)
+    notes_by_tx, notes_by_receipt = load_notes(by_id, receipts)
 
     for position, row in enumerate(rows):
         row["_position"] = position
         rule = pick_rule(row, index)
         row["class"] = rule["class"] if rule else ""
-        row["ruslan_share"] = rule["ruslan_share"] if rule else ""
-        row["elisa_share"] = rule["elisa_share"] if rule else ""
         row["class_rule"] = describe(rule) if rule else ""
+        amount, filed = abs(Decimal(row["amount"])), {}
+        for p in PEOPLE:
+            row[f"{p}_formula"] = rule[f"{p}_formula"] if rule else ""
+            row[f"{p}_amount"] = ""
+            if rule and rule["formulas"][p] is not None:
+                try:
+                    filed[p] = evaluate(rule["formulas"][p], amount).quantize(AMOUNT_PLACES)
+                except ArithmeticError as error:
+                    raise StageError(f"{RULES_FILE.name} line {rule['line']}: {p}_formula fails on {row['tx_id']}: {error!r}")
+                row[f"{p}_amount"] = format(filed[p].normalize(), "f")
+        total = sum(filed.values(), Decimal(0))
+        if filed and (min(filed.values()) < 0 or total > amount or (amount and not total)):
+            raise StageError(f"{RULES_FILE.name} line {rule['line']}: filed amounts {row['ruslan_amount'] or 0} / "
+                             f"{row['elisa_amount'] or 0} on {row['tx_id']} must be positive and at most {amount} together")
         row["_state"] = state_of(row, classes)
         row["receipt"] = ""
+        own = [rule["note"]] if rule and rule["tx_id"] and rule["note"] else []   # a tx_id rule's note is the row's note
+        row["notes"] = " | ".join(own + notes_by_tx.get(row["tx_id"], []))
 
-    receipts = load_receipts(by_id)
     for receipt in receipts:
+        receipt["notes"] = " | ".join(notes_by_receipt.get(receipt["receipt"], []))
         if receipt["tx_id"]:
             tx = by_id[receipt["tx_id"]]
             tx["receipt"] = f"{tx['receipt']} | {receipt['receipt']}" if tx["receipt"] else receipt["receipt"]
@@ -493,6 +602,8 @@ def main():
           f"{len(paired)} pairings with {len({r['tx_id'] for r in paired})} transactions; "
           f"{len({r['receipt'] for r in receipts if not r['tx_id']})} receipts without a transaction; "
           f"{len(without)} tax-relevant rows that expect a receipt and have none")
+    log(f"Notes: {sum(map(len, notes_by_tx.values()))} on transactions, "
+        f"{sum(map(len, notes_by_receipt.values()))} on receipt files")
     log(f"Wrote {OUTPUT_FILE.relative_to(ROOT)}, {BY_DATE_FILE.relative_to(ROOT)}, {UNREVIEWED_FILE.relative_to(ROOT)}, "
           f"{RECEIPTS_OUT_FILE.relative_to(ROOT)} and {WITHOUT_RECEIPT_FILE.relative_to(ROOT)}")
     open_items = counts["unreviewed"] + counts["unclear"] + len(todo) + warnings

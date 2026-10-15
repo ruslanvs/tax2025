@@ -1,4 +1,4 @@
-counterparty,pattern,account,direction,tx_id,class,ruslan_share,elisa_share,note
+counterparty,pattern,account,direction,tx_id,class,ruslan_formula,elisa_formula,note
 Chase Checking 2373,,,,,excl-transfer,,,
 Chase Savings 0067,,,,,excl-transfer,,,
 Citi Checking 7055,,,,,excl-transfer,,,
@@ -29,7 +29,7 @@ IRS,,,in,,excl-federal-refund,,,
 California Franchise Tax Board,,,in,,inc-state-refund,,,1099-G
 Costco (cash reward),,,,,not-relevant,,,rebate on own purchases
 Netskope,,,,,inc-w2,,,
-Stripe,,,in,,biz-income-receipts,1,,TODO 2024 took income from Stripe reports (gross) rather than net bank deposits; decide which
+Stripe,,,in,,biz-income-receipts,=amount,,TODO 2024 took income from Stripe reports (gross) rather than net bank deposits; decide which
 Stripe,,,out,,unclear,,,Stripe debit: refund or fee?
 Chase (interest),,,,,inc-interest,,,
 Citibank (interest),,,,,inc-interest,,,
@@ -59,87 +59,86 @@ Tatiana Li,,,,,unclear,,,"payment from an individual: gift, repayment or income?
 Christina Yi,,,,,unclear,,,"payment from an individual: gift, repayment or income?"
 Bagila Orazaliyeva,,,,,unclear,,,"payment from an individual: gift, repayment or income?"
 Viktoriia Korneeva,,,,,unclear,,,"payment from an individual: gift, repayment or income?"
-Victor Babalau,,,,,biz-other-education,0.5,0.5,executive development retreats; 50/50 confirmed by the user 2026-10-15
+Victor Babalau,,,,,biz-other-education,=amount*0.5,=amount*0.5,executive development retreats; 50/50 confirmed by the user 2026-10-15
 Citibank (wire fees),INCOMING WIREFEE,,,,priv-other-unrelated,,,follows the incoming wires (private)
-Citibank (wire fees),to Victor Babala,,,,biz-other-education,0.5,0.5,follows the Victor Babalau wires
+Citibank (wire fees),to Victor Babala,,,,biz-other-education,=amount*0.5,=amount*0.5,follows the Victor Babalau wires
 Chase (wire fees),,,,,unclear,,,follows the classification of the wires
 Diana Suvorova,,,,,not-relevant,,,family
 Allen Suvorov,,,,,not-relevant,,,family
-Amazon Web Services,,,,,biz-other-cloud,1,,2024: APPLE.COM/BILL counted as cloud/developer services
-Auth0,,,,,biz-other-cloud,1,,2024: APPLE.COM/BILL counted as cloud/developer services
-Apple (services),,,,,biz-other-cloud,1,,2024: APPLE.COM/BILL counted as cloud/developer services
-OpenAI,,,,,biz-other-software,1,,
-Anthropic (Claude),,,,,biz-other-software,1,,
-Cursor,,,,,biz-other-software,1,,
-Zed Industries,,,,,biz-other-software,1,,
-1Password,,,,,biz-other-software,1,,
-Zoom,,,,,biz-other-software,1,,
-Brave,,,,,biz-other-software,1,,
-Intuit TurboTax,,,,,biz-other-software,1,,
-FreeTaxUSA,,,,,biz-other-software,1,,
-Box,,,,,biz-other-storage,1,,"TODO 2024 split by amount: $45 plan business, $15 personal; check 2025 amounts"
-Namecheap,,,,,biz-other-domains,1,,
-favicon.io,,,,,biz-other-domains,1,,
-Delaware Division of Corporations,,,,,biz-taxes,1,,
-California Secretary of State,,,,,biz-taxes,1,,
-Incorporating Services Ltd,,,,,biz-legal-incorporation,1,,
-Hello Interview,,,,,biz-legal-advice,1,,as in 2024
-LeetCode,,,,,biz-legal-advice,1,,"TODO interview preparation, classed like Hello Interview (2024 practice); or job-search, not deductible (Claude 2026-10-14 draft)"
-Pearson Education,,,,,biz-legal-advice,1,,"TODO interview preparation, classed like Hello Interview (2024 practice); or job-search, not deductible (Claude 2026-10-14 draft)"
-Costco (membership),,,,,biz-legal-memberships,1,,as in 2024
-Chase (card interest),,,,,biz-interest-card,1,,TODO 2024 treated all card interest as business; confirm
-Citi (card interest and fees),,,,,biz-interest-card,1,,TODO 2024 treated all card interest as business; confirm
-Apple Store,,,,,unclear,,,"$1,137.95 on 04-03 (Apple Card) looks like the iPhone 16 in elisa/receipts/Apple, iPhone 16.pdf: Elisa's business device (biz-office)? $29 on 12-13: accessory, whose?"
+Amazon Web Services,,,,,biz-other-cloud,=amount,,2024: APPLE.COM/BILL counted as cloud/developer services
+Auth0,,,,,biz-other-cloud,=amount,,2024: APPLE.COM/BILL counted as cloud/developer services
+Apple (services),,,,,biz-other-cloud,=amount,,2024: APPLE.COM/BILL counted as cloud/developer services
+OpenAI,,,,,biz-other-software,=amount,,
+Anthropic (Claude),,,,,biz-other-software,=amount,,
+Cursor,,,,,biz-other-software,=amount,,
+Zed Industries,,,,,biz-other-software,=amount,,
+1Password,,,,,biz-other-software,=amount,,
+Zoom,,,,,biz-other-software,=amount,,
+Brave,,,,,biz-other-software,=amount,,
+Intuit TurboTax,,,,,biz-other-software,=amount,,
+FreeTaxUSA,,,,,biz-other-software,=amount,,
+Box,,,,,biz-other-storage,=amount,,"TODO 2024 split by amount: $45 plan business, $15 personal; check 2025 amounts"
+Namecheap,,,,,biz-other-domains,=amount,,
+favicon.io,,,,,biz-other-domains,=amount,,
+Delaware Division of Corporations,,,,,biz-taxes,=amount,,
+California Secretary of State,,,,,biz-taxes,=amount,,
+Incorporating Services Ltd,,,,,biz-legal-incorporation,=amount,,
+Hello Interview,,,,,biz-legal-advice,=amount,,as in 2024
+LeetCode,,,,,biz-legal-advice,=amount,,"TODO interview preparation, classed like Hello Interview (2024 practice); or job-search, not deductible (Claude 2026-10-14 draft)"
+Pearson Education,,,,,biz-legal-advice,=amount,,"TODO interview preparation, classed like Hello Interview (2024 practice); or job-search, not deductible (Claude 2026-10-14 draft)"
+Costco (membership),,,,,biz-legal-memberships,=amount,,as in 2024
+Chase (card interest),,,,,biz-interest-card,=amount,,TODO 2024 treated all card interest as business; confirm
+Citi (card interest and fees),,,,,biz-interest-card,=amount,,TODO 2024 treated all card interest as business; confirm
 Micro Center,,,,,unclear,,,device purchase: office expense per CPA if for business; whose?
 Apex Energetics,,,,,priv-other-unrelated,,,"private purchases for others, not Elisa's practice (user 2026-10-15; 2024 had seminars as education, none claimed for 2025)"
 Easyship,,,,,unclear,,,shipping: Elisa's business?
 EGL Ship,,,,,unclear,,,shipping: Elisa's business?
 Uline,,,,,unclear,,,shipping: Elisa's business?
-Bo Feng,,,,,biz-home-rent,0.1261,0.0766,rent; full amount also feeds the renter's credit
-Allstate,,,,,biz-home-insurance,0.1261,0.0766,
-Southern California Edison,,,,,biz-home-utilities,0.1261,0.0766,
-SoCalGas,,,,,biz-home-utilities,0.1261,0.0766,
-CA Submeters,,,,,biz-home-utilities,0.1261,0.0766,
-Waste Management,,,,,biz-home-utilities,0.1261,0.0766,
-Cox Communications,,,,,biz-communication-internet,0.25,0.25,as in 2024
-T-Mobile,,,,,biz-communication-phone,0.25,0.25,"TODO phone service with the same 25/25 business share as Cox internet; 2024 computed the portion separately, set the real shares (Claude 2026-10-14 draft)"
+Bo Feng,,,,,biz-home-rent,=amount*0.1261,=amount*0.0766,rent; full amount also feeds the renter's credit
+Allstate,,,,,biz-home-insurance,=amount*0.1261,=amount*0.0766,
+Southern California Edison,,,,,biz-home-utilities,=amount*0.1261,=amount*0.0766,
+SoCalGas,,,,,biz-home-utilities,=amount*0.1261,=amount*0.0766,
+CA Submeters,,,,,biz-home-utilities,=amount*0.1261,=amount*0.0766,
+Waste Management,,,,,biz-home-utilities,=amount*0.1261,=amount*0.0766,
+Cox Communications,,,,,biz-communication-internet,=amount*0.25,=amount*0.25,as in 2024
+T-Mobile,,,,,biz-communication-phone,=amount*0.25,=amount*0.25,"TODO phone service with the same 25/25 business share as Cox internet; 2024 computed the portion separately, set the real shares (Claude 2026-10-14 draft)"
 Progressive (Drive Insurance),,,,,not-relevant,,,auto insurance; standard mileage covers it
 GEICO,,,,,not-relevant,,,auto insurance; standard mileage covers it
-Bluestone Lane,,,,,biz-meals,0.5,0.5,2024 offsite-session venue
-Cafe 220,,,,,biz-meals,0.5,0.5,2024 offsite-session venue
-Blue Hummingbird Cafe,,,,,biz-meals,0.5,0.5,2024 offsite-session venue
-Zinc Cafe,,,,,biz-meals,0.5,0.5,2024 offsite-session venue
-Kona Coffee Distributors,,,,,biz-meals,0.5,0.5,2024 offsite-session venue
-Red Berry Coffee Bar,,,,,biz-meals,0.5,0.5,2024 offsite-session venue
-Redshift Coffee Roasters,,,,,biz-meals,0.5,0.5,2024 offsite-session venue
-Fairchild's Public House,,,,,biz-meals,0.5,0.5,2024 offsite-session venue
-Sana's Cafe,,,,,biz-meals,0.5,0.5,2024 offsite-session venue
-Urth Caffe,,,,,biz-meals,0.5,0.5,2024 offsite-session venue
-The Emerald Hour,,,,,biz-meals,0.5,0.5,2024 offsite-session venue
-Peet's Coffee,,,,,biz-meals,0.5,0.5,2024 offsite-session venue
-Expedia,,,,,biz-travel-lodging,0.5,0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
-Shashi Hotel,,,,,biz-travel-lodging,0.5,0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
-Grand Canyon (park and lodges),,,,,biz-travel-lodging,0.5,0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
-Hyatt Centric Mountain View,,,,,biz-travel-lodging,0.5,0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
-Arabella Hotel Sedona,,,,,biz-travel-lodging,0.5,0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
-Azure Palm Hot Springs,,,,,biz-travel-lodging,0.5,0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
-Hotel Caza San Francisco,,,,,biz-travel-lodging,0.5,0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
-Residence Inn Oakland,,,,,biz-travel-lodging,0.5,0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
-Studio 6 Flagstaff,,,,,biz-travel-lodging,0.5,0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
-Maple Tree Inn,,,,,biz-travel-lodging,0.5,0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
-Cherry Orchard Inn,,,,,biz-travel-lodging,0.5,0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
-Mill Rose Inn,,,,,biz-travel-lodging,0.5,0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
-Quality Suites San Luis Obispo,,,,,biz-travel-lodging,0.5,0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
-Holiday Inn Express Lake Havasu,,,,,biz-travel-lodging,0.5,0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
-Crazy Horse Campgrounds,,,,,biz-travel-lodging,0.5,0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
-Havasu Adventure Co,,,,,biz-travel-lodging,0.5,0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
-Sofitel Barcelona,,,,,biz-travel-lodging,0.5,0.5,"business stay Jul 9-11 (user 2026-10-14); receipts: Expedia 73168502304669, folio and VAT invoice emails"
-Emirates,,,,,biz-travel-transport,0.5,0.5,"TODO Dubai business trip flights, $11,645 incl. a child ticket (SUVOROV/ADAM MSTR): confirm the share or the personal part (Claude 2026-10-14 draft)"
-flydubai,,,,,biz-travel-transport,0.5,0.5,"TODO Dubai-Moscow Dec 26, 6 passengers incl. children, on the Dubai business trip: confirm the share or the personal part (Claude 2026-10-14 draft)"
+Bluestone Lane,,,,,biz-meals,=amount*0.5,=amount*0.5,2024 offsite-session venue
+Cafe 220,,,,,biz-meals,=amount*0.5,=amount*0.5,2024 offsite-session venue
+Blue Hummingbird Cafe,,,,,biz-meals,=amount*0.5,=amount*0.5,2024 offsite-session venue
+Zinc Cafe,,,,,biz-meals,=amount*0.5,=amount*0.5,2024 offsite-session venue
+Kona Coffee Distributors,,,,,biz-meals,=amount*0.5,=amount*0.5,2024 offsite-session venue
+Red Berry Coffee Bar,,,,,biz-meals,=amount*0.5,=amount*0.5,2024 offsite-session venue
+Redshift Coffee Roasters,,,,,biz-meals,=amount*0.5,=amount*0.5,2024 offsite-session venue
+Fairchild's Public House,,,,,biz-meals,=amount*0.5,=amount*0.5,2024 offsite-session venue
+Sana's Cafe,,,,,biz-meals,=amount*0.5,=amount*0.5,2024 offsite-session venue
+Urth Caffe,,,,,biz-meals,=amount*0.5,=amount*0.5,2024 offsite-session venue
+The Emerald Hour,,,,,biz-meals,=amount*0.5,=amount*0.5,2024 offsite-session venue
+Peet's Coffee,,,,,biz-meals,=amount*0.5,=amount*0.5,2024 offsite-session venue
+Expedia,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
+Shashi Hotel,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
+Grand Canyon (park and lodges),,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
+Hyatt Centric Mountain View,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
+Arabella Hotel Sedona,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
+Azure Palm Hot Springs,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
+Hotel Caza San Francisco,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
+Residence Inn Oakland,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
+Studio 6 Flagstaff,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
+Maple Tree Inn,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
+Cherry Orchard Inn,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
+Mill Rose Inn,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
+Quality Suites San Luis Obispo,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
+Holiday Inn Express Lake Havasu,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
+Crazy Horse Campgrounds,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
+Havasu Adventure Co,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,TODO 2024 practice: domestic retreats 50/50; confirm each trip
+Sofitel Barcelona,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,"business stay Jul 9-11 (user 2026-10-14); receipts: Expedia 73168502304669, folio and VAT invoice emails"
+Emirates,,,,,biz-travel-transport,=amount*0.5,=amount*0.5,"TODO Dubai business trip flights, $11,645 incl. a child ticket (SUVOROV/ADAM MSTR): confirm the share or the personal part (Claude 2026-10-14 draft)"
+flydubai,,,,,biz-travel-transport,=amount*0.5,=amount*0.5,"TODO Dubai-Moscow Dec 26, 6 passengers incl. children, on the Dubai business trip: confirm the share or the personal part (Claude 2026-10-14 draft)"
 Qatar Airways,,,,,unclear,,,"$3,078 Jun 17 (Schwab), $2,122 Aug 26 for Malika Denilova, $3,386 Aug 27: whose trips?"
-Turkish Airlines,,,,,biz-travel-transport,0.5,0.5,"flights LAX-BCN-LAX for Ruslan and Elisa, Spain business trip (e-ticket in shared/receipts/trips/2025-07-spain)"
+Turkish Airlines,,,,,biz-travel-transport,=amount*0.5,=amount*0.5,"flights LAX-BCN-LAX for Ruslan and Elisa, Spain business trip (e-ticket in shared/receipts/trips/2025-07-spain)"
 eDreams,,,,,unclear,,,foreign / Las Vegas trip: business purpose?
-Wynn Las Vegas,,,,,biz-travel-lodging,0.5,0.5,business stay Aug 6-7 (user 2026-10-14); resort fees and valet per the guest bills
+Wynn Las Vegas,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,business stay Aug 6-7 (user 2026-10-14); resort fees and valet per the guest bills
 Southwest Airlines,,,,,unclear,,,$193.44 Dec 13: which trip?
 Delta Air Lines,,,,,not-relevant,,,"TODO ticket for Sofiya (SUVOROVA/SOFIYA, Jul 21): a child's flight, personal? (Claude 2026-10-14 draft)"
 Spirit Airlines,,,,,unclear,,,"tickets for D. Suvorova (Jan 21), S. Suvorova (Feb 22) and Ruslan (May 7, receipt BKREYJ): which are business trips?"
@@ -148,7 +147,7 @@ Costco Gas,,,,,not-relevant,,,
 Ralphs Fuel,,,,,not-relevant,,,
 FasTrak,,,,,not-relevant,,,
 Lyft,,,,,not-relevant,,,
-Uber,,,,,biz-travel-transport,0.5,0.5,"all 2025 Uber rides are on the Dubai trip, Dec 23-26 (user 2026-10-14; receipts shared/receipts/email/2025-12-2*__[Personal] Your ... trip with Uber*.eml)"
+Uber,,,,,biz-travel-transport,=amount*0.5,=amount*0.5,"all 2025 Uber rides are on the Dubai trip, Dec 23-26 (user 2026-10-14; receipts shared/receipts/email/2025-12-2*__[Personal] Your ... trip with Uber*.eml)"
 Waymo,,,,,not-relevant,,,
 Norm Reeves Honda,,,,,not-relevant,,,
 Galaxy Automotive,,,,,not-relevant,,,
@@ -212,8 +211,8 @@ Instacart,,,,,not-relevant,,,groceries
 DoorDash,,,,,not-relevant,,,groceries
 Mudwtr Gather,,,,,not-relevant,,,groceries
 Hatam Restaurant,,,,,not-relevant,,,eating out
-Eureka! Restaurant,,,,,not-relevant,,,"eating out; only the receipted visits are business meals (user 2026-10-14)"
-Zaytoon,,,,,biz-meals,0.5,0.5,"offsite-session meals, Albany and Santa Barbara, all visits (user 2026-10-14)"
+Eureka! Restaurant,,,,,not-relevant,,,eating out; only the receipted visits are business meals (user 2026-10-14)
+Zaytoon,,,,,biz-meals,=amount*0.5,=amount*0.5,"offsite-session meals, Albany and Santa Barbara, all visits (user 2026-10-14)"
 Sweetgreen,,,,,not-relevant,,,eating out
 Domino's Pizza,,,,,not-relevant,,,eating out
 Chipotle,,,,,not-relevant,,,eating out
@@ -223,16 +222,16 @@ DonerG,,,,,not-relevant,,,eating out
 Mendocino Farms,,,,,not-relevant,,,eating out
 Good Food Mission Viejo,,,,,not-relevant,,,eating out
 Panera Bread,,,,,not-relevant,,,eating out
-Lele Cake,,,,,biz-meals,0.5,0.5,"TODO business trip meal, San Francisco, Sep trip (receipt); was ""eating out"" from 2024 (Claude 2026-10-14 draft by precedent)"
+Lele Cake,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, San Francisco, Sep trip (receipt); was ""eating out"" from 2024 (Claude 2026-10-14 draft by precedent)"
 Salt & Straw,,,,,not-relevant,,,eating out
 Yogurtland,,,,,not-relevant,,,eating out
 The Donuttery,,,,,not-relevant,,,eating out
 Bear Flag Fish Co,,,,,not-relevant,,,eating out
-Troya Tiburon,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Tiburon, Jul trip (receipt in the trip folder); was ""eating out"" from 2024 (Claude 2026-10-14 draft by precedent)"
-Kissel Uptown Oakland,,,,,biz-travel-lodging,0.5,0.5,"business stay Aug 23-24 (user 2026-10-14); destination fee and market per the folios, room paid through Expedia 73218451874436"
-Healthyish Republic,,,,,biz-meals,0.5,0.5,"TODO business trip meal, San Francisco, Jul trip (receipt in the trip folder); was ""eating out"" from 2024 (Claude 2026-10-14 draft by precedent)"
+Troya Tiburon,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Tiburon, Jul trip (receipt in the trip folder); was ""eating out"" from 2024 (Claude 2026-10-14 draft by precedent)"
+Kissel Uptown Oakland,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,"business stay Aug 23-24 (user 2026-10-14); destination fee and market per the folios, room paid through Expedia 73218451874436"
+Healthyish Republic,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, San Francisco, Jul trip (receipt in the trip folder); was ""eating out"" from 2024 (Claude 2026-10-14 draft by precedent)"
 Prima Bar,,,,,not-relevant,,,eating out
-Seeds,,,,,biz-meals,0.5,0.5,"TODO business trip meal, San Luis Obispo, Jul trip; was ""eating out"" from 2024 (Claude 2026-10-14 draft by precedent)"
+Seeds,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, San Luis Obispo, Jul trip; was ""eating out"" from 2024 (Claude 2026-10-14 draft by precedent)"
 Dave & Buster's,,,,,not-relevant,,,eating out
 Amazon,,,,,not-relevant,,,household (2024); override single business items by tx_id
 IKEA,,,,,not-relevant,,,household
@@ -242,7 +241,7 @@ Michaels,,,,,not-relevant,,,household
 Hobby Lobby,,,,,not-relevant,,,household
 Daiso,,,,,not-relevant,,,household
 Best Buy,,,,,not-relevant,,,household
-AbeBooks,,,,,biz-supplies,1,,"TODO Designing Data-Intensive Applications (Kleppmann), a professional book for Ruslan, like the 2024 books-by-id rules (Claude 2026-10-14 draft)"
+AbeBooks,,,,,biz-supplies,=amount,,"TODO Designing Data-Intensive Applications (Kleppmann), a professional book for Ruslan, like the 2024 books-by-id rules (Claude 2026-10-14 draft)"
 Book Soup,,,,,not-relevant,,,household
 Primo Water,,,,,not-relevant,,,household
 4U Beauty Studio,,,,,not-relevant,,,beauty
@@ -348,126 +347,132 @@ Vitaliy Akimov,,,,,not-relevant,,,
 Yasaman Kamyab,,,,,not-relevant,,,
 Nina (Zelle),,,,,not-relevant,,,
 Christina (141 Baluster),,,,,not-relevant,,,
-Armil F. Velos (PayPal),,,,,biz-advertising,1,,SEO services
-,,,,28b50bd3a46b,biz-office,0.5455,,"Micro Center 2025-09-07: TP-Link powerline adapter $59.99 of $109.98 pre-tax is Ruslan business, the RAM is personal (receipt ruslan/receipts/email/2025-09-08__Your receipt from Micro Center.eml)"
-,,,,42d414790723,biz-other-domains,,1,"Namecheap 2025-03-05 order 165213932: elisasalamova.com, Elisa (receipt elisa/receipts/email/2025-03-05__Namecheap Order Summary (Order# 165213932);.eml)"
-,,,,926b7ba8d4e6,biz-other-domains,,1,"Namecheap 2025-07-13 renewal of cakepossible.com $17.18, Elisa (receipts elisa/receipts/email/2025-07-06__ and 2025-07-13__ auto-renewal notices)"
-Stamps Maker,,,,,biz-other-misc,,1,"$2.50 stamp layout download 2025-05-10, Elisa (receipt elisa/receipts/email/2025-05-10__Your HAY CONEXION S.L. receipt [#1867-0430].eml)"
-Casa de Onda,,,,,biz-meals,0.5,0.5,offsite-session dinner 2025-10-25 (receipt shared/receipts/email/2025-10-25__Tell us how we did! Receipt for Order #21 at Casa de Onda - 1870 Harbor Blvd.eml)
-,,,,b540c2bf0f59,biz-meals,0.5,0.5,"Wynn folio 19209761: Terrace Pointe Cafe $110.07 on 08-07, a meal, not lodging (receipt shared/receipts/email/2025-08-07__Guest Bill for Mr. Ruslan Suvorov at Wynn Las Vegas.eml)"
-,,,,beca511f7726,biz-meals,0.5,0.5,"Wynn folio 19209304: Terrace Pointe Cafe $110.07 on 08-07, a meal, not lodging (receipt shared/receipts/email/2025-08-07__Guest Bill for Mr. Ruslan Suvorov at Wynn Las Vegas__2.eml)"
-Faros Restaurant,,,,,biz-meals,0.5,0.5,"business trip meal, Istanbul (user 2026-10-14; photo receipt)"
-Kaimakk,,,,,biz-meals,0.5,0.5,"business trip meal, Istanbul (user 2026-10-14; photo receipt)"
-Enjoy it Empuriabrava,,,,,biz-meals,0.5,0.5,"business trip meal, Catalonia (user 2026-10-14; photo receipt)"
-Voramar,,,,,biz-meals,0.5,0.5,"business trip meal, Barcelona (user 2026-10-14; photo receipt)"
-Tendiez (Sofitel Barcelona),,,,,biz-meals,0.5,0.5,"business trip meal, Barcelona (user 2026-10-14; photo receipt)"
-Zaytinya,,,,,biz-meals,0.5,0.5,"business trip meal, Las Vegas (user 2026-10-14; photo receipt)"
-The Hudson Sedona,,,,,biz-meals,0.5,0.5,"business trip meal, Sedona (user 2026-10-14; photo receipt)"
-Zinque,,,,,biz-meals,0.5,0.5,"business trip meal, Scottsdale (user 2026-10-14; photo receipt)"
-Angelina's Italian Kitchen,,,,,biz-meals,0.5,0.5,"business trip meal, Lake Havasu (user 2026-10-14; photo receipt)"
-Locale Farm To Table,,,,,biz-meals,0.5,0.5,"business trip meal, Bakersfield (user 2026-10-14; photo receipt)"
-Urban Plates,,,,,biz-meals,0.5,0.5,"business trip meal, San Jose (user 2026-10-14; photo receipt)"
-Il Giardino,,,,,biz-meals,0.5,0.5,"business trip meal, Palm Springs (user 2026-10-14; photo receipt)"
-Delicias Mexican Cuisine,,,,,biz-meals,0.5,0.5,"business trip meal, Desert Hot Springs (user 2026-10-14; photo receipt)"
-Cafe de Palma,,,,,biz-meals,0.5,0.5,"business trip meal, Dubai (user 2026-10-14; photo receipt)"
-Taksi Yonetim,,,,,biz-travel-transport,0.5,0.5,"business trip taxi, Istanbul (user 2026-10-14; photo receipt)"
-Taxi J. Cano,,,,,biz-travel-transport,0.5,0.5,"business trip taxi, Roses, Catalonia (user 2026-10-14; photo receipt)"
-Taxi Esplugues,,,,,biz-travel-transport,0.5,0.5,"business trip taxi, Barcelona (user 2026-10-14; photo receipt)"
-Taxi Vallirana,,,,,biz-travel-transport,0.5,0.5,"business trip taxi, Barcelona to the airport (user 2026-10-14; photo receipt)"
-Finney's Crafthouse,,,,,biz-meals,0.5,0.5,"offsite-session meal, Laguna Beach (user 2026-10-14; photo receipt)"
-Sisterita,,,,,biz-meals,0.5,0.5,"offsite-session meal, San Francisco (user 2026-10-14; photo receipt)"
-Palace Hotel,,,,,biz-meals,0.5,0.5,"offsite-session meal, San Francisco (user 2026-10-14; photo receipt)"
-RH Newport Beach,,,,,biz-meals,0.5,0.5,"offsite-session meal, Newport Beach (user 2026-10-14; photo receipt)"
-Kabab City,,,,,biz-meals,0.5,0.5,"offsite-session meal, Fresno (user 2026-10-14; photo receipt)"
-Shutters on the Beach,,,,,biz-meals,0.5,0.5,"offsite-session meal, Santa Monica (user 2026-10-14; photo receipt)"
-Milligram Coffee,,,,,biz-meals,0.5,0.5,"offsite-session meal, Costa Mesa (user 2026-10-14; photo receipt)"
-,,,,6179682ea1d7,biz-travel-transport,0.5,0.5,"Lyft LAX to home Jul 11, return from the Spain trip (user 2026-10-14; receipt shared/receipts/email/2025-07-13__Your ride with Grigor on July 11.eml)"
-,,,,326eeb05101f,biz-travel-transport,0.5,0.5,Lyft Jul 18 on the California trip (user 2026-10-14; receipt elisa/receipts/trips/2025-07-california/Your ride with Andy on July 18.pdf)
-,,,,ae54fdf7e148,biz-travel-transport,0.5,0.5,Lyft from Hotel Caza San Francisco Sep 18 (user 2026-10-14; receipt shared/receipts/email/2025-09-18__Your ride with Hassan Ibrahim on September 18.eml)
-,,,,b7fd658e650d,biz-travel-transport,0.5,0.5,Lyft Santa Clara Sep 18 on the Bay Area trip (user 2026-10-14; receipt shared/receipts/email/2025-09-19__Your ride with Juan Fernando on September 18.eml)
-,,,,c12eb3eb5409,biz-travel-transport,0.5,0.5,"Lyft home to LAX Dec 18, departure for the Dubai trip (user 2026-10-14; receipt shared/receipts/email/2025-12-18__Your ride with tingting on December 18.eml)"
-Yotel Istanbul Airport,,,,,biz-travel-lodging,0.5,0.5,"business stay Jul 2 on the way to Spain, EUR 135 (user 2026-10-14; receipt shared/receipts/photos/2025-07-02__IMG_7690.jpg)"
-,,,,ca177b6cb496,biz-meals,0.5,0.5,"Azure Palm cafe lunch for 3, $95.80, 09-10: a meal on a business trip, not lodging (receipt shared/receipts/photos/2025-09-10__IMG_8608.jpg)"
-,,,,45c95daaa842,biz-meals,0.5,0.5,"Azure Palm cafe breakfast, $63.99, 09-11: a meal on a business trip, not lodging (receipt shared/receipts/photos/2025-09-11__IMG_8619.jpg)"
-,,,,c3fc21a587fd,biz-meals,0.5,0.5,"Azure Palm cafe lunch, $76.99, 09-12: a meal on a business trip, not lodging (receipt shared/receipts/photos/2025-09-12__IMG_8624.jpg)"
-,,,,4896b25185d2,biz-meals,0.5,0.5,"Bright Angel Harvey House Cafe dinner for 11, $250.10, 08-07: a meal on a business trip, not lodging (receipt shared/receipts/photos/2025-08-07__IMG_8365.jpg)"
-Parakeet Cafe,,,,,biz-meals,0.5,0.5,"offsite-session meals, Newport Beach: receipted visits and visits under the $75 receipt threshold (user 2026-10-14)"
-Creekside American Bistro,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Sedona, Jan trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Freeform Coffee Roasters,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Sedona, Jan trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Compton's Coffee,,,,,biz-meals,0.5,0.5,"TODO business trip meal, San Francisco, Jan trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Beit Rima,,,,,biz-meals,0.5,0.5,"TODO business trip meal, San Francisco, Feb trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Dandelion Chocolate,,,,,biz-meals,0.5,0.5,"TODO business trip meal, San Francisco cafe, Feb trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Mr. Dewie's Cashew Creamery,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Albany, Apr trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Chocolate Fish Coffee,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Sacramento, Apr trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Ember Korean BBQ,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Elk Grove, Apr trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Yava Bakery,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Fresno, Apr trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-The Coffee Bean & Tea Leaf,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Glendale, Apr trip drive home; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-CKE Mediterranean Kebab,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Burlingame, May trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Busy Lizzy's,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Burlingame, May trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Gong Cha,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Saratoga, Oct trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Mountain View cafes,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Bay Area trips; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Blue Bottle Coffee,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Palo Alto, Bay Area trips; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Otherside Roasters,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Fresno, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Oz Korean BBQ,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Elk Grove, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Yafa,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Carmel, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Peasants Feast,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Solvang, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Nite Creamery,,,,,biz-meals,0.5,0.5,"TODO business trip meal, San Luis Obispo, Jul and Sep trips; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Good Seed Coffee,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Solvang, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-The Baker's Table,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Santa Ynez, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-The Xocolatl Garden,,,,,biz-meals,0.5,0.5,"TODO business trip meal, San Jose, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Blueprint Coffee Project,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Sacramento, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Caffe Latte,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Sacramento, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Caffe al Teatro,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Las Vegas, Aug trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Asha Tea House,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Berkeley, Aug trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Smitten Ice Cream,,,,,biz-meals,0.5,0.5,"TODO business trip meal, San Jose, Aug trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Tierra Mia Coffee,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Los Angeles, Aug trip drive home; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Crab House,,,,,biz-meals,0.5,0.5,"TODO business trip meal, San Francisco, Sep trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Taqueria El Guero,,,,,biz-meals,0.5,0.5,"TODO business trip meal, San Luis Obispo, Sep trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Italia Coffee & Bistro,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Los Banos, Nov trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Limon,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Mountain View, Nov trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Urbane Cafe,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Valencia, Nov trip drive north; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Pret a Manger,,,,,biz-meals,0.5,0.5,"TODO business trip meal, LAX, departure for the Spain trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Beecher's Handmade Cheese,,,,,biz-meals,0.5,0.5,"TODO business trip meal, LAX, departure for the Spain trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Lamill Coffee,,,,,biz-meals,0.5,0.5,"TODO business trip meal, LAX, departure for the Dubai trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Joe & The Juice,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Dubai trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Autogrill,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Dubai airport, Dubai trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Ottoman Kafe,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Istanbul, Spain trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Ebnalwazer Restoran,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Istanbul, Spain trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Cubo,,,,,biz-meals,0.5,0.5,"TODO business trip meal, L'Hospitalet, Spain trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Jorge,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Barcelona, Spain trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Buenas Migas,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Barcelona, Spain trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Gelateria Golosia,,,,,biz-meals,0.5,0.5,"TODO business trip meal, Empuriabrava, Spain trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
-Hidden House Coffee,,,,,biz-meals,0.5,0.5,"TODO Santa Ana cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Seabutter,,,,,biz-meals,0.5,0.5,"TODO Laguna Beach restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Kit Coffee,,,,,biz-meals,0.5,0.5,"TODO Irvine cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Acai Republic,,,,,biz-meals,0.5,0.5,"TODO Huntington Beach cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Tru Bru Organic Coffee,,,,,biz-meals,0.5,0.5,"TODO Orange cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Soulmate,,,,,biz-meals,0.5,0.5,"TODO Bellflower cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Hala Coffee,,,,,biz-meals,0.5,0.5,"TODO cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Sajj Mediterranean,,,,,biz-meals,0.5,0.5,"TODO Irvine restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Grater Grilled Cheese,,,,,biz-meals,0.5,0.5,"TODO Irvine restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Botan Sushi,,,,,biz-meals,0.5,0.5,"TODO Irvine restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Coffee Nature,,,,,biz-meals,0.5,0.5,"TODO Costa Mesa cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Eastbrew Cafe,,,,,biz-meals,0.5,0.5,"TODO Eastvale cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Fonda Modena,,,,,biz-meals,0.5,0.5,"TODO Tustin restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-C&C Bakery Cafe,,,,,biz-meals,0.5,0.5,"TODO Lake Forest cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Montage Laguna Beach,,,,,biz-meals,0.5,0.5,"TODO Laguna Beach hotel cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Par Fogo,,,,,biz-meals,0.5,0.5,"TODO Irvine restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Cucina Enoteca,,,,,biz-meals,0.5,0.5,"TODO Irvine restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Rye,,,,,biz-meals,0.5,0.5,"TODO Costa Mesa cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Portola Coffee Roasters,,,,,biz-meals,0.5,0.5,"TODO Costa Mesa cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Kratom Kava Bar,,,,,biz-meals,0.5,0.5,"TODO Costa Mesa bar: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Center Cut Grill,,,,,biz-meals,0.5,0.5,"TODO Laguna Niguel restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Seven Seas Roasting,,,,,biz-meals,0.5,0.5,"TODO Aliso Viejo cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Spa Food House,,,,,biz-meals,0.5,0.5,"TODO Irvine restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Cafe Irvine,,,,,biz-meals,0.5,0.5,"TODO Irvine cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Karak House,,,,,biz-meals,0.5,0.5,"TODO Laguna Hills cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Philz Coffee,,,,,biz-meals,0.5,0.5,"TODO Aliso Viejo cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-La Colombe,,,,,biz-meals,0.5,0.5,"TODO Los Angeles cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Dandelion Cafe,,,,,biz-meals,0.5,0.5,"TODO Newport Beach cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Little Arabia,,,,,biz-meals,0.5,0.5,"TODO Anaheim restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-zpizza,,,,,biz-meals,0.5,0.5,"TODO Newport Coast pizza: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
-Pieology,,,,,biz-meals,0.5,0.5,"TODO Irvine pizza: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Armil F. Velos (PayPal),,,,,biz-advertising,=amount,,SEO services
+,,,,893ce702a69e,biz-office,,=amount,"Apple Irvine Spectrum 2025-04-03: iPhone 16 Pro Max 512GB $1,399 less iPhone 13 Pro Max trade-in $370, MagSafe case $49, $48.51 credit, tax $108.46; Elisa's business device (user 2026-10-15; receipt elisa/receipts/Apple, iPhone 16.pdf); serial HN99262Y79, display replaced 2025-12-13 under repair R679452804 ($29 service fee, tx 063309e511d8)"
+,,,,d8144b2cbd2a,biz-office,,=amount,Amazon order 114-1702195-4317829 2025-04-18: iPhone 14 256GB renewed $414 + tax; Elisa's business device (user 2026-10-15; receipt elisa/receipts/iPhone 14.pdf)
+,,,,aad0be3650ad,biz-office,,=amount,Amazon order 114-4189931-6822609 2025-04-19: MacBook Pro 16in M1 Pro renewed $907.18 + tax and e-waste fee; Elisa's business device (user 2026-10-15; receipt elisa/receipts/MacBook Pro.pdf)
+,,,,c19a808dd87e,biz-office,,=(179.99+120.00+119.99)*1.0775,"IKEA Costa Mesa 2025-05-24: TONSTAD desk $179.99 and LÅNGFJÄLL chair (base $120.00, seat shell $119.99) plus 7.75% Costa Mesa sales tax (the receipt's $36.27 on its $467.95 taxable; the meatballs are untaxed food) are Elisa's home office furniture; the pillow, meatballs, vase and hanger are personal (user 2026-10-15; receipt elisa/receipts/IKEA Desk, Chair.pdf)"
+,,,,063309e511d8,biz-repairs,,=amount,"Apple Irvine Spectrum 2025-12-13, repair R679452804: $29 AppleCare service fee for a cracked display on Elisa's iPhone 16 Pro Max HN99262Y79 (the 04-03 business device; display $379 covered) (user 2026-10-15; receipt elisa/receipts/email/2025-12-13__Your receipt from Apple Irvine Spectrum Center.eml)"
+,,,,3dee3faba695,biz-office,=amount,,Amazon order 111-0483912-4761024 2025-09-07: UNI USB-C to Ethernet adapter $19.99 + tax; Ruslan's business equipment (user 2026-10-15; receipt ruslan/receipts/UNI USB-C to Ethernet.pdf)
+,,,,28b50bd3a46b,biz-office,=59.99*1.0775,,"Micro Center 2025-09-07: TP-Link powerline adapter $59.99 plus 7.75% sales tax (the receipt's $8.52 on $109.98) is Ruslan business, the G.SKILL RAM $49.99 is personal (receipt ruslan/receipts/email/2025-09-08__Your receipt from Micro Center.eml)"
+,,,,42d414790723,biz-other-domains,,=amount,"Namecheap 2025-03-05 order 165213932: elisasalamova.com, Elisa (receipt elisa/receipts/email/2025-03-05__Namecheap Order Summary (Order# 165213932);.eml)"
+,,,,926b7ba8d4e6,biz-other-domains,,=amount,"Namecheap 2025-07-13 renewal of cakepossible.com $17.18, Elisa (receipts elisa/receipts/email/2025-07-06__ and 2025-07-13__ auto-renewal notices)"
+Stamps Maker,,,,,biz-other-misc,,=amount,"$2.50 stamp layout download 2025-05-10, Elisa (receipt elisa/receipts/email/2025-05-10__Your HAY CONEXION S.L. receipt [#1867-0430].eml)"
+Casa de Onda,,,,,biz-meals,=amount*0.5,=amount*0.5,offsite-session dinner 2025-10-25 (receipt shared/receipts/email/2025-10-25__Tell us how we did! Receipt for Order #21 at Casa de Onda - 1870 Harbor Blvd.eml)
+,,,,b540c2bf0f59,biz-meals,=amount*0.5,=amount*0.5,"Wynn folio 19209761: Terrace Pointe Cafe $110.07 on 08-07, a meal, not lodging (receipt shared/receipts/email/2025-08-07__Guest Bill for Mr. Ruslan Suvorov at Wynn Las Vegas.eml)"
+,,,,beca511f7726,biz-meals,=amount*0.5,=amount*0.5,"Wynn folio 19209304: Terrace Pointe Cafe $110.07 on 08-07, a meal, not lodging (receipt shared/receipts/email/2025-08-07__Guest Bill for Mr. Ruslan Suvorov at Wynn Las Vegas__2.eml)"
+Faros Restaurant,,,,,biz-meals,=amount*0.5,=amount*0.5,"business trip meal, Istanbul (user 2026-10-14; photo receipt)"
+Kaimakk,,,,,biz-meals,=amount*0.5,=amount*0.5,"business trip meal, Istanbul (user 2026-10-14; photo receipt)"
+Enjoy it Empuriabrava,,,,,biz-meals,=amount*0.5,=amount*0.5,"business trip meal, Catalonia (user 2026-10-14; photo receipt)"
+Voramar,,,,,biz-meals,=amount*0.5,=amount*0.5,"business trip meal, Barcelona (user 2026-10-14; photo receipt)"
+Tendiez (Sofitel Barcelona),,,,,biz-meals,=amount*0.5,=amount*0.5,"business trip meal, Barcelona (user 2026-10-14; photo receipt)"
+Zaytinya,,,,,biz-meals,=amount*0.5,=amount*0.5,"business trip meal, Las Vegas (user 2026-10-14; photo receipt)"
+The Hudson Sedona,,,,,biz-meals,=amount*0.5,=amount*0.5,"business trip meal, Sedona (user 2026-10-14; photo receipt)"
+Zinque,,,,,biz-meals,=amount*0.5,=amount*0.5,"business trip meal, Scottsdale (user 2026-10-14; photo receipt)"
+Angelina's Italian Kitchen,,,,,biz-meals,=amount*0.5,=amount*0.5,"business trip meal, Lake Havasu (user 2026-10-14; photo receipt)"
+Locale Farm To Table,,,,,biz-meals,=amount*0.5,=amount*0.5,"business trip meal, Bakersfield (user 2026-10-14; photo receipt)"
+Urban Plates,,,,,biz-meals,=amount*0.5,=amount*0.5,"business trip meal, San Jose (user 2026-10-14; photo receipt)"
+Il Giardino,,,,,biz-meals,=amount*0.5,=amount*0.5,"business trip meal, Palm Springs (user 2026-10-14; photo receipt)"
+Delicias Mexican Cuisine,,,,,biz-meals,=amount*0.5,=amount*0.5,"business trip meal, Desert Hot Springs (user 2026-10-14; photo receipt)"
+Cafe de Palma,,,,,biz-meals,=amount*0.5,=amount*0.5,"business trip meal, Dubai (user 2026-10-14; photo receipt)"
+Taksi Yonetim,,,,,biz-travel-transport,=amount*0.5,=amount*0.5,"business trip taxi, Istanbul (user 2026-10-14; photo receipt)"
+Taxi J. Cano,,,,,biz-travel-transport,=amount*0.5,=amount*0.5,"business trip taxi, Roses, Catalonia (user 2026-10-14; photo receipt)"
+Taxi Esplugues,,,,,biz-travel-transport,=amount*0.5,=amount*0.5,"business trip taxi, Barcelona (user 2026-10-14; photo receipt)"
+Taxi Vallirana,,,,,biz-travel-transport,=amount*0.5,=amount*0.5,"business trip taxi, Barcelona to the airport (user 2026-10-14; photo receipt)"
+Finney's Crafthouse,,,,,biz-meals,=amount*0.5,=amount*0.5,"offsite-session meal, Laguna Beach (user 2026-10-14; photo receipt)"
+Sisterita,,,,,biz-meals,=amount*0.5,=amount*0.5,"offsite-session meal, San Francisco (user 2026-10-14; photo receipt)"
+Palace Hotel,,,,,biz-meals,=amount*0.5,=amount*0.5,"offsite-session meal, San Francisco (user 2026-10-14; photo receipt)"
+RH Newport Beach,,,,,biz-meals,=amount*0.5,=amount*0.5,"offsite-session meal, Newport Beach (user 2026-10-14; photo receipt)"
+Kabab City,,,,,biz-meals,=amount*0.5,=amount*0.5,"offsite-session meal, Fresno (user 2026-10-14; photo receipt)"
+Shutters on the Beach,,,,,biz-meals,=amount*0.5,=amount*0.5,"offsite-session meal, Santa Monica (user 2026-10-14; photo receipt)"
+Milligram Coffee,,,,,biz-meals,=amount*0.5,=amount*0.5,"offsite-session meal, Costa Mesa (user 2026-10-14; photo receipt)"
+,,,,6179682ea1d7,biz-travel-transport,=amount*0.5,=amount*0.5,"Lyft LAX to home Jul 11, return from the Spain trip (user 2026-10-14; receipt shared/receipts/email/2025-07-13__Your ride with Grigor on July 11.eml)"
+,,,,326eeb05101f,biz-travel-transport,=amount*0.5,=amount*0.5,Lyft Jul 18 on the California trip (user 2026-10-14; receipt elisa/receipts/trips/2025-07-california/Your ride with Andy on July 18.pdf)
+,,,,ae54fdf7e148,biz-travel-transport,=amount*0.5,=amount*0.5,Lyft from Hotel Caza San Francisco Sep 18 (user 2026-10-14; receipt shared/receipts/email/2025-09-18__Your ride with Hassan Ibrahim on September 18.eml)
+,,,,b7fd658e650d,biz-travel-transport,=amount*0.5,=amount*0.5,Lyft Santa Clara Sep 18 on the Bay Area trip (user 2026-10-14; receipt shared/receipts/email/2025-09-19__Your ride with Juan Fernando on September 18.eml)
+,,,,c12eb3eb5409,biz-travel-transport,=amount*0.5,=amount*0.5,"Lyft home to LAX Dec 18, departure for the Dubai trip (user 2026-10-14; receipt shared/receipts/email/2025-12-18__Your ride with tingting on December 18.eml)"
+Yotel Istanbul Airport,,,,,biz-travel-lodging,=amount*0.5,=amount*0.5,"business stay Jul 2 on the way to Spain, EUR 135 (user 2026-10-14; receipt shared/receipts/photos/2025-07-02__IMG_7690.jpg)"
+,,,,ca177b6cb496,biz-meals,=amount*0.5,=amount*0.5,"Azure Palm cafe lunch for 3, $95.80, 09-10: a meal on a business trip, not lodging (receipt shared/receipts/photos/2025-09-10__IMG_8608.jpg)"
+,,,,45c95daaa842,biz-meals,=amount*0.5,=amount*0.5,"Azure Palm cafe breakfast, $63.99, 09-11: a meal on a business trip, not lodging (receipt shared/receipts/photos/2025-09-11__IMG_8619.jpg)"
+,,,,c3fc21a587fd,biz-meals,=amount*0.5,=amount*0.5,"Azure Palm cafe lunch, $76.99, 09-12: a meal on a business trip, not lodging (receipt shared/receipts/photos/2025-09-12__IMG_8624.jpg)"
+,,,,4896b25185d2,biz-meals,=amount*0.5,=amount*0.5,"Bright Angel Harvey House Cafe dinner for 11, $250.10, 08-07: a meal on a business trip, not lodging (receipt shared/receipts/photos/2025-08-07__IMG_8365.jpg)"
+Parakeet Cafe,,,,,biz-meals,=amount*0.5,=amount*0.5,"offsite-session meals, Newport Beach: receipted visits and visits under the $75 receipt threshold (user 2026-10-14)"
+Creekside American Bistro,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Sedona, Jan trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Freeform Coffee Roasters,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Sedona, Jan trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Compton's Coffee,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, San Francisco, Jan trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Beit Rima,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, San Francisco, Feb trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Dandelion Chocolate,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, San Francisco cafe, Feb trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Mr. Dewie's Cashew Creamery,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Albany, Apr trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Chocolate Fish Coffee,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Sacramento, Apr trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Ember Korean BBQ,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Elk Grove, Apr trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Yava Bakery,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Fresno, Apr trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+The Coffee Bean & Tea Leaf,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Glendale, Apr trip drive home; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+CKE Mediterranean Kebab,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Burlingame, May trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Busy Lizzy's,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Burlingame, May trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Gong Cha,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Saratoga, Oct trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Mountain View cafes,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Bay Area trips; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Blue Bottle Coffee,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Palo Alto, Bay Area trips; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Otherside Roasters,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Fresno, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Oz Korean BBQ,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Elk Grove, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Yafa,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Carmel, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Peasants Feast,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Solvang, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Nite Creamery,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, San Luis Obispo, Jul and Sep trips; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Good Seed Coffee,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Solvang, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+The Baker's Table,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Santa Ynez, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+The Xocolatl Garden,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, San Jose, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Blueprint Coffee Project,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Sacramento, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Caffe Latte,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Sacramento, Jul trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Caffe al Teatro,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Las Vegas, Aug trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Asha Tea House,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Berkeley, Aug trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Smitten Ice Cream,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, San Jose, Aug trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Tierra Mia Coffee,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Los Angeles, Aug trip drive home; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Crab House,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, San Francisco, Sep trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Taqueria El Guero,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, San Luis Obispo, Sep trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Italia Coffee & Bistro,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Los Banos, Nov trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Limon,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Mountain View, Nov trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Urbane Cafe,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Valencia, Nov trip drive north; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Pret a Manger,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, LAX, departure for the Spain trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Beecher's Handmade Cheese,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, LAX, departure for the Spain trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Lamill Coffee,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, LAX, departure for the Dubai trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Joe & The Juice,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Dubai trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Autogrill,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Dubai airport, Dubai trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Ottoman Kafe,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Istanbul, Spain trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Ebnalwazer Restoran,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Istanbul, Spain trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Cubo,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, L'Hospitalet, Spain trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Jorge,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Barcelona, Spain trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Buenas Migas,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Barcelona, Spain trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Gelateria Golosia,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO business trip meal, Empuriabrava, Spain trip; every trip meal decided so far is biz-meals 50/50 (Claude 2026-10-14 by precedent)"
+Hidden House Coffee,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Santa Ana cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Seabutter,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Laguna Beach restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Kit Coffee,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Irvine cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Acai Republic,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Huntington Beach cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Tru Bru Organic Coffee,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Orange cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Soulmate,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Bellflower cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Hala Coffee,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Sajj Mediterranean,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Irvine restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Grater Grilled Cheese,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Irvine restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Botan Sushi,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Irvine restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Coffee Nature,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Costa Mesa cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Eastbrew Cafe,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Eastvale cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Fonda Modena,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Tustin restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+C&C Bakery Cafe,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Lake Forest cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Montage Laguna Beach,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Laguna Beach hotel cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Par Fogo,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Irvine restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Cucina Enoteca,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Irvine restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Rye,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Costa Mesa cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Portola Coffee Roasters,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Costa Mesa cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Kratom Kava Bar,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Costa Mesa bar: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Center Cut Grill,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Laguna Niguel restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Seven Seas Roasting,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Aliso Viejo cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Spa Food House,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Irvine restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Cafe Irvine,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Irvine cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Karak House,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Laguna Hills cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Philz Coffee,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Aliso Viejo cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+La Colombe,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Los Angeles cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Dandelion Cafe,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Newport Beach cafe: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Little Arabia,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Anaheim restaurant: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+zpizza,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Newport Coast pizza: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
+Pieology,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Irvine pizza: offsite-session meal like Bluestone Lane and Parakeet Cafe, or personal? (Claude 2026-10-14 draft by precedent)"
 Felipe's Market,,,,,not-relevant,,,"TODO grocery, 2024 personal (Claude 2026-10-14 draft by precedent)"
 Crossroads Specialty Foods,,,,,not-relevant,,,"TODO grocery, 2024 personal (Claude 2026-10-14 draft by precedent)"
 Real Produce International,,,,,not-relevant,,,TODO grocery (Claude 2026-10-14 draft by precedent)
@@ -515,17 +520,17 @@ Idemclub,,,,,unclear,,,"$101, unknown online merchant"
 Maria Elena Torres,,,,,unclear,,,"$50 Square payment to an individual, Newport Beach"
 Chase Account 3191,,,,,unclear,,,Chase account not in sources: whose is it?
 Citi transfer (unidentified),,,,,unclear,,,"Citi ""Transfer to"" with no destination, $3,000 on 09-29 and $700 on 10-03: where to?"
-PMUSA (parking),,,,,biz-vehicle-parking,0.5,0.5,TODO ParkMobile in Berkeley on the Bay Area trips (photo receipts) (Claude 2026-10-14 draft)
-Parking and transit,SAN FRANCISCO|BERKELEY|SACRAMENTO|PISMO|BURLINGAME|TEMPE|LAGUNA BEACH|NEWPORT BEACH|SANTA MONICA,,,,biz-vehicle-parking,0.5,0.5,"TODO parking on business trips and at offsite-session venues (2024 treated Laguna Beach, Newport Beach and Santa Monica parking as 50/50) (Claude 2026-10-14 draft; Clipper transit reloads left to the local default)"
+PMUSA (parking),,,,,biz-vehicle-parking,=amount*0.5,=amount*0.5,TODO ParkMobile in Berkeley on the Bay Area trips (photo receipts) (Claude 2026-10-14 draft)
+Parking and transit,SAN FRANCISCO|BERKELEY|SACRAMENTO|PISMO|BURLINGAME|TEMPE|LAGUNA BEACH|NEWPORT BEACH|SANTA MONICA,,,,biz-vehicle-parking,=amount*0.5,=amount*0.5,"TODO parking on business trips and at offsite-session venues (2024 treated Laguna Beach, Newport Beach and Santa Monica parking as 50/50) (Claude 2026-10-14 draft; Clipper transit reloads left to the local default)"
 Parking and transit,,,,,not-relevant,,,"TODO local parking (OC Parks, Ace Parking Laguna Hills, Metropolis): personal unless it was an offsite session (Claude 2026-10-14 draft)"
 Islamic Center of Irvine,ICOI\.NET|IRVINE MASJID,,,,ded-donations,,,"online giving through ICOI.NET and the Irvine Masjid app, the center's donation channels (the recurring card debits are a different channel and stay unclear)"
-,,,,7f6a8a3c5b36,biz-legal-memberships,1,,"Apple Developer Program membership, 1 year, $99 (receipt ruslan/receipts/email/2025-03-27__Your order is being processed W1597203008.eml)"
-,,,,7c379490e7f8,biz-meals,0.5,0.5,TODO Chipotle Mountain View 07-20 on the Jul trip (receipt elisa/receipts/trips/2025-07-california/IMG_8073.jpg); other Chipotle rows stay personal (Claude 2026-10-14 draft)
-,,,,0497075986a7,biz-meals,0.5,0.5,TODO Salt & Straw Palo Alto 07-22 on the Jul trip; other rows stay personal (Claude 2026-10-14 draft)
-Mood Up Gida,,,,,biz-meals,0.5,0.5,"TODO Istanbul Airport food, 07-02, Spain trip (the operator also runs Kaimakk) (Claude 2026-10-14 draft by precedent)"
-,,,,bf09c7bd02d5,biz-meals,0.5,0.5,"Eureka! San Luis Obispo 07-19, Jul trip: business meal, receipted (user 2026-10-14; receipt elisa/receipts/trips/2025-07-california/Receipt for Order 178 at Eureka  San Luis Obispo.pdf)"
-,,,,ffe986c4c015,biz-meals,0.5,0.5,"Eureka! Berkeley 09-18, Sep trip, 4 guests: business meal, receipted (user 2026-10-14; receipt shared/receipts/photos/2025-09-18__IMG_8704.jpg)"
-,,,,a84b15ced29b,biz-meals,0.5,0.5,"Eureka! Berkeley 10-18, Oct trip: business meal, receipted (user 2026-10-14; receipt shared/receipts/email/2025-10-18__Receipt for Order #171 at Eureka! - Berkeley.eml)"
+,,,,7f6a8a3c5b36,biz-legal-memberships,=amount,,"Apple Developer Program membership, 1 year, $99 (receipt ruslan/receipts/email/2025-03-27__Your order is being processed W1597203008.eml)"
+,,,,7c379490e7f8,biz-meals,=amount*0.5,=amount*0.5,TODO Chipotle Mountain View 07-20 on the Jul trip (receipt elisa/receipts/trips/2025-07-california/IMG_8073.jpg); other Chipotle rows stay personal (Claude 2026-10-14 draft)
+,,,,0497075986a7,biz-meals,=amount*0.5,=amount*0.5,TODO Salt & Straw Palo Alto 07-22 on the Jul trip; other rows stay personal (Claude 2026-10-14 draft)
+Mood Up Gida,,,,,biz-meals,=amount*0.5,=amount*0.5,"TODO Istanbul Airport food, 07-02, Spain trip (the operator also runs Kaimakk) (Claude 2026-10-14 draft by precedent)"
+,,,,bf09c7bd02d5,biz-meals,=amount*0.5,=amount*0.5,"Eureka! San Luis Obispo 07-19, Jul trip: business meal, receipted (user 2026-10-14; receipt elisa/receipts/trips/2025-07-california/Receipt for Order 178 at Eureka  San Luis Obispo.pdf)"
+,,,,ffe986c4c015,biz-meals,=amount*0.5,=amount*0.5,"Eureka! Berkeley 09-18, Sep trip, 4 guests: business meal, receipted (user 2026-10-14; receipt shared/receipts/photos/2025-09-18__IMG_8704.jpg)"
+,,,,a84b15ced29b,biz-meals,=amount*0.5,=amount*0.5,"Eureka! Berkeley 10-18, Oct trip: business meal, receipted (user 2026-10-14; receipt shared/receipts/email/2025-10-18__Receipt for Order #171 at Eureka! - Berkeley.eml)"
 ,,,,332c9efd665b,not-relevant,,,"Parakeet Cafe 05-20 $81.00: over the $75 receipt threshold and no receipt, so personal (user 2026-10-14)"
 ,,,,6221e4910559,not-relevant,,,"Parakeet Cafe 05-27 $193.52: over the $75 receipt threshold and no receipt, so personal (user 2026-10-14)"
 ,,,,afbd0866697a,not-relevant,,,"Parakeet Cafe 06-20 $84.37: over the $75 receipt threshold and no receipt, so personal (user 2026-10-14)"

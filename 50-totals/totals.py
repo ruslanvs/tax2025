@@ -8,9 +8,9 @@ Reads ../40-classification/classified-transactions.csv and manual-classes.csv, p
 Conventions:
 - Amounts are shown as money spent: an expense of -45.00 counts as 45.00, a refund as
   -45.00, so totals net refunds out. `total` is the whole transaction; `ruslan` and
-  `elisa` are each person's business share (amount x share summed exactly over the
-  group, rounded to the cent once). The remainder of `total` is personal and is
-  not reported.
+  `elisa` are the business amounts stage 40 computed from each rule's formula
+  (ruslan_amount / elisa_amount, up to six decimals), summed exactly over the group and
+  rounded to the cent once. The remainder of `total` is personal and is not reported.
 - Only rows whose class kind is `business` feed the business files, `ded-donations`
   the donations file, `ded-medical-*` the medical file. Unreviewed and `unclear` rows
   feed nothing; while any exist the run says the totals are PROVISIONAL.
@@ -76,12 +76,13 @@ OUTPUTS = {
 TRIP_COLUMNS = ["trip", "date", "from", "to", "miles", "geocoded", "route", "stays", "ruslan_share", "elisa_share", "note"]
 HOME_PREFIX = "Home, "
 CLASSIFIED_COLUMNS = ["counterparty", "class", "description", "amount", "date", "account", "owner", "direction",
-                      "ruslan_share", "elisa_share", "class_rule", "tx_id", "receipt"]
+                      "ruslan_formula", "elisa_formula", "ruslan_amount", "elisa_amount", "class_rule", "tx_id", "receipt", "notes"]
 SOURCES_DIR = ROOT / "10-sources"
 TAX_YEAR = 2025
 MONEY = re.compile(r"\d+\.\d\d")                       # positive whole cents
 SIGNED_MONEY = re.compile(r"-?\d+\.\d\d")
-SHARE = re.compile(r"0(\.\d+)?|1(\.0+)?")                # 0..1, as stage 40 writes it
+SHARE = re.compile(r"0(\.\d+)?|1(\.0+)?")                # 0..1, the trips file's shares
+FILED = re.compile(r"\d+(\.\d{1,6})?")                   # a business amount as stage 40 writes it
 MANUAL_DONATION_COLUMNS = ["date", "charity", "amount", "evidence", "note"]
 CENT = Decimal("0.01")
 
@@ -125,13 +126,14 @@ def money(text, where):
     return Decimal(text)
 
 
-def share(row, person):
-    text = row[f"{person}_share"]
+def filed(row, person):
+    """The person's business amount stage 40 computed for the row, signed like the spend."""
+    text = row[f"{person}_amount"]
     if not text:
         return Decimal(0)
-    if not SHARE.fullmatch(text):
-        raise StageError(f"{row['tx_id']}: {person}_share {text!r} must be a number from 0 to 1")
-    return -money(row["amount"], row["tx_id"]) * Decimal(text)
+    if not FILED.fullmatch(text):
+        raise StageError(f"{row['tx_id']}: {person}_amount {text!r} must be a positive number with up to 6 decimals")
+    return Decimal(text).copy_sign(-money(row["amount"], row["tx_id"]))
 
 
 def load_trips():
@@ -236,7 +238,7 @@ def main():
     spent = lambda r: -money(r["amount"], r["tx_id"])
 
     business = [r for r in rows if r["class"] and classes[r["class"]]["kind"] == "business"]
-    sums = {"total": spent, "ruslan": lambda r: share(r, "ruslan"), "elisa": lambda r: share(r, "elisa")}
+    sums = {"total": spent, "ruslan": lambda r: filed(r, "ruslan"), "elisa": lambda r: filed(r, "elisa")}
     written = [
         write("business-by-person", [{k: g[k] for k in ("ruslan", "elisa")} for g in aggregate(business, [], sums, classes)]),
         write("business-by-category", aggregate(business, ["category"], sums, classes)),
@@ -295,7 +297,7 @@ def main():
     todo_trips = len(todo)
 
     sum_of = lambda rs, fn: sum((fn(r) for r in rs), Decimal(0))
-    ruslan, elisa = sum_of(business, lambda r: share(r, "ruslan")), sum_of(business, lambda r: share(r, "elisa"))
+    ruslan, elisa = sum_of(business, lambda r: filed(r, "ruslan")), sum_of(business, lambda r: filed(r, "elisa"))
     log(f"Business: {len(business)} rows, spent {sum_of(business, spent):,.2f}; "
           f"Ruslan {ruslan:,.2f}, Elisa {elisa:,.2f}, the rest is personal")
     log(f"Donations: {len(donations)} rows, {sum_of(donations, spent):,.2f}; Medical: {len(medical)} rows, {sum_of(medical, spent):,.2f}")

@@ -17,6 +17,11 @@ Do not use any memory directory outside the repository.
 - Downloaded bank CSVs always win. Statement-derived rows only fill dates the
   export does not cover, are generated once, named
   `<account>__from-statements__<first>_<last>.csv`, reviewed and committed.
+- A transaction's year is its bank record date (cash method; the date the
+  export gives). A December charge the bank records in January belongs to
+  the next year, in both directions; a line a prior year's return actually
+  deducted by its receipt date would get a `tx_id` rule making it
+  `not-relevant` here (none so far: 2024 took the standard deductions).
 - Classify transactions relevant to the tax return; everything else gets the
   single class `not-relevant` (no personal taxonomy). Blank = not reviewed yet.
   One exception: `priv-other-unrelated` (kind `not-relevant`) for private
@@ -26,6 +31,12 @@ Do not use any memory directory outside the repository.
   is only for donations with a receipt but no bank line. The totals stage
   reconciles both.
 - Deterministic processing; scripts stop with an error instead of guessing.
+- One note per thing, where its key lives: a transaction with a tx_id rule
+  is annotated in that rule's note (formula and reasoning together), any
+  other transaction or a receipt file in
+  `40-classification/manual-notes.csv`, and a `manual-receipts.csv` row
+  says only what the pairing needs. None of it goes into this file, which
+  keeps decisions and project state.
 - Exception by design: overlap between statement fills and exports is not
   policed by code beyond a date-range check and a printed date+amount
   comparison. Validating it (including weekend-shifted loan payments near the
@@ -356,6 +367,78 @@ Do not use any memory directory outside the repository.
   and Ruslan Suvorov business expenses"). No invoice is filed; the class expects a
   receipt from $75, so all three wires sit in
   `relevant-without-receipt.csv` until one is.
+- 2026-10-15: Loose receipts paired. Nine files in the owner folders had no
+  row (Next steps 1 had deferred them; stage 40 checked only listed rows).
+  Stage 40 now stops on any file under a `receipts/` or `donation-receipts/`
+  folder without a row (names compared case-insensitive and NFC-normalized,
+  as APFS does). User: Elisa's iPhone 16 (Apple Card 04-03 $1,137.95, net of
+  a trade-in), iPhone 14 and MacBook Pro renewed (Chase 4783 04-21 $446.09
+  and $982.49) and Ruslan's USB-C Ethernet adapter (Chase 4783 09-09 $21.54)
+  are `biz-office` by tx_id at share 1 for the folder's owner; IKEA (Citi
+  4226 05-24 $579.17) is business only for the desk and chair (next entry).
+  The Urth Caffe photo (2024-12-29, imported through the photo tool as
+  `photos/2024-12-29__IMG_6795.jpg` after a cold review found the loose
+  original) pairs with its 2025-01-02 line; the two
+  CHOC bills ($1,795.84, $771.81) are statements, not payments; Sand Canyon
+  Dental $74 (10-31) was paid with Mastercard 7714, not an account in the
+  data. The Apple Store $29 of 12-13 was found in Mail (ruslanvs@me.com,
+  Archive): the Genius Bar fee for a display replacement on the same iPhone
+  16 (repair R679452804), `biz-repairs` for Elisa by tx_id, both emails
+  filed; the Apple Store vendor default is gone, every line has a tx_id
+  rule. Elisa's business total $38,826 -> $41,874. Mail is searched across
+  accounts with JXA (`messages.whose` on dateReceived per mailbox); the
+  shell cannot read `~/Library/Mail`.
+- 2026-10-15: Shares are formulas. User's ask: one deterministic, uniform
+  way to compute the filed amount from the transaction, covering a plain
+  percentage, a receipt-specific computation and a hard-coded figure. Every
+  formula cell (`ruslan_formula` / `elisa_formula`, renamed from `_share`
+  the same day at the user's ask since the name had drifted; the trips file
+  keeps its `_share` fractions) is `=` + an expression over `amount` (numbers, `+ - * /`,
+  parentheses; parsed with `ast`, whitelisted, evaluated in Decimal):
+  `=amount*0.5`, `=(179.99+120.00+119.99)*1.0775` (IKEA desk and chair with
+  tax; groceries are untaxed, so a pre-tax fraction would be off),
+  `=59.99*1.0775` (Micro Center adapter), `=452.53` would be a figure as is.
+  A formula without `amount` needs a tx_id rule. Stage 40 writes
+  `ruslan_amount` / `elisa_amount` per row (six decimals, exact for the
+  usual fractions); stage 50 sums those and rounds once per group and no
+  longer interprets shares. The 384 formula cells were rewritten `x` ->
+  `=amount*x` (`1` -> `=amount`) in one pass; every per-class total is
+  unchanged, Elisa's by-person total moved one cent because the exact
+  452.52845 now enters the once-per-group rounding. User's choice: no
+  bare-fraction shorthand, one grammar, a bare number is an error. An
+  `items` mechanism (receipt lines in a second manual file with
+  proportional spreads) built the same day was dropped for it: the formula
+  in the rule, with the note naming the receipt lines, is the trail.
+- 2026-10-15: Notes for the record: `40-classification/manual-notes.csv`
+  (`tx_id,receipt,note`) holds free-form notes on a transaction and/or a
+  receipt file, anything worth remembering that is not a decision. Stage 40
+  validates the keys and writes a `notes` column into both classified
+  outputs and `receipts.csv`. User's rule the same day: the formula stays
+  in the review file and a thing has one note; so a tx_id rule's note is
+  copied into `notes` too (formula, result and reasoning on one row), the
+  iPhone repair cross-reference moved into the iPhone's rule, and the IKEA
+  receipt row was cut to a label (its article list lives in the rule note).
+  `manual-notes.csv` holds the Urth Caffe year-boundary note.
+- 2026-10-15: Year boundary settled: the bank record date governs (user:
+  cash method, so stick with the bank record). All nine Jan 2-3 lines with
+  December descriptions stay in 2025, including the two UNICEF $52.60 gifts
+  of 12/31 (12:21a and 12:25a Eastern). The 2024 pipeline had taken those
+  two from their receipts as manual donations dated 2024-12-30, and the
+  2024 return lists $503 of gifts on Schedule CA (540) Part II line 11, but
+  neither return deducted them: federal took the $29,200 standard deduction
+  (no Schedule A) and California the $11,080 standard deduction against
+  $603 itemized (Form 540 line 18; read from `2024/2024_TaxReturn.pdf`,
+  pages 23 and 33, whose text layer is garbled, so render them). Pub 526
+  (2025 edition, "When To Deduct"): a credit-card gift counts in the year
+  charged, a bank-account payment "on the date your financial institution
+  pays the amount", the statement date; these were debit-card payments the
+  Citi statement dates 01/02/2025. User: deduct them in 2025. A first cut
+  had excluded them by tx_id; reverted. Donations stay 12 rows $872.93.
+  Watch for 2025: with the $40,000 SALT cap and $21.7k of medical, 2025
+  may itemize where 2024 did not, so donation receipts matter this year.
+- 2026-10-15: A deny on `Edit(~/Library/CloudStorage/Box-Box/**)` in
+  `~/.claude/settings.json` blocked every edit here; the user removed it (an
+  allow or `!` carve-out cannot override a `~/`-anchored deny).
 
 ## Facts for later stages
 
@@ -369,6 +452,9 @@ Do not use any memory directory outside the repository.
   marked "For use in preparing 2025 Returns".
 - Citi loan 3314 statement of 2026-01-27 states $3,458.37 interest paid in 2025.
 - Citi exports cover only the last 18 months; download them early next year.
+- `40-classification/manual-receipts.csv` has CRLF line endings (its first
+  draft came from `csv.writer`); rewriting it through Python text mode turns
+  every line into a diff. Keep CRLF, or normalize it in a commit of its own.
 
 ## Next steps
 
@@ -378,10 +464,9 @@ Do not use any memory directory outside the repository.
    the judgment calls: T-Mobile July bill vs autopay, Mill Rose Inn quote vs
    charge, Hotel Caza OneKeyCash, Box declined attempt, Costco and Cursor
    without an amount, Uber and flydubai AED; the trip folders' 29 rows are
-   paired too). Then the remaining non-email receipts
-   (`shared/receipts/medical/*.pdf`, `elisa/receipts/*.pdf`,
-   `ruslan/receipts/*.pdf`) can join the same table.
-   `relevant-without-receipt.csv` (155 rows: lodging, medical, and the
+   paired too). The loose non-email receipts joined the table 2026-10-15
+   and stage 40 now refuses an unlisted receipt file.
+   `relevant-without-receipt.csv` (135 rows: lodging, medical, and the
    meals over $75 the sweep made business) shows where evidence is still
    missing; a receipt is optional.
 2. Classification review with the user, in this order (everything is a
@@ -412,8 +497,7 @@ Do not use any memory directory outside the repository.
    e. Flights: Qatar Airways $8,586, Spirit $293, Southwest $193, eDreams
       $26 (whose trips?); Emirates and flydubai shares (family tickets on
       the Dubai business trip); Delta (Sofiya's ticket).
-   f. Devices: Apple Store $1,167 (the 04-03 line looks like the iPhone 16
-      in `elisa/receipts/`), Micro Center $490 (June).
+   f. Devices: Micro Center $490 (June); Apple Store settled 2026-10-15.
    g. California DMV $379: business share of the registration.
    h. The 146 TODO rules in `classification.log`: 20 from 2024 (hotels
       50/50 per trip, Stripe gross vs net, Box split, card interest) and
@@ -423,6 +507,19 @@ Do not use any memory directory outside the repository.
       and flydubai, Delta). Dropping the TODO prefix accepts a draft;
       changing the class rejects it; "accept all trip meals" or similar
       is enough for Claude to strip the prefixes in bulk.
+   i. Year boundary: settled 2026-10-15, the bank record date governs (see
+      the decisions log); nothing excluded, the 2024 return deducted no
+      donations.
+   j. Device business-use shares: Elisa's iPhone 16, iPhone 14 and MacBook
+      are at 100% while T-Mobile service is 25/25; the IKEA pillow is
+      personal. Expensing items near $1,000 relies on the $2,500 de minimis
+      safe harbor election (statement with the return): confirm with the CPA.
+      The iPhone 16 cost ($1,137.95) is net of the $370 trade-in of an
+      iPhone 13 Pro Max: if that phone was expensed in 2024 the trade-in is
+      a disposition and the cost would be the gross $1,507.95; if it was
+      personal, the net figure is right (cold review 2026-10-15). Also: who
+      uses the renewed iPhone 14 bought 16 days after the iPhone 16 Pro Max;
+      if a family member, it is personal.
 3. Trip attribution of transactions (which spending belongs to which trip)
    was tried and dropped as not worth it for the return; the trips file now
    covers what the mileage deduction needs. The user said all 2025 trips in

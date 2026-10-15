@@ -100,7 +100,7 @@ receipts from the Yahoo `Expenses/2025` box are filed by whose expense they
 are under `10-sources/<owner>/receipts/email/` (`ruslan` for his business
 stack, `elisa` for hers, `shared` for the household, trips and anything
 split between the two of them; a receipt that mixes one person's business
-item with personal items stays with that person and the rule's share does
+item with personal items stays with that person and the rule's formula does
 the split); donation receipts go to `10-sources/shared/donation-receipts/`.
 Receipts that are not emails (hotel folios, photographed paper receipts,
 tickets) sit beside them, one folder per trip under
@@ -120,7 +120,9 @@ was made from). The tool needs exiftool and ImageMagick (`brew install
 exiftool imagemagick`) and checks every photo before writing anything. A file whose bytes equal an attachment of a
 filed email is a copy and is not kept either, the email being the source of
 record; stage 40 stops when a listed file duplicates an attachment of a
-listed email (files not in `manual-receipts.csv` are not checked). Two documents about the same
+listed email. Every file under a `receipts/` or `donation-receipts/` folder
+(CSV files and dotfiles aside) must have a row in `manual-receipts.csv`, or
+stage 40 stops and names it, so no filed receipt goes unnoticed. Two documents about the same
 booking of different kinds (a receipt and a folio, a confirmation and a
 bill) are both kept and both paired. A receipt whose owner is not decided
 yet would wait in `00-inbox/`.
@@ -136,7 +138,14 @@ list all later stages start from.
   or `in`, and empty for a zero amount.
 - `owner` and `account` come from the folder path under `10-sources/`;
   `account_kind` (checking, savings, credit-card, loan, manual) from the folder name.
-- `date` is the transaction date; `post_date` is kept where the bank exports it.
+- `date` is the bank's record date, as the export gives it; `post_date` is
+  kept where the bank exports one separately. It decides the tax year (cash
+  method, decision 2026-10-15): a December purchase that the bank records in
+  January belongs to the next year, in both directions (for donations
+  this follows Pub 526: a bank-account payment counts on the date the
+  bank pays it, as its statement shows). A line a prior year's return
+  actually deducted by its receipt date would get a `tx_id` rule making
+  it `not-relevant` here.
 - `source_kind` says where a row came from: `export`, `statement` or `manual`.
   `source_file` + `source_row` point at the exact line in that file; for
   statement rows the extracted CSV also names the PDF and its text line.
@@ -215,8 +224,8 @@ Ruslan/Elisa split and the business share belong to the rules, not to the
 class.
 
 `manual-classification-rules.csv` holds every rule, all of the same shape:
-columns `counterparty,pattern,account,direction,tx_id,class,ruslan_share,
-elisa_share,note`. The first five are predicates, each optional, at least
+columns `counterparty,pattern,account,direction,tx_id,class,ruslan_formula,
+elisa_formula,note`. The first five are predicates, each optional, at least
 one required: `counterparty` is the exact stage 30 name, `pattern` a regex on
 the description, `account` a regex on the account folder, `direction` in/out,
 `tx_id` one transaction. A rule matches a row when all its predicates hold.
@@ -224,7 +233,7 @@ the description, `account` a regex on the account folder, `direction` in/out,
 **Precedence is one principle: the most specific matching rule wins**, where
 specificity is the number of predicates set, and `tx_id` outranks everything.
 Among equally specific rules, one naming a counterparty wins outright over
-one that does not; rules still tied after that must agree on class and shares
+one that does not; rules still tied after that must agree on class and formulas
 or the run stops. Read in practice: "Chipotle -> not-relevant" (one
 predicate) is the everyday default; "Stripe, direction=in -> income" (two)
 refines it for deposits; a `tx_id` rule decides one transaction regardless.
@@ -235,15 +244,30 @@ The output's `class_rule` column shows the winning rule as its predicates
 with values (long patterns and account regexes cut to a prefix), so searching
 the rules file for that text finds it.
 
-Business and business-income classes carry the business shares per person
-(0 to 1, together at most 1; the remainder is personal); other classes must
-leave them blank. One transaction may have one `tx_id` rule; a `tx_id` no
+Business and business-income classes carry each person's business amount as
+a formula in `ruslan_formula` / `elisa_formula`, evaluated per transaction: `=`
+followed by numbers, `amount` (the transaction's absolute amount in USD),
+`+ - * /` and parentheses, nothing else. `=amount` is all of it,
+`=amount*0.5` half, `=amount*0.1261` the home office share, `=(179.99+120.00+119.99)*1.0775`
+the business lines of a mixed receipt with their sales tax, `=400/653*amount`
+one dish on a foreign receipt, `=452.53` a figure taken as is. A formula
+that does not mention `amount` is absolute dollars and is allowed only on a `tx_id` rule,
+since it would otherwise apply to every row of a vendor. The results must be
+positive and together at most the amount; stage 40 writes them per row as
+`ruslan_amount` / `elisa_amount` (up to six decimals, exact for the usual
+fractions) next to the formulas, and stage 50 sums those and rounds once per
+group. The formula in the rule, with a note naming the receipt lines it
+comes from, is the trail for a split receipt. Other classes must leave the
+formula cells blank. Edit the rules, and read the classified outputs that
+repeat the formulas, in a text editor: a spreadsheet would try to evaluate
+the `=` cells. One transaction may have one `tx_id` rule; a `tx_id` no
 longer in the data, or a `tx_id` rule that no longer wins its row, is an
 error, because a decision would silently stop applying.
 
 `classified-transactions.csv` is the stage 30 review columns (minus the
-stage 30 rule, which stays in the stage 30 file) plus `class`, the shares and
-`class_rule` (the winning rule's predicates with values),
+stage 30 rule, which stays in the stage 30 file) plus `class`, the
+formulas and their results (`ruslan_amount`, `elisa_amount`), `class_rule`
+(the winning rule's predicates with values), `receipt` and `notes`,
 sorted for review: unreviewed rows first, then `unclear`, then the
 tax-relevant classes grouped by class, then `not-relevant`, then `exclude`;
 within a group by counterparty, then in stage 30 order. This is the file to
@@ -282,10 +306,30 @@ file. Receipts never change a class: they are evidence, and a decision taken
 because of one is a `tx_id` rule whose note cites it. Not having a receipt
 disqualifies nothing.
 
+#### Notes
+
+One note per thing, in the file keyed by it, and nothing repeated:
+
+- a transaction with its own `tx_id` rule is annotated in that rule's
+  `note`, formula and reasoning together (what the receipt's lines were,
+  why the split, a cross-reference);
+- any other transaction, and a receipt file, is annotated in
+  `manual-notes.csv` (`tx_id,receipt,note`, at least one key; the `tx_id`
+  must be in the data, the receipt a row of `manual-receipts.csv`);
+- a `manual-receipts.csv` row says only what the pairing needs: a short
+  `item` label and a `note` for the checked escapes or the reason for no
+  bank line.
+
+None of it goes into `CLAUDE.md`. Stage 40 carries the notes into the
+`notes` column of both classified outputs (the winning `tx_id` rule's note
+first, then the `manual-notes.csv` notes on the transaction) and of
+`receipts.csv` (per file), several joined with ` | `, so the review file
+shows a decided row's formula, result and reasoning together.
+
 Both classified outputs carry a `receipt` column. Two reports show the
 pairing from each side: `receipts.csv` lists every receipt
 row with its transaction's date, counterparty, amount, account and class
-(rows without a transaction first), and `relevant-without-receipt.csv` lists
+and the notes on the file (rows without a transaction first), and `relevant-without-receipt.csv` lists
 the tax-relevant transactions that no receipt names and whose class expects
 one at that amount. The class list's `receipt_from` column holds the amount
 from which a receipt is expected, blank meaning never. The report sorts by
@@ -318,8 +362,9 @@ report lists.
 `50-totals/totals.py` aggregates the classified transactions into the numbers
 TurboTax asks for. Amounts are shown as money spent (an expense of -45.00
 counts as 45.00, a refund as -45.00, so refunds net out); `total` is the whole
-transaction, `ruslan` / `elisa` each person's business share (amount x
-share summed exactly over the group, rounded to the cent once), reported per
+transaction, `ruslan` / `elisa` each person's business amount as stage 40
+computed it from the rule's formula (summed exactly over the group, rounded
+to the cent once), reported per
 person since each of them files their own Schedule C; the rest of `total` is
 personal (rent at the home office percentages is most of it). Because each
 share is rounded on its own, `ruslan + elisa` can exceed `total` by a cent
