@@ -62,6 +62,26 @@ statement fill:
   `date,charity,amount,evidence,note`, for donations with a receipt in
   `donation-receipts/` but no matching bank line.
 
+Business trips for the mileage deduction live in
+`10-sources/shared/manual-trips.csv`, one row per driven leg: `trip`, `date`,
+`from`, `to`, `miles`, `geocoded`, `route`, `stays`, `ruslan_share`,
+`elisa_share`, `note`. A trip starts and ends at `Home, ...`, each leg's `to`
+is the next leg's `from`, `route` is the Google Maps directions link that
+shows the miles, and `stays`, on the first leg of a trip, names the hotel
+receipts that place you there.
+The first draft was written once by `10-sources/tools/draft_trips.py` from
+the hotel stays: the Expedia receipts (which print the hotel address and
+dates) plus `10-sources/shared/manual-stays.csv` for stays booked directly
+(`hotel,address,checkin,checkout,evidence,note`). The tool groups
+consecutive stays into trips, inserts home before and after, geocodes each
+stop with OpenStreetMap's Nominatim and routes it with the public OSRM
+router through `curl`; `geocoded` records how precisely each end was found
+(`address`, `name`, or `city` centre). Review the draft like any manual file:
+add the stops the hotels do not reveal, correct miles against the Maps link,
+set the shares, and drop the `TODO` prefix once a trip is confirmed. A blank
+line separates trips for the reader; CSV readers skip it. The tool refuses to
+overwrite an existing trips file.
+
 Donations are otherwise taken from the transaction data like everything else;
 the receipts in `10-sources/shared/donation-receipts/` are support, and the
 totals stage reconciles the two.
@@ -269,6 +289,9 @@ date, so one vendor's missing receipts sit together.
 | 250 | `ded-donations` | IRC §170(f)(8), IRS Topic 506: a contemporaneous written acknowledgment is required for a contribution of $250 or more; below that §170(f)(17) requires a bank record or a written communication naming the organization, the amount and the date, which the bank line gives |
 | blank | income, taxes paid, rent, loan and card interest, mileage, customer refunds, refunds of principal, transfers | evidenced by the W-2, 1099s, statements, the lease, the trip log or the Stripe record, not by receipts |
 
+The mileage rate itself: 70 cents per mile for business use from January 1,
+2025, IRS Notice 2025-5 (verified 2026-10-14 on irs.gov).
+
 Strictly, §274(d) and the regulation cover travel, gifts and listed
 property; applying the $75 line to every business expense class is this
 project's convention, chosen on 2026-10-14, and any class can be made
@@ -296,7 +319,13 @@ the rows of `10-sources/shared/manual-donations.csv` (a 2025 date, whole
 cents, the charity, and the receipt file under `10-sources/` in `evidence`;
 a row that repeats a bank donation is an error) and counts how many rows
 carry a receipt, the reconciliation the donation receipts need. `medical-by-counterparty.csv` is a first cut; what
-the medical deduction needs is not decided yet. `transfers-net.csv` nets the
+the medical deduction needs is not decided yet. `mileage-by-trip.csv` and
+`mileage-by-person.csv` come from `manual-trips.csv`: the script checks the
+legs (whole positive miles, dates, the chain from Home back to Home, shares
+identical within a trip), leaves out legs dated outside 2025, and reports
+each person's miles; TurboTax applies the standard mileage rate (70 cents
+per mile for 2025, Notice 2025-5). A trip whose note starts with `TODO`
+keeps the run `PROVISIONAL`. `transfers-net.csv` nets the
 `excl-transfer` rows per counterparty; they should net to zero once every
 account is in the data, and the run warns while they do not. Groups sort by
 class order where they have a class, then total descending. Unreviewed and

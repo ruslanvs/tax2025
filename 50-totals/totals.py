@@ -2,7 +2,8 @@
 """Stage 50: the numbers for TurboTax, aggregated from the classified transactions.
 
 Reads ../40-classification/classified-transactions.csv and manual-classes.csv, plus
-../10-sources/shared/manual-donations.csv (donations with a receipt but no bank line).
+../10-sources/shared/manual-donations.csv (donations with a receipt but no bank line) and
+../10-sources/shared/manual-trips.csv (driven legs of business trips).
 
 Conventions:
 - Amounts are shown as money spent: an expense of -45.00 counts as 45.00, a refund as
@@ -17,6 +18,12 @@ Conventions:
   total descending.
 - Transfers between our own accounts (`excl-transfer`) should net to zero once every
   account is in the data; the run prints the net per transfer counterparty as a check.
+- Mileage comes from manual-trips.csv (trip, date, from, to, miles, geocoded, route, stays,
+  ruslan_share, elisa_share, note), one row per driven leg. Checks: whole positive miles,
+  ISO date, each leg's `to` equal to the next leg's `from` within a trip, every trip
+  starting and ending at Home, shares 0..1 summing to at most 1 and identical on all legs
+  of a trip. Legs dated outside TAX_YEAR are reported and left out. Each person's miles are
+  miles x share summed exactly and rounded once; TurboTax applies the rate.
 
 Writes, next to this script:
 - business-by-person.csv         one row: ruslan, elisa
@@ -29,6 +36,9 @@ Writes, next to this script:
                                  (a first cut; what medical needs is not decided yet)
 - transfers-net.csv              counterparty, count, net (money out minus money in) for
                                  excl-transfer rows; non-zero nets are listed in the log
+- mileage-by-trip.csv            trip, first, last, legs, miles, ruslan, elisa, stays, note (dates,
+                                 stays and note from all legs; legs and miles from TAX_YEAR legs)
+- mileage-by-person.csv          person, miles (TurboTax applies the standard mileage rate)
 
 Usage: python3 50-totals/totals.py
 """
@@ -46,6 +56,7 @@ ROOT = STAGE_DIR.parent
 CLASSIFIED_FILE = ROOT / "40-classification" / "classified-transactions.csv"
 CLASSES_FILE = ROOT / "40-classification" / "manual-classes.csv"
 MANUAL_DONATIONS_FILE = ROOT / "10-sources" / "shared" / "manual-donations.csv"
+MANUAL_TRIPS_FILE = ROOT / "10-sources" / "shared" / "manual-trips.csv"
 
 OUTPUTS = {
     "business-by-person": ["ruslan", "elisa"],
@@ -55,7 +66,11 @@ OUTPUTS = {
     "donations-by-counterparty": ["counterparty", "count", "total", "with_receipt", "manual"],
     "medical-by-counterparty": ["category", "subcategory", "class", "counterparty", "count", "total"],
     "transfers-net": ["counterparty", "count", "net"],
+    "mileage-by-trip": ["trip", "first", "last", "legs", "miles", "ruslan", "elisa", "stays", "note"],
+    "mileage-by-person": ["person", "miles"],
 }
+TRIP_COLUMNS = ["trip", "date", "from", "to", "miles", "geocoded", "route", "stays", "ruslan_share", "elisa_share", "note"]
+HOME_PREFIX = "Home, "
 CLASSIFIED_COLUMNS = ["counterparty", "class", "description", "amount", "date", "account", "owner", "direction",
                       "ruslan_share", "elisa_share", "class_rule", "tx_id", "receipt"]
 SOURCES_DIR = ROOT / "10-sources"
@@ -96,6 +111,55 @@ def share(row, person):
     return -money(row["amount"], row["tx_id"]) * Decimal(text)
 
 
+def load_trips():
+    """Read the driven legs, check them, and return the tax-year legs grouped by trip."""
+    if not MANUAL_TRIPS_FILE.exists():
+        return {}, 0, set()
+    trips, outside = {}, 0
+    with open(MANUAL_TRIPS_FILE, newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        if reader.fieldnames != TRIP_COLUMNS:
+            raise StageError(f"{MANUAL_TRIPS_FILE.name}: columns must be {TRIP_COLUMNS}, got {reader.fieldnames}")
+        legs = [(reader.line_num, row) for row in reader]   # blank lines between trips are skipped
+    for line, row in legs:
+        where = f"{MANUAL_TRIPS_FILE.name} line {line}"
+        try:
+            when = date.fromisoformat(row["date"])
+        except ValueError:
+            raise StageError(f"{where}: date {row['date']!r} must be YYYY-MM-DD")
+        if not re.fullmatch(r"[1-9]\d*", row["miles"]):
+            raise StageError(f"{where}: miles {row['miles']!r} must be a positive whole number")
+        for person in ("ruslan", "elisa"):
+            if not SHARE.fullmatch(row[f"{person}_share"] or "0"):
+                raise StageError(f"{where}: {person}_share {row[person + '_share']!r} must be a number from 0 to 1")
+        if Decimal(row["ruslan_share"] or 0) + Decimal(row["elisa_share"] or 0) > 1:
+            raise StageError(f"{where}: shares add up to more than 1")
+        if not row["from"] or not row["to"]:
+            raise StageError(f"{where}: from and to are required")
+        row["_line"], row["_date"] = where, when
+        if when.year != TAX_YEAR:
+            outside += 1
+        trips.setdefault(row["trip"], []).append(row)
+    for trip, legs in trips.items():
+        if not legs[0]["from"].startswith(HOME_PREFIX) or not legs[-1]["to"].startswith(HOME_PREFIX):
+            raise StageError(f"{legs[0]['_line']}: trip {trip!r} must start and end at {HOME_PREFIX!r}")
+        for leg in legs[1:]:
+            if leg["from"].startswith(HOME_PREFIX):
+                raise StageError(f"{leg['_line']}: a leg from Home can only open a trip; is {trip!r} two trips under one id?")
+        for leg in legs[:-1]:
+            if leg["to"].startswith(HOME_PREFIX):
+                raise StageError(f"{leg['_line']}: a leg to Home can only close a trip; is {trip!r} two trips under one id?")
+        for a, b in zip(legs, legs[1:]):
+            if a["to"] != b["from"]:
+                raise StageError(f"{b['_line']}: leg starts at {b['from']!r} but the previous leg ended at {a['to']!r}")
+            if b["_date"] < a["_date"]:
+                raise StageError(f"{b['_line']}: leg dated {b['date']} comes after a leg dated {a['date']}")
+            if (a["ruslan_share"], a["elisa_share"]) != (b["ruslan_share"], b["elisa_share"]):
+                raise StageError(f"{b['_line']}: shares differ from the first leg of trip {trip!r}")
+    todo = {t for t, legs in trips.items() if any(l["note"].startswith("TODO") for l in legs)}
+    return trips, outside, todo
+
+
 def write(name, rows):
     path = STAGE_DIR / f"{name}.csv"
     with open(path, "w", newline="", encoding="utf-8") as fh:
@@ -105,6 +169,11 @@ def write(name, rows):
             writer.writerow({k: (f"{v.quantize(CENT, ROUND_HALF_UP):.2f}" if isinstance(v, Decimal) else v)
                              for k, v in row.items()})
     return path
+
+
+def whole(value):
+    """Miles: whole when they are whole, else to the half."""
+    return int(value) if value == value.to_integral_value() else f"{value:.1f}"
 
 
 def aggregate(rows, key_fields, sums, classes):
@@ -182,19 +251,39 @@ def main():
     transfers = aggregate([r for r in rows if r["class"] == "excl-transfer"], ["counterparty"], {"net": spent}, classes)
     written.append(write("transfers-net", transfers))
 
+    trips, outside, todo = load_trips()
+    by_trip, miles = [], {"ruslan": Decimal(0), "elisa": Decimal(0)}
+    for trip, legs in trips.items():
+        in_year = [l for l in legs if l["_date"].year == TAX_YEAR]
+        total_miles = sum(int(l["miles"]) for l in in_year)
+        shares = {p: total_miles * Decimal(legs[0][f"{p}_share"] or 0) for p in miles}
+        for p in miles:
+            miles[p] += shares[p]
+        by_trip.append({"trip": trip, "first": legs[0]["date"], "last": legs[-1]["date"], "legs": len(in_year), "miles": total_miles,
+                        "ruslan": whole(shares["ruslan"]), "elisa": whole(shares["elisa"]), "stays": "; ".join(l["stays"] for l in legs if l["stays"]),
+                        "note": "; ".join(l["note"] for l in legs if l["note"])})
+    written.append(write("mileage-by-trip", by_trip))
+    written.append(write("mileage-by-person", [{"person": p, "miles": whole(miles[p])} for p in miles]))
+    todo_trips = len(todo)
+
     sum_of = lambda rs, fn: sum((fn(r) for r in rs), Decimal(0))
     ruslan, elisa = sum_of(business, lambda r: share(r, "ruslan")), sum_of(business, lambda r: share(r, "elisa"))
     print(f"Business: {len(business)} rows, spent {sum_of(business, spent):,.2f}; "
           f"Ruslan {ruslan:,.2f}, Elisa {elisa:,.2f}, the rest is personal")
     print(f"Donations: {len(donations)} rows, {sum_of(donations, spent):,.2f}; Medical: {len(medical)} rows, {sum_of(medical, spent):,.2f}")
+    print(f"Mileage: {len(by_trip)} trips, {sum(t['miles'] for t in by_trip)} miles in {TAX_YEAR}; Ruslan {miles['ruslan']:,.0f}, "
+          f"Elisa {miles['elisa']:,.0f}"
+          + (f"; {outside} leg(s) outside {TAX_YEAR} left out" if outside else "") + (f"; {todo_trips} trip(s) still TODO" if todo_trips else ""))
     net = sum_of(transfers, lambda g: g["net"])
     if net:
         print(f"WARNING transfers net to {net:+,.2f} instead of 0 (an account outside the data?): "
               + "; ".join(f"{g['counterparty']} {g['net']:+,.2f}" for g in transfers if g["net"]))
     print("Wrote " + ", ".join(str(p.relative_to(ROOT)) for p in written))
     pending = sum(1 for r in rows if not r["class"] or r["class"] == "unclear")
-    if pending:
-        print(f"PROVISIONAL: {pending} rows are unreviewed or unclear and feed nothing; finish stage 40 first")
+    if pending or todo_trips:
+        reasons = ([f"{pending} rows are unreviewed or unclear and feed nothing"] if pending else []) \
+                  + ([f"{todo_trips} trip(s) carry a TODO"] if todo_trips else [])
+        print("PROVISIONAL: " + "; ".join(reasons))
     else:
         print("FINAL: every row has a class (TODO notes and warnings are stage 40's verdict, check it too)")
 

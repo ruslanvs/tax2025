@@ -8,13 +8,16 @@
 ├── 10-sources/                    everything the pipeline reads; written once, never generated
 │   ├── tools/
 │   │   ├── extract_statement_transactions.py   one-time: fills export gaps from PDF statements
-│   │   └── export_mail_mailbox.js              one-time: exports an Apple Mail mailbox as .eml receipts
+│   │   ├── export_mail_mailbox.js              one-time: exports an Apple Mail mailbox as .eml receipts
+│   │   └── draft_trips.py                      one-time: drafts manual-trips.csv from the hotel stays (Nominatim + OSRM via curl)
 │   ├── ruslan/ | elisa/ | shared/
 │   │   ├── accounts/<institution-kind-last4>/
 │   │   │   ├── csv/                   downloaded bank export (always used as-is)
 │   │   │   ├── statements/            PDF statements (evidence)
 │   │   │   └── csv-from-statements/   only where the export has a gap; produced once by tools/
 │   │   ├── manual-transactions.csv   transactions found in neither export nor statement fill
+│   │   ├── manual-stays.csv       (shared) hotel stays booked directly, for the trips draft
+│   │   ├── manual-trips.csv       (shared) driven legs of business trips, drafted once by tools/draft_trips.py
 │   │   ├── tax-forms/             W-2, 1099, 1095, ...
 │   │   ├── receipts/              supporting evidence for specific transactions (e.g. receipts/medical/)
 │   │   │   ├── email/             receipts exported from Mail, filed by whose expense they are
@@ -49,7 +52,9 @@
     ├── business-by-counterparty.csv  generated: business spend per class and counterparty, with each person's share
     ├── donations-by-counterparty.csv generated: donations per charity, with receipt and manual-donation counts
     ├── medical-by-counterparty.csv   generated: medical spend per class and provider (first cut)
-    └── transfers-net.csv             generated: excl-transfer rows netted per counterparty (should be zero)
+    ├── transfers-net.csv             generated: excl-transfer rows netted per counterparty (should be zero)
+    ├── mileage-by-trip.csv           generated: miles per trip with each person's share
+    └── mileage-by-person.csv         generated: miles per person (TurboTax applies the rate)
 ```
 
 Inside a stage folder, files a human edits carry `manual-` in the name; everything

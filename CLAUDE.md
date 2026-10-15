@@ -228,6 +228,31 @@ Do not use any memory directory outside the repository.
   Reader hardening on the way: a manual CSV row with more fields than
   columns (a comma in an unquoted cell) is a one-line error.
 
+- 2026-10-14: Mileage built. `10-sources/tools/draft_trips.py` drafted
+  `10-sources/shared/manual-trips.csv` (14 trips, 51 legs, 11,578 miles,
+  11,212 of them dated 2025)
+  from the Expedia receipts plus `manual-stays.csv` (Shashi and Hyatt
+  Centric July, Crazy Horse campground, the direct Azure Palm night):
+  consecutive stays form a trip, Home before and after, Nominatim geocoding
+  with address / name / city-centre fallback recorded in `geocoded`, OSRM
+  driving distance, Google Maps link per leg. Sofitel Barcelona skipped (no
+  driving). Python's urllib cannot verify TLS on this machine, so the tool
+  calls both services through curl. Stage 50 validates the legs (chain from
+  Home to Home, whole miles, shares identical per trip), leaves out legs
+  outside 2025 (the 2024-12-31 drive to Tempe), writes `mileage-by-trip.csv`
+  and `mileage-by-person.csv` (miles only, TurboTax applies the 70 cents of
+  Notice 2025-5; user's choice), and stays
+  PROVISIONAL while any trip note starts with TODO. All 14 are TODO: the
+  user confirms stops, miles and split per trip. First run at 50/50:
+  5,606 miles each. Cold review 2026-10-14: stage 50 now rejects a Home leg
+  that does not open or close its trip (two trips under one id), legs out
+  of date order, and reports each trip's dates, stays and note from all its
+  legs (miles from the 2025 legs only); the tool merges stays that geocode
+  to one point without breaking the chain, reads US vs foreign from the
+  receipt and stops on an unreadable address, accepts a geocoding hit only
+  if it names the expected city, groups by the latest checkout so far,
+  calls curl with --fail and a timeout, and writes LF.
+
 ## Facts for later stages
 
 - Receipt thresholds for tax year 2025, verified 2026-10-14 against the
@@ -262,19 +287,24 @@ Do not use any memory directory outside the repository.
    Fullscript and Dandelion payouts, Apex Energetics, foreign trips, Islamic
    Center, T-Mobile shares), then the 20 TODO rules (hotels 50/50 from 2024,
    card interest as business, Stripe gross vs net, Box split).
-3. Trips: attribution was tried (window + signature regexes, then an explicit
-   tx_id list) and dropped as not worth it for the return; revisit only when
-   the mileage deduction needs trips with dates and miles. The user said all
-   2025 trips in the data were business trips (Arizona Jan, Istanbul+Spain
-   Jul, Bay Area Jul, Arizona+Nevada Aug, Desert Hot Springs Sep, Dubai Dec).
+3. Trip attribution of transactions (which spending belongs to which trip)
+   was tried and dropped as not worth it for the return; the trips file now
+   covers what the mileage deduction needs. The user said all 2025 trips in
+   the data were business trips (Arizona Jan, Istanbul+Spain Jul, Bay Area
+   Jul, Arizona+Nevada Aug, Desert Hot Springs Sep, Dubai Dec).
 4. Receipts still missing on trips: the direct Azure Palm Hot Springs
    booking of 2025-09-09 ($336.00 plus the property charges on 09-10 to
    09-12) has no receipt (user noted it); Expedia 73275912952075 (charged
    and refunded 2025-10-17) has no download. `relevant-without-receipt.csv`
    lists both.
-5. Mileage: build the trips file and the miles summary from the Expedia
-   folder (see the 2026-10-14 design note); 2024 had 15,596 business miles
-   over 38 trips, split equally between Ruslan and Elisa.
+5. Trips review with the user: `10-sources/shared/manual-trips.csv`, trip
+   by trip. Known gaps the hotels do not reveal: the July trip has no stay
+   for the night of Jul 22 although Jul 23 was spent in Elk Grove and Jul
+   24 in Fresno (receipts), so the legs after Hyatt Centric need stops; the
+   August trip's Grand Canyon days (Aug 7-11 purchases) sit between Maswik
+   and Sedona. Also fix the 2024-derived rules that class Grand Canyon
+   dining and gift shops and Havasu Adventure Co as lodging. 2024 had
+   15,596 business miles over 38 trips, split equally.
 6. Transfers do not net: `50-totals/transfers-net.csv` shows -14,443.52
    over 199 `excl-transfer` rows (Elisa Salamova +47,411 and Ruslan's
    own-transfer bucket -50,316 are the big ones, so the generic buckets hide
