@@ -22,7 +22,7 @@ Apple Card,,,,,excl-card-payment,,,
 Apple Card (balance transfer),,,,,excl-card-payment,,,
 Synchrony Bank,,,,,excl-card-payment,,,
 Synchrony Bank (TJX Rewards card),,,,,excl-card-payment,,,
-Chase Account 1123,,,,,unclear,,,Chase account not in sources: whose is it?
+Chase Account 1123,,,,,excl-transfer,,,"internal transfer to a family member's Chase account outside this project (user 2026-10-15); the counter-account is not in the data, so transfers-net shows it"
 Chase Account 2921,,,,,unclear,,,Chase account not in sources: whose is it?
 Chase Account 9711,,,,,unclear,,,Chase account not in sources: whose is it?
 IRS,,,in,,excl-federal-refund,,,
@@ -30,16 +30,17 @@ California Franchise Tax Board,,,in,,inc-state-refund,,,1099-G
 Costco (cash reward),,,,,not-relevant,,,rebate on own purchases
 Netskope,,,,,inc-w2,,,
 Stripe,,,in,,biz-income-receipts,=amount,,TODO 2024 took income from Stripe reports (gross) rather than net bank deposits; decide which
-Stripe,,,out,,unclear,,,Stripe debit: refund or fee?
+Stripe,,,out,,unclear,,,"Stripe ACH debits $12.33 (03-17), $18.50 (04-11), $12.33 (06-12): Stripe pulling a negative balance, a refund (biz-other-refunds) or a fee (biz-other-processor-fees); decide from the Stripe report together with the gross-vs-net question"
 Chase (interest),,,,,inc-interest,,,
 Citibank (interest),,,,,inc-interest,,,
 "Charles Schwab (interest, rebates)",,,,,inc-interest,,,
+"Charles Schwab (interest, rebates)",ATM Fee Rebate,,,,not-relevant,,,"a reimbursement of an ATM fee, not income (user 2026-10-15: fee rebates are not interest)"
 Fullscript,,,in,,unclear,,,practitioner payouts? Elisa business income
 Fullscript,,,out,,unclear,,,supplements: personal (2024) or inventory for Elisa's practice?
-Dandelion Payments,,,,,unclear,,,payout platform: Elisa business income?
+Dandelion Payments,,,,,priv-other-unrelated,,,private (user 2026-10-15)
 PayPal,,,,,unclear,,,source of the PayPal transfers?
 Unum Insurance,,,,,unclear,,,benefit payment: taxable if the premiums were employer-paid
-Cash deposit,,,,,unclear,,,source of the deposit?
+Cash deposit,,,,,not-relevant,,,unrelated to the return (user 2026-10-15)
 Mobile check deposit,,,,,unclear,,,source of the deposit?
 Alzhan Imashev,,,,,priv-other-unrelated,,,private money with an individual (user 2026-10-15)
 Roman Rubtsov,,,,,priv-other-unrelated,,,private money with an individual (user 2026-10-15)
@@ -56,13 +57,13 @@ Galina Shubik,,,,,unclear,,,"payment from an individual: gift, repayment or inco
 Maxim Korablev,,,,,unclear,,,"payment from an individual: gift, repayment or income?"
 Lyudmyla Maltseva,,,,,unclear,,,"payment from an individual: gift, repayment or income?"
 Tatiana Li,,,,,unclear,,,"payment from an individual: gift, repayment or income?"
-Christina Yi,,,,,unclear,,,"payment from an individual: gift, repayment or income?"
-Bagila Orazaliyeva,,,,,unclear,,,"payment from an individual: gift, repayment or income?"
+Christina Yi,,,,,not-relevant,,,unrelated (user 2026-10-15)
+Bagila Orazaliyeva,,,,,not-relevant,,,"in and out, unrelated (user 2026-10-15)"
 Viktoriia Korneeva,,,,,unclear,,,"payment from an individual: gift, repayment or income?"
-Victor Babalau,,,,,biz-other-education,=amount*0.5,=amount*0.5,executive development retreats; 50/50 confirmed by the user 2026-10-15
+Victor Babalau,,,,,biz-other-professional-development,=amount*0.5,=amount*0.5,executive development retreats; 50/50 confirmed by the user 2026-10-15
 Citibank (wire fees),INCOMING WIREFEE,,,,priv-other-unrelated,,,follows the incoming wires (private)
-Citibank (wire fees),to Victor Babala,,,,biz-other-education,=amount*0.5,=amount*0.5,follows the Victor Babalau wires
-Chase (wire fees),,,,,unclear,,,follows the classification of the wires
+Citibank (wire fees),to Victor Babala,,,,biz-other-bank-fees,=amount*0.5,=amount*0.5,"the two $35 fees for the Victor Babalau wires, a business expense split 50/50; a fee takes the kind and formulas of what it relates to but its own class (user 2026-10-15)"
+Chase (wire fees),,,,,biz-other-bank-fees,=amount*0.5,=amount*0.5,"the $40 CONSUMER ONLINE USD INTL WIRE FEE of 05-30 is the fee for the $2,266 Victor Babalau wire of the same day, a business expense split 50/50; a fee takes the kind and formulas of what it relates to but its own class (user 2026-10-15)"
 Diana Suvorova,,,,,not-relevant,,,family
 Allen Suvorov,,,,,not-relevant,,,family
 Amazon Web Services,,,,,biz-other-cloud,=amount,,2024: APPLE.COM/BILL counted as cloud/developer services
@@ -91,7 +92,7 @@ Chase (card interest),,,,,biz-interest-card,=amount,,TODO 2024 treated all card 
 Citi (card interest and fees),,,,,biz-interest-card,=amount,,TODO 2024 treated all card interest as business; confirm
 Micro Center,,,,,unclear,,,device purchase: office expense per CPA if for business; whose?
 Apex Energetics,,,,,priv-other-unrelated,,,"private purchases for others, not Elisa's practice (user 2026-10-15; 2024 had seminars as education, none claimed for 2025)"
-Easyship,,,,,unclear,,,shipping: Elisa's business?
+Easyship,,,,,priv-other-unrelated,,,"private shipping, not Elisa's practice (user 2026-10-15)"
 EGL Ship,,,,,unclear,,,shipping: Elisa's business?
 Uline,,,,,unclear,,,shipping: Elisa's business?
 Bo Feng,,,,,biz-home-rent,=amount*0.1261,=amount*0.0766,rent; full amount also feeds the renter's credit
@@ -156,7 +157,8 @@ Quick Quack Car Wash,,,,,not-relevant,,,
 AutoZone,,,,,not-relevant,,,
 LAX Parking (P3/P4),,,,,not-relevant,,,
 John Wayne Airport (parking),,,,,not-relevant,,,
-California DMV,,,,,unclear,,,registration: business share as in 2024 ($100)?
+California DMV,,,,,not-relevant,,,"the $45 ACH of 04-24 and the $6.54 card fee of 07-30 are unrelated (user 2026-10-15); the registration itself is decided by tx_id"
+,,,,196c007bdde4,ded-car-registration,,,"California DMV 07-30 car registration $327.00 of the personal car: the $75 vehicle license fee is the deductible part (personal property tax, Schedule A line 5c), the rest is not (user 2026-10-15). TurboTax: Deductions & Credits > Cars and Other Things You Own > Car Registration Fees, enter $75; the row is in 50-totals/deductions-by-counterparty.csv"
 Dr. Sean Breen,,,,,ded-medical-doctors,,,
 Dr. Jenny Mann,,,,,ded-medical-doctors,,,
 Dr. Zhanna Pinkus,,,,,ded-medical-doctors,,,
@@ -320,12 +322,12 @@ Paysend,,,,,not-relevant,,,
 Sergey Reznikov,,,,,not-relevant,,,
 Firaya Mamlyutova (PayPal),,,,,not-relevant,,,
 US Passport Services,,,,,not-relevant,,,
-Chase (bank fees),,,,,not-relevant,,,
+Chase (bank fees),,,,,not-relevant,,,"standalone fees on personal use: the $3 non-Chase ATM fee (checking 2373) and the $5 monthly fee (savings 0067); a fee on an account used for the business would be biz-other-bank-fees (user 2026-10-15)"
 Cash withdrawal,,,,,not-relevant,,,
 USPS,,,,,not-relevant,,,
 FedEx,,,,,not-relevant,,,
 David Ashur Carpet Cleaning,,,,,not-relevant,,,
-Check,,,,,unclear,,,payee not in the description
+Check,,,,,not-relevant,,,"checks 628 ($195) and 629 ($5), unrelated (user 2026-10-15)"
 Zelle to 713-992-7565,,,,,unclear,,,who is this?
 Alexandra Alekhina,,,,,not-relevant,,,
 Inna Meleshko,,,,,not-relevant,,,
@@ -504,9 +506,9 @@ Kobach (PayPal),,,,,not-relevant,,,TODO online purchase (Claude 2026-10-14 draft
 Ningbo Cotek (PayPal),,,,,not-relevant,,,TODO online purchase (Claude 2026-10-14 draft by precedent)
 Onearthing,,,,,not-relevant,,,"TODO bought and refunded, nets to zero (Claude 2026-10-14 draft by precedent)"
 Oceanbox,,,,,not-relevant,,,"TODO bought and refunded, nets to zero (Claude 2026-10-14 draft by precedent)"
-Farmacia R. Torello,,,,,ded-medical-pharmacy,,,"TODO pharmacy on the Spain trip, classed like CVS and Walgreens; confirm it was medicine (Claude 2026-10-14)"
-Istanbul Airport pharmacy,,,,,ded-medical-pharmacy,,,"TODO pharmacy on the Spain trip, classed like CVS and Walgreens; confirm it was medicine (Claude 2026-10-14)"
-Queen of the Thrones,,,,,unclear,,,"supplements bought on the Schwab account: personal (ded-medical-supplements?) or inventory for Elisa's practice, same question as Fullscript"
+Farmacia R. Torello,,,,,ded-medical-pharmacy,,,"pharmacy on the Spain trip, classed like CVS and Walgreens (user 2026-10-15: medical bills are ded-medical-*)"
+Istanbul Airport pharmacy,,,,,ded-medical-pharmacy,,,"pharmacy on the Spain trip, classed like CVS and Walgreens (user 2026-10-15: medical bills are ded-medical-*)"
+Queen of the Thrones,,,,,ded-medical-supplements,,,"Elisa's own health products (castor oil packs), not practice inventory (user 2026-10-15)"
 P-Sciences,,,,,unclear,,,"supplements bought on the Schwab account: personal (ded-medical-supplements?) or inventory for Elisa's practice, same question as Fullscript"
 Get Nektr,,,,,unclear,,,"supplements bought on the Schwab account: personal (ded-medical-supplements?) or inventory for Elisa's practice, same question as Fullscript"
 Ketone-IQ,,,,,unclear,,,"supplements bought on the Schwab account: personal (ded-medical-supplements?) or inventory for Elisa's practice, same question as Fullscript"
@@ -519,7 +521,8 @@ Amprenta LLC,,,,,unclear,,,"$300 by Zelle x2 from the Schwab account, unknown se
 Idemclub,,,,,unclear,,,"$101, unknown online merchant"
 Maria Elena Torres,,,,,unclear,,,"$50 Square payment to an individual, Newport Beach"
 Chase Account 3191,,,,,unclear,,,Chase account not in sources: whose is it?
-Citi transfer (unidentified),,,,,unclear,,,"Citi ""Transfer to"" with no destination, $3,000 on 09-29 and $700 on 10-03: where to?"
+,,,,98ee1ff492fe,excl-card-payment,,,"Citi ""Transfer to"" $3,000 on 09-29 (Mon) matches PAYMENT THANK YOU $3,000 on citi-cred-card-4226 of 09-27 (Sat, tx 816d093ccb3e), the only unexplained $3,000 debit in those days: a card payment (Claude 2026-10-15 by matching)"
+,,,,518a5420e154,excl-card-payment,,,"Citi ""Transfer to"" $700 on 10-03 matches PAYMENT THANK YOU $700 on citi-cred-card-2724 the same day (tx 5c919f352444): a card payment (Claude 2026-10-15 by matching)"
 PMUSA (parking),,,,,biz-vehicle-parking,=amount*0.5,=amount*0.5,TODO ParkMobile in Berkeley on the Bay Area trips (photo receipts) (Claude 2026-10-14 draft)
 Parking and transit,SAN FRANCISCO|BERKELEY|SACRAMENTO|PISMO|BURLINGAME|TEMPE|LAGUNA BEACH|NEWPORT BEACH|SANTA MONICA,,,,biz-vehicle-parking,=amount*0.5,=amount*0.5,"TODO parking on business trips and at offsite-session venues (2024 treated Laguna Beach, Newport Beach and Santa Monica parking as 50/50) (Claude 2026-10-14 draft; Clipper transit reloads left to the local default)"
 Parking and transit,,,,,not-relevant,,,"TODO local parking (OC Parks, Ace Parking Laguna Hills, Metropolis): personal unless it was an offsite session (Claude 2026-10-14 draft)"

@@ -34,6 +34,10 @@ Writes, next to this script:
                                  receipt), manual (rows from manual-donations.csv)
 - medical-by-counterparty.csv    category, subcategory, class, counterparty, count, total
                                  (a first cut; what medical needs is not decided yet)
+- deductions-by-counterparty.csv the other deduction classes (rent, car registration):
+                                 category, subcategory, class, form, counterparty, count,
+                                 total, notes (the rows' notes, where the deductible part
+                                 of a line is stated)
 - transfers-net.csv              counterparty, count, net (money out minus money in) for
                                  excl-transfer rows; non-zero nets are listed in the log
 - private-by-counterparty.csv    counterparty, count, in, out, net (in minus out) for
@@ -68,6 +72,7 @@ OUTPUTS = {
     "business-by-counterparty": ["category", "subcategory", "class", "counterparty", "count", "total", "ruslan", "elisa"],
     "donations-by-counterparty": ["counterparty", "count", "total", "with_receipt", "manual"],
     "medical-by-counterparty": ["category", "subcategory", "class", "counterparty", "count", "total"],
+    "deductions-by-counterparty": ["category", "subcategory", "class", "form", "counterparty", "count", "total", "notes"],
     "transfers-net": ["counterparty", "count", "net"],
     "private-by-counterparty": ["counterparty", "count", "in", "out", "net"],
     "mileage-by-trip": ["trip", "first", "last", "legs", "miles", "ruslan", "elisa", "stays", "note"],
@@ -273,6 +278,20 @@ def main():
     medical = [r for r in rows if r["class"].startswith("ded-medical")]
     written.append(write("medical-by-counterparty", aggregate(medical, ["category", "subcategory", "class", "counterparty"], {"total": spent}, classes)))
 
+    # the other deduction classes (rent, car registration): whole amounts, with the rows' notes, since
+    # the deductible part of such a line is often stated in its tx_id rule's note rather than computed
+    other = [r for r in rows if r["class"] and classes[r["class"]]["kind"] == "deduction"
+             and r["class"] != "ded-donations" and not r["class"].startswith("ded-medical")]
+    keys = ["category", "subcategory", "class", "form", "counterparty"]
+    notes = {}
+    for r in other:
+        if r["notes"] and r["notes"] not in notes.setdefault(tuple(r[k] for k in keys), []):
+            notes[tuple(r[k] for k in keys)].append(r["notes"])
+    deductions = aggregate(other, keys, {"total": spent}, classes)
+    for g in deductions:
+        g["notes"] = " | ".join(notes.get(tuple(g[k] for k in keys), []))
+    written.append(write("deductions-by-counterparty", deductions))
+
     transfers = aggregate([r for r in rows if r["class"] == "excl-transfer"], ["counterparty"], {"net": spent}, classes)
     written.append(write("transfers-net", transfers))
 
@@ -300,7 +319,8 @@ def main():
     ruslan, elisa = sum_of(business, lambda r: filed(r, "ruslan")), sum_of(business, lambda r: filed(r, "elisa"))
     log(f"Business: {len(business)} rows, spent {sum_of(business, spent):,.2f}; "
           f"Ruslan {ruslan:,.2f}, Elisa {elisa:,.2f}, the rest is personal")
-    log(f"Donations: {len(donations)} rows, {sum_of(donations, spent):,.2f}; Medical: {len(medical)} rows, {sum_of(medical, spent):,.2f}")
+    log(f"Donations: {len(donations)} rows, {sum_of(donations, spent):,.2f}; Medical: {len(medical)} rows, {sum_of(medical, spent):,.2f}; "
+        f"other deductions: {len(other)} rows, {sum_of(other, spent):,.2f}")
     log(f"Mileage: {len(by_trip)} trips, {sum(t['miles'] for t in by_trip)} miles in {TAX_YEAR}; Ruslan {miles['ruslan']:,.0f}, "
           f"Elisa {miles['elisa']:,.0f}"
           + (f"; {outside} leg(s) outside {TAX_YEAR} left out" if outside else "") + (f"; {todo_trips} trip(s) still TODO" if todo_trips else ""))

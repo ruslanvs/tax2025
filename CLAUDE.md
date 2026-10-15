@@ -361,7 +361,7 @@ Do not use any memory directory outside the repository.
   verdict), so an existing kind with its own class is enough.
 - 2026-10-15: Victor Babalau wires ($14,016: $2,266 May 30 from Chase,
   $9,750 Jul 2 and $2,000 Jul 16 from Citi, Spanish IBAN, plus two $35
-  fees) are executive development retreats (user): `biz-other-education`
+  fees) are executive development retreats (user): `biz-other-professional-development`
   (Continuing education and training, Schedule C 27a), the existing class,
   50/50 (user confirmed; the May wire memo also reads "from Elisa Salamova
   and Ruslan Suvorov business expenses"). No invoice is filed; the class expects a
@@ -436,6 +436,58 @@ Do not use any memory directory outside the repository.
   had excluded them by tx_id; reverted. Donations stay 12 rows $872.93.
   Watch for 2025: with the $40,000 SALT cap and $21.7k of medical, 2025
   may itemize where 2024 did not, so donation receipts matter this year.
+- 2026-10-15: Review batch (user, case by case; business classes keep
+  2024's): Bagila Orazaliyeva (in and out), Christina Yi, cash deposits,
+  checks 628/629 and the DMV $45 ACH and $6.54 card fee are
+  `not-relevant`; Dandelion Payments and Easyship are
+  `priv-other-unrelated`; Chase Account 1123 transfers are
+  `excl-transfer` (a family member's account outside the project; the net
+  stays open in transfers-net); the DMV registration of 07-30 ($327) is the
+  personal car's, and only its $75 vehicle license fee is deductible, as
+  personal property tax on Schedule A line 5c: new class
+  `ded-car-registration` (kind deduction, no formula; the $75 is in the
+  rule note), and stage 50 gained `deductions-by-counterparty.csv` for the
+  deduction classes that had no report (rent, this one), carrying the rows'
+  notes so the deductible part is visible next to the whole amount
+  (TurboTax: Cars and Other Things You Own > Car Registration Fees). A
+  first cut had put it under the business class, as 2024 did with $100;
+  the user corrected it. The two Citi
+  "Transfer to" lines carry no destination on the statements either, but
+  each matches a Citi card's PAYMENT THANK YOU: $700 on 10-03 = card 2724
+  same day, $3,000 on 09-29 = card 4226 on 09-27 (the only unexplained
+  $3,000 debit in those days); both `excl-card-payment` by tx_id, the
+  bucket's vendor rule removed. The $40 Chase wire fee of 05-30 is the fee
+  for the $2,266 Victor Babalau wire of the same day; the user then put it
+  with the wire (`biz-other-professional-development` 50/50). Medical and dental bills
+  stay `ded-medical-*` (user); a scan for medical-looking rows outside
+  those classes found only the two Spain-trip pharmacies (TODO dropped,
+  `ded-medical-pharmacy`), First Choice Hearing Aid (personal, user
+  2026-10-14) and the Schwab supplement vendors, which stay with the
+  Fullscript question (inventory vs personal). Unclear rows 204 -> 146,
+  TODO 146 -> 144.
+- 2026-10-15: Class `biz-other-education` renamed
+  `biz-other-professional-development`, TurboTax description "Professional
+  development and training (seminars, retreats, courses)", Schedule C line
+  27a unchanged (user: streamlined naming for executive and leadership
+  development). Deductible when it maintains or improves skills used in
+  the business already run (Reg. 1.162-5), not when it qualifies for a new
+  trade; the evidence is the invoice or program description and who
+  attended, per Schedule C. For a program held outside North America,
+  §274(h) limits the travel costs of attending, not the fee. Earlier
+  entries in this log now show the new name.
+- 2026-10-15: Bank fees (user: a fee is a fee, business when tied to a
+  business expense, never the expense's own class). Convention in README:
+  a fee takes the kind of what it relates to but its own class. The three
+  outgoing wire fees for the Babalau wires ($110) are `biz-other-bank-fees`
+  (new class, Schedule C 27a) at the wires' 50/50; the 22 incoming $15 fees
+  on the private wires stay `priv-other-unrelated` so the private net is
+  right; a standalone fee is business only on an account used for the
+  business, else `not-relevant` (the two Chase fees, $8); card interest and the Citi
+  balance-transfer fee stay `biz-interest-card` (share still TODO, 2h); the
+  Schwab $3 ATM Fee Rebate moved from `inc-interest` to `not-relevant`
+  (a reimbursement). The three Stripe ACH debits ($43) stay unclear with
+  the Stripe gross-vs-net question: a negative-balance pull, refund or
+  fee, only the Stripe report says.
 - 2026-10-15: A deny on `Edit(~/Library/CloudStorage/Box-Box/**)` in
   `~/.claude/settings.json` blocked every edit here; the user removed it (an
   allow or `!` carve-out cannot override a `~/`-anchored deny).
@@ -476,21 +528,22 @@ Do not use any memory directory outside the repository.
       wires and their fees are `priv-other-unrelated` since 2026-10-15):
       Zelle on the
       Schwab account (Ekaterina Konovalova $3,460, Galina Shubik $2,140,
-      Maxim Korablev $625, Lyudmyla Maltseva $250, Tatiana Li $200,
-      Christina Yi $30, Bagila Orazaliyeva net +$240), PayPal transfers
-      $9,023, Dandelion payouts $3,620, cash deposits $4,962, mobile check
-      deposits $228, Unum $1,275: income, gifts, repayments or private
-      like the wires?
-   b. Money out, unexplained: transfers to
-      Chase accounts 1123 / 2921 / 9711 / 3191 ($5,681); Citi "Transfer
-      to" $3,700; Zelle to 713-992-7565 $1,000; checks $200; Viktoriia
-      Korneeva $90. (Victor Babalau wires settled 2026-10-15, see the
-      decisions log; no receipt or invoice for them is filed yet.)
+      Maxim Korablev $625, Lyudmyla Maltseva $250, Tatiana Li $200),
+      PayPal transfers $9,023, mobile check deposits $228, Unum $1,275:
+      income, gifts, repayments or private like the wires? (Christina Yi,
+      Bagila Orazaliyeva, Dandelion and cash deposits settled 2026-10-15.)
+   b. Money out, unexplained: transfers to Chase accounts 2921 / 9711 /
+      3191 ($2,182; 1123 is a family member's account and `excl-transfer`
+      since 2026-10-15, are these the same?); Zelle to 713-992-7565
+      $1,000; Viktoriia Korneeva $90. (Citi "Transfer to", the checks and
+      the $40 wire fee settled 2026-10-15; Victor Babalau wires settled
+      2026-10-15, no receipt or invoice filed yet.)
    c. Elisa's practice (Apex Energetics is `priv-other-unrelated` since
-      2026-10-15): Fullscript $8,603 out and payouts in, Easyship
-      $1,820, EGL Ship $709, Uline $38, the Schwab supplement vendors
-      ($2,150 across Queen of the Thrones, P-Sciences, Get Nektr,
-      Ketone-IQ, Sanare Lab, FenbenLab, Kono Nutrition, Renue By Science),
+      2026-10-15, Easyship too): Fullscript $8,603 out and payouts in,
+      EGL Ship $709, Uline $38, the Schwab supplement vendors
+      ($1,391 across P-Sciences, Get Nektr, Ketone-IQ, Sanare Lab,
+      FenbenLab, Kono Nutrition, Renue By Science; Queen of the Thrones is
+      Elisa's own health products, `ded-medical-supplements`, 2026-10-15),
       Spotlight Humanity $107, Amprenta $300.
    d. Islamic Center of Irvine recurring debits $5,510: tuition/classes or
       donations (the receipted lines are already donations).
@@ -498,7 +551,8 @@ Do not use any memory directory outside the repository.
       $26 (whose trips?); Emirates and flydubai shares (family tickets on
       the Dubai business trip); Delta (Sofiya's ticket).
    f. Devices: Micro Center $490 (June); Apple Store settled 2026-10-15.
-   g. California DMV $379: business share of the registration.
+   g. California DMV: settled 2026-10-15 ($75 vehicle license fee of the
+      personal car, Schedule A; `deductions-by-counterparty.csv`).
    h. The 146 TODO rules in `classification.log`: 20 from 2024 (hotels
       50/50 per trip, Stripe gross vs net, Box split, card interest) and
       126 drafts from the sweep (trip meals and trip parking, local cafes

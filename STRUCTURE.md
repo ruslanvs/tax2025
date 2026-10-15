@@ -58,6 +58,7 @@
     ├── business-by-counterparty.csv  generated: business spend per class and counterparty, with each person's amount
     ├── donations-by-counterparty.csv generated: donations per charity, with receipt and manual-donation counts
     ├── medical-by-counterparty.csv   generated: medical spend per class and provider (first cut)
+    ├── deductions-by-counterparty.csv generated: the other deduction classes (rent, car registration) with the rows' notes
     ├── transfers-net.csv             generated: excl-transfer rows netted per counterparty (should be zero)
     ├── mileage-by-trip.csv           generated: miles per trip with each person's share
     ├── mileage-by-person.csv         generated: miles per person (TurboTax applies the rate)

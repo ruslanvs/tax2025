@@ -264,6 +264,15 @@ the `=` cells. One transaction may have one `tx_id` rule; a `tx_id` no
 longer in the data, or a `tx_id` rule that no longer wins its row, is an
 error, because a decision would silently stop applying.
 
+Bank fees: a fee takes the kind of what it relates to but its own class. A
+fee for a business expense (a wire fee) is `biz-other-bank-fees` with that
+expense's formulas; a fee on private money is `priv-other-unrelated`, so
+the private net stays right; a standalone fee (monthly service, ATM,
+foreign transaction, late fee) is business only on an account used for the
+business, otherwise `not-relevant`; card interest and balance-transfer fees
+are `biz-interest-card`; a fee rebate is a reimbursement, `not-relevant`,
+not interest income.
+
 `classified-transactions.csv` is the stage 30 review columns (minus the
 stage 30 rule, which stays in the stage 30 file) plus `class`, the
 formulas and their results (`ruslan_amount`, `elisa_amount`), `class_rule`
@@ -378,7 +387,10 @@ the rows of `10-sources/shared/manual-donations.csv` (a 2025 date, whole
 cents, the charity, and the receipt file under `10-sources/` in `evidence`;
 a row that repeats a bank donation is an error) and counts how many rows
 carry a receipt, the reconciliation the donation receipts need. `medical-by-counterparty.csv` is a first cut; what
-the medical deduction needs is not decided yet. `mileage-by-trip.csv` and
+the medical deduction needs is not decided yet. `deductions-by-counterparty.csv`
+covers the remaining deduction classes (rent for the renter's credit, the
+car registration's vehicle license fee) with whole amounts and the rows'
+notes, where the deductible part of a line is stated. `mileage-by-trip.csv` and
 `mileage-by-person.csv` come from `manual-trips.csv`: the script checks the
 legs (whole positive miles, dates, the chain from Home back to Home, shares
 identical within a trip), leaves out legs dated outside 2025, and reports
