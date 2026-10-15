@@ -36,6 +36,9 @@ Writes, next to this script:
                                  (a first cut; what medical needs is not decided yet)
 - transfers-net.csv              counterparty, count, net (money out minus money in) for
                                  excl-transfer rows; non-zero nets are listed in the log
+- private-by-counterparty.csv    counterparty, count, in, out, net (in minus out) for
+                                 priv-other-unrelated rows: private money with individuals,
+                                 off the return, summed for the user's own bookkeeping
 - mileage-by-trip.csv            trip, first, last, legs, miles, ruslan, elisa, stays, note (dates,
                                  stays and note from all legs; legs and miles from TAX_YEAR legs)
 - mileage-by-person.csv          person, miles (TurboTax applies the standard mileage rate)
@@ -66,6 +69,7 @@ OUTPUTS = {
     "donations-by-counterparty": ["counterparty", "count", "total", "with_receipt", "manual"],
     "medical-by-counterparty": ["category", "subcategory", "class", "counterparty", "count", "total"],
     "transfers-net": ["counterparty", "count", "net"],
+    "private-by-counterparty": ["counterparty", "count", "in", "out", "net"],
     "mileage-by-trip": ["trip", "first", "last", "legs", "miles", "ruslan", "elisa", "stays", "note"],
     "mileage-by-person": ["person", "miles"],
 }
@@ -270,6 +274,11 @@ def main():
     transfers = aggregate([r for r in rows if r["class"] == "excl-transfer"], ["counterparty"], {"net": spent}, classes)
     written.append(write("transfers-net", transfers))
 
+    received = lambda r: max(money(r["amount"], r["tx_id"]), Decimal(0))
+    private = aggregate([r for r in rows if r["class"] == "priv-other-unrelated"], ["counterparty"],
+                        {"net": lambda r: -spent(r), "in": received, "out": lambda r: received(r) + spent(r)}, classes)
+    written.append(write("private-by-counterparty", private))
+
     trips, outside, todo = load_trips()
     by_trip, miles = [], {"ruslan": Decimal(0), "elisa": Decimal(0)}
     for trip, legs in trips.items():
@@ -293,6 +302,9 @@ def main():
     log(f"Mileage: {len(by_trip)} trips, {sum(t['miles'] for t in by_trip)} miles in {TAX_YEAR}; Ruslan {miles['ruslan']:,.0f}, "
           f"Elisa {miles['elisa']:,.0f}"
           + (f"; {outside} leg(s) outside {TAX_YEAR} left out" if outside else "") + (f"; {todo_trips} trip(s) still TODO" if todo_trips else ""))
+    if private:
+        log(f"Private (off the return): {sum(g['count'] for g in private)} rows, in {sum_of(private, lambda g: g['in']):,.2f}, "
+            f"out {sum_of(private, lambda g: g['out']):,.2f}, net {sum_of(private, lambda g: g['net']):+,.2f}")
     net = sum_of(transfers, lambda g: g["net"])
     if net:
         log(f"WARNING transfers net to {net:+,.2f} instead of 0 (an account outside the data?): "

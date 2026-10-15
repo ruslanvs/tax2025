@@ -19,6 +19,8 @@ Do not use any memory directory outside the repository.
   `<account>__from-statements__<first>_<last>.csv`, reviewed and committed.
 - Classify transactions relevant to the tax return; everything else gets the
   single class `not-relevant` (no personal taxonomy). Blank = not reviewed yet.
+  One exception: `priv-other-unrelated` (kind `not-relevant`) for private
+  money with individuals, summed in stage 50 for the user's own records.
 - Donations come from the transaction data like everything else; receipts in
   `10-sources/shared/donation-receipts/` are support. `manual-donations.csv`
   is only for donations with a receipt but no bank line. The totals stage
@@ -337,6 +339,24 @@ Do not use any memory directory outside the repository.
   $33,356, provisional, of which the Emirates draft alone puts $5,822
   per person into the totals until its share is set.
 
+- 2026-10-15: Private money gets one class, no new kind:
+  `priv-other-unrelated` (kind `not-relevant`, category Private) for the
+  incoming wires from individuals (Imashev, Rubtsov, Kurmangaziyev,
+  Adilbekova, Ditkun, Akhay, Mayboroda, Syzdykova, Akhayev, Nurmakhanova),
+  the wire fees and Apex Energetics; the user wants these summed for a
+  private-loan purpose, off the return. Stage 50 writes
+  `private-by-counterparty.csv` (in, out, net per counterparty) and logs
+  the totals. A kind is what the scripts act on (shares, relevance,
+  verdict), so an existing kind with its own class is enough.
+- 2026-10-15: Victor Babalau wires ($14,016: $2,266 May 30 from Chase,
+  $9,750 Jul 2 and $2,000 Jul 16 from Citi, Spanish IBAN, plus two $35
+  fees) are executive development retreats (user): `biz-other-education`
+  (Continuing education and training, Schedule C 27a), the existing class,
+  50/50 (user confirmed; the May wire memo also reads "from Elisa Salamova
+  and Ruslan Suvorov business expenses"). No invoice is filed; the class expects a
+  receipt from $75, so all three wires sit in
+  `relevant-without-receipt.csv` until one is.
+
 ## Facts for later stages
 
 - Receipt thresholds for tax year 2025, verified 2026-10-14 against the
@@ -367,23 +387,22 @@ Do not use any memory directory outside the repository.
 2. Classification review with the user, in this order (everything is a
    rule in `manual-classification-rules.csv`; `classification.log` lists the
    TODO rules, `classified-transactions.csv` the unclear rows first):
-   a. Money in from individuals, one decision per source: incoming wires
-      (Alzhan Imashev $23,650, Roman Rubtsov $11,514, Baurzhan
-      Kurmangaziyev $9,522, Nuriya Adilbekova $7,741, Ivan Ditkun $3,700,
-      Yerkezhan Akhay $3,023, Yaroslav Mayboroda $2,700, Kamila Syzdykova
-      $2,466, Marat Akhayev $1,600, Aigul Nurmakhanova $1,233), Zelle on the
+   a. Money in from individuals, one decision per source (the incoming
+      wires and their fees are `priv-other-unrelated` since 2026-10-15):
+      Zelle on the
       Schwab account (Ekaterina Konovalova $3,460, Galina Shubik $2,140,
       Maxim Korablev $625, Lyudmyla Maltseva $250, Tatiana Li $200,
       Christina Yi $30, Bagila Orazaliyeva net +$240), PayPal transfers
       $9,023, Dandelion payouts $3,620, cash deposits $4,962, mobile check
-      deposits $228, Unum $1,275: income, gifts or repayments? Wire fees
-      follow the wires.
-   b. Money out, unexplained: Victor Babalau wires $14,016; transfers to
+      deposits $228, Unum $1,275: income, gifts, repayments or private
+      like the wires?
+   b. Money out, unexplained: transfers to
       Chase accounts 1123 / 2921 / 9711 / 3191 ($5,681); Citi "Transfer
       to" $3,700; Zelle to 713-992-7565 $1,000; checks $200; Viktoriia
-      Korneeva $90.
-   c. Elisa's practice: Apex Energetics $10,886 (supplements vs seminars,
-      by transaction), Fullscript $8,603 out and payouts in, Easyship
+      Korneeva $90. (Victor Babalau wires settled 2026-10-15, see the
+      decisions log; no receipt or invoice for them is filed yet.)
+   c. Elisa's practice (Apex Energetics is `priv-other-unrelated` since
+      2026-10-15): Fullscript $8,603 out and payouts in, Easyship
       $1,820, EGL Ship $709, Uline $38, the Schwab supplement vendors
       ($2,150 across Queen of the Thrones, P-Sciences, Get Nektr,
       Ketone-IQ, Sanare Lab, FenbenLab, Kono Nutrition, Renue By Science),

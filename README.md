@@ -203,7 +203,12 @@ tax-relevant classes there are three review markers: `exclude` for transfers
 and other non-events, `not-relevant` for lines evaluated as having no effect
 on the return (personal spending is personal only if it is not deductible;
 one rule per counterparty, no finer taxonomy), and `unclear` for lines
-evaluated but pending information, with the question in the rule note. A
+evaluated but pending information, with the question in the rule note.
+One class of kind `not-relevant` is named on its own: `priv-other-unrelated`,
+private money with individuals (loans, repayments, purchases for others)
+that has no effect on the return but is summed in stage 50 for the user's
+own bookkeeping. The kind is what the scripts act on (shares, relevance,
+the review verdict); category and subcategory only label the reports. A
 blank class means not yet reviewed, so the review is done when no blanks
 remain. The
 Ruslan/Elisa split and the business share belong to the rules, not to the
@@ -336,7 +341,9 @@ each person's miles; TurboTax applies the standard mileage rate (70 cents
 per mile for 2025, Notice 2025-5). A trip whose note starts with `TODO`
 keeps the run `PROVISIONAL`. `transfers-net.csv` nets the
 `excl-transfer` rows per counterparty; they should net to zero once every
-account is in the data, and the run warns while they do not. Groups sort by
+account is in the data, and the run warns while they do not.
+`private-by-counterparty.csv` sums the `priv-other-unrelated` rows (in, out,
+net per person); it feeds nothing on the return. Groups sort by
 class order where they have a class, then total descending. Unreviewed and
 `unclear` rows feed nothing: while any exist the run ends with
 `PROVISIONAL`, otherwise `FINAL`; TODO notes and warnings are stage 40's
