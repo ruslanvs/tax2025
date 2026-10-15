@@ -15,7 +15,7 @@ reads only `10-sources` and the stages before it.
 | `20-unified-transactions/` | stage 1: every account's transactions in one schema |
 | `30-counterparties/` | stage 2: a normalized `counterparty` name on every transaction, sorted for review |
 | `40-classification/` | stage 3: a `class` on every transaction from one rule file (most specific rule wins), the single review file |
-| `50-totals/` | stage 4 (planned): the numbers for TurboTax, including donations reconciled with receipts |
+| `50-totals/` | stage 4: the numbers for TurboTax, aggregated per class, person and counterparty |
 
 Naming rule: a file a human edits carries `manual-` in its name. Everything else
 inside a stage folder is written by that stage's script and can be deleted and
@@ -26,6 +26,7 @@ an error on anything unexpected instead of guessing.
 python3 20-unified-transactions/unify_transactions.py
 python3 30-counterparties/name_counterparties.py
 python3 40-classification/classify_transactions.py
+python3 50-totals/totals.py
 ```
 
 ### Sources
@@ -266,6 +267,34 @@ stricter by lowering its number. Receipts that exist are still paired
 whatever the amount; the threshold only decides what the missing-receipt
 report lists.
 
+### Totals (stage 4)
+
+`50-totals/totals.py` aggregates the classified transactions into the numbers
+TurboTax asks for. Amounts are shown as money spent (an expense of -45.00
+counts as 45.00, a refund as -45.00, so refunds net out); `total` is the whole
+transaction, `ruslan` / `elisa` each person's business share (amount x
+share summed exactly over the group, rounded to the cent once), reported per
+person since each of them files their own Schedule C; the rest of `total` is
+personal (rent at the home office percentages is most of it). Because each
+share is rounded on its own, `ruslan + elisa` can exceed `total` by a cent
+in a 50/50 group; each share is the correctly rounded figure for its
+Schedule C and `total` is entered nowhere. Business classes
+feed four files at increasing coarseness, `business-by-counterparty.csv`,
+`business-by-subcategory.csv` (one row per class, with its form line),
+`business-by-category.csv` and `business-by-person.csv`, which holds only
+the two figures that go on the returns. `donations-by-counterparty.csv` adds
+the rows of `10-sources/shared/manual-donations.csv` (a 2025 date, whole
+cents, the charity, and the receipt file under `10-sources/` in `evidence`;
+a row that repeats a bank donation is an error) and counts how many rows
+carry a receipt, the reconciliation the donation receipts need. `medical-by-counterparty.csv` is a first cut; what
+the medical deduction needs is not decided yet. `transfers-net.csv` nets the
+`excl-transfer` rows per counterparty; they should net to zero once every
+account is in the data, and the run warns while they do not. Groups sort by
+class order where they have a class, then total descending. Unreviewed and
+`unclear` rows feed nothing: while any exist the run ends with
+`PROVISIONAL`, otherwise `FINAL`; TODO notes and warnings are stage 3's
+verdict, so read both.
+
 #### When is classification done?
 
 Run the three stages and read the last line of stage 3:
@@ -293,5 +322,5 @@ It prints `Classification COMPLETE` only when all of these are depleted:
 Until then it prints `Classification OPEN` with the four counts. Two more
 checks are outside stage 3 but gate copying numbers into TurboTax: the stage 1
 log shows every account covering the whole year (no "no data" accounts, no
-gap before the first export row), and stage 5 reconciles donations with the
-receipts and `manual-donations.csv`.
+gap before the first export row), and stage 4 prints `FINAL` with the
+donation receipts reconciled in `donations-by-counterparty.csv`.

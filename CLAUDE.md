@@ -33,7 +33,7 @@ Do not use any memory directory outside the repository.
 - When asked whether any classification is left: run the three stage scripts
   and quote the last line of stage 3. `Classification OPEN` lists what remains
   (unreviewed rows, unclear rows, TODO notes, warnings); `COMPLETE` means the
-  rules are depleted and stage 5 can be trusted. Also glance at the stage 1
+  rules are depleted and stage 4 can be trusted. Also glance at the stage 1
   log for accounts with no data or ranges that stop before year end. Details
   in README "When is classification done?".
 
@@ -166,6 +166,27 @@ Do not use any memory directory outside the repository.
   Feast, Yafa, Oz Korean BBQ, Little Arabia), still unclassified. The inbox
   now holds only its README.
 
+- 2026-10-14: Stage 4 `50-totals/totals.py` built: business spend by
+  counterparty, by subcategory (= class, with form line) and by category,
+  each with `total` and per-person shares (amount x share summed exactly
+  per group, rounded once; spend shown positive, refunds negative; the
+  rest of total is personal, mostly rent beyond the home office
+  percentages), plus `business-by-person.csv` with only the two figures
+  that go on the returns (user's choice: no count, no gross); donations by
+  counterparty with `with_receipt` and `manual` counts
+  (`manual-donations.csv` rows included: 2025 date, whole cents, charity,
+  receipt file in `evidence`, no repeat of a bank line); medical by
+  counterparty as a first cut, what medical needs is undecided. Unreviewed
+  and unclear rows feed nothing; the run prints PROVISIONAL while any exist
+  (TODO notes and warnings stay stage 3's verdict). First run: business 747 rows $94,218 spent, Ruslan $26,947,
+  Elisa $15,962; donations 7 rows $384; medical 87 rows $22,066; 552 rows
+  pending. Cold review 2026-10-14: rounding moved from per transaction to
+  per group (per-row half-up had pushed each person $1.35 over the exact
+  sum and 50/50 shares over the total); manual donations parsed strictly
+  (whole cents, ISO date in 2025, charity and evidence required);
+  `transfers-net.csv` added, transfers net to -14,443.52 today, see next
+  steps.
+
 ## Facts for later stages
 
 - Receipt thresholds for tax year 2025, verified 2026-10-14 against the
@@ -204,5 +225,12 @@ Do not use any memory directory outside the repository.
    the mileage deduction needs trips with dates and miles. The user said all
    2025 trips in the data were business trips (Arizona Jan, Istanbul+Spain
    Jul, Bay Area Jul, Arizona+Nevada Aug, Desert Hot Springs Sep, Dubai Dec).
-4. `50-totals/`: numbers for TurboTax, donations reconciled with receipts and
-   `manual-donations.csv`.
+4. Transfers do not net: `50-totals/transfers-net.csv` shows -14,443.52
+   over 199 `excl-transfer` rows (Elisa Salamova +47,411 and Ruslan's
+   own-transfer bucket -50,316 are the big ones, so the generic buckets hide
+   counter-accounts outside the data or mis-paired halves). Resolve before
+   trusting the exclusion.
+5. `50-totals/` (first cut built 2026-10-14): decide what the medical
+   deduction needs (by provider? by class? with the HSA 1099-SA?), whether
+   business income (Stripe gross vs net) joins, and whether the W-2, 1099
+   and loan-interest figures should be listed next to the bank cross-checks.
