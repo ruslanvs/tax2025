@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 3: give every transaction a class for the tax return.
+"""Stage 40: give every transaction a class for the tax return.
 
 Reads ../30-counterparties/transactions-by-counterparty.csv and two hand-maintained
 files next to this script:
@@ -12,7 +12,7 @@ files next to this script:
                                     predicates, all optional but at least one required, plus
                                     the class, the business shares and a note.
 
-    Predicates: counterparty (exact stage 2 name), pattern (regex on the description),
+    Predicates: counterparty (exact stage 30 name), pattern (regex on the description),
     account (regex on the account folder), direction (in/out), tx_id (one transaction).
     A rule matches a row when all its predicates hold.
 
@@ -50,16 +50,16 @@ files next to this script:
 
 Writes, next to this script:
 
-- classified-transactions.csv     stage 2 review columns (minus the stage 2 rule) + class,
+- classified-transactions.csv     stage 30 review columns (minus the stage 30 rule) + class,
                                   shares and class_rule (the winning rule, rendered as its
                                   predicates with values,
                                   e.g. "counterparty=Stripe direction=in"; long patterns are
                                   cut to a searchable prefix), sorted for review: unreviewed
                                   rows first, then `unclear`, then the tax-relevant classes
                                   grouped by class, then `not-relevant`, then `exclude`;
-                                  within a group by counterparty, then in stage 2 order.
+                                  within a group by counterparty, then in stage 30 order.
 - classified-transactions-by-date.csv  the same rows and columns sorted by date, then
-                                  counterparty, then stage 1 order (owner, account, the
+                                  counterparty, then stage 20 order (owner, account, the
                                   bank's intra-day order): spending best judged next to
                                   its neighbours of the same days, such as trips.
 - unreviewed-counterparties.csv   counterparties with rows that have no class yet, biggest
@@ -349,7 +349,7 @@ def main():
     classes = load_classes()
     rules, index = load_rules(classes)
     if not INPUT_FILE.exists():
-        raise StageError(f"{INPUT_FILE.relative_to(ROOT)} not found; run stage 2 first")
+        raise StageError(f"{INPUT_FILE.relative_to(ROOT)} not found; run stage 30 first")
     with open(INPUT_FILE, newline="", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
         rows = list(reader)
@@ -358,7 +358,7 @@ def main():
     needed = [c for c in OUTPUT_COLUMNS if c not in reader.fieldnames
               and c not in ("class", "ruslan_share", "elisa_share", "class_rule", "receipt")]
     if needed:
-        raise StageError(f"stage 2 output lacks columns {needed}")
+        raise StageError(f"stage 30 output lacks columns {needed}")
     by_id = {r["tx_id"]: r for r in rows}
     ids = set(by_id)
     unknown = sorted(r["tx_id"] for r in rules if r["tx_id"] and r["tx_id"] not in ids)

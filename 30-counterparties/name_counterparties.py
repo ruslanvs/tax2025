@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 2: give every unified transaction a normalized counterparty name.
+"""Stage 30: give every unified transaction a normalized counterparty name.
 
 Reads ../20-unified-transactions/unified-transactions.csv and the hand-maintained
 manual-counterparty-rules.csv next to this script, and writes, next to this script:
@@ -85,7 +85,7 @@ def load_rules():
 
 def load_unified():
     if not UNIFIED_FILE.exists():
-        raise StageError(f"unified transactions not found: {UNIFIED_FILE}; run stage 1 first")
+        raise StageError(f"unified transactions not found: {UNIFIED_FILE}; run stage 20 first")
     with open(UNIFIED_FILE, newline="", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
         rows = list(reader)

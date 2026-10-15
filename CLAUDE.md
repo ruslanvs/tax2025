@@ -31,15 +31,15 @@ Do not use any memory directory outside the repository.
   the tool's printed comparison, the unify log and the fill files by hand.
 - Do not commit unless asked.
 - When asked whether any classification is left: run the three stage scripts
-  and quote the last line of stage 3. `Classification OPEN` lists what remains
+  and quote the last line of stage 40. `Classification OPEN` lists what remains
   (unreviewed rows, unclear rows, TODO notes, warnings); `COMPLETE` means the
-  rules are depleted and stage 4 can be trusted. Also glance at the stage 1
+  rules are depleted and stage 50 can be trusted. Also glance at the stage 20
   log for accounts with no data or ranges that stop before year end. Details
   in README "When is classification done?".
 
 ## Decisions log
 
-- 2026-10-12: Stage 1 built: `20-unified-transactions/unify_transactions.py`
+- 2026-10-12: Stage 20 built: `20-unified-transactions/unify_transactions.py`
   -> `unified-transactions.csv` + `.log` in the same folder. Signed amounts from the account's
   view, `source_kind` = export/statement/manual, `tx_id` = SHA-1 of account
   folder + raw row cells + duplicate counter (stable across re-exports).
@@ -64,7 +64,7 @@ Do not use any memory directory outside the repository.
   accepts purchase dates before the cycle start. Overlap validation stays
   manual by decision (see agreements).
 
-- 2026-10-13: Stage 2 `30-counterparties/` added: regex rules in
+- 2026-10-13: Stage 30 `30-counterparties/` added: regex rules in
   `manual-counterparty-rules.csv` give each row a normalized `counterparty`
   (business or person only, no city; our own accounts for transfers). Rules
   must agree or the run fails; unmatched rows sort first. First batch of ~380
@@ -74,7 +74,7 @@ Do not use any memory directory outside the repository.
   keyed case-insensitively per account,
   transfer and bucket naming conventions written into README.
 
-- 2026-10-13: Stage 3 `40-classification/` built: closed class list
+- 2026-10-13: Stage 40 `40-classification/` built: closed class list
   (`manual-classes.csv`, 55 classes from 2024 with TurboTax names and form
   lines, plus `not-relevant` / `unclear` review markers), rules keyed by exact
   counterparty with optional pattern / account / direction refinements and
@@ -121,7 +121,7 @@ Do not use any memory directory outside the repository.
   that fit no other subcategory). `00-inbox/email-receipts/` is now empty
   and gone.
 
-- 2026-10-14: Receipts stage built inside stage 3: `manual-receipts.csv`
+- 2026-10-14: Receipts stage built inside stage 40: `manual-receipts.csv`
   (`receipt,date,vendor,amount,item,tx_id,note`, one row per receipt and
   transaction pair) validated by `classify_transactions.py`, which adds a
   `receipt` column to both classified outputs and writes
@@ -162,11 +162,11 @@ Do not use any memory directory outside the repository.
   `shared/receipts/trips/2025-07-spain/`. All 29 rows pair with a bank line
   (the three identical $205.46 Shashi charges are assigned to the three
   folios arbitrarily; Little Arabia's card charge is $4.20 above the
-  receipt). Four trip restaurants got stage 2 names on the way (Peasants
+  receipt). Four trip restaurants got stage 30 names on the way (Peasants
   Feast, Yafa, Oz Korean BBQ, Little Arabia), still unclassified. The inbox
   now holds only its README.
 
-- 2026-10-14: Stage 4 `50-totals/totals.py` built: business spend by
+- 2026-10-14: Stage 50 `50-totals/totals.py` built: business spend by
   counterparty, by subcategory (= class, with form line) and by category,
   each with `total` and per-person shares (amount x share summed exactly
   per group, rounded once; spend shown positive, refunds negative; the
@@ -178,7 +178,7 @@ Do not use any memory directory outside the repository.
   receipt file in `evidence`, no repeat of a bank line); medical by
   counterparty as a first cut, what medical needs is undecided. Unreviewed
   and unclear rows feed nothing; the run prints PROVISIONAL while any exist
-  (TODO notes and warnings stay stage 3's verdict). First run: business 747 rows $94,218 spent, Ruslan $26,947,
+  (TODO notes and warnings stay stage 40's verdict). First run: business 747 rows $94,218 spent, Ruslan $26,947,
   Elisa $15,962; donations 7 rows $384; medical 87 rows $22,066; 552 rows
   pending. Cold review 2026-10-14: rounding moved from per transaction to
   per group (per-row half-up had pushed each person $1.35 over the exact
@@ -186,6 +186,10 @@ Do not use any memory directory outside the repository.
   (whole cents, ISO date in 2025, charity and evidence required);
   `transfers-net.csv` added, transfers net to -14,443.52 today, see next
   steps.
+
+- 2026-10-14: Stages are named by their folder number (stage 20, 30, 40,
+  50) instead of a separate count that started at 1 for `20-...`; the
+  folder name is the stage name, nothing to translate.
 
 ## Facts for later stages
 
@@ -214,7 +218,7 @@ Do not use any memory directory outside the repository.
    `relevant-without-receipt.csv` (140 rows, mostly lodging and medical)
    shows where evidence is still missing; a receipt is optional.
 2. Classification review with the user: run the three stages and read the
-   stage 3 verdict (last run: 261 unreviewed, 291 unclear, 20 TODO). Order:
+   stage 40 verdict (last run: 261 unreviewed, 291 unclear, 20 TODO). Order:
    unreviewed (mostly the 151 unnamed descriptions, many from the Istanbul,
    Spain and Dubai trips), then the `unclear` questions (international wires,
    Fullscript and Dandelion payouts, Apex Energetics, foreign trips, Islamic

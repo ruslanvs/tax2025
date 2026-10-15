@@ -12,10 +12,10 @@ reads only `10-sources` and the stages before it.
 |---|---|
 | `00-inbox/` | files not yet sorted |
 | `10-sources/` | everything the pipeline reads: downloaded bank exports and statements, one-time statement fills, tax forms, receipts, manual entries. Written once, never generated |
-| `20-unified-transactions/` | stage 1: every account's transactions in one schema |
-| `30-counterparties/` | stage 2: a normalized `counterparty` name on every transaction, sorted for review |
-| `40-classification/` | stage 3: a `class` on every transaction from one rule file (most specific rule wins), the single review file |
-| `50-totals/` | stage 4: the numbers for TurboTax, aggregated per class, person and counterparty |
+| `20-unified-transactions/` | stage 20: every account's transactions in one schema |
+| `30-counterparties/` | stage 30: a normalized `counterparty` name on every transaction, sorted for review |
+| `40-classification/` | stage 40: a `class` on every transaction from one rule file (most specific rule wins), the single review file |
+| `50-totals/` | stage 50: the numbers for TurboTax, aggregated per class, person and counterparty |
 
 Naming rule: a file a human edits carries `manual-` in its name. Everything else
 inside a stage folder is written by that stage's script and can be deleted and
@@ -122,7 +122,7 @@ list all later stages start from.
   is not sorted by date stops the run). Re-exporting the same data keeps the
   order; new rows slot in without reshuffling the rest.
 
-### Counterparties (stage 2)
+### Counterparties (stage 30)
 
 `30-counterparties/manual-counterparty-rules.csv` maps description patterns to a
 normalized counterparty, the other side of the transaction: a merchant, an
@@ -154,7 +154,7 @@ moves where names change.
 `unmatched-descriptions.csv` groups what still has no rule, most frequent first;
 rules are drafted from it in batches. Personal one-offs may stay unmatched.
 
-### Classification (stage 3)
+### Classification (stage 40)
 
 `40-classification/manual-classes.csv` is the closed list of classes a
 transaction may get, carried over from the 2024 return: `class` is the key the
@@ -174,7 +174,7 @@ class.
 `manual-classification-rules.csv` holds every rule, all of the same shape:
 columns `counterparty,pattern,account,direction,tx_id,class,ruslan_share,
 elisa_share,note`. The first five are predicates, each optional, at least
-one required: `counterparty` is the exact stage 2 name, `pattern` a regex on
+one required: `counterparty` is the exact stage 30 name, `pattern` a regex on
 the description, `account` a regex on the account folder, `direction` in/out,
 `tx_id` one transaction. A rule matches a row when all its predicates hold.
 
@@ -198,17 +198,17 @@ leave them blank. One transaction may have one `tx_id` rule; a `tx_id` no
 longer in the data, or a `tx_id` rule that no longer wins its row, is an
 error, because a decision would silently stop applying.
 
-`classified-transactions.csv` is the stage 2 review columns (minus the
-stage 2 rule, which stays in the stage 2 file) plus `class`, the shares and
+`classified-transactions.csv` is the stage 30 review columns (minus the
+stage 30 rule, which stays in the stage 30 file) plus `class`, the shares and
 `class_rule` (the winning rule's predicates with values),
 sorted for review: unreviewed rows first, then `unclear`, then the
 tax-relevant classes grouped by class, then `not-relevant`, then `exclude`;
-within a group by counterparty, then in stage 2 order. This is the file to
+within a group by counterparty, then in stage 30 order. This is the file to
 review; its companion `classified-transactions-by-date.csv` holds the same
-rows and columns sorted by date, then counterparty, then stage 1 order
+rows and columns sorted by date, then counterparty, then stage 20 order
 (owner, account, the bank's intra-day order), for spending best judged next
-to its neighbours of the same days, such as trips. Fix names in the stage 2
-rules and classes in the stage 3 rules, then rerun both.
+to its neighbours of the same days, such as trips. Fix names in the stage 30
+rules and classes in the stage 40 rules, then rerun both.
 `unreviewed-counterparties.csv` lists what still has no class, biggest
 first. The first cut of rules carries the 2024 decisions over
 (home office shares 12.61% / 7.66%, offsite-session cafes and domestic hotels
@@ -267,7 +267,7 @@ stricter by lowering its number. Receipts that exist are still paired
 whatever the amount; the threshold only decides what the missing-receipt
 report lists.
 
-### Totals (stage 4)
+### Totals (stage 50)
 
 `50-totals/totals.py` aggregates the classified transactions into the numbers
 TurboTax asks for. Amounts are shown as money spent (an expense of -45.00
@@ -292,12 +292,12 @@ the medical deduction needs is not decided yet. `transfers-net.csv` nets the
 account is in the data, and the run warns while they do not. Groups sort by
 class order where they have a class, then total descending. Unreviewed and
 `unclear` rows feed nothing: while any exist the run ends with
-`PROVISIONAL`, otherwise `FINAL`; TODO notes and warnings are stage 3's
+`PROVISIONAL`, otherwise `FINAL`; TODO notes and warnings are stage 40's
 verdict, so read both.
 
 #### When is classification done?
 
-Run the three stages and read the last line of stage 3:
+Run the three stages and read the last line of stage 40:
 
 ```bash
 python3 20-unified-transactions/unify_transactions.py
@@ -309,7 +309,7 @@ It prints `Classification COMPLETE` only when all of these are depleted:
 
 1. **Unreviewed rows: 0.** Every transaction has a class. Rows with no
    counterparty can only get one through a `tx_id` rule or a rule without a
-   counterparty, so either name them in stage 2 or decide them here. `unreviewed-counterparties.csv`
+   counterparty, so either name them in stage 30 or decide them here. `unreviewed-counterparties.csv`
    is then header-only.
 2. **Unclear rows: 0.** Every `unclear` rule has been replaced by a decision.
 3. **TODO notes: 0.** A rule whose note starts with `TODO` is a
@@ -317,10 +317,10 @@ It prints `Classification COMPLETE` only when all of these are depleted:
    the prefix once confirmed, or change the class.
 4. **Warnings: 0.** No rule names a counterparty that no longer exists and
    every rule wins at least one row (a default fully shadowed by refinements
-   is reported); stage 2 likewise reports no stale patterns.
+   is reported); stage 30 likewise reports no stale patterns.
 
 Until then it prints `Classification OPEN` with the four counts. Two more
-checks are outside stage 3 but gate copying numbers into TurboTax: the stage 1
+checks are outside stage 40 but gate copying numbers into TurboTax: the stage 20
 log shows every account covering the whole year (no "no data" accounts, no
-gap before the first export row), and stage 4 prints `FINAL` with the
+gap before the first export row), and stage 50 prints `FINAL` with the
 donation receipts reconciled in `donations-by-counterparty.csv`.

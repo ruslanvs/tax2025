@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 4: the numbers for TurboTax, aggregated from the classified transactions.
+"""Stage 50: the numbers for TurboTax, aggregated from the classified transactions.
 
 Reads ../40-classification/classified-transactions.csv and manual-classes.csv, plus
 ../10-sources/shared/manual-donations.csv (donations with a receipt but no bank line).
@@ -62,7 +62,7 @@ SOURCES_DIR = ROOT / "10-sources"
 TAX_YEAR = 2025
 MONEY = re.compile(r"\d+\.\d\d")                       # positive whole cents
 SIGNED_MONEY = re.compile(r"-?\d+\.\d\d")
-SHARE = re.compile(r"0(\.\d+)?|1(\.0+)?")                # 0..1, as stage 3 writes it
+SHARE = re.compile(r"0(\.\d+)?|1(\.0+)?")                # 0..1, as stage 40 writes it
 MANUAL_DONATION_COLUMNS = ["date", "charity", "amount", "evidence", "note"]
 CENT = Decimal("0.01")
 
@@ -194,9 +194,9 @@ def main():
     print("Wrote " + ", ".join(str(p.relative_to(ROOT)) for p in written))
     pending = sum(1 for r in rows if not r["class"] or r["class"] == "unclear")
     if pending:
-        print(f"PROVISIONAL: {pending} rows are unreviewed or unclear and feed nothing; finish stage 3 first")
+        print(f"PROVISIONAL: {pending} rows are unreviewed or unclear and feed nothing; finish stage 40 first")
     else:
-        print("FINAL: every row has a class (TODO notes and warnings are stage 3's verdict, check it too)")
+        print("FINAL: every row has a class (TODO notes and warnings are stage 40's verdict, check it too)")
 
 
 if __name__ == "__main__":

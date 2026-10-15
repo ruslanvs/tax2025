@@ -21,16 +21,16 @@
 │   │   │   └── trips/<yyyy-mm-place>/  folios, paper receipts and tickets of one trip
 │   │   ├── donation-receipts/     (shared) support for donations found in the transaction data
 │   │   └── manual-donations.csv   (shared) donations with a receipt but no bank line
-├── 20-unified-transactions/       stage 1
+├── 20-unified-transactions/       stage 20
 │   ├── unify_transactions.py      10-sources -> unified-transactions.csv
 │   ├── unified-transactions.csv   generated
 │   └── unified-transactions.log   generated
-├── 30-counterparties/             stage 2
+├── 30-counterparties/             stage 30
 │   ├── manual-counterparty-rules.csv  hand-maintained: description pattern -> counterparty name
 │   ├── name_counterparties.py
 │   ├── transactions-by-counterparty.csv   generated: review columns + counterparty, sorted for review
 │   └── unmatched-descriptions.csv         generated: what still needs a rule
-├── 40-classification/             stage 3
+├── 40-classification/             stage 40
 │   ├── manual-classes.csv         hand-maintained: allowed classes and the TurboTax line each feeds
 │   ├── manual-classification-rules.csv  hand-maintained: predicates (counterparty, pattern, account, direction, tx_id) -> class, shares
 │   ├── manual-receipts.csv        hand-maintained (first draft by Claude): receipt file -> tx_id, with amount, item, note
@@ -40,7 +40,7 @@
 │   ├── unreviewed-counterparties.csv generated: what still has no class
 │   ├── receipts.csv               generated: every receipt row, paired or not, with its transaction beside it
 │   └── relevant-without-receipt.csv  generated: tax-relevant rows above their class's receipt_from with no receipt, by class then vendor total
-└── 50-totals/                     stage 4
+└── 50-totals/                     stage 50
     ├── totals.py
     ├── business-by-person.csv        generated: one row, each person's business total
     ├── business-by-category.csv      generated: business spend per TurboTax category
