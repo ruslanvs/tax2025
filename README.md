@@ -85,7 +85,16 @@ the split); donation receipts go to `10-sources/shared/donation-receipts/`.
 Receipts that are not emails (hotel folios, photographed paper receipts,
 tickets) sit beside them, one folder per trip under
 `receipts/trips/<yyyy-mm-place>/` or by topic such as `receipts/medical/`.
-A receipt whose owner is not decided yet would wait in `00-inbox/`.
+Expedia receipts downloaded from the Expedia site live in
+`shared/receipts/expedia/` as `<check-in>__<itinerary>__<hotel>.pdf`; they
+are the receipt of record for a booking and replace the Expedia confirmation
+emails, which are not kept. A file whose bytes equal an attachment of a
+filed email is a copy and is not kept either, the email being the source of
+record; stage 40 stops when a listed file duplicates an attachment of a
+listed email (files not in `manual-receipts.csv` are not checked). Two documents about the same
+booking of different kinds (a receipt and a folio, a confirmation and a
+bill) are both kept and both paired. A receipt whose owner is not decided
+yet would wait in `00-inbox/`.
 
 ### unified-transactions.csv conventions
 

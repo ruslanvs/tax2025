@@ -191,6 +191,43 @@ Do not use any memory directory outside the repository.
   50) instead of a separate count that started at 1 for `20-...`; the
   folder name is the stage name, nothing to translate.
 
+- 2026-10-14: 40 Expedia receipts downloaded by the user from the Expedia
+  site filed in `shared/receipts/expedia/` as
+  `<check-in>__<itinerary>__<hotel>.pdf`, paired by itinerary number; they
+  cover every Expedia bank line except the October charge-and-refund pair
+  73275912952075, plus the Sofitel Barcelona booking paid at the hotel. The
+  user's rule: the download beats the Expedia confirmation email, so the 20
+  Expedia .eml receipts were removed. Second rule: a file byte-identical to
+  an attachment of a filed email is a copy and goes (the three loose Sofitel
+  and Hyatt Centric folios went; their emails carry them); stage 40 now
+  errors on such a copy, and it caught the three Shashi folios too, which
+  the "Your Stay at Shashi Hotel" emails carry; those loose PDFs went as
+  well. 18 hotel emails filed (Sofitel invoice and folio
+  to shared; Shashi and Hyatt Centric July to Elisa with that trip;
+  Bakersfield, Residence Inn and Kissel Oakland August to shared) and
+  paired, including the Residence Inn valet $60 and the two Kissel $31.34
+  destination fees. Cold review: two older downloads of the same Expedia
+  receipts in the California trip folder went too; Expedia rows carry the
+  receipt's "Paid" figure (equal to the bank line) with the total, property
+  fees and OneKeyCash in the note; Hyatt Centric reservations matched to
+  folios by confirmation number, the Shashi Two Kings confirmation to its
+  folio. Stage 40: 321 rows for 311 files, 297 pairings, 24 unpaired as
+  before, 122 relevant rows without a receipt (was 140).
+- 2026-10-14: Mileage, design intent only (2024 derived trips from hotel
+  stays, inserted home before and after, scripted Google Maps routes with a
+  headless browser for distances, classified trips by hand and summed miles
+  per owner): for 2025 keep one hand-maintained trips file listing each
+  trip's stops in order, stops taken from the Expedia folder by itinerary
+  number (each receipt states the hotel address), distances entered from
+  Maps by hand with the route link as evidence; no browser automation.
+
+- 2026-10-14: User confirmed Sofitel Barcelona (Jul 9-11), Wynn Las Vegas
+  (Aug 6-7) and Kissel Uptown Oakland (Aug 23-24) as business stays: all
+  three are `biz-travel-lodging` 50/50; the two Terrace Pointe Cafe lines
+  on the Wynn folios are `biz-meals` by tx_id. Unclear rows 291 -> 286.
+  Reader hardening on the way: a manual CSV row with more fields than
+  columns (a comma in an unquoted cell) is a one-line error.
+
 ## Facts for later stages
 
 - Receipt thresholds for tax year 2025, verified 2026-10-14 against the
@@ -215,10 +252,11 @@ Do not use any memory directory outside the repository.
    paired too). Then the remaining non-email receipts
    (`shared/receipts/medical/*.pdf`, `elisa/receipts/*.pdf`,
    `ruslan/receipts/*.pdf`) can join the same table.
-   `relevant-without-receipt.csv` (140 rows, mostly lodging and medical)
-   shows where evidence is still missing; a receipt is optional.
+   `relevant-without-receipt.csv` (122 rows, mostly medical and the
+   lodging paid at properties) shows where evidence is still missing; a
+   receipt is optional.
 2. Classification review with the user: run the three stages and read the
-   stage 40 verdict (last run: 261 unreviewed, 291 unclear, 20 TODO). Order:
+   stage 40 verdict (last run: 261 unreviewed, 286 unclear, 20 TODO). Order:
    unreviewed (mostly the 151 unnamed descriptions, many from the Istanbul,
    Spain and Dubai trips), then the `unclear` questions (international wires,
    Fullscript and Dandelion payouts, Apex Energetics, foreign trips, Islamic
@@ -229,12 +267,20 @@ Do not use any memory directory outside the repository.
    the mileage deduction needs trips with dates and miles. The user said all
    2025 trips in the data were business trips (Arizona Jan, Istanbul+Spain
    Jul, Bay Area Jul, Arizona+Nevada Aug, Desert Hot Springs Sep, Dubai Dec).
-4. Transfers do not net: `50-totals/transfers-net.csv` shows -14,443.52
+4. Receipts still missing on trips: the direct Azure Palm Hot Springs
+   booking of 2025-09-09 ($336.00 plus the property charges on 09-10 to
+   09-12) has no receipt (user noted it); Expedia 73275912952075 (charged
+   and refunded 2025-10-17) has no download. `relevant-without-receipt.csv`
+   lists both.
+5. Mileage: build the trips file and the miles summary from the Expedia
+   folder (see the 2026-10-14 design note); 2024 had 15,596 business miles
+   over 38 trips, split equally between Ruslan and Elisa.
+6. Transfers do not net: `50-totals/transfers-net.csv` shows -14,443.52
    over 199 `excl-transfer` rows (Elisa Salamova +47,411 and Ruslan's
    own-transfer bucket -50,316 are the big ones, so the generic buckets hide
    counter-accounts outside the data or mis-paired halves). Resolve before
    trusting the exclusion.
-5. `50-totals/` (first cut built 2026-10-14): decide what the medical
+7. `50-totals/` (first cut built 2026-10-14): decide what the medical
    deduction needs (by provider? by class? with the HSA 1099-SA?), whether
    business income (Stripe gross vs net) joins, and whether the W-2, 1099
    and loan-interest figures should be listed next to the bank cross-checks.

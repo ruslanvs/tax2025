@@ -46,7 +46,9 @@ files next to this script:
                                     transaction must be dated within RECEIPT_WINDOW days of
                                     the receipt unless the note starts with "date differs:";
                                     either prefix is itself an error when nothing differs. A
-                                    row without tx_id needs a note saying why.
+                                    row without tx_id needs a note saying why. A listed file
+                                    whose bytes equal an attachment of a listed .eml is an
+                                    error: the email is the source of record, drop the copy.
 
 Writes, next to this script:
 
@@ -93,8 +95,11 @@ Usage: python3 40-classification/classify_transactions.py
 """
 
 import csv
+import email
+import hashlib
 import re
 import sys
+from email import policy
 from collections import defaultdict
 from datetime import date
 from decimal import Decimal, InvalidOperation
@@ -143,7 +148,12 @@ def read_table(path, columns):
         reader = csv.DictReader(fh)
         if reader.fieldnames != columns:
             raise StageError(f"{path.name}: columns must be {columns}, got {reader.fieldnames}")
-        return [(reader.line_num, {k: (v or "").strip() for k, v in row.items()}) for row in reader]
+        rows = []
+        for row in reader:
+            if None in row:
+                raise StageError(f"{path.name} line {reader.line_num}: more fields than columns (a comma in an unquoted cell?)")
+            rows.append((reader.line_num, {k: (v or "").strip() for k, v in row.items()}))
+        return rows
 
 
 def compile_optional(text, where, what):
@@ -300,6 +310,7 @@ def load_receipts(by_id):
     receipts, seen = [], set()
     for line, row in read_table(RECEIPTS_FILE, RECEIPT_COLUMNS):
         where = f"{RECEIPTS_FILE.name} line {line}"
+        row["_line"] = line
         path = Path(row["receipt"])
         if path.is_absolute() or ".." in path.parts or not (SOURCES_DIR / path).is_file():
             raise StageError(f"{where}: receipt must be an existing file under 10-sources, got {row['receipt']!r}")
@@ -335,7 +346,26 @@ def load_receipts(by_id):
         if row["note"].startswith(DATE_DIFFERS) and not date_differs:
             raise StageError(f"{where}: note says {DATE_DIFFERS!r} but the dates are within {RECEIPT_WINDOW}; drop the prefix")
         receipts.append(row)
+    check_attachment_copies(receipts)
     return receipts
+
+
+def check_attachment_copies(receipts):
+    """A receipt file that duplicates an attachment of a listed email must not exist twice."""
+    attachments = {}
+    for path in {r["receipt"] for r in receipts if r["receipt"].lower().endswith(".eml")}:
+        with open(SOURCES_DIR / path, "rb") as fh:
+            message = email.message_from_binary_file(fh, policy=policy.default)
+        for part in message.walk():
+            if part.get_filename() or part.get_content_disposition() == "attachment":
+                attachments[hashlib.sha1(part.get_payload(decode=True) or b"").hexdigest()] = path
+    for row in receipts:
+        if row["receipt"].lower().endswith(".eml"):
+            continue
+        digest = hashlib.sha1((SOURCES_DIR / row["receipt"]).read_bytes()).hexdigest()
+        if digest in attachments:
+            raise StageError(f"{RECEIPTS_FILE.name} line {row['_line']}: {row['receipt']!r} is byte-identical to an "
+                             f"attachment of {attachments[digest]!r}; the email is the source of record, drop the copy")
 
 
 def state_of(row, classes):

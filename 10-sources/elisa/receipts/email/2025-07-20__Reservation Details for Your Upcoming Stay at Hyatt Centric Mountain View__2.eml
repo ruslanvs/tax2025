@@ -1,0 +1,1750 @@
+Received: from 10.197.34.76
+ by atlas106.free.mail.bf1.yahoo.com pod-id NONE with HTTPS; Sun, 20 Jul 2025 22:31:51 +0000
+Return-Path: <bounces+26200188-8e84-ruslanvs=yahoo.com@em175.t1.hpe-esp.hyatt.com>
+X-Originating-Ip: [159.183.168.23]
+Received-SPF: pass (domain of em175.t1.hpe-esp.hyatt.com designates 159.183.168.23 as permitted sender)
+Authentication-Results: atlas106.free.mail.bf1.yahoo.com;
+ dkim=pass header.i=@t1.hpe-esp.hyatt.com header.s=s1 arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@sendgrid.info header.s=smtpapi arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=em175.t1.hpe-esp.hyatt.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=REJECT) header.from=t1.hpe-esp.hyatt.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Sun, 20 Jul 2025 22:31:51 +0000
+X-YMailISG: sgnMwR8WLDvtoVfdG4HIfVZwlxspvGr95JQ6Hpsj84FGOkLY
+ 3_56G191tZJBN3B_dZvhzofi_qruUsh8skil.G_IV9thBVtWGiSWJA4L2KBr
+ uWe8OJ1EW9b5Ox.Rj8L5W7ssxqzptAuKbgrAF1vINBVeTvr88wI8x88dWmJk
+ 1O45dbUPRonsmGY8K6vUsuLsbzWsX1mz2E7NyMlrR8NldWiuCh.2YeLx64ph
+ .PWNlSGAgRmlknnAnkgaRg2YNFyeAfnH_b7_dvw.LusaUZB8LxrFxa3tb.Z0
+ nRmsC1vrCy3RZEF0J2Sdmg3WZXHOYg2jV.8FEUTJm8n6MTweTd4fkrd7Iv.H
+ MuPZkuMCeXhnYxyrKzP1YdZfAfo1xVyaFTTG.v0FbuRoRaE8SXNvusPQzga5
+ 7OSXHhMqnncevB7HzI4h6TKnug4WCzs.flTONe8tzEL_Sz.z3qcAQFvstZWz
+ 3oRYqjEwFVZUE7SDSRmR94dOxR8wLOLF8qL3YlSbkQ8kdLVkRAOE1QatZYZF
+ tn4XMF2ppRYycXnv6gYz5odGrmy9nm9rRzHAdt4JblXRr_rDEz.01uYPaYhY
+ rPJiUS4Gptakha1DwK5uHO2c9Ja2R4nP59A5AVyRy4s41.KHBsjpOV360WZ8
+ cvyXNP1Ulzy9XIM.27_Erhkvqt1e4k7YL71LedMWEzjIW8Ck.1dU9WaE1MVT
+ 0EPf0vyzE3TnvFR1Na_I1NR8NL6lNwsqBpMzClhAQzQFhquUCmwa7byo1WhY
+ pEiOyNu2fdDDnF_fBweZA6oUi3HJU3wtpjNVMkZN.xDPyDJS6nIVah_zow.2
+ J_cE24SzETTSk4rosNcPon6l2mAsf.4LbW3dIHCNNV09m2f8N_OnmVxPM.T_
+ XhcdanfPCSvIHPzKC23PCBtZHIWDAPAKHnwTrmM89uABJ2xAk2_nIXlIE45W
+ 7W417DqKN3_8xgHLeywgX3Q2BBZhQoOPhd7dXedExyE0OGIx4jP6HkivW_fL
+ wEx02ROtqCLoNW.Bm8wG2GYdGP7i4GzBrpO23R8TnuUZaGwcqPqLuuCWmi9g
+ grqaYpAoM73g9RCJdNzKUdZNBz461pJ3O8C9ZqCFxTO7RdaglsSbbFKozoOh
+ mjMc1NOgMpF4jhvwl4v.xsKexmsZcGEDRANtW5AgDl91TUOeDEeyTi0Qmt6K
+ BDvZFDuRBALCaBnrTLqQI_ygWTs7I1vUbvjmGg--
+Received: from 159.183.168.23 (EHLO o2.ptr1549.hpe-esp.hyatt.com)
+ by  with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Sun, 20 Jul 2025 22:31:51 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=t1.hpe-esp.hyatt.com;
+	h=content-transfer-encoding:content-type:date:from:mime-version:subject:
+	to:cc:content-type:date:from:subject:to;
+	s=s1; bh=SGwFBPT/0MkjjkBTrVYidG5990puipzmVWNRKUi6Vz0=;
+	b=F8NoODIJpS1tVAjO/aSeQn7e2KVmpXjKCoAFXZ+IBvfkVtXSN2GPvCYnFd0hoq4FjwXY
+	kd9/XE5cxACLgX/v7Nr2wg4t6es4dvsEqsNDWcOLmA8sQ9ce4orkWTV6W3qWDHAChG/aQ9
+	fNi9k/GRr3+WWdXqXKDRMFG7ViQ1kd+XYp8utt5iFLgbkTzVn1w30os9hOq/G1OyXGQXms
+	138YVntH+Xkm+HCNRgEExKgcExcRaMCfgcyp+IZgk7wce1knKDDMMEeZ0+oal0DaWw9vDb
+	HK0iOMTQt9hubbiSirhQUizTJQm/qp62+jASvCVYwCoDn8rlbJlZG/xOnLIG8AZw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-transfer-encoding:content-type:date:from:mime-version:subject:
+	to:cc:content-type:date:from:subject:to;
+	s=smtpapi; bh=SGwFBPT/0MkjjkBTrVYidG5990puipzmVWNRKUi6Vz0=;
+	b=Lj/5ksrR46Y/wnthTPzUJ/NKDlQ00sMNTEidrOtZFoPYVwGDOaUCq2+OfjR5+leSR/MC
+	ARMyJ0Cb5kHfkXN333kIjrdY76G4FrRSu+LLax+H6G+F3RpSgOQ375q+FeulaLmHanF4Fe
+	MAhCxUpzhXLK6RsBpjGK5H72XReg0/wn8=
+Received: by recvd-574749c66-h77hr with SMTP id recvd-574749c66-h77hr-1-687D6E56-52
+	2025-07-20 22:31:50.780572227 +0000 UTC m=+3995919.961521414
+Received: from MjYyMDAxODg (unknown)
+	by geopod-ismtpd-9 (SG) with HTTP
+	id LqiykoBSTSqHrFOlWAElZg
+	Sun, 20 Jul 2025 22:31:50.734 +0000 (UTC)
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Date: Sun, 20 Jul 2025 22:31:50 +0000 (UTC)
+From: Hyatt Centric <no-reply@t1.hpe-esp.hyatt.com>
+Mime-Version: 1.0
+Message-ID: <LqiykoBSTSqHrFOlWAElZg@geopod-ismtpd-9>
+Subject: Reservation Details for Your Upcoming Stay at Hyatt Centric Mountain
+ View
+X-SG-EID: 
+ =?us-ascii?Q?u001=2E4FrA4nZZHgh+mrEugnjgpKsCsCDGGQht4Pod3+qOT2bOehf7jI3jpQ1XZ?=
+ =?us-ascii?Q?IRDA8cNVtZsciZGdrLdPJCHjE1Pl5KZs9WBFLr+?=
+ =?us-ascii?Q?+RYTSpDYBwZbFYpXPypsCy03+8POPI=2FRkguYJeL?=
+ =?us-ascii?Q?A94vQufsKUlI49iRicYk8vuUu7BaUqRfOA1G2BN?=
+ =?us-ascii?Q?kjT0izLT=2Fu7BBUBW2hWUW3OnMtu3NjJJIE5777r?=
+ =?us-ascii?Q?blooiXCFvvPZ8nIgKyTO4=2FDBpRLWsyaeshCF6HK?= =?us-ascii?Q?50Ji?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprBQtCx4q6AYKQDaN?=
+ =?us-ascii?Q?7rVG+=2FJve4+sn9gw4hfnOvsdpkzyh=2Fg+DNo6TK5?=
+ =?us-ascii?Q?Kjb2QtyfJrecU4kHwrYa6jHFSCFCIsM1ArTkGXU?=
+ =?us-ascii?Q?XU8yB3ONBTgyNWCrTmFMLGvegCD+mpy0EIS8jzd?=
+ =?us-ascii?Q?GNNzY6mCJgarYugcU2flmJ49OzINyRCaHcjaQoK?=
+ =?us-ascii?Q?gHzoDZltWIoMNXeg97bguevvor9K=2FOP00aGJlm=2F?=
+ =?us-ascii?Q?ac=2FOVvILQxQhoWfS9x=2Fw1vw0hGhNqV=2FLOjZWGJa?=
+ =?us-ascii?Q?iLBHJez8=3D?=
+To: RUSLANVS@YAHOO.COM
+X-Entity-ID: u001.JreUyhs2PgH5zYQAGxJIUg==
+Content-Length: 120178
+
+<head><link id=3D"dark-mode-custom-link" type=3D"text/css" rel=3D"styleshee=
+t"><link type=3D"text/css" rel=3D"stylesheet" id=3D"dark-mode-general-link"=
+><meta charset=3D"UTF-8"><meta content=3D"width=3Ddevice-width, initial-sca=
+le=3D1" name=3D"viewport"><meta name=3D"x-apple-disable-message-reformattin=
+g"><meta content=3D"IE=3Dedge" http-equiv=3D"X-UA-Compatible"><meta content=
+=3D"telephone=3Dno" name=3D"format-detection"><title>Reservation Details fo=
+r Your Upcoming Stay at Hyatt Centric Mountain View</title> <!--[if (mso 16=
+)]><style type=3D"text/css"> a {text-decoration: none;}  </style><![endif]-=
+-><!--[if gte mso 9]><style>sup { font-size: 100% !important; }</style>
+<![endif]--><!--[if gte mso 9]><noscript> <xml> <o:OfficeDocumentSettings> =
+<o:AllowPNG></o:AllowPNG> <o:PixelsPerInch>96</o:PixelsPerInch> </o:OfficeD=
+ocumentSettings> </xml> </noscript><![endif]--><!--[if mso]><xml> <w:WordDo=
+cument xmlns:w=3D"urn:schemas-microsoft-com:office:word"> <w:DontUseAdvance=
+dTypographyReadingMail/> </w:WordDocument> </xml>
+<![endif]--><style type=3D"text/css">.rollover:hover .rollover-first { max-=
+height:0px!important; display:none!important;}.rollover:hover .rollover-sec=
+ond { max-height:none!important; display:block!important;}.rollover span { =
+font-size:0px;}u + .body img ~ div div { display:none;}#outlook a { padding=
+:0;}span.MsoHyperlink,span.MsoHyperlinkFollowed { color:inherit; mso-style-=
+priority:99;}a.es-button { mso-style-priority:100!important; text-decoratio=
+n:none!important;}a[x-apple-data-detectors],#MessageViewBody a { color:inhe=
+rit!important; text-decoration:none!important; font-size:inherit!important;=
+ font-family:inherit!important; font-weight:inherit!important; line-height:=
+inherit!important;}.es-desk-hidden { display:none; float:left; overflow:hid=
+den; width:0; max-height:0; line-height:0; mso-hide:all;}@media only screen=
+ and (max-width:600px) {.es-m-p10b { padding-bottom:10px!important } .es-m-=
+p0t { padding-top:0px!important }
+ .es-m-p16r { padding-right:16px!important } .es-m-p16l { padding-left:16px=
+!important } .es-m-p24 { padding:24px!important } .es-m-p16t { padding-top:=
+16px!important } .es-m-p15t { padding-top:15px!important } .es-m-p5b { padd=
+ing-bottom:5px!important } .es-m-p15b { padding-bottom:15px!important } .es=
+-m-p10t { padding-top:10px!important } .es-m-p5r { padding-right:5px!import=
+ant } .es-m-p24t { padding-top:24px!important } .es-m-p20b { padding-bottom=
+:20px!important } .es-m-p30r { padding-right:30px!important } .es-m-p30l { =
+padding-left:30px!important } .es-m-p21t { padding-top:21px!important } .es=
+-m-p20r { padding-right:20px!important } .es-m-p0b { padding-bottom:0px!imp=
+ortant } .es-m-p16b { padding-bottom:16px!important } .es-m-p0r { padding-r=
+ight:0px!important } .es-m-p0l { padding-left:0px!important } .es-m-p32r { =
+padding-right:32px!important } .es-m-p32l { padding-left:32px!important } .=
+es-m-p24l { padding-left:24px!important }
+ .es-m-p20l { padding-left:20px!important } .es-p-default { } *[class=3D"gm=
+ail-fix"] { display:none!important } p, a { line-height:150%!important } h1=
+, h1 a { line-height:120%!important } h2, h2 a { line-height:120%!important=
+ } h3, h3 a { line-height:120%!important } h4, h4 a { line-height:120%!impo=
+rtant } h5, h5 a { line-height:120%!important } h6, h6 a { line-height:120%=
+!important } .es-header-body p { } .es-content-body p { } .es-footer-body p=
+ { } .es-infoblock p { } h1 { font-size:24px!important; text-align:left } h=
+2 { font-size:18px!important; text-align:center } h3 { font-size:18px!impor=
+tant; text-align:left } h4 { font-size:24px!important; text-align:left } h5=
+ { font-size:20px!important; text-align:left } h6 { font-size:16px!importan=
+t; text-align:left } .es-header-body h1 a, .es-content-body h1 a, .es-foote=
+r-body h1 a { font-size:24px!important }
+ .es-header-body h2 a, .es-content-body h2 a, .es-footer-body h2 a { font-s=
+ize:18px!important } .es-header-body h3 a, .es-content-body h3 a, .es-foote=
+r-body h3 a { font-size:18px!important } .es-header-body h4 a, .es-content-=
+body h4 a, .es-footer-body h4 a { font-size:24px!important } .es-header-bod=
+y h5 a, .es-content-body h5 a, .es-footer-body h5 a { font-size:20px!import=
+ant } .es-header-body h6 a, .es-content-body h6 a, .es-footer-body h6 a { f=
+ont-size:16px!important } .es-menu td a { font-size:12px!important } .es-he=
+ader-body p, .es-header-body a { font-size:12px!important } .es-content-bod=
+y p, .es-content-body a { font-size:16px!important } .es-footer-body p, .es=
+-footer-body a { font-size:11px!important } .es-infoblock p, .es-infoblock =
+a { font-size:14px!important } .es-m-txt-c, .es-m-txt-c h1, .es-m-txt-c h2,=
+ .es-m-txt-c h3, .es-m-txt-c h4, .es-m-txt-c h5, .es-m-txt-c h6 { text-alig=
+n:center!important }
+ .es-m-txt-r, .es-m-txt-r h1, .es-m-txt-r h2, .es-m-txt-r h3, .es-m-txt-r h=
+4, .es-m-txt-r h5, .es-m-txt-r h6 { text-align:right!important } .es-m-txt-=
+j, .es-m-txt-j h1, .es-m-txt-j h2, .es-m-txt-j h3, .es-m-txt-j h4, .es-m-tx=
+t-j h5, .es-m-txt-j h6 { text-align:justify!important } .es-m-txt-l, .es-m-=
+txt-l h1, .es-m-txt-l h2, .es-m-txt-l h3, .es-m-txt-l h4, .es-m-txt-l h5, .=
+es-m-txt-l h6 { text-align:left!important } .es-m-txt-r img, .es-m-txt-c im=
+g, .es-m-txt-l img { display:inline!important } .es-m-txt-r .rollover:hover=
+ .rollover-second, .es-m-txt-c .rollover:hover .rollover-second, .es-m-txt-=
+l .rollover:hover .rollover-second { display:inline!important } .es-m-txt-r=
+ .rollover span, .es-m-txt-c .rollover span, .es-m-txt-l .rollover span { l=
+ine-height:0!important; font-size:0!important; display:block } .es-spacer {=
+ display:inline-table }
+ a.es-button, button.es-button { font-size:18px!important; padding:10px 20p=
+x 10px 20px!important; line-height:120%!important } a.es-button, button.es-=
+button, .es-button-border { display:inline-block!important } .es-m-fw, .es-=
+m-fw.es-fw, .es-m-fw .es-button { display:block!important } .es-m-il, .es-m=
+-il .es-button, .es-social, .es-social td, .es-menu { display:inline-block!=
+important } .es-adaptive table, .es-left, .es-right { width:100%!important =
+} .es-content table, .es-header table, .es-footer table, .es-content, .es-f=
+ooter, .es-header { width:100%!important; max-width:600px!important } .adap=
+t-img { width:100%!important; height:auto!important } .es-mobile-hidden, .e=
+s-hidden { display:none!important } .es-desk-hidden { width:auto!important;=
+ overflow:visible!important; float:none!important; max-height:inherit!impor=
+tant; line-height:inherit!important } tr.es-desk-hidden { display:table-row=
+!important }
+ table.es-desk-hidden { display:table!important } td.es-desk-menu-hidden { =
+display:table-cell!important } .es-menu td { width:1%!important } table.es-=
+table-not-adapt, .esd-block-html table { width:auto!important } .h-auto { h=
+eight:auto!important } h1 a { text-align:left } h2 a { text-align:left } h3=
+ a { text-align:left } a.es-button, button.es-button { padding-left:0px!imp=
+ortant; padding-right:0px!important } .es-text-7255, .es-text-7255 p, .es-t=
+ext-7255 a, .es-text-7255 h1, .es-text-7255 h2, .es-text-7255 h3, .es-text-=
+7255 h4, .es-text-7255 h5, .es-text-7255 h6, .es-text-7255 ul, .es-text-725=
+5 ol, .es-text-7255 li, .es-text-7255 span, .es-text-7255 sup, .es-text-725=
+5 sub, .es-text-7255 u, .es-text-7255 b, .es-text-7255 strong, .es-text-725=
+5 em, .es-text-7255 i { font-size:20px!important } .es-m-w0 { width:0px!imp=
+ortant } .img-5447 { width:250px!important }
+ .es-text-8483 .es-text-mobile-size-20, .es-text-8483 .es-text-mobile-size-=
+20 * { font-size:20px!important; line-height:150%!important } .es-text-8141=
+ .es-text-mobile-size-20, .es-text-8141 .es-text-mobile-size-20 * { font-si=
+ze:20px!important; line-height:150%!important } .es-text-7255 .es-text-mobi=
+le-size-16.es-override-size, .es-text-7255 .es-text-mobile-size-16.es-overr=
+ide-size * { font-size:16px!important; line-height:150%!important } .es-tex=
+t-1812 .es-text-mobile-size-16.es-override-size, .es-text-1812 .es-text-mob=
+ile-size-16.es-override-size * { font-size:16px!important; line-height:150%=
+!important } .es-text-8189 .es-text-mobile-size-14.es-override-size, .es-te=
+xt-8189 .es-text-mobile-size-14.es-override-size * { font-size:14px!importa=
+nt; line-height:150%!important }
+ .es-text-3369 .es-text-mobile-size-16.es-override-size, .es-text-3369 .es-=
+text-mobile-size-16.es-override-size * { font-size:16px!important; line-hei=
+ght:150%!important } .es-text-2086 .es-text-mobile-size-14.es-override-size=
+, .es-text-2086 .es-text-mobile-size-14.es-override-size * { font-size:14px=
+!important; line-height:150%!important } .es-text-2588 .es-text-mobile-size=
+-14.es-override-size, .es-text-2588 .es-text-mobile-size-14.es-override-siz=
+e * { font-size:14px!important; line-height:150%!important } .es-text-3421 =
+.es-text-mobile-size-36, .es-text-3421 .es-text-mobile-size-36 * { font-siz=
+e:36px!important; line-height:150%!important } .es-text-8833 .es-text-mobil=
+e-size-36, .es-text-8833 .es-text-mobile-size-36 * { font-size:36px!importa=
+nt; line-height:150%!important }
+ .es-text-3421 .es-text-mobile-size-24.es-override-size, .es-text-3421 .es-=
+text-mobile-size-24.es-override-size * { font-size:24px!important; line-hei=
+ght:150%!important } .es-text-8833 .es-text-mobile-size-24.es-override-size=
+, .es-text-8833 .es-text-mobile-size-24.es-override-size * { font-size:24px=
+!important; line-height:150%!important } .img-9553 { width:80px!important }=
+ .es-text-3421 .es-text-mobile-size-24, .es-text-3421 .es-text-mobile-size-=
+24 * { font-size:24px!important; line-height:150%!important } .es-text-8833=
+ .es-text-mobile-size-24, .es-text-8833 .es-text-mobile-size-24 * { font-si=
+ze:24px!important; line-height:150%!important } .es-text-5911 .es-text-mobi=
+le-size-22.es-override-size, .es-text-5911 .es-text-mobile-size-22.es-overr=
+ide-size * { font-size:22px!important; line-height:150%!important }
+ .es-text-5685 .es-text-mobile-size-22.es-override-size, .es-text-5685 .es-=
+text-mobile-size-22.es-override-size * { font-size:22px!important; line-hei=
+ght:150%!important } .es-text-3421 .es-text-mobile-size-20.es-override-size=
+, .es-text-3421 .es-text-mobile-size-20.es-override-size * { font-size:20px=
+!important; line-height:150%!important } .es-text-8833 .es-text-mobile-size=
+-20.es-override-size, .es-text-8833 .es-text-mobile-size-20.es-override-siz=
+e * { font-size:20px!important; line-height:150%!important } .es-text-1146 =
+.es-text-mobile-size-11, .es-text-1146 .es-text-mobile-size-11 * { font-siz=
+e:11px!important; line-height:150%!important } }@media screen and (max-widt=
+h:384px) {.mail-message-content { width:414px!important } }</style>
+ </head>
+ <body data-new-gr-c-s-loaded=3D"14.1111.0" class=3D"body" style=3D"width:1=
+00%;height:100%;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;pad=
+ding:0;Margin:0"><span style=3D"display:none !important;visibility:hidden;o=
+pacity:0;font-size:0px;line-height:0;mso-hide:all;width:0;color:#ffffff;hei=
+ght:0">Everything you need to know for your upcoming stay.=E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD &nbsp;</span>
+ <div dir=3D"ltr" lang=3D"en" class=3D"es-wrapper-color" style=3D"backgroun=
+d-color:transparent"><!--[if gte mso 9]><v:background xmlns:v=3D"urn:schema=
+s-microsoft-com:vml" fill=3D"t"> <v:fill type=3D"tile" color=3D"transparent=
+"></v:fill> </v:background><![endif]--><table cellpadding=3D"0" width=3D"10=
+0%" cellspacing=3D"0" class=3D"es-wrapper" role=3D"none" style=3D"mso-table=
+-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0p=
+x;padding:0;Margin:0;width:100%;height:100%;background-repeat:repeat;backgr=
+ound-position:center top;background-color:transparent"><tbody><tr><td valig=
+n=3D"top" style=3D"padding:0;Margin:0"><table cellpadding=3D"0" cellspacing=
+=3D"0" align=3D"center" class=3D"es-header" role=3D"none" style=3D"mso-tabl=
+e-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0=
+px;width:100%;table-layout:fixed !important;background-color:transparent;ba=
+ckground-repeat:repeat;background-position:center top"><tbody><tr>
+<td align=3D"center" style=3D"padding:0;Margin:0"><table bgcolor=3D"#ffffff=
+" align=3D"center" cellpadding=3D"0" cellspacing=3D"0" class=3D"es-header-b=
+ody" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;borde=
+r-collapse:collapse;border-spacing:0px;background-color:#FFFFFF;width:600px=
+"><tbody><tr><td align=3D"left" class=3D"es-m-p10b" data-custom-paddings=3D=
+"true" style=3D"Margin:0;padding-top:15px;padding-right:15px;padding-bottom=
+:5px;padding-left:15px"><!--[if mso]><table style=3D"width:570px" cellpaddi=
+ng=3D"0" cellspacing=3D"0"><tr><td style=3D"width:253px" valign=3D"top"><![=
+endif]--><table align=3D"left" cellpadding=3D"0" cellspacing=3D"0" class=3D=
+"es-left" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;=
+border-collapse:collapse;border-spacing:0px;float:left"><tbody><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:253px"><table cellpadd=
+ing=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" style=3D"m=
+so-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-sp=
+acing:0px"><tbody><tr>
+<td align=3D"left" class=3D"es-m-p10b" style=3D"padding:0;Margin:0;font-siz=
+e:0px;padding-top:3px"><a href=3D"https://go.hyatt.com/link/v2/eae__FkZvR_c=
+fUFwtJ_3EVK9wEoERiADgMWjP" data-cortex-link-content=3D"header" data-cortex-=
+link-component=3D"logo" target=3D"_blank" style=3D"mso-line-height-rule:exa=
+ctly;text-decoration:underline;color:#0E0E0E;font-size:11px"><img alt=3D"Wo=
+rld of Hyatt" width=3D"160" title=3D"World of Hyatt" src=3D"https://hnwnax.=
+stripocdn.email/content/guids/CABINET_c12834bb9d020780e39699e1c235404b653c9=
+f851100735c2c4b13a6e7f32931/images/woh_logo.png" class=3D"img-2214" style=
+=3D"display:block;font-size:14px;border:0;outline:none;text-decoration:none=
+"></a> </td></tr></tbody></table></td></tr></tbody></table> <!--[if mso]></=
+td><td style=3D"width:15px"></td>
+<td style=3D"width:302px" valign=3D"top"><![endif]--><table cellpadding=3D"=
+0" cellspacing=3D"0" align=3D"right" class=3D"es-right" role=3D"none" style=
+=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bord=
+er-spacing:0px;float:right">   <tbody><tr><td align=3D"left" style=3D"paddi=
+ng:0;Margin:0;width:302px"><table width=3D"100%" cellpadding=3D"0" cellspac=
+ing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0pt;mso-table-rsp=
+ace:0pt;border-collapse:collapse;border-spacing:0px"><tbody><tr>
+<td align=3D"right" class=3D"es-m-txt-l" style=3D"padding:0;Margin:0"><p cl=
+ass=3D"es-m-txt-l" style=3D"Margin:0;mso-line-height-rule:exactly;font-fami=
+ly:arial, 'helvetica neue', helvetica, sans-serif;line-height:18px;letter-s=
+pacing:0;color:#666666;font-size:11px"><a data-cortex-link-content=3D"navig=
+ation" data-cortex-link-component=3D"header-nav-book-now" target=3D"_blank"=
+ href=3D"https://go.hyatt.com/link/v2/eae__-mdCr4YoZDo_N3HmCin0C7TifVFTdauw=
+" style=3D"mso-line-height-rule:exactly;text-decoration:underline;color:#00=
+72ce;font-size:12px">Book Now</a>&nbsp; &nbsp;|&nbsp;&nbsp;<span style=3D"f=
+ont-size:12px"> <a data-cortex-link-component=3D"header-nav-my-account" tar=
+get=3D"_blank" href=3D"https://go.hyatt.com/link/v2/eae__yF0itXvFvXcP_yWNnb=
+xUSae6tZpXJHTk" data-cortex-link-content=3D"navigation" style=3D"mso-line-h=
+eight-rule:exactly;text-decoration:underline;color:#0072ce;font-size:12px">=
+My Account</a></span>&nbsp; &nbsp;|&nbsp; &nbsp;<a href=3D"https://go.hyatt=
+.com/link/v2/eae__Bo_OgDJlfzDxQBjUR1J0q9MwYuzFm5gH" data-cortex-link-conten=
+t=3D"navigation" data-cortex-link-component=3D"header-nav-customer-service"=
+ target=3D"_blank" style=3D"mso-line-height-rule:exactly;text-decoration:un=
+derline;color:#0072ce;font-size:12px">Customer Service</a></p>
+ </td></tr></tbody></table></td></tr>   </tbody></table><!--[if mso]></td><=
+/tr></table><![endif]--></td></tr></tbody></table></td></tr></tbody></table=
+> <table cellpadding=3D"0" align=3D"center" cellspacing=3D"0" class=3D"es-c=
+ontent" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bo=
+rder-collapse:collapse;border-spacing:0px;width:100%;table-layout:fixed !im=
+portant"> <tbody><tr><td align=3D"center" class=3D"es-info-area" style=3D"p=
+adding:0;Margin:0"><table cellspacing=3D"0" bgcolor=3D"#ffffff" align=3D"ce=
+nter" cellpadding=3D"0" class=3D"es-content-body" role=3D"none" style=3D"ms=
+o-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spa=
+cing:0px;background-color:#FFFFFF;width:600px"><tbody><tr><td align=3D"left=
+" style=3D"padding:0;Margin:0"><table cellpadding=3D"0" cellspacing=3D"0" w=
+idth=3D"100%" align=3D"right" class=3D"es-right" role=3D"none" style=3D"mso=
+-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spac=
+ing:0px;float:right"><tbody><tr>
+<td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;width:600px=
+"><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" role=3D"present=
+ation" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:c=
+ollapse;border-spacing:0px"><tbody><tr><td align=3D"center" class=3D"es-inf=
+oblock es-m-p0t" style=3D"Margin:0;padding-right:15px;padding-left:15px;pad=
+ding-top:5px;padding-bottom:10px;font-size:0"><table cellpadding=3D"0" cell=
+spacing=3D"0" border=3D"0" width=3D"100%" height=3D"100%" role=3D"presentat=
+ion" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:col=
+lapse;border-spacing:0px"><tbody><tr><td style=3D"padding:0;Margin:0;height=
+:0px;width:100%;margin:0px;border-bottom:1px solid #cccccc;background:unset=
+"></td> </tr></tbody></table></td></tr></tbody></table></td></tr></tbody></=
+table></td></tr> <tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;padding-right:15px;padding-l=
+eft:15px;padding-bottom:20px"><table cellpadding=3D"0" cellspacing=3D"0" al=
+ign=3D"left" class=3D"es-left" role=3D"none" style=3D"mso-table-lspace:0pt;=
+mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:left=
+"><tbody><tr><td align=3D"left" style=3D"padding:0;Margin:0;width:570px"><t=
+able cellspacing=3D"0" width=3D"100%" cellpadding=3D"0" role=3D"presentatio=
+n" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:colla=
+pse;border-spacing:0px"><tbody><tr><td align=3D"left" class=3D"es-infoblock=
+ es-text-8189" style=3D"padding:0;Margin:0"><p class=3D"es-override-size es=
+-text-mobile-size-14 es-m-txt-l" style=3D"Margin:0;mso-line-height-rule:exa=
+ctly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height=
+:18px;letter-spacing:0;color:#666666;font-size:12px">Everything you need=E2=
+=80=8B to know for =E2=80=8Byour upcoming stay.</p></td></tr></tbody></tabl=
+e></td></tr> </tbody></table></td></tr></tbody></table></td></tr>
+ </tbody></table> <table cellspacing=3D"0" align=3D"center" cellpadding=3D"=
+0" class=3D"es-content" role=3D"none" style=3D"mso-table-lspace:0pt;mso-tab=
+le-rspace:0pt;border-collapse:collapse;border-spacing:0px;width:100%;table-=
+layout:fixed !important"> <tbody><tr><td align=3D"center" style=3D"padding:=
+0;Margin:0"><table bgcolor=3D"#ffffff" align=3D"center" cellpadding=3D"0" c=
+ellspacing=3D"0" class=3D"es-content-body" role=3D"none" style=3D"mso-table=
+-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0p=
+x;background-color:#FFFFFF;width:600px">  <tbody><tr>
+<td align=3D"left" bgcolor=3D"#f6f6f8" style=3D"Margin:0;padding-bottom:10p=
+x;padding-top:24px;padding-right:32px;padding-left:32px;background-color:#f=
+6f6f8"><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" align=3D"r=
+ight" class=3D"es-right" role=3D"none" style=3D"mso-table-lspace:0pt;mso-ta=
+ble-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:right"><tb=
+ody><tr><td align=3D"left" style=3D"padding:0;Margin:0;width:536px"><table =
+role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" st=
+yle=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;b=
+order-spacing:0px"><tbody><tr>
+<td align=3D"center" style=3D"padding:0;Margin:0;font-size:0"><a target=3D"=
+_blank" href=3D"https://go.hyatt.com/link/v2/eae__PtnPeM6SJPHCXH5SngesMiK_1=
+M8FD846" data-cortex-link-component=3D"hotel-logo" data-cortex-link-content=
+=3D"main-body" style=3D"mso-line-height-rule:exactly;text-decoration:underl=
+ine;color:#000000;font-size:14px"><img src=3D"https://email-assets.hyatt.gl=
+obal/assets/images/property-logos/content/dam/hyatt/hyattdam/images/2018/07=
+/24/1517/Hyatt-Centric-L010c-stk-R-color-RGB.png/Hyatt-Centric-L010c-stk-R-=
+color-RGB.DLOGO-blue.png" alt=3D"Hyatt Centric Mountain View logo" width=3D=
+"180" title=3D"Hyatt Centric Mountain View logo" class=3D"img-3775" style=
+=3D"display:block;font-size:14px;border:0;outline:none;text-decoration:none=
+;width:180px !important"></a> </td></tr></tbody></table></td></tr></tbody><=
+/table></td></tr>  <tr>
+<td bgcolor=3D"#f6f6f8" align=3D"left" class=3D"es-m-p16l es-m-p16r" style=
+=3D"padding:0;Margin:0;padding-right:32px;padding-left:32px;background-colo=
+r:#f6f6f8"><table align=3D"right" width=3D"100%" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"es-right" role=3D"none" style=3D"mso-table-lspace:0pt;ms=
+o-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:right"=
+><tbody><tr><td align=3D"left" style=3D"padding:0;Margin:0;width:536px"><ta=
+ble cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation=
+" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collap=
+se;border-spacing:0px"><tbody><tr>
+<td align=3D"center" class=3D"es-text-8833" style=3D"padding:0;Margin:0"><h=
+2 class=3D"es-text-mobile-size-36" style=3D"Margin:0;font-family:arial, 'he=
+lvetica neue', helvetica, sans-serif;mso-line-height-rule:exactly;letter-sp=
+acing:0;font-size:36px;font-style:normal;font-weight:normal;line-height:43.=
+2px !important;color:#000000"><span class=3D"es-override-size es-text-mobil=
+e-size-24" style=3D"font-size:20px"> </span><span class=3D"es-override-size=
+ es-text-mobile-size-20" style=3D"color:#414042;font-size:20px;line-height:=
+24px !important">Welcome to</span></h2> </td></tr></tbody></table></td></tr=
+></tbody></table></td></tr> <tr>
+<td align=3D"left" bgcolor=3D"#f6f6f8" class=3D"es-m-p16l es-m-p16r" style=
+=3D"Margin:0;padding-top:5px;padding-right:32px;padding-left:32px;padding-b=
+ottom:24px;background-color:#f6f6f8"><table cellpadding=3D"0" cellspacing=
+=3D"0" align=3D"right" width=3D"100%" class=3D"es-right" role=3D"none" styl=
+e=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bor=
+der-spacing:0px;float:right"><tbody><tr><td align=3D"left" style=3D"padding=
+:0;Margin:0;width:536px"><table width=3D"100%" role=3D"presentation" cellpa=
+dding=3D"0" cellspacing=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;border-collapse:collapse;border-spacing:0px"><tbody><tr>
+<td align=3D"center" class=3D"es-text-5911" style=3D"padding:0;Margin:0"><h=
+1 class=3D"es-m-txt-c es-text-mobile-size-22 es-override-size" style=3D"Mar=
+gin:0;font-family:arial, 'helvetica neue', helvetica, sans-serif;mso-line-h=
+eight-rule:exactly;letter-spacing:0;font-size:24px;font-style:normal;font-w=
+eight:bold;line-height:28.8px !important;color:#414042">Hyatt Centric Mount=
+ain View</h1> </td></tr></tbody></table></td></tr></tbody></table></td></tr=
+>  <tr><td align=3D"left" style=3D"padding:0;Margin:0"><table width=3D"100%=
+" cellpadding=3D"0" cellspacing=3D"0" align=3D"right" class=3D"es-right" ro=
+le=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-colla=
+pse:collapse;border-spacing:0px;float:right"><tbody><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:600px"><table cellpadd=
+ing=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" style=3D"m=
+so-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-sp=
+acing:0px"><tbody><tr><td align=3D"center" style=3D"padding:0;Margin:0;font=
+-size:0"><a target=3D"_blank" href=3D"https://go.hyatt.com/link/v2/eae__J3L=
+gh62uGQlSruqScicj6tIhWX6UBuQy" data-cortex-link-component=3D"masthead" data=
+-cortex-link-content=3D"main-body" style=3D"mso-line-height-rule:exactly;te=
+xt-decoration:underline;color:#000000;font-size:14px"><img alt=3D"Hyatt Cen=
+tric Mountain View" width=3D"600" src=3D"https://assets.hyatt.com/content/d=
+am/hyatt/hyattdam/images/2019/08/02/1108/Hyatt-Centric-Mountain-View-P013-H=
+otel-Exterior.jpg/Hyatt-Centric-Mountain-View-P013-Hotel-Exterior.16x9.jpg?=
+imwidth=3D1280" title=3D"Hyatt Centric Mountain View" class=3D"adapt-img" s=
+tyle=3D"display:block;font-size:14px;border:0;outline:none;text-decoration:=
+none"></a> </td></tr></tbody></table></td></tr></tbody></table></td></tr></=
+tbody></table></td></tr> </tbody></table>
+ <table cellpadding=3D"0" align=3D"center" cellspacing=3D"0" class=3D"es-co=
+ntent" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bor=
+der-collapse:collapse;border-spacing:0px;width:100%;table-layout:fixed !imp=
+ortant"> <!-- begin maptoHPE [-/brand_hotel_message-:/general-$/optional] -=
+-> <tbody><tr><td align=3D"center" bgcolor=3D"transparent" data-cortex-slot=
+-id=3D"NEW_AIC0" style=3D"padding:0;Margin:0"><table cellpadding=3D"0" cell=
+spacing=3D"0" bgcolor=3D"#ffffff" align=3D"center" class=3D"es-content-body=
+" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-c=
+ollapse:collapse;border-spacing:0px;background-color:#FFFFFF;width:600px"> =
+ <tbody><tr>
+<td align=3D"left" bgcolor=3D"#0070a1" data-cortex-slot-id=3D"NEW_AIC0" cla=
+ss=3D"es-m-p24" style=3D"Margin:0;padding-top:24px;padding-bottom:24px;padd=
+ing-right:56px;padding-left:56px;background-color:#0070a1"><table width=3D"=
+100%" cellpadding=3D"0" cellspacing=3D"0" align=3D"right" class=3D"es-right=
+" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-c=
+ollapse:collapse;border-spacing:0px;float:right"><tbody><tr><td align=3D"le=
+ft" style=3D"padding:0;Margin:0;width:488px"><table role=3D"presentation" c=
+ellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"mso-table-lspace=
+:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px"><tbo=
+dy><tr>
+<td align=3D"center" style=3D"padding:0;Margin:0"><p style=3D"Margin:0;mso-=
+line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sa=
+ns-serif;line-height:21px;letter-spacing:0;color:#ffffff;font-size:14px">Hi=
+ Ruslan Suvorov, <br>
+Welcome to Hyatt Centric Mountain View, your local home base in the center =
+of the action. We=E2=80=99re here to serve up insider knowledge and intrigu=
+ing tidbits so you can go forth and discover all that Mountain View has to =
+offer. Let us guide you to hidden gems so you leave with a story to tell.</=
+p> </td></tr></tbody></table></td></tr></tbody></table></td></tr> </tbody><=
+/table></td></tr><!-- end maptoHPE [-/brand_hotel_message-:/general-$/optio=
+nal] --> </tbody></table> <table cellpadding=3D"0" align=3D"center" cellspa=
+cing=3D"0" class=3D"es-content" role=3D"none" style=3D"mso-table-lspace:0pt=
+;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;width:100=
+%;table-layout:fixed !important"><tbody><tr>
+<td align=3D"center" style=3D"padding:0;Margin:0"><table cellpadding=3D"0" =
+cellspacing=3D"0" bgcolor=3D"#ffffff" align=3D"center" class=3D"es-content-=
+body" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bord=
+er-collapse:collapse;border-spacing:0px;background-color:#FFFFFF;width:600p=
+x"><tbody><tr><td align=3D"left" bgcolor=3D"#f8f8f8" class=3D"es-m-p16l es-=
+m-p16r es-m-p16t" style=3D"padding:0;Margin:0;padding-top:24px;padding-righ=
+t:80px;padding-left:80px;background-color:#f8f8f8"><!--[if mso]><table styl=
+e=3D"width:435px" cellpadding=3D"0" cellspacing=3D"0"><tr><td style=3D"widt=
+h:220px" valign=3D"top"><![endif]--><table cellpadding=3D"0" cellspacing=3D=
+"0" align=3D"left" class=3D"es-left" role=3D"none" style=3D"mso-table-lspac=
+e:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;floa=
+t:left"><tbody><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:220px"><table width=3D=
+"100%" role=3D"presentation" bgcolor=3D"#0070a1" cellpadding=3D"0" cellspac=
+ing=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collaps=
+e:collapse;border-spacing:0px;background-color:#0070a1"><tbody><tr><td alig=
+n=3D"left" height=3D"75" valign=3D"middle" class=3D"es-text-8587 h-auto es-=
+m-p15t es-m-p5b" style=3D"padding:0;Margin:0;padding-left:16px"><h2 class=
+=3D"es-m-txt-l" style=3D"Margin:0;font-family:arial, 'helvetica neue', helv=
+etica, sans-serif;mso-line-height-rule:exactly;letter-spacing:0;font-size:1=
+6px;font-style:normal;font-weight:normal;line-height:41.6px !important;colo=
+r:#ffffff"><strong>Reservation Details</strong></h2> </td></tr></tbody></ta=
+ble></td></tr></tbody></table> <!--[if mso]></td>
+<td style=3D"width:220px" valign=3D"top"><![endif]--><table cellspacing=3D"=
+0" align=3D"right" cellpadding=3D"0" class=3D"es-right" role=3D"none" style=
+=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bord=
+er-spacing:0px;float:right"><tbody><tr><td align=3D"left" style=3D"padding:=
+0;Margin:0;width:220px"><table width=3D"100%" role=3D"presentation" bgcolor=
+=3D"#0070a1" cellpadding=3D"0" cellspacing=3D"0" style=3D"mso-table-lspace:=
+0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;backgr=
+ound-color:#0070a1"><tbody><tr>
+<td align=3D"right" height=3D"75" class=3D"es-m-p16l h-auto es-m-p15b" styl=
+e=3D"padding:0;Margin:0;padding-right:16px"><p class=3D"es-m-txt-l" style=
+=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetica neu=
+e', helvetica, sans-serif;line-height:21px;letter-spacing:0;color:#ffffff;f=
+ont-size:14px"><strong>Confirmation #</strong></p> <p class=3D"es-m-txt-l" =
+style=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetic=
+a neue', helvetica, sans-serif;line-height:21px;letter-spacing:0;color:#fff=
+fff;font-size:14px">29037280</p></td></tr></tbody></table></td></tr></tbody=
+></table><!--[if mso]></td></tr></table><![endif]--></td></tr> <tr>
+<td align=3D"left" bgcolor=3D"#f8f8f8" class=3D"es-m-p16l es-m-p16r" style=
+=3D"padding:0;Margin:0;padding-right:80px;padding-left:80px;background-colo=
+r:#f8f8f8"><!--[if mso]><table style=3D"width:435px" cellpadding=3D"0" cell=
+spacing=3D"0"><tr><td style=3D"width:223px" valign=3D"top"><![endif]--><tab=
+le cellpadding=3D"0" cellspacing=3D"0" align=3D"left" class=3D"es-left" rol=
+e=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collap=
+se:collapse;border-spacing:0px;float:left"><tbody><tr><td align=3D"left" st=
+yle=3D"padding:0;Margin:0;width:223px"><table width=3D"100%" role=3D"presen=
+tation" bgcolor=3D"#ffffff" cellpadding=3D"0" cellspacing=3D"0" style=3D"ms=
+o-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spa=
+cing:0px;background-color:#ffffff"><tbody><tr>
+<td align=3D"left" class=3D"es-m-p16l es-m-p16r" style=3D"padding:0;Margin:=
+0;padding-top:15px;padding-bottom:2px;padding-left:20px"><h2 class=3D"es-m-=
+txt-l" style=3D"Margin:0;font-family:arial, 'helvetica neue', helvetica, sa=
+ns-serif;mso-line-height-rule:exactly;letter-spacing:0;font-size:16px;font-=
+style:normal;font-weight:normal;line-height:19.2px;color:#000000"><strong>G=
+uest Name</strong></h2> </td></tr><tr>
+<td align=3D"left" class=3D"es-m-p16l es-m-p16r" style=3D"padding:0;Margin:=
+0;padding-bottom:5px;padding-left:20px"><p style=3D"Margin:0;mso-line-heigh=
+t-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;l=
+ine-height:21px;letter-spacing:0;color:#000000;font-size:14px">Ruslan Suvor=
+ov</p></td></tr></tbody></table></td></tr></tbody></table> <!--[if mso]></t=
+d>
+<td style=3D"width:217px" valign=3D"top"><![endif]--><table cellpadding=3D"=
+0" cellspacing=3D"0" align=3D"right" class=3D"es-right" role=3D"none" style=
+=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bord=
+er-spacing:0px;float:right"> <tbody><tr class=3D"es-mobile-hidden"><td alig=
+n=3D"left" style=3D"padding:0;Margin:0;width:217px"><table role=3D"presenta=
+tion" bgcolor=3D"#ffffff" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%=
+" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collap=
+se;border-spacing:0px;background-color:#ffffff"><tbody><tr>
+<td align=3D"left" class=3D"es-m-p16l es-m-p10t" style=3D"padding:0;Margin:=
+0;padding-top:15px;padding-right:16px;padding-bottom:2px"><h2 align=3D"righ=
+t" class=3D"es-m-txt-l" style=3D"Margin:0;font-family:arial, 'helvetica neu=
+e', helvetica, sans-serif;mso-line-height-rule:exactly;letter-spacing:0;fon=
+t-size:16px;font-style:normal;font-weight:normal;line-height:19.2px;color:#=
+000000"><strong> Membership # </strong></h2> </td></tr><tr><td align=3D"lef=
+t" class=3D"es-m-p16l" style=3D"padding:0;Margin:0;padding-bottom:5px;paddi=
+ng-right:16px"><p align=3D"right" class=3D"es-m-txt-l" style=3D"Margin:0;ms=
+o-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, =
+sans-serif;line-height:21px;letter-spacing:0;color:#000000;font-size:14px">=
+ *****025Y </p></td></tr></tbody></table></td></tr>
+ <!--[if !mso]><!-- --> <tr class=3D"es-desk-hidden" style=3D"display:none;=
+float:left;overflow:hidden;width:0;max-height:0;line-height:0;mso-hide:all"=
+><td align=3D"left" style=3D"padding:0;Margin:0;width:217px"><table role=3D=
+"presentation" bgcolor=3D"#ffffff" cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collap=
+se:collapse;border-spacing:0px;background-color:#ffffff"><tbody><tr><td ali=
+gn=3D"left" class=3D"es-m-p16l es-m-p10t" style=3D"padding:0;Margin:0;paddi=
+ng-top:15px;padding-right:16px;padding-bottom:2px"><h2 align=3D"right" clas=
+s=3D"es-m-txt-l" style=3D"Margin:0;font-family:arial, 'helvetica neue', hel=
+vetica, sans-serif;mso-line-height-rule:exactly;letter-spacing:0;font-size:=
+16px;font-style:normal;font-weight:normal;line-height:19.2px;color:#000000"=
+><strong> Membership # </strong></h2></td></tr> <tr>
+<td align=3D"left" class=3D"es-m-p16l" style=3D"padding:0;Margin:0;padding-=
+bottom:5px;padding-right:16px"><p align=3D"right" class=3D"es-m-txt-l" styl=
+e=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetica ne=
+ue', helvetica, sans-serif;line-height:21px;letter-spacing:0;color:#000000;=
+font-size:14px">*****025Y</p></td></tr></tbody></table></td></tr> <!--<![en=
+dif]--></tbody></table><!--[if mso]></td></tr></table><![endif]--></td></tr=
+> <tr><td bgcolor=3D"#f8f8f8" align=3D"left" class=3D"es-m-p16l es-m-p16r" =
+style=3D"padding:0;Margin:0;padding-right:80px;padding-left:80px;border-rad=
+ius:0;background-color:#f8f8f8"><table cellspacing=3D"0" cellpadding=3D"0" =
+role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-col=
+lapse:collapse;border-spacing:0px"><tbody><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:440px"><table width=3D=
+"100%" role=3D"presentation" bgcolor=3D"#ffffff" cellpadding=3D"0" cellspac=
+ing=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collaps=
+e:collapse;border-spacing:0px;background-color:#ffffff"><tbody><tr><td alig=
+n=3D"center" style=3D"padding:0;Margin:0;padding-bottom:5px;padding-top:5px=
+;font-size:0"><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=
+=3D"100%" height=3D"100%" class=3D"es-spacer" role=3D"presentation" style=
+=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bord=
+er-spacing:0px"><tbody><tr><td style=3D"padding:0;Margin:0;height:0px;width=
+:100%;margin:0px;border-bottom:1px solid #cccccc;background:none"></td> </t=
+r></tbody></table></td></tr></tbody></table></td></tr></tbody></table></td>=
+</tr> <tr>
+<td align=3D"left" bgcolor=3D"#f8f8f8" class=3D"es-m-p16l es-m-p16r" style=
+=3D"padding:0;Margin:0;padding-right:80px;padding-left:80px;background-colo=
+r:#f8f8f8"><!--[if mso]><table style=3D"width:435px" cellpadding=3D"0" cell=
+spacing=3D"0"><tr><td style=3D"width:221px" valign=3D"top"><![endif]--><tab=
+le align=3D"left" cellpadding=3D"0" cellspacing=3D"0" class=3D"es-left" rol=
+e=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collap=
+se:collapse;border-spacing:0px;float:left"><tbody><tr><td align=3D"left" st=
+yle=3D"padding:0;Margin:0;width:221px"><table cellpadding=3D"0" cellspacing=
+=3D"0" width=3D"100%" role=3D"presentation" bgcolor=3D"#ffffff" style=3D"ms=
+o-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spa=
+cing:0px;background-color:#ffffff"><tbody><tr>
+<td align=3D"left" class=3D"es-m-p16r es-m-p15t" style=3D"padding:0;Margin:=
+0;padding-top:5px;padding-left:16px"><h2 class=3D"es-m-txt-l" style=3D"Marg=
+in:0;font-family:arial, 'helvetica neue', helvetica, sans-serif;mso-line-he=
+ight-rule:exactly;letter-spacing:0;font-size:16px;font-style:normal;font-we=
+ight:normal;line-height:19.2px;color:#000000"><strong>Check-in</strong></h2=
+> </td></tr><tr><td align=3D"left" height=3D"48" valign=3D"top" class=3D"es=
+-text-7255 es-m-p16r h-auto" style=3D"padding:0;Margin:0;padding-left:16px;=
+padding-right:30px"><p class=3D"es-text-mobile-size-16 es-override-size" st=
+yle=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetica =
+neue', helvetica, sans-serif;line-height:21px;letter-spacing:0;color:#00000=
+0;font-size:14px"> Sunday,  20-Jul-2025 </p></td></tr>
+ <tr><td align=3D"left" class=3D"es-m-p16r es-m-p10b" style=3D"padding:0;Ma=
+rgin:0;padding-bottom:5px;padding-left:16px"><p style=3D"Margin:0;mso-line-=
+height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-se=
+rif;line-height:21px;letter-spacing:0;color:#000000;font-size:14px"> 04:00 =
+PM </p></td></tr></tbody></table></td></tr></tbody></table> <!--[if mso]></=
+td><td style=3D"width:219px" valign=3D"top"><![endif]--><table align=3D"rig=
+ht" cellpadding=3D"0" cellspacing=3D"0" class=3D"es-right" role=3D"none" st=
+yle=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;b=
+order-spacing:0px;float:right"><tbody><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:219px"><table bgcolor=
+=3D"#ffffff" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"pre=
+sentation" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collap=
+se:collapse;border-spacing:0px;background-color:#ffffff"><tbody><tr><td ali=
+gn=3D"left" class=3D"es-m-p16l" style=3D"padding:0;Margin:0;padding-top:5px=
+;padding-right:16px"><h2 align=3D"right" class=3D"es-m-txt-l" style=3D"Marg=
+in:0;font-family:arial, 'helvetica neue', helvetica, sans-serif;mso-line-he=
+ight-rule:exactly;letter-spacing:0;font-size:16px;font-style:normal;font-we=
+ight:normal;line-height:19.2px;color:#000000"><strong>Checkout</strong></h2=
+></td></tr> <tr>
+<td align=3D"right" height=3D"48" valign=3D"top" class=3D"es-text-1812 es-m=
+-p16l h-auto" style=3D"padding:0;Margin:0;padding-right:16px;padding-left:3=
+0px"><p class=3D"es-m-txt-l es-text-mobile-size-16 es-override-size" style=
+=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetica neu=
+e', helvetica, sans-serif;line-height:21px;letter-spacing:0;color:#000000;f=
+ont-size:14px"> Monday, 21-Jul-2025 </p></td></tr> <tr>
+<td align=3D"left" class=3D"es-m-p16l es-m-p15b" style=3D"padding:0;Margin:=
+0;padding-bottom:5px;padding-right:16px"><p align=3D"right" class=3D"es-m-t=
+xt-l" style=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'he=
+lvetica neue', helvetica, sans-serif;line-height:21px;letter-spacing:0;colo=
+r:#000000;font-size:14px"> 11:00 AM </p></td></tr></tbody></table></td></tr=
+></tbody></table><!--[if mso]></td></tr></table><![endif]--></td></tr> <tr>=
+<td align=3D"left" bgcolor=3D"#f8f8f8" class=3D"es-m-p16l es-m-p16r" style=
+=3D"padding:0;Margin:0;padding-right:80px;padding-left:80px;background-colo=
+r:#f8f8f8;border-radius:0"><table cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collaps=
+e:collapse;border-spacing:0px"><tbody><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:440px"><table role=3D"=
+presentation" bgcolor=3D"#ffffff" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collaps=
+e:collapse;border-spacing:0px;background-color:#ffffff"><tbody><tr><td alig=
+n=3D"center" style=3D"padding:0;Margin:0;padding-bottom:5px;padding-top:5px=
+;font-size:0"><table border=3D"0" width=3D"100%" height=3D"100%" cellpaddin=
+g=3D"0" cellspacing=3D"0" class=3D"es-spacer" role=3D"presentation" style=
+=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bord=
+er-spacing:0px"><tbody><tr><td style=3D"padding:0;Margin:0;width:100%;margi=
+n:0px;border-bottom:1px solid #cccccc;background:none;height:0px"></td> </t=
+r></tbody></table></td></tr></tbody></table></td></tr></tbody></table></td>=
+</tr> <tr>
+<td align=3D"left" bgcolor=3D"#f8f8f8" class=3D"es-m-p16l es-m-p16r" style=
+=3D"padding:0;Margin:0;padding-right:80px;padding-left:80px;background-colo=
+r:#f8f8f8"><table cellpadding=3D"0" cellspacing=3D"0" class=3D"esdev-mso-ta=
+ble" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;borde=
+r-collapse:collapse;border-spacing:0px;width:440px"><tbody><tr><td valign=
+=3D"top" class=3D"esdev-mso-td" style=3D"padding:0;Margin:0"><table cellpad=
+ding=3D"0" cellspacing=3D"0" align=3D"left" class=3D"es-left" role=3D"none"=
+ style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collaps=
+e;border-spacing:0px;float:left"><tbody><tr><td align=3D"left" style=3D"pad=
+ding:0;Margin:0;width:222px"><table width=3D"100%" role=3D"presentation" bg=
+color=3D"#ffffff" cellpadding=3D"0" cellspacing=3D"0" style=3D"mso-table-ls=
+pace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;b=
+ackground-color:#ffffff"><tbody><tr>
+<td align=3D"left" class=3D"es-m-p16l" style=3D"padding:0;Margin:0;padding-=
+bottom:2px;padding-left:20px;padding-top:10px"><h2 class=3D"es-m-txt-l" sty=
+le=3D"Margin:0;font-family:arial, 'helvetica neue', helvetica, sans-serif;m=
+so-line-height-rule:exactly;letter-spacing:0;font-size:16px;font-style:norm=
+al;font-weight:normal;line-height:19.2px;color:#000000"><strong>Adults</str=
+ong></h2> </td></tr><tr><td align=3D"left" class=3D"es-m-p16l es-m-p5b" sty=
+le=3D"padding:0;Margin:0;padding-bottom:10px;padding-left:20px"><p style=3D=
+"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue',=
+ helvetica, sans-serif;line-height:21px;letter-spacing:0;color:#000000;font=
+-size:14px">3</p></td></tr></tbody></table></td></tr></tbody></table></td>
+ <td valign=3D"top" class=3D"esdev-mso-td" style=3D"padding:0;Margin:0"><ta=
+ble cellpadding=3D"0" cellspacing=3D"0" align=3D"right" class=3D"es-right" =
+role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-col=
+lapse:collapse;border-spacing:0px;float:right"><tbody><tr><td align=3D"left=
+" style=3D"padding:0;Margin:0;width:218px"><table cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%" role=3D"presentation" bgcolor=3D"#ffffff" style=
+=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bord=
+er-spacing:0px;background-color:#ffffff"><tbody><tr><td align=3D"left" styl=
+e=3D"padding:0;Margin:0;padding-right:16px;padding-bottom:2px;padding-top:1=
+0px"><h2 align=3D"right" class=3D"es-m-txt-r" style=3D"Margin:0;font-family=
+:arial, 'helvetica neue', helvetica, sans-serif;mso-line-height-rule:exactl=
+y;letter-spacing:0;font-size:16px;font-style:normal;font-weight:normal;line=
+-height:19.2px;color:#000000"><strong>Children</strong></h2></td></tr> <tr>
+<td align=3D"left" class=3D"es-m-p5b" style=3D"padding:0;Margin:0;padding-b=
+ottom:10px;padding-right:16px"><p align=3D"right" class=3D"es-m-txt-r" styl=
+e=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetica ne=
+ue', helvetica, sans-serif;line-height:21px;letter-spacing:0;color:#000000;=
+font-size:14px">0</p></td></tr></tbody></table></td></tr></tbody></table></=
+td></tr></tbody></table></td></tr> <tr><td align=3D"left" bgcolor=3D"#f8f8f=
+8" class=3D"es-m-p16l es-m-p16r" style=3D"padding:0;Margin:0;padding-right:=
+80px;padding-left:80px;border-radius:0;background-color:#f8f8f8"><table cel=
+lpadding=3D"0" cellspacing=3D"0" role=3D"none" style=3D"mso-table-lspace:0p=
+t;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px"><tbody>=
+<tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:440px"><table cellpadd=
+ing=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" bgcolor=3D=
+"#ffffff" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collaps=
+e:collapse;border-spacing:0px;background-color:#ffffff"><tbody><tr><td alig=
+n=3D"center" style=3D"padding:0;Margin:0;padding-bottom:5px;padding-top:5px=
+;font-size:0"><table cellspacing=3D"0" border=3D"0" width=3D"100%" height=
+=3D"100%" cellpadding=3D"0" class=3D"es-spacer" role=3D"presentation" style=
+=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bord=
+er-spacing:0px"><tbody><tr><td style=3D"padding:0;Margin:0;margin:0px;borde=
+r-bottom:1px solid #cccccc;background:none;height:0px;width:100%"></td> </t=
+r></tbody></table></td></tr></tbody></table></td></tr><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:440px"><table bgcolor=
+=3D"#ffffff" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"pre=
+sentation" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collap=
+se:collapse;border-spacing:0px;background-color:#ffffff"><tbody><tr><td ali=
+gn=3D"left" style=3D"Margin:0;padding-left:16px;padding-right:16px;padding-=
+bottom:2px;padding-top:10px"><h3 style=3D"Margin:0;font-family:arial, 'helv=
+etica neue', helvetica, sans-serif;mso-line-height-rule:exactly;letter-spac=
+ing:0;font-size:16px;font-style:normal;font-weight:normal;line-height:24px =
+!important;color:#000000"><strong>Room(s) booked</strong></h3></td></tr> <t=
+r>
+<td align=3D"left" style=3D"padding:0;Margin:0;padding-bottom:5px;padding-l=
+eft:16px;padding-right:16px"><p style=3D"Margin:0;mso-line-height-rule:exac=
+tly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:=
+21px !important;letter-spacing:0;color:#000000;font-size:14px">1</p></td></=
+tr></tbody></table></td></tr></tbody></table></td></tr>  <tr><td bgcolor=3D=
+"#f8f8f8" align=3D"left" class=3D"es-m-p16l es-m-p16r" style=3D"padding:0;M=
+argin:0;padding-right:80px;padding-left:80px;background-color:#f8f8f8;borde=
+r-radius:0"><table cellpadding=3D"0" cellspacing=3D"0" role=3D"none" style=
+=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bord=
+er-spacing:0px"><tbody><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:440px"><table bgcolor=
+=3D"#ffffff" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"pre=
+sentation" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collap=
+se:collapse;border-spacing:0px;background-color:#ffffff"><tbody><tr><td ali=
+gn=3D"left" style=3D"Margin:0;padding-top:5px;padding-left:16px;padding-rig=
+ht:16px;padding-bottom:2px"><h3 style=3D"Margin:0;font-family:arial, 'helve=
+tica neue', helvetica, sans-serif;mso-line-height-rule:exactly;letter-spaci=
+ng:0;font-size:16px;font-style:normal;font-weight:normal;line-height:24px !=
+important;color:#000000"><strong>Room type</strong></h3> </td></tr><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;padding-bottom:5px;padding-l=
+eft:16px;padding-right:16px"><p style=3D"Margin:0;mso-line-height-rule:exac=
+tly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:=
+21px !important;letter-spacing:0;color:#000000;font-size:14px">Studio Ste K=
+ing</p></td></tr></tbody></table></td></tr>  <tr><td align=3D"left" style=
+=3D"padding:0;Margin:0;width:440px"><table width=3D"100%" role=3D"presentat=
+ion" bgcolor=3D"#ffffff" cellpadding=3D"0" cellspacing=3D"0" style=3D"mso-t=
+able-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacin=
+g:0px;background-color:#ffffff"><tbody><tr>
+<td align=3D"left" style=3D"Margin:0;padding-top:5px;padding-left:16px;padd=
+ing-right:16px;padding-bottom:2px"><h3 style=3D"Margin:0;font-family:arial,=
+ 'helvetica neue', helvetica, sans-serif;mso-line-height-rule:exactly;lette=
+r-spacing:0;font-size:16px;font-style:normal;font-weight:normal;line-height=
+:24px !important;color:#000000"><strong>Room description</strong></h3></td>=
+</tr> <tr><td align=3D"left" style=3D"padding:0;Margin:0;padding-bottom:5px=
+;padding-left:16px"><p style=3D"Margin:0;mso-line-height-rule:exactly;font-=
+family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px !imp=
+ortant;letter-spacing:0;color:#000000;font-size:14px">1 King Bed:Larger Roo=
+m:Chaise Twin Sofabed Spacious bathroom:Fridge:Coffee Maker</p></td></tr></=
+tbody></table></td></tr>  <tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:440px"><table cellpadd=
+ing=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" bgcolor=3D=
+"#ffffff" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collaps=
+e:collapse;border-spacing:0px;background-color:#ffffff"><tbody><tr><td alig=
+n=3D"left" style=3D"Margin:0;padding-top:5px;padding-left:16px;padding-righ=
+t:16px;padding-bottom:2px"><h3 style=3D"Margin:0;font-family:arial, 'helvet=
+ica neue', helvetica, sans-serif;mso-line-height-rule:exactly;letter-spacin=
+g:0;font-size:16px;font-style:normal;font-weight:normal;line-height:24px !i=
+mportant;color:#000000"><strong>Preferences and policies</strong></h3></td>=
+</tr> <tr>
+<td align=3D"left" class=3D"es-text-3369" style=3D"padding:0;Margin:0;paddi=
+ng-left:16px;padding-right:16px"><p class=3D"es-override-size es-text-mobil=
+e-size-16" style=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial=
+, 'helvetica neue', helvetica, sans-serif;line-height:21px;letter-spacing:0=
+;color:#000000;font-size:14px">MEMBER</p></td></tr><tr><td align=3D"left" c=
+lass=3D"es-m-p15b" style=3D"padding:0;Margin:0;padding-bottom:5px;padding-l=
+eft:16px;padding-right:16px"><p style=3D"Margin:0;mso-line-height-rule:exac=
+tly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:=
+21px !important;letter-spacing:0;color:#000000;font-size:14px">Your prefere=
+nces have been submitted and are subject to hotel availability.</p></td></t=
+r></tbody></table></td></tr>  <tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:440px"><table role=3D"=
+presentation" bgcolor=3D"#ffffff" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collaps=
+e:collapse;border-spacing:0px;background-color:#ffffff"><tbody><tr><td alig=
+n=3D"center" style=3D"padding:0;Margin:0;padding-bottom:5px;padding-top:5px=
+;font-size:0"><table cellspacing=3D"0" border=3D"0" width=3D"100%" height=
+=3D"100%" cellpadding=3D"0" class=3D"es-spacer" role=3D"presentation" style=
+=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bord=
+er-spacing:0px"><tbody><tr><td style=3D"padding:0;Margin:0;height:0px;width=
+:100%;margin:0px;border-bottom:1px solid #cccccc;background:none"></td></tr=
+></tbody></table></td></tr> <tr>
+<td align=3D"left" class=3D"es-m-p15t" style=3D"Margin:0;padding-top:5px;pa=
+dding-left:16px;padding-right:16px;padding-bottom:2px"><h3 style=3D"Margin:=
+0;font-family:arial, 'helvetica neue', helvetica, sans-serif;mso-line-heigh=
+t-rule:exactly;letter-spacing:0;font-size:16px;font-style:normal;font-weigh=
+t:normal;line-height:24px !important;color:#000000"><strong>Nightly rate pe=
+r room</strong></h3></td></tr><tr><td align=3D"left" class=3D"es-m-p5b" sty=
+le=3D"padding:0;Margin:0;padding-left:16px;padding-right:16px"><p style=3D"=
+Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', =
+helvetica, sans-serif;line-height:16.8px !important;letter-spacing:0;color:=
+#000000;font-size:14px">July 20 - 322.80 US DOLLARS<br> </p></td></tr></tbo=
+dy></table></td></tr> <tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:440px"><table cellspac=
+ing=3D"0" width=3D"100%" role=3D"presentation" bgcolor=3D"#ffffff" cellpadd=
+ing=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collaps=
+e:collapse;border-spacing:0px;background-color:#ffffff"><tbody><tr><td alig=
+n=3D"left" style=3D"Margin:0;padding-left:16px;padding-right:16px;padding-b=
+ottom:2px;padding-top:10px"><h3 style=3D"Margin:0;font-family:arial, 'helve=
+tica neue', helvetica, sans-serif;mso-line-height-rule:exactly;letter-spaci=
+ng:0;font-size:16px;font-style:normal;font-weight:normal;line-height:24px !=
+important;color:#000000"><strong>Type of rate</strong></h3></td></tr> <tr><=
+td align=3D"left" style=3D"padding:0;Margin:0;padding-bottom:5px;padding-le=
+ft:16px;padding-right:16px"><p style=3D"Margin:0;mso-line-height-rule:exact=
+ly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:2=
+1px !important;letter-spacing:0;color:#000000;font-size:14px">MEMBER RATE</=
+p></td>
+</tr></tbody></table></td></tr> <tr><td align=3D"left" style=3D"padding:0;M=
+argin:0;width:440px"><table cellspacing=3D"0" width=3D"100%" role=3D"presen=
+tation" bgcolor=3D"#ffffff" cellpadding=3D"0" style=3D"mso-table-lspace:0pt=
+;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;backgroun=
+d-color:#ffffff"><tbody><tr><td align=3D"left" style=3D"Margin:0;padding-to=
+p:5px;padding-left:16px;padding-right:16px;padding-bottom:2px"><h3 style=3D=
+"Margin:0;font-family:arial, 'helvetica neue', helvetica, sans-serif;mso-li=
+ne-height-rule:exactly;letter-spacing:0;font-size:16px;font-style:normal;fo=
+nt-weight:normal;line-height:24px !important;color:#000000"><strong>Rate in=
+formation</strong></h3></td></tr> <tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;padding-bottom:5px;padding-l=
+eft:16px;padding-right:16px"><p style=3D"Margin:0;mso-line-height-rule:exac=
+tly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:=
+21px !important;letter-spacing:0;color:#000000;font-size:14px">Exclusive ra=
+te for World of Hyatt Members. To receive this discount sign in with your R=
+ate is eligible to earn points and tier credit.</p></td></tr></tbody></tabl=
+e></td></tr>  <tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:440px"><table cellpadd=
+ing=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" bgcolor=3D=
+"#ffffff" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collaps=
+e:collapse;border-spacing:0px;background-color:#ffffff"><tbody><tr><td alig=
+n=3D"left" style=3D"Margin:0;padding-top:5px;padding-left:16px;padding-righ=
+t:16px;padding-bottom:2px"><h3 style=3D"Margin:0;font-family:arial, 'helvet=
+ica neue', helvetica, sans-serif;mso-line-height-rule:exactly;letter-spacin=
+g:0;font-size:16px;font-style:normal;font-weight:normal;line-height:19.2px;=
+color:#000000"><strong>Additional tax, fees and service charges</strong></h=
+3></td></tr></tbody></table></td></tr>  <tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:440px"><table cellspac=
+ing=3D"0" width=3D"100%" role=3D"presentation" bgcolor=3D"#ffffff" cellpadd=
+ing=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collaps=
+e:collapse;border-spacing:0px;background-color:#ffffff"><tbody><tr><td alig=
+n=3D"left" class=3D"es-text-2086" style=3D"padding:0;Margin:0;padding-top:5=
+px;padding-left:16px"><p class=3D"es-text-mobile-size-14 es-override-size" =
+style=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetic=
+a neue', helvetica, sans-serif;line-height:16.8px !important;letter-spacing=
+:0;color:#000000;font-size:14px"><strong>OCCUPANCY TAX</strong></p></td></t=
+r> <tr>
+<td align=3D"left" class=3D"es-text-2588" style=3D"padding:0;Margin:0;paddi=
+ng-left:16px"><p class=3D"es-text-mobile-size-14 es-override-size" style=3D=
+"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue',=
+ helvetica, sans-serif;line-height:16.8px !important;letter-spacing:0;color=
+:#000000;font-size:14px">10.000%</p></td></tr></tbody></table></td></tr> <t=
+r>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:440px"><table cellspac=
+ing=3D"0" width=3D"100%" role=3D"presentation" bgcolor=3D"#ffffff" cellpadd=
+ing=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collaps=
+e:collapse;border-spacing:0px;background-color:#ffffff"><tbody><tr><td alig=
+n=3D"left" class=3D"es-text-2086" style=3D"padding:0;Margin:0;padding-top:5=
+px;padding-left:16px"><p class=3D"es-text-mobile-size-14 es-override-size" =
+style=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetic=
+a neue', helvetica, sans-serif;line-height:16.8px !important;letter-spacing=
+:0;color:#000000;font-size:14px"><strong>CA TOURISM TAX</strong></p></td></=
+tr> <tr>
+<td align=3D"left" class=3D"es-text-2588" style=3D"padding:0;Margin:0;paddi=
+ng-left:16px"><p class=3D"es-text-mobile-size-14 es-override-size" style=3D=
+"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue',=
+ helvetica, sans-serif;line-height:16.8px !important;letter-spacing:0;color=
+:#000000;font-size:14px">0.200%</p></td></tr></tbody></table></td></tr> </t=
+body></table></td></tr>  <tr><td align=3D"left" bgcolor=3D"#f8f8f8" class=
+=3D"es-m-p16l es-m-p16r" style=3D"padding:0;Margin:0;padding-right:80px;pad=
+ding-left:80px;border-radius:0;background-color:#f8f8f8"><table cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"none" style=3D"mso-table-lspace:0pt;mso-ta=
+ble-rspace:0pt;border-collapse:collapse;border-spacing:0px">  </table></td>=
+</tr> <tr><td align=3D"left" bgcolor=3D"#f8f8f8" class=3D"es-m-p16l es-m-p1=
+6r" style=3D"padding:0;Margin:0;padding-right:80px;padding-left:80px;backgr=
+ound-color:#f8f8f8;border-radius:0"><table cellpadding=3D"0" cellspacing=3D=
+"0" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border=
+-collapse:collapse;border-spacing:0px"><tbody><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:440px"><table cellpadd=
+ing=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" bgcolor=3D=
+"#ffffff" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collaps=
+e:collapse;border-spacing:0px;background-color:#ffffff"><tbody><tr><td alig=
+n=3D"left" style=3D"padding:0;Margin:0;padding-bottom:5px;padding-left:16px=
+;padding-top:10px"><h3 style=3D"Margin:0;font-family:arial, 'helvetica neue=
+', helvetica, sans-serif;mso-line-height-rule:exactly;letter-spacing:0;font=
+-size:16px;font-style:normal;font-weight:normal;line-height:24px !important=
+;color:#000000"><strong>Contact</strong></h3> </td></tr></tbody></table></t=
+d></tr></tbody></table></td></tr><tr>
+<td align=3D"left" bgcolor=3D"#f8f8f8" class=3D"es-m-p16l es-m-p16r" style=
+=3D"padding:0;Margin:0;padding-right:80px;padding-left:80px;background-colo=
+r:#f8f8f8"><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" align=
+=3D"right" class=3D"es-right" role=3D"none" style=3D"mso-table-lspace:0pt;m=
+so-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:right=
+"><tbody><tr><td align=3D"left" style=3D"padding:0;Margin:0;width:440px"><t=
+able cellspacing=3D"0" width=3D"100%" role=3D"presentation" cellpadding=3D"=
+0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:colla=
+pse;border-spacing:0px"><tbody><tr><td align=3D"left" style=3D"padding:0;Ma=
+rgin:0"></td> <td align=3D"left" bgcolor=3D"#ffffff" style=3D"padding:0;Mar=
+gin:0;padding-bottom:2px;padding-top:2px;background-color:#ffffff"><table c=
+ellspacing=3D"0" cellpadding=3D"0" class=3D"esdev-mso-table" role=3D"presen=
+tation" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:=
+collapse;border-spacing:0px;width:440px"><tbody><tr>
+<td valign=3D"top" class=3D"esdev-mso-td" style=3D"padding:0;Margin:0"><tab=
+le align=3D"left" cellpadding=3D"0" cellspacing=3D"0" class=3D"es-left" rol=
+e=3D"presentation" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;borde=
+r-collapse:collapse;border-spacing:0px;float:left"><tbody><tr><td align=3D"=
+left" style=3D"padding:0;Margin:0;width:50px"><table width=3D"100%" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspac=
+e:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px"><tb=
+ody><tr><td align=3D"center" style=3D"padding:0;Margin:0;padding-left:15px;=
+padding-top:2px;font-size:0"><img alt=3D"" src=3D"https://email-assets.hyat=
+t.global/guids/CABINET_c7f333e9dd39bdcc2d0bccc1fa5468101c40eb46cde4176708c8=
+e8ed0b627193/images/pinwithcircleonlightglow2.png" width=3D"25" style=3D"di=
+splay:block;font-size:14px;border:0;outline:none;text-decoration:none"></td=
+> </tr></tbody></table></td></tr></tbody></table></td>
+<td class=3D"es-m-w0 es-m-p5r" style=3D"padding:0;Margin:0;width:10px"></td=
+> <td valign=3D"top" class=3D"esdev-mso-td" style=3D"padding:0;Margin:0"><t=
+able align=3D"right" cellpadding=3D"0" cellspacing=3D"0" class=3D"es-right"=
+ role=3D"presentation" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;b=
+order-collapse:collapse;border-spacing:0px;float:right"><tbody><tr><td alig=
+n=3D"left" style=3D"padding:0;Margin:0;width:380px"><table role=3D"presenta=
+tion" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"mso-table=
+-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0p=
+x"><tbody><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;padding-right:16px"><p style=
+=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetica neu=
+e', helvetica, sans-serif;line-height:21px;letter-spacing:0;color:#000000;f=
+ont-size:14px">409 San Antonio Road, Mountain View, CA, US, 94040</p> </td>=
+</tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table></=
+td></tr> <tr><td align=3D"left" style=3D"padding:0;Margin:0"></td>
+ <td align=3D"left" bgcolor=3D"#ffffff" style=3D"padding:0;Margin:0;padding=
+-bottom:2px;padding-top:2px;background-color:#ffffff"><table cellpadding=3D=
+"0" cellspacing=3D"0" class=3D"esdev-mso-table" role=3D"presentation" style=
+=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bord=
+er-spacing:0px;width:440px"><tbody><tr><td valign=3D"top" class=3D"esdev-ms=
+o-td" style=3D"padding:0;Margin:0"><table cellpadding=3D"0" cellspacing=3D"=
+0" align=3D"left" class=3D"es-left" role=3D"presentation" style=3D"mso-tabl=
+e-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0=
+px;float:left"><tbody><tr><td align=3D"left" style=3D"padding:0;Margin:0;wi=
+dth:49px"><table cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+width=3D"100%" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-co=
+llapse:collapse;border-spacing:0px"><tbody><tr>
+<td align=3D"center" style=3D"padding:0;Margin:0;padding-left:15px;font-siz=
+e:0"><img width=3D"25" alt=3D"" src=3D"https://email-assets.hyatt.global/gu=
+ids/CABINET_c7f333e9dd39bdcc2d0bccc1fa5468101c40eb46cde4176708c8e8ed0b62719=
+3/images/telephoneonlightglow2.png" style=3D"display:block;font-size:14px;b=
+order:0;outline:none;text-decoration:none"></td> </tr></tbody></table></td>=
+</tr></tbody></table></td><td class=3D"es-m-w0 es-m-p5r" style=3D"padding:0=
+;Margin:0;width:10px"></td> <td valign=3D"top" class=3D"esdev-mso-td" style=
+=3D"padding:0;Margin:0"><table align=3D"right" cellpadding=3D"0" cellspacin=
+g=3D"0" class=3D"es-right" role=3D"presentation" style=3D"mso-table-lspace:=
+0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:=
+right"><tbody><tr><td align=3D"left" style=3D"padding:0;Margin:0;width:381p=
+x"><table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacin=
+g=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:=
+collapse;border-spacing:0px"><tbody><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;padding-right:16px"><p style=
+=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetica neu=
+e', helvetica, sans-serif;line-height:21px;letter-spacing:0;color:#0072ce;f=
+ont-size:14px"><a href=3D"tel:+1 650 948 1234" target=3D"_blank" style=3D"m=
+so-line-height-rule:exactly;text-decoration:underline;color:#0072ce;font-si=
+ze:14px">+1 650 948 1234</a></p></td></tr> </tbody></table></td></tr></tbod=
+y></table></td></tr></tbody></table></td></tr> <tr><td align=3D"left" style=
+=3D"padding:0;Margin:0"></td> <td align=3D"left" bgcolor=3D"#ffffff" style=
+=3D"padding:0;Margin:0;padding-bottom:2px;padding-top:2px;background-color:=
+#ffffff"><table cellpadding=3D"0" cellspacing=3D"0" class=3D"esdev-mso-tabl=
+e" role=3D"presentation" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt=
+;border-collapse:collapse;border-spacing:0px;width:440px"><tbody><tr>
+<td valign=3D"top" class=3D"esdev-mso-td" style=3D"padding:0;Margin:0"><tab=
+le align=3D"left" cellpadding=3D"0" cellspacing=3D"0" class=3D"es-left" rol=
+e=3D"presentation" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;borde=
+r-collapse:collapse;border-spacing:0px;float:left"><tbody><tr><td align=3D"=
+left" style=3D"padding:0;Margin:0;width:49px"><table cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"100%" style=3D"mso-table-lspac=
+e:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px"><tb=
+ody><tr><td align=3D"center" style=3D"padding:0;Margin:0;padding-left:15px;=
+font-size:0"><img alt=3D"" src=3D"https://email-assets.hyatt.global/guids/C=
+ABINET_c7f333e9dd39bdcc2d0bccc1fa5468101c40eb46cde4176708c8e8ed0b627193/ima=
+ges/envelopeonlightglow2.png" width=3D"25" style=3D"display:block;font-size=
+:14px;border:0;outline:none;text-decoration:none"></td> </tr></tbody></tabl=
+e></td></tr></tbody></table></td><td class=3D"es-m-w0 es-m-p5r" style=3D"pa=
+dding:0;Margin:0;width:10px"></td>
+ <td valign=3D"top" class=3D"esdev-mso-td" style=3D"padding:0;Margin:0"><ta=
+ble cellspacing=3D"0" align=3D"right" cellpadding=3D"0" class=3D"es-right" =
+role=3D"presentation" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bo=
+rder-collapse:collapse;border-spacing:0px;float:right"><tbody><tr><td align=
+=3D"left" style=3D"padding:0;Margin:0;width:381px"><table cellpadding=3D"0"=
+ cellspacing=3D"0" role=3D"presentation" width=3D"100%" style=3D"mso-table-=
+lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px=
+"><tbody><tr><td align=3D"left" style=3D"padding:0;Margin:0"><p style=3D"Ma=
+rgin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', he=
+lvetica, sans-serif;line-height:21px;letter-spacing:0;color:#0072ce;font-si=
+ze:14px;word-break:break-all"><a href=3D"mailto:mountainview.centric@hyatt.=
+com" target=3D"_blank" style=3D"mso-line-height-rule:exactly;text-decoratio=
+n:underline;color:#0072ce;font-size:14px;word-break:break-all">mountainview=
+.centric@hyatt.com</a></p> </td></tr>
+</tbody></table></td></tr></tbody></table></td></tr></tbody></table></td></=
+tr>  <tr><td align=3D"left" style=3D"padding:0;Margin:0"></td> <td bgcolor=
+=3D"#ffffff" align=3D"left" style=3D"padding:0;Margin:0;padding-top:2px;pad=
+ding-bottom:12px;background-color:#ffffff"><table cellspacing=3D"0" cellpad=
+ding=3D"0" class=3D"esdev-mso-table" role=3D"presentation" style=3D"mso-tab=
+le-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:=
+0px;width:440px"><tbody><tr><td valign=3D"top" class=3D"esdev-mso-td" style=
+=3D"padding:0;Margin:0"><table align=3D"left" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"es-left" role=3D"presentation" style=3D"mso-table-lspace:0p=
+t;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:le=
+ft"><tbody><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:49px"><table cellpaddi=
+ng=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%" style=3D"ms=
+o-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spa=
+cing:0px"><tbody><tr><td align=3D"center" style=3D"padding:0;Margin:0;paddi=
+ng-left:15px;font-size:0"><img width=3D"25" alt=3D"" src=3D"https://email-a=
+ssets.hyatt.global/guids/CABINET_c7f333e9dd39bdcc2d0bccc1fa5468101c40eb46cd=
+e4176708c8e8ed0b627193/images/globeonlightglow2.png" style=3D"display:block=
+;font-size:14px;border:0;outline:none;text-decoration:none"></td> </tr></tb=
+ody></table></td></tr></tbody></table></td><td class=3D"es-m-w0 es-m-p5r" s=
+tyle=3D"padding:0;Margin:0;width:10px"></td> <td valign=3D"top" class=3D"es=
+dev-mso-td" style=3D"padding:0;Margin:0"><table align=3D"right" cellpadding=
+=3D"0" cellspacing=3D"0" class=3D"es-right" role=3D"presentation" style=3D"=
+mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-s=
+pacing:0px;float:right"><tbody><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:381px"><table cellpadd=
+ing=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%" style=3D"m=
+so-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-sp=
+acing:0px"><tbody><tr><td align=3D"left" style=3D"padding:0;Margin:0;paddin=
+g-right:16px"><p style=3D"Margin:0;mso-line-height-rule:exactly;font-family=
+:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;letter-spa=
+cing:0;color:#0072ce;font-size:14px"><a href=3D"https://go.hyatt.com/link/v=
+2/eae__LGv1lmUQZJiMSy9_wkdLDl9S-_k9n4l6" target=3D"_blank" data-cortex-link=
+-component=3D"hotel-website" data-cortex-link-content=3D"main-body" style=
+=3D"mso-line-height-rule:exactly;text-decoration:underline;color:#0072ce;fo=
+nt-size:14px">Hotel Website</a></p> </td></tr></tbody></table></td></tr></t=
+body></table></td></tr></tbody></table></td></tr> </tbody></table></td></tr=
+></tbody></table></td></tr>  <tr>
+<td align=3D"left" bgcolor=3D"#f8f8f8" class=3D"es-m-p16l es-m-p16r" style=
+=3D"padding:0;Margin:0;padding-right:80px;padding-left:80px;padding-bottom:=
+32px;background-color:#f8f8f8;border-radius:0"><table cellpadding=3D"0" cel=
+lspacing=3D"0" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace=
+:0pt;border-collapse:collapse;border-spacing:0px">  <tbody><tr><td align=3D=
+"left" style=3D"padding:0;Margin:0;width:440px"><table width=3D"100%" role=
+=3D"presentation" bgcolor=3D"#ffffff" cellpadding=3D"0" cellspacing=3D"0" s=
+tyle=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;=
+border-spacing:0px;background-color:#ffffff"><tbody><tr><td align=3D"center=
+" style=3D"padding:0;Margin:0;padding-bottom:5px;padding-top:5px;font-size:=
+0"><table border=3D"0" width=3D"100%" height=3D"100%" cellpadding=3D"0" cel=
+lspacing=3D"0" class=3D"es-spacer" role=3D"presentation" style=3D"mso-table=
+-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0p=
+x"><tbody><tr>
+<td style=3D"padding:0;Margin:0;background:none;height:0px;width:100%;margi=
+n:0px;border-bottom:1px solid #cccccc"></td> </tr></tbody></table></td></tr=
+><tr><td align=3D"left" class=3D"es-m-p5b" style=3D"padding:0;Margin:0;padd=
+ing-left:16px;padding-right:16px;padding-top:10px"><h3 style=3D"Margin:0;fo=
+nt-family:arial, 'helvetica neue', helvetica, sans-serif;mso-line-height-ru=
+le:exactly;letter-spacing:0;font-size:16px;font-style:normal;font-weight:no=
+rmal;line-height:19.2px;color:#000000"><strong>Note from Hyatt Centric Moun=
+tain View</strong></h3></td></tr><tr><td align=3D"left" class=3D"es-m-p10b"=
+ style=3D"padding:0;Margin:0;padding-left:16px;padding-right:16px;padding-b=
+ottom:15px"><p style=3D"Margin:0;mso-line-height-rule:exactly;font-family:a=
+rial, 'helvetica neue', helvetica, sans-serif;line-height:21px !important;l=
+etter-spacing:0;color:#000000;font-size:14px">FROM JUNE 7TH TO AUGUST 30TH =
+WE WILL HAVE LIVE MUSIC AT OUR 'VIEW ON 2'TERRACE EVERY FRIDAY FROM 5:00PM =
+TO 9:00PM THANK YOU FOR CHOOSING THE HYATT CENTRIC MOUNTAIN VIEW.WE APPRECI=
+ATE YOUR BUSINESS.</p></td></tr></tbody></table></td></tr> </tbody></table>=
+</td></tr></tbody></table></td>
+</tr></tbody></table> <table cellspacing=3D"0" cellpadding=3D"0" align=3D"c=
+enter" class=3D"es-content" role=3D"none" style=3D"mso-table-lspace:0pt;mso=
+-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;width:100%;ta=
+ble-layout:fixed !important"><tbody><tr><td bgcolor=3D"transparent" align=
+=3D"center" style=3D"padding:0;Margin:0"><table cellspacing=3D"0" bgcolor=
+=3D"#0070a1" align=3D"center" cellpadding=3D"0" class=3D"es-content-body" s=
+tyle=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;=
+border-spacing:0px;background-color:#0070a1;width:600px" role=3D"none"><tbo=
+dy><tr><td align=3D"left" style=3D"padding:0;Margin:0"><table cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"none" style=3D"mso-table-lspace:0pt;mso-ta=
+ble-rspace:0pt;border-collapse:collapse;border-spacing:0px"><tbody><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:600px"><table cellspac=
+ing=3D"0" width=3D"100%" role=3D"presentation" cellpadding=3D"0" style=3D"m=
+so-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-sp=
+acing:0px"><tbody><tr><td align=3D"left" class=3D"es-m-p16l es-m-p16r es-te=
+xt-6884 es-m-p5b es-m-p24t" style=3D"Margin:0;padding-bottom:10px;padding-r=
+ight:32px;padding-left:32px;padding-top:32px"><h1 align=3D"center" class=3D=
+"es-m-txt-c es-text-mobile-size-24" style=3D"Margin:0;font-family:arial, 'h=
+elvetica neue', helvetica, sans-serif;mso-line-height-rule:exactly;letter-s=
+pacing:0;font-size:24px !important;font-style:normal;font-weight:bold;line-=
+height:36px !important;color:#ffffff">Need to make changes?</h1> </td></tr>=
+<tr>
+<td align=3D"left" class=3D"es-m-p16l es-m-p16r" style=3D"padding:0;Margin:=
+0;padding-right:32px;padding-left:32px;padding-bottom:15px"><p align=3D"cen=
+ter" style=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'hel=
+vetica neue', helvetica, sans-serif;line-height:21px;letter-spacing:0;color=
+:#ffffff;font-size:14px">We look forward to welcoming you to our hotel. Ple=
+ase let us know if there is anything we can do to help you make the most of=
+ your time&nbsp;away.</p></td></tr></tbody></table></td></tr></tbody></tabl=
+e></td></tr> <tr><td align=3D"left" style=3D"padding:0;Margin:0"><!--[if ms=
+o]><table style=3D"width:600px" cellpadding=3D"0" cellspacing=3D"0"><tr><td=
+ style=3D"width:290px" valign=3D"top"><![endif]--><table cellspacing=3D"0" =
+align=3D"left" cellpadding=3D"0" class=3D"es-left" role=3D"none" style=3D"m=
+so-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-sp=
+acing:0px;float:left"><tbody><tr>
+<td align=3D"left" class=3D"es-m-p20b" style=3D"padding:0;Margin:0;width:29=
+0px"><table cellspacing=3D"0" width=3D"100%" role=3D"presentation" cellpadd=
+ing=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collaps=
+e:collapse;border-spacing:0px"><tbody><tr>
+<td align=3D"right" class=3D"es-m-p30l es-m-p30r es-m-txt-c" style=3D"paddi=
+ng:0;Margin:0"><!--[if mso]><a data-cortex-link-component=3D"modify-reserva=
+tion" data-cortex-link-content=3D"main-body" data-cortex-replace-link href=
+=3D"https://www.hyatt.com/en-US/reservation/find?src=3Dhpe_hy_email_mainbod=
+y_reservation_NEW_aic_CT_sjcct__en-US_modifyReservation_static" target=3D"_=
+blank" hidden> <v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns=
+:w=3D"urn:schemas-microsoft-com:office:word" esdevVmlButton href=3D"https:/=
+/www.hyatt.com/en-US/reservation/find?src=3Dhpe_hy_email_mainbody_reservati=
+on_NEW_aic_CT_sjcct__en-US_modifyReservation_static" style=3D"height:34px; =
+v-text-anchor:middle; width:203px" arcsize=3D"0%" stroke=3D"f" strokecolor=
+=3D"#a1d8f9" fillcolor=3D"#a1d8f9"> <w:anchorlock></w:anchorlock> <center s=
+tyle=3D'color:#0070a1; font-family:arial, "helvetica neue", helvetica, sans=
+-serif; font-size:12px; font-weight:400; line-height:12px; mso-text-raise:1=
+px'>=E2=9C=8E=C2=A0=C2=A0MODIFY BOOKING</center>
+ </v:roundrect></a>
+<![endif]--><!--[if !mso]><!-- --><span class=3D"es-button-border es-button=
+-border-5176 es-m-fw msohide" style=3D"border-style:solid;border-color:#333=
+333;background:#a1d8f9;border-width:0px;display:inline-block;border-radius:=
+0px;width:auto;mso-hide:all;border:2px solid #a1d8f9"><a target=3D"_blank" =
+href=3D"https://go.hyatt.com/link/v2/eae__5WHeP9BL1uJw1EXPmeAfATubZhmOQI96"=
+ data-cortex-link-component=3D"modify-reservation" data-cortex-link-content=
+=3D"main-body" class=3D"es-button es-button-8438" style=3D"mso-style-priori=
+ty:100 !important;text-decoration:none !important;mso-line-height-rule:exac=
+tly;color:#0070a1;font-size:14px;padding:10px 30px 8px;display:inline-block=
+;background:#a1d8f9;border-radius:0px;font-family:arial, 'helvetica neue', =
+helvetica, sans-serif;font-weight:normal;font-style:normal;line-height:16.8=
+px;width:auto;text-align:center;letter-spacing:0;mso-padding-alt:0;mso-bord=
+er-alt:10px solid #a1d8f9">=E2=9C=8E&nbsp;&nbsp;MODIFY BOOKING</a>
+ </span><!--<![endif]--></td></tr></tbody></table></td></tr></tbody></table=
+> <!--[if mso]></td><td style=3D"width:20px"></td><td style=3D"width:290px"=
+ valign=3D"top"><![endif]--><table align=3D"right" cellpadding=3D"0" cellsp=
+acing=3D"0" class=3D"es-right" role=3D"none" style=3D"mso-table-lspace:0pt;=
+mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:righ=
+t"><tbody><tr><td align=3D"left" style=3D"padding:0;Margin:0;width:290px"><=
+table width=3D"100%" role=3D"presentation" cellpadding=3D"0" cellspacing=3D=
+"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:coll=
+apse;border-spacing:0px"><tbody><tr>
+<td align=3D"left" class=3D"es-m-p30l es-m-p30r es-m-txt-c" style=3D"paddin=
+g:0;Margin:0"><!--[if mso]><a data-cortex-link-content=3D"main-body" data-c=
+ortex-link-component=3D"cancel-reservation" data-cortex-replace-link href=
+=3D"https://www.hyatt.com/en-US/reservation/find?src=3Dhpe_hy_email_mainbod=
+y_reservation_NEW_aic_CT_sjcct__en-US_cancelReservation_static" target=3D"_=
+blank" hidden> <v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns=
+:w=3D"urn:schemas-microsoft-com:office:word" esdevVmlButton href=3D"https:/=
+/www.hyatt.com/en-US/reservation/find?src=3Dhpe_hy_email_mainbody_reservati=
+on_NEW_aic_CT_sjcct__en-US_cancelReservation_static" style=3D"height:34px; =
+v-text-anchor:middle; width:208px" arcsize=3D"0%" strokecolor=3D"#a1d8f9" s=
+trokeweight=3D"2px" fillcolor=3D"#0070a1"> <w:anchorlock></w:anchorlock> <c=
+enter style=3D'color:#a1d8f9; font-family:arial, "helvetica neue", helvetic=
+a, sans-serif; font-size:12px; font-weight:400; line-height:12px; mso-text-=
+raise:1px'>=E2=9C=95=C2=A0=C2=A0CANCEL BOOKING</center>
+ </v:roundrect></a>
+<![endif]--><!--[if !mso]><!-- --><span class=3D"es-button-border es-button=
+-border-3933 es-m-fw msohide" style=3D"border-style:solid;border-color:#333=
+333;background:#0070a1;border-width:0px;display:inline-block;border-radius:=
+0px;width:auto;mso-hide:all;border:2px solid #a1d8f9"><a data-cortex-link-c=
+omponent=3D"cancel-reservation" data-cortex-link-content=3D"main-body" href=
+=3D"https://go.hyatt.com/link/v2/eae__g44OYNd13pdgkh937KAFm2HCuI_g_Nf5" tar=
+get=3D"_blank" class=3D"es-button es-button-6047" style=3D"mso-style-priori=
+ty:100 !important;text-decoration:none !important;mso-line-height-rule:exac=
+tly;color:#a1d8f9;font-size:14px;padding:10px 30px 8px;display:inline-block=
+;background:#0070a1;border-radius:0px;font-family:arial, 'helvetica neue', =
+helvetica, sans-serif;font-weight:normal;font-style:normal;line-height:16.8=
+px;width:auto;text-align:center;letter-spacing:0;mso-padding-alt:0;mso-bord=
+er-alt:10px solid #0070a1">=E2=9C=95&nbsp;&nbsp;CANCEL BOOKING</a>
+ </span><!--<![endif]--></td></tr></tbody></table></td></tr></tbody></table=
+><!--[if mso]></td></tr></table><![endif]--></td></tr> <tr><td align=3D"lef=
+t" style=3D"padding:0;Margin:0"><table cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-col=
+lapse:collapse;border-spacing:0px"> <tbody><tr><td align=3D"left" style=3D"=
+padding:0;Margin:0;width:600px"><table width=3D"100%" role=3D"presentation"=
+ cellpadding=3D"0" cellspacing=3D"0" style=3D"mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;border-collapse:collapse;border-spacing:0px"><tbody><tr>
+<td align=3D"left" class=3D"es-m-p16l es-m-p16r es-m-p10t" style=3D"padding=
+:0;Margin:0;padding-top:15px;padding-right:32px;padding-left:32px"><p align=
+=3D"center" style=3D"Margin:0;mso-line-height-rule:exactly;font-family:aria=
+l, 'helvetica neue', helvetica, sans-serif;line-height:21px;letter-spacing:=
+0;color:#ffffff;font-size:14px"><strong>CANCELLATION POLICY</strong></p></t=
+d></tr></tbody></table></td></tr>  <tr><td align=3D"left" style=3D"padding:=
+0;Margin:0;width:600px"><table role=3D"presentation" cellpadding=3D"0" cell=
+spacing=3D"0" width=3D"100%" style=3D"mso-table-lspace:0pt;mso-table-rspace=
+:0pt;border-collapse:collapse;border-spacing:0px"><tbody><tr>
+<td align=3D"left" class=3D"es-text-8798 es-m-p16l es-m-p16r es-m-p15b" sty=
+le=3D"padding:0;Margin:0;padding-bottom:20px;padding-right:32px;padding-lef=
+t:32px"><p align=3D"center" class=3D"es-text-mobile-size-14 es-override-siz=
+e" style=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helve=
+tica neue', helvetica, sans-serif;line-height:21px !important;letter-spacin=
+g:0;color:#ffffff;font-size:14px !important">11:59PM HOTEL TIME 2 DAYS BFR =
+ARRV OR PAY 1 NIGHT FEE /CCARD RQRD</p></td></tr></tbody></table></td></tr>=
+ <tr>
+    <td align=3D"left" width=3D"600" class=3D"esd-container-frame">
+      <table cellspacing=3D"0" width=3D"100%" role=3D"presentation" cellpad=
+ding=3D"0">
+        <tbody>
+          <tr>
+            <td align=3D"left" class=3D"esd-block-text es-text-1146 es-p32b=
+ es-p32l es-p32r es-m-p16l es-m-p16r es-m-p16b" style=3D"padding: 0 32px 16=
+px">
+                <p style=3D"font-family: arial; text-align:left;line-height=
+:120% !important;color:#ffffff;font-size:11px;">
+                    <em>
+
+                        <span style=3D"font-size:11px;" class=3D"es-text-mo=
+bile-size-11">=E2=80=8B*Reservations confirmed or changed by World of Hyatt=
+ Explorist or Globalist members can be cancelled until 1=E2=80=8C1:59 pm th=
+e day before arrival, when the hotel=E2=80=99s cancellation period stated a=
+bove is not more than 48 hours. This 24-hour cancellation period benefit is=
+ not valid for stays at Hyatt Vacation Club, Miraval resorts, or other non-=
+participating hotels. It also does not apply: (i) to prepaid or non-refunda=
+ble rates; (ii) when the cancellation period stated above is more than 48 h=
+ours; or (iii) for reservations book at corporate negotiated or group contr=
+act rates. This benefit is based on a member=E2=80=99s tier status at the t=
+ime of cancellation. The cancellation windows are based on the hotel=E2=80=
+=99s local time.</span>
+                        </em>
+                        <br><br>
+                                                <em>
+                        <span style=3D"font-size:11px;" class=3D"es-text-mo=
+bile-size-11">
+                        Changes to the dates of stay, number of guests per =
+room or number of rooms confirmed will be subject
+                        to current pricing which may be different than prev=
+iously confirmed rates. Taxes and fees are subject to
+                        change based on dates of stay and local jurisdictio=
+n.
+                        <br><br>
+                        Earning World of Hyatt points and tier credit is su=
+bject to World of Hyatt complete Terms and Conditions.
+                        <br><br>
+
+                    </span></em>
+                </p>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</td>
+</tr> <!-- <tr><td align=3D"left" style=3D"padding:0;Margin:0;width:600px">=
+<table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentat=
+ion" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:col=
+lapse;border-spacing:0px"><tr>
+<td align=3D"left" class=3D"es-text-1146" style=3D"padding:0;Margin:0;paddi=
+ng-right:32px;padding-left:32px;padding-bottom:32px"><p style=3D"Margin:0;m=
+so-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica,=
+ sans-serif;line-height:21px;letter-spacing:0;color:#000000;font-size:14px"=
+>T&amp;C AIC ENGLISH PLACEHOLDER</p></td></tr></table></td></tr>--> </tbody=
+></table></td></tr></tbody></table></td></tr></tbody></table> <table cellsp=
+acing=3D"0" cellpadding=3D"0" align=3D"center" class=3D"es-content" role=3D=
+"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:c=
+ollapse;border-spacing:0px;width:100%;table-layout:fixed !important">  <tbo=
+dy><tr>
+<td align=3D"center" bgcolor=3D"transparent" style=3D"padding:0;Margin:0"><=
+table cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#ffffff" align=3D"cent=
+er" class=3D"es-content-body" role=3D"none" style=3D"mso-table-lspace:0pt;m=
+so-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;background-=
+color:#FFFFFF;width:600px"><tbody><tr><td align=3D"left" bgcolor=3D"#f8f8f8=
+" style=3D"padding:0;Margin:0;background-color:#f8f8f8" data-custom-padding=
+s=3D"true"><table cellspacing=3D"0" align=3D"right" width=3D"100%" cellpadd=
+ing=3D"0" class=3D"es-right" role=3D"none" style=3D"mso-table-lspace:0pt;ms=
+o-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:right"=
+><tbody><tr><td align=3D"left" style=3D"padding:0;Margin:0;width:600px"><ta=
+ble width=3D"100%" role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0=
+" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collap=
+se;border-spacing:0px"><tbody><tr>
+<td align=3D"center" class=3D"es-m-p21t" style=3D"padding:0;Margin:0;paddin=
+g-right:32px;padding-left:32px;padding-top:16px;font-size:0px"><img alt=3D"=
+" width=3D"40" src=3D"https://email-assets.hyatt.global/guids/CABINET_ca390=
+ca570b2eb0c398b0512c699e667cb1f4b43d5a5f48db318072b30da23e3/images/appdownl=
+oadicon_onlight_hGJ.png" class=3D"img-6570" style=3D"display:block;font-siz=
+e:14px;border:0;outline:none;text-decoration:none"></td> </tr><tr><td align=
+=3D"center" style=3D"padding:0;Margin:0;padding-top:5px;padding-right:32px;=
+padding-left:32px;font-size:0"><img width=3D"190" src=3D"https://email-asse=
+ts.hyatt.global/guids/CABINET_ca390ca570b2eb0c398b0512c699e667cb1f4b43d5a5f=
+48db318072b30da23e3/images/wohhorizontal_ol_0ll.png" alt=3D"" class=3D"img-=
+9958" style=3D"display:block;font-size:14px;border:0;outline:none;text-deco=
+ration:none"></td></tr></tbody></table></td></tr></tbody></table></td></tr>=
+  <tr><td bgcolor=3D"#f8f8f8" align=3D"left" style=3D"padding:0;Margin:0;ba=
+ckground-color:#f8f8f8" data-custom-paddings=3D"true"><table align=3D"right=
+" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" class=3D"es-right" rol=
+e=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collap=
+se:collapse;border-spacing:0px;float:right"><tbody><tr><td align=3D"left" s=
+tyle=3D"padding:0;Margin:0;width:600px"><table cellpadding=3D"0" cellspacin=
+g=3D"0" width=3D"100%" role=3D"presentation" style=3D"mso-table-lspace:0pt;=
+mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px"><tbody><t=
+r>
+<td align=3D"left" class=3D"es-m-p16l es-m-p16r" style=3D"Margin:0;padding-=
+bottom:5px;padding-right:32px;padding-left:32px;padding-top:10px"><h2 align=
+=3D"center" style=3D"Margin:0;font-family:arial, 'helvetica neue', helvetic=
+a, sans-serif;mso-line-height-rule:exactly;letter-spacing:0;font-size:16px;=
+font-style:normal;font-weight:normal;line-height:24px !important;color:#000=
+000"><strong>Get the app to easily access your reservations</strong></h2> <=
+/td></tr><tr><td align=3D"left" class=3D"es-m-p16l es-m-p16r" style=3D"padd=
+ing:0;Margin:0;padding-right:32px;padding-left:32px"><p align=3D"center" st=
+yle=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetica =
+neue', helvetica, sans-serif;line-height:21px;letter-spacing:0;color:#00000=
+0;font-size:14px">Modify or cancel your booking, submit special requests an=
+d so much more.</p></td></tr></tbody></table></td></tr></tbody></table></td=
+></tr> <tr>
+<td align=3D"left" bgcolor=3D"#f8f8f8" style=3D"padding:0;Margin:0;padding-=
+top:15px;padding-bottom:40px;background-color:#f8f8f8" data-custom-paddings=
+=3D"true"><table cellspacing=3D"0" cellpadding=3D"0" class=3D"esdev-mso-tab=
+le" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border=
+-collapse:collapse;border-spacing:0px;width:600px"><tbody><tr><td valign=3D=
+"top" class=3D"esdev-mso-td" style=3D"padding:0;Margin:0"><table cellspacin=
+g=3D"0" align=3D"left" cellpadding=3D"0" class=3D"es-left" role=3D"none" st=
+yle=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;b=
+order-spacing:0px;float:left"><tbody><tr><td align=3D"left" style=3D"paddin=
+g:0;Margin:0;width:291px"><table width=3D"100%" role=3D"presentation" cellp=
+adding=3D"0" cellspacing=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspa=
+ce:0pt;border-collapse:collapse;border-spacing:0px"><tbody><tr>
+<td align=3D"right" style=3D"padding:0;Margin:0;font-size:0"><a target=3D"_=
+blank" href=3D"https://go.hyatt.com/link/v2/eae__RB331VblupSuWTyy67vsLsV_al=
+nshWbw" data-cortex-link-component=3D"app-store" data-cortex-link-content=
+=3D"main-body" style=3D"mso-line-height-rule:exactly;text-decoration:underl=
+ine;color:#000000;font-size:14px"><img alt=3D"Download on the App Store" ti=
+tle=3D"Download on the App Store" height=3D"35" src=3D"https://email-assets=
+.hyatt.global/guids/CABINET_ca390ca570b2eb0c398b0512c699e667cb1f4b43d5a5f48=
+db318072b30da23e3/images/ios2x_e09.png" style=3D"display:block;font-size:14=
+px;border:0;outline:none;text-decoration:none"></a> </td></tr></tbody></tab=
+le></td></tr></tbody></table></td><td class=3D"es-m-w0 es-m-p20r" style=3D"=
+padding:0;Margin:0;width:20px"></td>
+ <td valign=3D"top" class=3D"esdev-mso-td" style=3D"padding:0;Margin:0"><ta=
+ble cellpadding=3D"0" cellspacing=3D"0" align=3D"right" class=3D"es-right" =
+role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-col=
+lapse:collapse;border-spacing:0px;float:right"><tbody><tr><td align=3D"left=
+" style=3D"padding:0;Margin:0;width:289px"><table role=3D"presentation" cel=
+lpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"mso-table-lspace:0=
+pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px"><tbody=
+><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;font-size:0"><a data-cortex-=
+link-component=3D"google-play" data-cortex-link-content=3D"main-body" targe=
+t=3D"_blank" href=3D"https://go.hyatt.com/link/v2/eae__LOYLbdglvUWuZNAwRk_k=
+1F2nREkF2htO" style=3D"mso-line-height-rule:exactly;text-decoration:underli=
+ne;color:#000000;font-size:14px"><img src=3D"https://email-assets.hyatt.glo=
+bal/guids/CABINET_ca390ca570b2eb0c398b0512c699e667cb1f4b43d5a5f48db318072b3=
+0da23e3/images/image_zTu.png" title=3D"Get it on Google Play" alt=3D"Get it=
+ on Google Play" height=3D"35" style=3D"display:block;font-size:14px;border=
+:0;outline:none;text-decoration:none"></a> </td></tr></tbody></table></td><=
+/tr></tbody></table></td></tr></tbody></table></td></tr> </tbody></table></=
+td></tr> </tbody></table>
+ <table cellspacing=3D"0" cellpadding=3D"0" align=3D"center" class=3D"es-co=
+ntent" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bor=
+der-collapse:collapse;border-spacing:0px;width:100%;table-layout:fixed !imp=
+ortant">    </table>
+ <table cellspacing=3D"0" align=3D"center" cellpadding=3D"0" class=3D"es-co=
+ntent" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bor=
+der-collapse:collapse;border-spacing:0px;width:100%;table-layout:fixed !imp=
+ortant">    </table>
+ <table cellpadding=3D"0" cellspacing=3D"0" align=3D"center" class=3D"es-co=
+ntent" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bor=
+der-collapse:collapse;border-spacing:0px;width:100%;table-layout:fixed !imp=
+ortant">    </table>
+ <table align=3D"center" cellspacing=3D"0" cellpadding=3D"0" class=3D"es-co=
+ntent" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bor=
+der-collapse:collapse;border-spacing:0px;width:100%;table-layout:fixed !imp=
+ortant">   <tbody><tr><td align=3D"center" data-cortex-slot-id=3D"NEW_AIC3"=
+ style=3D"padding:0;Margin:0"><table bgcolor=3D"#ffffff" align=3D"center" c=
+ellpadding=3D"0" cellspacing=3D"0" class=3D"es-content-body" role=3D"none" =
+style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse=
+;border-spacing:0px;background-color:#FFFFFF;width:600px"> <!-- begin mapto=
+HPE [-/product_offer-:/general-$/optional] --> <tbody><tr>
+<td align=3D"left" bgcolor=3D"#f5f7fa" style=3D"padding:0;Margin:0;backgrou=
+nd-color:#f5f7fa"><table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%"=
+ align=3D"right" class=3D"es-right" role=3D"none" style=3D"mso-table-lspace=
+:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float=
+:right"><tbody><tr><td align=3D"left" style=3D"padding:0;Margin:0;width:600=
+px"><table cellspacing=3D"0" width=3D"100%" role=3D"presentation" cellpaddi=
+ng=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse=
+:collapse;border-spacing:0px"><tbody><tr><td align=3D"center" class=3D"es-m=
+-p32l es-m-p32r" style=3D"padding:0;Margin:0;padding-top:30px;padding-right=
+:64px;padding-left:64px;font-size:0"><img width=3D"100" src=3D"https://emai=
+l-assets.hyatt.global/guids/CABINET_dc89056a63e02a21db2afe59a1b270b573aa3bf=
+ccfb0af64d317728933a21bac/images/creditcard.png" alt=3D"" style=3D"display:=
+block;font-size:14px;border:0;outline:none;text-decoration:none"></td> </tr=
+><tr>
+<td align=3D"center" class=3D"es-text-9327 es-m-p32l es-m-p32r" style=3D"Ma=
+rgin:0;padding-bottom:5px;padding-top:10px;padding-right:64px;padding-left:=
+64px"><h1 class=3D"es-text-mobile-size-24 es-m-txt-c" style=3D"Margin:0;fon=
+t-family:arial, 'helvetica neue', helvetica, sans-serif;mso-line-height-rul=
+e:exactly;letter-spacing:0;font-size:22px;font-style:normal;font-weight:bol=
+d;line-height:33px !important;color:#000000"><strong> Earn 2 free nights + =
+25K Bonus Points </strong></h1></td></tr><tr><td align=3D"center" class=3D"=
+es-m-p32l es-m-p32r" style=3D"padding:0;Margin:0;padding-right:64px;padding=
+-left:64px"><p style=3D"Margin:0;mso-line-height-rule:exactly;font-family:a=
+rial, 'helvetica neue', helvetica, sans-serif;line-height:21px !important;l=
+etter-spacing:0;color:#000000;font-size:14px">For a limited time, you can e=
+arn 2 free nights at any Category 1=E2=80=934 Hyatt hotel or resort plus 25=
+,000 Bonus Points with the World of Hyatt Credit Card. More travel. More be=
+nefits. More ways to earn. Offer ends August 28, 2025. Terms apply.</p></td=
+></tr> <tr>
+<td align=3D"center" class=3D"es-m-p32l es-m-p32r" style=3D"Margin:0;paddin=
+g-top:10px;padding-right:64px;padding-left:64px;padding-bottom:30px"><p sty=
+le=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetica n=
+eue', helvetica, sans-serif;line-height:21px !important;letter-spacing:0;co=
+lor:#000000;font-size:14px"><a href=3D"https://go.hyatt.com/link/v2/eae__UK=
+Yx8RX8xmO2HDvXPfcfOoYEKOx16LWi" target=3D"_blank" style=3D"mso-line-height-=
+rule:exactly;text-decoration:none;color:#0072ce;font-size:14px;line-height:=
+21px !important"> LEARN MORE =E2=9D=AF </a></p></td></tr></tbody></table></=
+td></tr></tbody></table></td></tr><!-- end maptoHPE [-/product_offer-:/gene=
+ral-$/optional] --> </tbody></table></td></tr>  </tbody></table>
+ <table align=3D"center" cellpadding=3D"0" cellspacing=3D"0" class=3D"es-co=
+ntent" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bor=
+der-collapse:collapse;border-spacing:0px;width:100%;table-layout:fixed !imp=
+ortant">   <tbody><tr><td align=3D"center" data-cortex-slot-id=3D"NEW_AIC4"=
+ style=3D"padding:0;Margin:0"><table cellspacing=3D"0" bgcolor=3D"#ffffff" =
+align=3D"center" cellpadding=3D"0" class=3D"es-content-body" role=3D"none" =
+style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse=
+;border-spacing:0px;background-color:#FFFFFF;width:600px"> <!-- begin mapto=
+HPE [-/product_offer-:/general-$/optional] --> <tbody><tr><td bgcolor=3D"#0=
+072ce" align=3D"left" style=3D"padding:0;Margin:0;background-color:#0072ce"=
+><!--[if mso]><table style=3D"width:600px" cellpadding=3D"0" cellspacing=3D=
+"0"><tr>
+<td style=3D"width:300px" valign=3D"top"><![endif]--><table cellpadding=3D"=
+0" cellspacing=3D"0" align=3D"left" class=3D"es-left" role=3D"none" style=
+=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bord=
+er-spacing:0px;float:left"><tbody><tr><td align=3D"left" style=3D"padding:0=
+;Margin:0;width:300px"><table cellpadding=3D"0" cellspacing=3D"0" width=3D"=
+100%" role=3D"presentation" style=3D"mso-table-lspace:0pt;mso-table-rspace:=
+0pt;border-collapse:collapse;border-spacing:0px"><tbody><tr>
+<td align=3D"center" style=3D"padding:0;Margin:0;font-size:0px"><a target=
+=3D"_blank" href=3D"https://go.hyatt.com/link/v2/eae__kTC3otYZaT2q5Ah0T8yTb=
+QUCkHpQfpmr" style=3D"mso-line-height-rule:exactly;text-decoration:underlin=
+e;color:#000000;font-size:14px"><img src=3D"https://assets.hyatt.com/conten=
+t/dam/hyatt/hyattdam/images/2024/02/20/1421/WOH-P0623-Lovers-Check-In-Hotel=
+-Entrance.jpg/WOH-P0623-Lovers-Check-In-Hotel-Entrance.16x9.v1.jpg?imwidth=
+=3D640" alt=3D"" width=3D"300" title=3D"" class=3D"adapt-img" style=3D"disp=
+lay:block;font-size:14px;border:0;outline:none;text-decoration:none"></a> <=
+/td></tr></tbody></table></td></tr></tbody></table> <!--[if mso]></td><td s=
+tyle=3D"width:300px" valign=3D"top"><![endif]--><table cellspacing=3D"0" al=
+ign=3D"right" cellpadding=3D"0" class=3D"es-right" role=3D"none" style=3D"m=
+so-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-sp=
+acing:0px;float:right"><tbody><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:300px"><table cellspac=
+ing=3D"0" width=3D"100%" cellpadding=3D"0" role=3D"presentation" style=3D"m=
+so-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-sp=
+acing:0px"><tbody><tr><td align=3D"left" class=3D"es-m-txt-l es-m-p24l" sty=
+le=3D"Margin:0;padding-bottom:10px;padding-right:24px;padding-top:20px;padd=
+ing-left:19px;font-size:0"><img alt=3D"" width=3D"227" src=3D"https://email=
+-assets.hyatt.global/guids/CABINET_6a40f9af65a83159ffc679350570403fe65d6aba=
+142cc3e42660ca7ef64e7ca4/images/wohlogo_ondark_u4M.png" class=3D"adapt-img =
+img-5447" style=3D"display:block;font-size:14px;border:0;outline:none;text-=
+decoration:none"></td></tr> <tr>
+<td align=3D"" class=3D"es-m-txt-l es-m-p10t es-m-p20r es-m-p20l es-text-81=
+41" style=3D"Margin:0;padding-bottom:5px;padding-top:5px;padding-left:16px;=
+padding-right:16px"><p align=3D"left" class=3D"es-text-mobile-size-20 es-m-=
+txt-l" style=3D"Margin:0;mso-line-height-rule:exactly;font-family:arial, 'h=
+elvetica neue', helvetica, sans-serif;line-height:30px !important;letter-sp=
+acing:0;color:#ffffff;font-size:20px"><strong> Experience the world  </stro=
+ng></p></td></tr><tr><td align=3D"left" class=3D"es-m-p20r es-m-p20l" style=
+=3D"padding:0;Margin:0;padding-bottom:5px;padding-left:16px;padding-right:1=
+6px"><p align=3D"left" class=3D"es-m-txt-l" style=3D"Margin:0;mso-line-heig=
+ht-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;=
+line-height:21px !important;letter-spacing:0;color:#ffffff;font-size:14px">=
+Explore our diverse portfolio in every corner of the globe. With World of H=
+yatt=E2=80=99s Brand Explorer Award, you can earn a free night for every fi=
+ve unique brands you experience over the lifetime of your membership.</p></=
+td></tr> <tr>
+<td align=3D"left" class=3D"es-m-p15b es-m-p20r es-m-p20l" style=3D"padding=
+:0;Margin:0;padding-top:5px;padding-left:16px;padding-right:16px"><p align=
+=3D"left" class=3D"es-m-txt-l" style=3D"Margin:0;mso-line-height-rule:exact=
+ly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:2=
+1px !important;letter-spacing:0;color:#ffffff;font-size:14px"><a href=3D"ht=
+tps://go.hyatt.com/link/v2/eae__p-EnL-4rI06sTxjjrzQormUYMRLMS3S6" target=3D=
+"_blank" style=3D"mso-line-height-rule:exactly;text-decoration:none;color:#=
+ffffff;font-size:14px;line-height:21px !important"> EXPLORE BRANDS =E2=9D=
+=AF </a></p></td></tr></tbody></table></td></tr></tbody></table><!--[if mso=
+]></td></tr></table><![endif]--></td></tr><!-- end maptoHPE [-/product_offe=
+r-:/general-$/optional] --> </tbody></table></td></tr>  </tbody></table>
+ <table align=3D"center" cellspacing=3D"0" cellpadding=3D"0" class=3D"es-fo=
+oter" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bord=
+er-collapse:collapse;border-spacing:0px;width:100%;table-layout:fixed !impo=
+rtant;background-color:transparent;background-repeat:repeat;background-posi=
+tion:center top">  <tbody><tr><td align=3D"center" style=3D"padding:0;Margi=
+n:0"><table bgcolor=3D"#ffffff" align=3D"center" cellspacing=3D"0" cellpadd=
+ing=3D"0" class=3D"es-footer-body" role=3D"none" style=3D"mso-table-lspace:=
+0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;backgr=
+ound-color:#FFFFFF;width:600px"><tbody><tr><td align=3D"left" style=3D"padd=
+ing:0;Margin:0"><table width=3D"100%" align=3D"right" cellpadding=3D"0" cel=
+lspacing=3D"0" class=3D"es-right" role=3D"none" style=3D"mso-table-lspace:0=
+pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:r=
+ight"><tbody><tr>
+<td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;width:600px=
+"><table cellspacing=3D"0" width=3D"100%" cellpadding=3D"0" role=3D"present=
+ation" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:c=
+ollapse;border-spacing:0px"><tbody><tr><td bgcolor=3D"#ededed" align=3D"cen=
+ter" style=3D"Margin:0;padding-bottom:10px;padding-left:20px;padding-right:=
+20px;padding-top:30px"><p style=3D"Margin:0;mso-line-height-rule:exactly;fo=
+nt-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:18px;l=
+etter-spacing:4px;color:#12191a;font-size:12px">STAY IN TOUCH</p> </td></tr=
+> <tr><td bgcolor=3D"#ededed" align=3D"center" style=3D"Margin:0;padding-to=
+p:5px;padding-left:20px;padding-right:20px;padding-bottom:30px;background-c=
+olor:#ededed;font-size:0px"><table cellpadding=3D"0" cellspacing=3D"0" clas=
+s=3D"es-table-not-adapt es-social" role=3D"presentation" style=3D"mso-table=
+-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0p=
+x"><tbody><tr>
+<td valign=3D"top" align=3D"center" style=3D"padding:0;Margin:0;padding-rig=
+ht:20px"><a target=3D"_blank" href=3D"https://go.hyatt.com/link/v2/eae__Hvt=
+vF2pY8zxKU0c5er4v6MXFAtmgI_oI" data-cortex-link-content=3D"social-icons" da=
+ta-cortex-link-component=3D"facebook" style=3D"mso-line-height-rule:exactly=
+;text-decoration:underline;color:#000000;font-size:11px"><img src=3D"https:=
+//hnwnax.stripocdn.email/content/guids/CABINET_934b4bdd73ae9837d61fc0cf0473=
+21df/images/23991612293686500.png" alt=3D"Fb" width=3D"24" height=3D"24" ti=
+tle=3D"Facebook" style=3D"display:block;font-size:14px;border:0;outline:non=
+e;text-decoration:none"></a> </td>
+<td valign=3D"top" align=3D"center" style=3D"padding:0;Margin:0;padding-rig=
+ht:20px"><a data-cortex-link-content=3D"social-icons" data-cortex-link-comp=
+onent=3D"twitter" target=3D"_blank" href=3D"https://go.hyatt.com/link/v2/ea=
+e__pQCqA153wnJkqgYhTf9Tp4KvpZwdh4o6" style=3D"mso-line-height-rule:exactly;=
+text-decoration:underline;color:#000000;font-size:11px"><img title=3D"Twitt=
+er" src=3D"https://hnwnax.stripocdn.email/content/guids/CABINET_934b4bdd73a=
+e9837d61fc0cf047321df/images/20041612293696755.png" alt=3D"Tw" width=3D"24"=
+ height=3D"24" style=3D"display:block;font-size:14px;border:0;outline:none;=
+text-decoration:none"></a></td>
+ <td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;padding-ri=
+ght:20px"><a data-cortex-link-content=3D"social-icons" data-cortex-link-com=
+ponent=3D"youtube" target=3D"_blank" href=3D"https://go.hyatt.com/link/v2/e=
+ae__mGBdfhxzAq2q0qyWn98NC9oVq8ffvAJi" style=3D"mso-line-height-rule:exactly=
+;text-decoration:underline;color:#000000;font-size:11px"><img title=3D"Yout=
+ube" src=3D"https://hnwnax.stripocdn.email/content/guids/CABINET_934b4bdd73=
+ae9837d61fc0cf047321df/images/38401612293722473.png" alt=3D"Yt" width=3D"24=
+" height=3D"24" style=3D"display:block;font-size:14px;border:0;outline:none=
+;text-decoration:none"></a></td>
+ <td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;padding-ri=
+ght:20px"><a data-cortex-link-component=3D"pinterest" target=3D"_blank" hre=
+f=3D"https://go.hyatt.com/link/v2/eae__L1aOcupISP01a4Cfd0ndlPiKV4zydQrs" da=
+ta-cortex-link-content=3D"social-icons" style=3D"mso-line-height-rule:exact=
+ly;text-decoration:underline;color:#000000;font-size:11px"><img title=3D"Pi=
+nterest" src=3D"https://hnwnax.stripocdn.email/content/guids/CABINET_934b4b=
+dd73ae9837d61fc0cf047321df/images/76211612293751346.png" alt=3D"P" width=3D=
+"24" height=3D"24" style=3D"display:block;font-size:14px;border:0;outline:n=
+one;text-decoration:none"></a></td>
+ <td valign=3D"top" align=3D"center" style=3D"padding:0;Margin:0"><a data-c=
+ortex-link-component=3D"instagram" target=3D"_blank" href=3D"https://go.hya=
+tt.com/link/v2/eae__iZr4oyoK-PYNZoY8NKc-4C3YsM_YA0EJ" data-cortex-link-cont=
+ent=3D"social-icons" style=3D"mso-line-height-rule:exactly;text-decoration:=
+underline;color:#000000;font-size:11px"><img src=3D"https://hnwnax.stripocd=
+n.email/content/guids/CABINET_934b4bdd73ae9837d61fc0cf047321df/images/44051=
+612293782681.png" alt=3D"Ig" width=3D"24" height=3D"24" title=3D"Instagram"=
+ style=3D"display:block;font-size:14px;border:0;outline:none;text-decoratio=
+n:none"></a></td></tr></tbody></table></td></tr></tbody></table></td></tr><=
+/tbody></table></td></tr></tbody></table></td></tr>  </tbody></table>
+ <table cellpadding=3D"0" align=3D"center" cellspacing=3D"0" class=3D"es-co=
+ntent" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bor=
+der-collapse:collapse;border-spacing:0px;width:100%;table-layout:fixed !imp=
+ortant">  <tbody><tr><td bgcolor=3D"transparent" align=3D"center" style=3D"=
+padding:0;Margin:0"><table align=3D"center" cellpadding=3D"0" cellspacing=
+=3D"0" bgcolor=3D"#ffffff" class=3D"es-content-body" role=3D"none" style=3D=
+"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-=
+spacing:0px;background-color:#FFFFFF;width:600px"><tbody><tr><td align=3D"l=
+eft" style=3D"padding:0;Margin:0"><table cellpadding=3D"0" cellspacing=3D"0=
+" width=3D"100%" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspa=
+ce:0pt;border-collapse:collapse;border-spacing:0px"> <tbody><tr><td align=
+=3D"center" style=3D"padding:0;Margin:0"><table cellspacing=3D"0" bgcolor=
+=3D"#ffffff" align=3D"center" cellpadding=3D"0" class=3D"es-footer-body" ro=
+le=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-colla=
+pse:collapse;border-spacing:0px;background-color:#FFFFFF;width:600px"><tbod=
+y><tr><td align=3D"left" style=3D"padding:0;Margin:0"><table cellspacing=3D=
+"0" width=3D"100%" align=3D"right" cellpadding=3D"0" class=3D"es-right" rol=
+e=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collap=
+se:collapse;border-spacing:0px;float:right"><tbody><tr>
+<td valign=3D"top" align=3D"center" style=3D"padding:0;Margin:0;width:600px=
+"><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" role=3D"present=
+ation" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:c=
+ollapse;border-spacing:0px"><tbody><tr class=3D"es-mobile-hidden">
+<td align=3D"center" style=3D"padding:0;Margin:0;padding-bottom:20px;paddin=
+g-top:20px;font-size:0px"><a href=3D"https://go.hyatt.com/link/v2/eae__0C6x=
+x93UphyOHeWh5x2VTLXeZCiz9Uo0" target=3D"_blank" data-cortex-link-component=
+=3D"brandbar" data-cortex-link-content=3D"footer" style=3D"mso-line-height-=
+rule:exactly;text-decoration:underline;color:#000000;font-size:11px"><img w=
+idth=3D"600" src=3D"https://email-assets.hyatt.global/guids/CABINET_cd16051=
+b0e0596579d6ed0a9140bcc1028080b69fe87486e6529c3a76aabcc90/images/woh_brandb=
+ar_2025q3_email_1200_en_r.png" alt=3D"World of Hyatt" title=3D"World of Hya=
+tt" class=3D"adapt-img" style=3D"display:block;font-size:14px;border:0;outl=
+ine:none;text-decoration:none"></a> </td></tr>
+ <tr class=3D"es-desk-hidden" style=3D"display:none;float:left;overflow:hid=
+den;width:0;max-height:0;line-height:0;mso-hide:all">
+<td align=3D"center" style=3D"padding:0;Margin:0;padding-top:5px;padding-bo=
+ttom:20px;font-size:0px"><a href=3D"https://go.hyatt.com/link/v2/eae__6n2yV=
+8KC3vccV4PR-FhqoSMbpiKUMowP" target=3D"_blank" data-cortex-link-component=
+=3D"brandbar" data-cortex-link-content=3D"footer" style=3D"mso-line-height-=
+rule:exactly;text-decoration:underline;color:#000000;font-size:11px"><img w=
+idth=3D"600" src=3D"https://email-assets.hyatt.global/guids/CABINET_cd16051=
+b0e0596579d6ed0a9140bcc1028080b69fe87486e6529c3a76aabcc90/images/woh_brandb=
+ar_2025q3_email_600_en_r.png" alt=3D"World of Hyatt" title=3D"World of Hyat=
+t" class=3D"adapt-img" style=3D"display:block;font-size:14px;border:0;outli=
+ne:none;text-decoration:none"></a> </td></tr> <!--<![endif]--></tbody></tab=
+le></td></tr></tbody></table></td>
+</tr></tbody></table></td></tr> <!-- <tr>
+<td align=3D"left" style=3D"padding:0;Margin:0;width:600px"><table cellspac=
+ing=3D"0" width=3D"100%" role=3D"presentation" cellpadding=3D"0" style=3D"m=
+so-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-sp=
+acing:0px"><tr><td align=3D"left" style=3D"padding:0;Margin:0"><p style=3D"=
+Margin:0;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', =
+helvetica, sans-serif;line-height:21px;letter-spacing:0;color:#000000;font-=
+size:14px">BRAND BAR ENGLISH PLACEHOLDER</p> </td></tr></table></td></tr>--=
+> </tbody></table></td></tr></tbody></table></td></tr> </tbody></table> <ta=
+ble cellpadding=3D"0" align=3D"center" cellspacing=3D"0" background=3D"" cl=
+ass=3D"es-footer" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rsp=
+ace:0pt;border-collapse:collapse;border-spacing:0px;width:100%;table-layout=
+:fixed !important;background-color:transparent;background-repeat:repeat;bac=
+kground-position:center top"><tbody><tr>
+<td bgcolor=3D"transparent" align=3D"center" style=3D"padding:0;Margin:0"><=
+table cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#ffffff" align=3D"cent=
+er" class=3D"es-footer-body" role=3D"none" style=3D"mso-table-lspace:0pt;ms=
+o-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;background-c=
+olor:#FFFFFF;width:600px"><tbody><tr><td align=3D"left" style=3D"padding:0;=
+Margin:0"><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" role=3D=
+"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:c=
+ollapse;border-spacing:0px"> <tbody><tr><td align=3D"left" esd-links-color=
+=3D"#0000EE" class=3D"esd-block-text es-text-5591 es-p5t es-p20b es-p20r es=
+-p20l" style=3D"padding: 5px 20px 20px 20px;">
+    <p style=3D"color: #727272; font-family: arial,'helvetica neue',helveti=
+ca,sans-serif; line-height: 120% !important; font-size:11px; margin: 0;">
+        In the interests of your privacy and cybersecurity safety, we ask t=
+hat you do not send your credit card details
+        in any written correspondence. Please <a href=3D"https://go.hyatt.c=
+om/link/v2/eae__D8Cyy2ngh-962jQXBQuupWCkfCHMbgAG" data-cortex-link-componen=
+t=3D"contact-us" data-cortex-link-content=3D"footer" style=3D"color: #72727=
+2; font-family: arial,'helvetica neue',helvetica,sans-serif; text-decoratio=
+n:underline">contact us</a> with
+        those details.
+        <br><br>
+        You=E2=80=99re receiving this message because you have provided you=
+r email to receive communications from Hyatt. For
+        details on our privacy policies, please visit <a href=3D"https://go=
+.hyatt.com/link/v2/eae__SF82y0TqdRrPXajcAx6pnUOp3A31Fsou" data-cortex-link-=
+component=3D"privacy" data-cortex-link-content=3D"footer" style=3D"color: #=
+727272; font-family: arial,'helvetica neue',helvetica,sans-serif; text-deco=
+ration:underline">privacy.hyatt.com</a>.
+        <br><br>
+        If you have any questions or comments about this email, please <a h=
+ref=3D"https://go.hyatt.com/link/v2/eae__nCi5qQKFwI9Jm2b-XiTolaC4SnQWO1gN" =
+data-cortex-link-component=3D"contact-us" data-cortex-link-content=3D"foote=
+r" style=3D"color: #727272; font-family: arial,'helvetica neue',helvetica,s=
+ans-serif; text-decoration:underline">contact us</a>.
+        Please do not reply to this email.
+        <br><br>
+        As used in this email, the terms "we," "our," "Hyatt" and "Hyatt Ho=
+tels &amp; Resorts" encompass hotels operated,
+        managed, franchised, owned, leased, developed, licensed or provided=
+ services by subsidiaries and affiliates of
+        Hyatt Hotels Corporation. The trademarks World of Hyatt, Park Hyatt=
+, Grand Hyatt, Hyatt Regency, Hyatt, Hyatt
+        Vacation Club, Hyatt Place, Hyatt House, Hyatt Studios, Miraval, Al=
+ila, Andaz, Thompson Hotels, Dream Hotels,
+        Hyatt Centric, Caption by Hyatt, The Unbound Collection by Hyatt, D=
+estination by Hyatt, JdV by Hyatt, Impression
+        by Secrets, Hyatt Ziva, Hyatt Zilara, Zo=C3=ABtry Wellness &amp; Sp=
+a Resorts, Secrets Resorts &amp; Spas, Breathless Resorts
+        &amp; Spas, Dreams Resorts &amp; Spas, Hyatt Vivid Hotels &amp; Res=
+orts, Alua Hotels &amp; Resorts, Sunscape Resorts &amp; Spas, and
+        related marks are trademarks of Hyatt Corporation or its affiliates=
+.<br><br>=C2=A9
+        2025 Hyatt Corporation. All rights reserved.
+    </p>
+</td> <!-- <tr><td align=3D"left" style=3D"padding:0;Margin:0;width:600px">=
+<table width=3D"100%" role=3D"presentation" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:c=
+ollapse;border-spacing:0px"><tr>
+<td align=3D"left" style=3D"padding:0;Margin:0"><p style=3D"Margin:0;mso-li=
+ne-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans=
+-serif;line-height:16.5px;letter-spacing:0;color:#000000;font-size:11px">TR=
+ANSACTIONAL FOOTER ENGLISH PLACEHOLDER</p> </td></tr></table></td></tr>--> =
+</tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table><t=
+able cellpadding=3D"0" align=3D"center" cellspacing=3D"0" class=3D"es-foote=
+r" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-=
+collapse:collapse;border-spacing:0px;width:100%;table-layout:fixed !importa=
+nt;background-color:transparent;background-repeat:repeat;background-positio=
+n:center top"></table></td></tr></tbody></table></div><img src=3D"https://u=
+26200188.ct.sendgrid.net/wf/open?upn=3Du001.nIBBknBz1LAQdJ97rIm3qhsxFoLmCYL=
+fG2DYm0uaVJIT4H63ezk4z6SAv-2BpA0UPY3dSVvfillCCf7Tb5AidfejxrPIpYpVIPvvML-2Bt=
+N4vrOaWKM4D7cm9mLlxdIWdZJo2fyBB08uAMh-2BAKGuaKdXB0tkBtREIakRFu3bh-2Bqr19DJK=
+gzF1OdUXFNxihjJAEa-2B-2F0FL9Qt33-2FQow6CF50TJEWERGG1xVA13ME2v6UsahdDVD3Vglc=
+oSy-2BuAl8W-2Fz8yWTtd16sNiEGHwXY9jCC1UROeTu-2BRcq9UkcRznGHspeQOYuGyki82EjtA=
+yDj27q3q-2BX2GyQNCCikDlBkM8zecIvVRDLD2kSQqFV8CqnbUyRQHKWQyDn-2BXZ-2Bs3qsCNh=
+WwhHfdTqlklrNeP2LteiUrQO0LfLOyuP7fO6z0hryPAXc-2Fmp87GYVKcG5ExVe1Vx-2FS-2Boa=
+OdifQwBgUzRc21iOKBXng-3D-3D" alt=3D"" width=3D"1" height=3D"1" border=3D"0"=
+ style=3D"height:1px !important;width:1px !important;border-width:0 !import=
+ant;margin-top:0 !important;margin-bottom:0 !important;margin-right:0 !impo=
+rtant;margin-left:0 !important;padding-top:0 !important;padding-bottom:0 !i=
+mportant;padding-right:0 !important;padding-left:0 !important;"/></body>

@@ -18,6 +18,7 @@
 │   │   ├── tax-forms/             W-2, 1099, 1095, ...
 │   │   ├── receipts/              supporting evidence for specific transactions (e.g. receipts/medical/)
 │   │   │   ├── email/             receipts exported from Mail, filed by whose expense they are
+│   │   │   ├── expedia/           (shared) receipts downloaded from Expedia, <check-in>__<itinerary>__<hotel>.pdf
 │   │   │   └── trips/<yyyy-mm-place>/  folios, paper receipts and tickets of one trip
 │   │   ├── donation-receipts/     (shared) support for donations found in the transaction data
 │   │   └── manual-donations.csv   (shared) donations with a receipt but no bank line
