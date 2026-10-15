@@ -82,6 +82,25 @@ MANUAL_DONATION_COLUMNS = ["date", "charity", "amount", "evidence", "note"]
 CENT = Decimal("0.01")
 
 
+LOG_FILE = STAGE_DIR / "totals.log"
+
+class Log:
+    """What the run prints, kept next to the outputs so the open items survive the terminal."""
+
+    def __init__(self):
+        self.lines = []
+
+    def __call__(self, text=""):
+        print(text)
+        self.lines.append(text)
+
+    def write(self, path):
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(self.lines) + "\n")
+
+
+log = Log()
+
 class StageError(Exception):
     pass
 
@@ -268,29 +287,33 @@ def main():
 
     sum_of = lambda rs, fn: sum((fn(r) for r in rs), Decimal(0))
     ruslan, elisa = sum_of(business, lambda r: share(r, "ruslan")), sum_of(business, lambda r: share(r, "elisa"))
-    print(f"Business: {len(business)} rows, spent {sum_of(business, spent):,.2f}; "
+    log(f"Business: {len(business)} rows, spent {sum_of(business, spent):,.2f}; "
           f"Ruslan {ruslan:,.2f}, Elisa {elisa:,.2f}, the rest is personal")
-    print(f"Donations: {len(donations)} rows, {sum_of(donations, spent):,.2f}; Medical: {len(medical)} rows, {sum_of(medical, spent):,.2f}")
-    print(f"Mileage: {len(by_trip)} trips, {sum(t['miles'] for t in by_trip)} miles in {TAX_YEAR}; Ruslan {miles['ruslan']:,.0f}, "
+    log(f"Donations: {len(donations)} rows, {sum_of(donations, spent):,.2f}; Medical: {len(medical)} rows, {sum_of(medical, spent):,.2f}")
+    log(f"Mileage: {len(by_trip)} trips, {sum(t['miles'] for t in by_trip)} miles in {TAX_YEAR}; Ruslan {miles['ruslan']:,.0f}, "
           f"Elisa {miles['elisa']:,.0f}"
           + (f"; {outside} leg(s) outside {TAX_YEAR} left out" if outside else "") + (f"; {todo_trips} trip(s) still TODO" if todo_trips else ""))
     net = sum_of(transfers, lambda g: g["net"])
     if net:
-        print(f"WARNING transfers net to {net:+,.2f} instead of 0 (an account outside the data?): "
+        log(f"WARNING transfers net to {net:+,.2f} instead of 0 (an account outside the data?): "
               + "; ".join(f"{g['counterparty']} {g['net']:+,.2f}" for g in transfers if g["net"]))
-    print("Wrote " + ", ".join(str(p.relative_to(ROOT)) for p in written))
+    log("Wrote " + ", ".join(str(p.relative_to(ROOT)) for p in written))
     pending = sum(1 for r in rows if not r["class"] or r["class"] == "unclear")
-    if pending or todo_trips:
+    if pending or todo_trips or net:
         reasons = ([f"{pending} rows are unreviewed or unclear and feed nothing"] if pending else []) \
-                  + ([f"{todo_trips} trip(s) carry a TODO"] if todo_trips else [])
-        print("PROVISIONAL: " + "; ".join(reasons))
+                  + ([f"{todo_trips} trip(s) carry a TODO"] if todo_trips else []) \
+                  + ([f"transfers net to {net:+,.2f}"] if net else [])
+        log("PROVISIONAL: " + "; ".join(reasons))
     else:
-        print("FINAL: every row has a class (TODO notes and warnings are stage 40's verdict, check it too)")
+        log("FINAL: every row has a class, no trip is TODO, transfers net to zero (stage 40's TODO notes and warnings are its own verdict)")
+    log.write(LOG_FILE)
 
 
 if __name__ == "__main__":
     try:
         main()
     except StageError as error:
+        log(f"ERROR: {error}")          # the tracked log then says the last run failed, not a stale verdict
+        log.write(LOG_FILE)
         print(f"ERROR: {error}", file=sys.stderr)
         sys.exit(1)

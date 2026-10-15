@@ -137,6 +137,25 @@ STATE_ORDER = {"unreviewed": 0, "unclear": 1, "relevant": 2, "not-relevant": 3, 
 TX_ID_WEIGHT = 100                                      # a tx_id predicate outranks any combination of others
 
 
+LOG_FILE = STAGE_DIR / "classification.log"
+
+class Log:
+    """What the run prints, kept next to the outputs so the open items survive the terminal."""
+
+    def __init__(self):
+        self.lines = []
+
+    def __call__(self, text=""):
+        print(text)
+        self.lines.append(text)
+
+    def write(self, path):
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(self.lines) + "\n")
+
+
+log = Log()
+
 class StageError(Exception):
     pass
 
@@ -152,6 +171,8 @@ def read_table(path, columns):
         for row in reader:
             if None in row:
                 raise StageError(f"{path.name} line {reader.line_num}: more fields than columns (a comma in an unquoted cell?)")
+            if any("\n" in (v or "") for v in row.values()):
+                raise StageError(f"{path.name} line {reader.line_num}: a cell spans several lines; keep every cell on one line")
             rows.append((reader.line_num, {k: (v or "").strip() for k, v in row.items()}))
         return rows
 
@@ -245,6 +266,7 @@ def load_rules(classes):
             "specificity": len(predicates) + (TX_ID_WEIGHT if row["tx_id"] else 0),
             "hits": 0,
             "todo": row["note"].upper().startswith("TODO"),
+            "note": row["note"],
         })
     # candidates per row: by counterparty, by tx_id, plus rules keyed on neither
     index = {"counterparty": defaultdict(list), "tx_id": defaultdict(list), "global": []}
@@ -446,42 +468,47 @@ def main():
     counts = defaultdict(int)
     for r in rows:
         counts[r["_state"]] += 1
-    print(f"Classes: {len(classes)}; rules: {len(rules)}; transactions: {len(rows)}")
-    print("  " + "; ".join(f"{state}: {counts[state]}" for state in STATE_ORDER))
+    log(f"Classes: {len(classes)}; rules: {len(rules)}; transactions: {len(rows)}")
+    log("  " + "; ".join(f"{state}: {counts[state]}" for state in STATE_ORDER))
 
     warnings = 0
     stale_names = sorted({r["counterparty"] for r in rules if r["counterparty"]} - {r["counterparty"] for r in rows})
     if stale_names:
         warnings += 1
-        print(f"WARNING rules for counterparties not in the data: {stale_names}")
+        log(f"WARNING rules for counterparties not in the data: {stale_names}")
     dead_tx = [f"line {r['line']}" for r in rules if r["tx_id"] and r["hits"] == 0]
     if dead_tx:
         raise StageError(f"{RULES_FILE.name}: tx_id rules that no longer apply (other predicates changed?): {dead_tx}")
     stale_rules = [f"line {r['line']}" for r in rules if r["hits"] == 0 and r["counterparty"] not in stale_names]
     if stale_rules:
         warnings += 1
-        print(f"WARNING rules that never win a row: {stale_rules}")
-    todo = [f"line {r['line']}" for r in rules if r["todo"]]
+        log(f"WARNING rules that never win a row: {stale_rules}")
+    todo = [r for r in rules if r["todo"]]
     if todo:
-        print(f"TODO notes: {len(todo)} rules {todo}")
+        log(f"TODO notes: {len(todo)} rules, each a provisional decision to confirm or change:")
+        for r in todo:
+            log(f"  line {r['line']}: {describe(r)} -> {r['class']}: {r['note']}")
     paired = [r for r in receipts if r["tx_id"]]
-    print(f"Receipts: {len(receipts)} rows for {len({r['receipt'] for r in receipts})} files; "
+    log(f"Receipts: {len(receipts)} rows for {len({r['receipt'] for r in receipts})} files; "
           f"{len(paired)} pairings with {len({r['tx_id'] for r in paired})} transactions; "
           f"{len({r['receipt'] for r in receipts if not r['tx_id']})} receipts without a transaction; "
           f"{len(without)} tax-relevant rows that expect a receipt and have none")
-    print(f"Wrote {OUTPUT_FILE.relative_to(ROOT)}, {BY_DATE_FILE.relative_to(ROOT)}, {UNREVIEWED_FILE.relative_to(ROOT)}, "
+    log(f"Wrote {OUTPUT_FILE.relative_to(ROOT)}, {BY_DATE_FILE.relative_to(ROOT)}, {UNREVIEWED_FILE.relative_to(ROOT)}, "
           f"{RECEIPTS_OUT_FILE.relative_to(ROOT)} and {WITHOUT_RECEIPT_FILE.relative_to(ROOT)}")
     open_items = counts["unreviewed"] + counts["unclear"] + len(todo) + warnings
     if open_items:
-        print(f"Classification OPEN: {counts['unreviewed']} unreviewed rows, {counts['unclear']} unclear rows, "
+        log(f"Classification OPEN: {counts['unreviewed']} unreviewed rows, {counts['unclear']} unclear rows, "
               f"{len(todo)} TODO notes, {warnings} warnings")
     else:
-        print("Classification COMPLETE: nothing unreviewed, nothing unclear, no TODO notes, no warnings")
+        log("Classification COMPLETE: nothing unreviewed, nothing unclear, no TODO notes, no warnings")
+    log.write(LOG_FILE)
 
 
 if __name__ == "__main__":
     try:
         main()
     except StageError as error:
+        log(f"ERROR: {error}")          # the tracked log then says the last run failed, not a stale verdict
+        log.write(LOG_FILE)
         print(f"ERROR: {error}", file=sys.stderr)
         sys.exit(1)

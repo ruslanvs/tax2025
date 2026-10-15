@@ -34,8 +34,9 @@ Do not use any memory directory outside the repository.
   and quote the last line of stage 40. `Classification OPEN` lists what remains
   (unreviewed rows, unclear rows, TODO notes, warnings); `COMPLETE` means the
   rules are depleted and stage 50 can be trusted. Also glance at the stage 20
-  log for accounts with no data or ranges that stop before year end. Details
-  in README "When is classification done?".
+  log for accounts with no data or ranges that stop before year end. Every
+  stage's log is tracked; README "Where the open items live" lists where
+  each kind of open item shows up.
 
 ## Decisions log
 
@@ -252,6 +253,16 @@ Do not use any memory directory outside the repository.
   receipt and stops on an unreadable address, accepts a geocoding hit only
   if it names the expected city, groups by the latest checkout so far,
   calls curl with --fail and a timeout, and writes LF.
+
+- 2026-10-14: Stages 30, 40 and 50 keep what they print in a tracked log
+  (`counterparties.log`, `classification.log`, `totals.log`), like stage
+  20; stage 40's log lists every TODO rule with its predicates, class and
+  note. README "Where the open items live" maps each kind of open item to
+  its log or file, so a cold reader finds all of them without running
+  anything. User's ask: nothing left to do should be invisible. Cold
+  review: a failed run writes its ERROR line into the log; a non-zero
+  transfer net keeps stage 50 PROVISIONAL; a manual CSV cell spanning
+  lines is an error.
 
 ## Facts for later stages
 

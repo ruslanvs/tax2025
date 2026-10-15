@@ -47,6 +47,25 @@ OUTPUT_COLUMNS = ["counterparty", "description", "amount", "date", "account", "o
 UNMATCHED_COLUMNS = ["key", "count", "total_out", "total_in", "accounts", "example"]
 
 
+LOG_FILE = STAGE_DIR / "counterparties.log"
+
+class Log:
+    """What the run prints, kept next to the outputs so the open items survive the terminal."""
+
+    def __init__(self):
+        self.lines = []
+
+    def __call__(self, text=""):
+        print(text)
+        self.lines.append(text)
+
+    def write(self, path):
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(self.lines) + "\n")
+
+
+log = Log()
+
 class StageError(Exception):
     pass
 
@@ -148,17 +167,20 @@ def main():
             writer.writerow([key, g["count"], f"{g['out']:.2f}", f"{g['in']:.2f}", " ".join(sorted(g["accounts"])), g["example"]])
 
     matched = sum(1 for r in rows if r["counterparty"])
-    print(f"Rules: {len(rules)}; transactions: {len(rows)}; named: {matched}; unmatched: {len(rows) - matched} "
+    log(f"Rules: {len(rules)}; transactions: {len(rows)}; named: {matched}; unmatched: {len(rows) - matched} "
           f"in {len(groups)} description groups")
     stale = [r["pattern"] for r in rules if used[r["pattern"]] == 0]
     if stale:
-        print(f"WARNING rules matching nothing: {stale}")
-    print(f"Wrote {OUTPUT_FILE.relative_to(ROOT)} and {UNMATCHED_FILE.relative_to(ROOT)}")
+        log(f"WARNING rules matching nothing: {stale}")
+    log(f"Wrote {OUTPUT_FILE.relative_to(ROOT)} and {UNMATCHED_FILE.relative_to(ROOT)}")
+    log.write(LOG_FILE)
 
 
 if __name__ == "__main__":
     try:
         main()
     except StageError as error:
+        log(f"ERROR: {error}")          # the tracked log then says the last run failed, not a stale verdict
+        log.write(LOG_FILE)
         print(f"ERROR: {error}", file=sys.stderr)
         sys.exit(1)

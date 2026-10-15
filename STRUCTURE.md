@@ -28,12 +28,13 @@
 ├── 20-unified-transactions/       stage 20
 │   ├── unify_transactions.py      10-sources -> unified-transactions.csv
 │   ├── unified-transactions.csv   generated
-│   └── unified-transactions.log   generated
+│   └── unified-transactions.log   generated: per-file counts and ranges, notes, warnings about coverage
 ├── 30-counterparties/             stage 30
 │   ├── manual-counterparty-rules.csv  hand-maintained: description pattern -> counterparty name
 │   ├── name_counterparties.py
 │   ├── transactions-by-counterparty.csv   generated: review columns + counterparty, sorted for review
-│   └── unmatched-descriptions.csv         generated: what still needs a rule
+│   ├── unmatched-descriptions.csv         generated: what still needs a rule
+│   └── counterparties.log                 generated: what the run printed
 ├── 40-classification/             stage 40
 │   ├── manual-classes.csv         hand-maintained: allowed classes and the TurboTax line each feeds
 │   ├── manual-classification-rules.csv  hand-maintained: predicates (counterparty, pattern, account, direction, tx_id) -> class, shares
@@ -43,7 +44,8 @@
 │   ├── classified-transactions-by-date.csv  generated: same rows sorted by date, then counterparty
 │   ├── unreviewed-counterparties.csv generated: what still has no class
 │   ├── receipts.csv               generated: every receipt row, paired or not, with its transaction beside it
-│   └── relevant-without-receipt.csv  generated: tax-relevant rows above their class's receipt_from with no receipt, by class then vendor total
+│   ├── relevant-without-receipt.csv  generated: tax-relevant rows above their class's receipt_from with no receipt, by class then vendor total
+│   └── classification.log         generated: the verdict, every TODO rule with its note, warnings
 └── 50-totals/                     stage 50
     ├── totals.py
     ├── business-by-person.csv        generated: one row, each person's business total
@@ -54,7 +56,8 @@
     ├── medical-by-counterparty.csv   generated: medical spend per class and provider (first cut)
     ├── transfers-net.csv             generated: excl-transfer rows netted per counterparty (should be zero)
     ├── mileage-by-trip.csv           generated: miles per trip with each person's share
-    └── mileage-by-person.csv         generated: miles per person (TurboTax applies the rate)
+    ├── mileage-by-person.csv         generated: miles per person (TurboTax applies the rate)
+    └── totals.log                    generated: PROVISIONAL or FINAL, transfer and trip warnings
 ```
 
 Inside a stage folder, files a human edits carry `manual-` in the name; everything

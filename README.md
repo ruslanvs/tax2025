@@ -357,8 +357,37 @@ It prints `Classification COMPLETE` only when all of these are depleted:
    every rule wins at least one row (a default fully shadowed by refinements
    is reported); stage 30 likewise reports no stale patterns.
 
-Until then it prints `Classification OPEN` with the four counts. Two more
-checks are outside stage 40 but gate copying numbers into TurboTax: the stage 20
-log shows every account covering the whole year (no "no data" accounts, no
-gap before the first export row), and stage 50 prints `FINAL` with the
-donation receipts reconciled in `donations-by-counterparty.csv`.
+Until then it prints `Classification OPEN` with the four counts.
+
+#### Where the open items live
+
+Every stage keeps what it prints in a tracked log next to its outputs
+(`unified-transactions.log`, `counterparties.log`, `classification.log`,
+`totals.log`), so a reader who did not run the scripts sees the same
+verdicts, warnings and counts. Together with the files they point at, that
+is the list of what is left in the data:
+
+- stage 20 log: accounts with no data or data that stops before year end;
+- stage 30 log and `unmatched-descriptions.csv`: descriptions still unnamed,
+  patterns that no longer match anything;
+- stage 40 log: the verdict, every TODO rule with its note, stale rules;
+  `unreviewed-counterparties.csv` and the top of `classified-transactions.csv`
+  for rows without a class or `unclear`; `receipts.csv` (unpaired rows first,
+  each with its reason) and `relevant-without-receipt.csv`;
+- stage 50 log: `PROVISIONAL` or `FINAL`, transfers that do not net
+  (`transfers-net.csv`), trips still `TODO` (`mileage-by-trip.csv`);
+- `CLAUDE.md` "Next steps" for what is not data: receipts to fetch,
+  decisions to take, designs not yet made.
+
+Two checks gate copying numbers into TurboTax beyond stage 40's verdict:
+
+- the stage 20 log shows every account covering the whole year (no "no
+  data" accounts, no gap before the first export row);
+- stage 50 prints `FINAL` (nothing pending, no trip `TODO`, transfers net
+  to zero) and `donations-by-counterparty.csv` shows a receipt for every
+  charity (`with_receipt` equal to `count`), or the gap is known.
+
+One check lives in no file by design: the overlap between statement fills
+and exports is validated by hand (see "Sources"). A tracked log also records
+a failed run, with its `ERROR:` line, so it never shows a verdict from before
+a broken edit.
