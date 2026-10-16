@@ -622,6 +622,12 @@ Do not use any memory directory outside the repository.
   `unclear`). Stage 50 no longer writes `private-by-counterparty.csv`; a
   fee of a private transaction is `not-relevant` like any other fee of a
   non-business line. The earlier entries above name the class as it was.
+- 2026-10-15: Every line left `unclear` is irrelevant (user): the 15
+  `unclear` rules (28 rows) are `not-relevant`, each note keeping its open
+  question after "the open question was:", so a line can be reopened by
+  its note. Korneeva's Schwab-scoped rule went, since it now repeated her
+  default. Stage 40: 0 unreviewed, 0 unclear; no total moved (unclear rows
+  fed nothing). The `unclear` class stays as the marker for future lines.
 
 ## Facts for later stages
 
@@ -659,26 +665,13 @@ Do not use any memory directory outside the repository.
    missing; a receipt is optional.
 2. Classification review with the user, in this order (everything is a
    rule in `manual-classification-rules.csv`; `classification.log` lists the
-   TODO rules, `classified-transactions.csv` the unclear rows first):
-   a. Money in from individuals, one decision per source (the incoming
-      wires and their fees are `not-relevant`, see the 2026-10-15 entries):
-      PayPal transfers $9,023 and Unum $1,275: income, gifts, repayments
-      or private like the wires? (Zelle with individuals on the Schwab
-      account is private since 2026-10-15; Christina Yi, Bagila
-      Orazaliyeva, Dandelion, cash and mobile check deposits settled.)
-   b. Money out, unexplained: transfers to Chase accounts 9711 / 3191
-      ($1,692; 1123 is `excl-transfer`, 2921 `not-relevant`, both
-      2026-10-15); Zelle to 713-992-7565 $1,000; Amprenta LLC $300.
-      (Citi "Transfer to", the checks, the $40 wire fee and Viktoriia
-      Korneeva settled 2026-10-15; Victor Babalau wires settled
-      2026-10-15, no receipt or invoice filed yet.)
-   c. Elisa's practice (Apex Energetics is private, `not-relevant` since
-      2026-10-15, Easyship and EGL Ship too; Fullscript settled
-      2026-10-15: orders unrelated, Citi payouts Elisa's income): Uline
-      $38, the remaining Schwab supplement vendors ($888 across
-      P-Sciences, Sanare Lab, Kono Nutrition, Renue By Science; Queen of
-      the Thrones is `ded-medical-supplements`, Get Nektr, Ketone-IQ and
-      FenbenLab unrelated, 2026-10-15), Spotlight Humanity $107.
+   TODO rules; no row is unclear since 2026-10-15):
+   a.-c. Money in from individuals, unexplained money out, Elisa's
+      practice: settled 2026-10-15, every line still unclear is
+      `not-relevant` (user), the open question kept in each rule's note
+      (PayPal $9,023, Unum $1,275, Chase accounts 9711 / 3191, Zelle to
+      713-992-7565, Amprenta LLC, Uline, the Schwab supplement vendors,
+      Spotlight Humanity, Idemclub, Maria Elena Torres, Viktoriia Korneeva).
    d. Islamic Center of Irvine: settled 2026-10-15 (monthly $320/$100
       unrelated, the rest donations).
    e. Flights: settled 2026-10-15 by passenger (Ruslan's or Elisa's share
