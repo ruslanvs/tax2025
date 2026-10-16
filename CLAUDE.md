@@ -743,6 +743,12 @@ Do not use any memory directory outside the repository.
   charges is still TODO; every Redshift charge (labelled Lake Forest,
   Laguna Hills or Irvine, and the online orders) is the one Lake Forest
   shop. 4 local trips remain TODO (Blue Hummingbird Irvine).
+- 2026-10-15: Apple (services): the $29.99 iCloud+ charges are Ruslan's
+  data storage ($359.88) and AppleCare+ for Elisa's iPhone ($13.99 x 9,
+  $125.91) stays her `biz-insurance` (user, after briefly making it not
+  related); the Norka VPN and the three subscriptions without a receipt
+  ($7.99, $11.99, $18.99) are not related (user). This supersedes the
+  unknown-subscription part of the renamed-classes entry above.
 
 ## Facts for later stages
 
