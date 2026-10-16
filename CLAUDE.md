@@ -903,9 +903,10 @@ Do not use any memory directory outside the repository.
    whether the W-2 and 1099 figures should be listed next to the bank
    cross-checks (loan interest is filed from the lenders' figures since
    2026-10-15).
-9. Stripe (filed gross from the balance summary since 2026-10-15): find
-   out what the $636.40 advance and its funding were (Stripe Capital would
-   be a loan; it nets to zero in 2025); the itemized "Balance change from
+9. Stripe (filed gross from the balance summary since 2026-10-15): the
+   $636.40 advance is settled (2026-10-15): Stripe's advance /
+   advance_funding pair for an Instant Payout made before its charges had
+   settled, not Stripe Capital, net zero, no tax effect. The itemized "Balance change from
    activity" download would name it and list the 61 charges and 47 fees
    line by line, a stronger base than the transcribed totals. Confirm with
    the CPA the refund on 27a vs Schedule C line 2. No 1099-K is expected
