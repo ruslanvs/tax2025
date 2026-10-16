@@ -43,6 +43,7 @@
 │   ├── manual-classification-rules.csv  hand-maintained: predicates (counterparty, pattern, account, direction, tx_id) -> class, formulas (=amount*0.5)
 │   ├── manual-receipts.csv        hand-maintained (first draft by Claude): receipt file -> tx_id, with amount, item, note
 │   ├── manual-notes.csv           hand-maintained: free-form notes for the record, per transaction and/or receipt file
+│   ├── manual-links.csv           hand-maintained (first draft from the evidence): tx_id -> related_to, relation fee-of / refund-of; the class is derived
 │   ├── classify_transactions.py
 │   ├── classified-transactions.csv   generated: the review file, review columns + class, formulas and amounts, receipt, notes
 │   ├── classified-transactions-by-date.csv  generated: same rows sorted by date, then counterparty

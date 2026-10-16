@@ -264,14 +264,37 @@ the `=` cells. One transaction may have one `tx_id` rule; a `tx_id` no
 longer in the data, or a `tx_id` rule that no longer wins its row, is an
 error, because a decision would silently stop applying.
 
-Bank fees: a fee takes the kind of what it relates to but its own class. A
-fee for a business expense (a wire fee) is `biz-other-bank-fees` with that
-expense's formulas; a fee on private money is `priv-other-unrelated`, so
-the private net stays right; a standalone fee (monthly service, ATM,
-foreign transaction, late fee) is business only on an account used for the
-business, otherwise `not-relevant`; card interest and balance-transfer fees
-are `biz-interest-card`; a fee rebate is a reimbursement, `not-relevant`,
-not interest income.
+#### Links between transactions
+
+A transaction that belongs to another one is not classified by a rule but
+by a row in `manual-links.csv` (`tx_id,related_to,relation,note`), from
+which stage 40 derives its class:
+
+- `fee-of`: a bank fee for the related transaction (within 3 days before
+  to 7 days after it, same account). A fee is a fee: it becomes
+  `biz-other-bank-fees` with the related transaction's formulas when that
+  is business, keeps the related class when that is `priv-other-unrelated`
+  (so the private net stays right), `unclear` or not yet reviewed, and is
+  `not-relevant` otherwise.
+- `refund-of`: money back for the related purchase (at most its amount,
+  within 180 days, same account) takes the purchase's class and formulas,
+  so it nets the right expense whatever the vendor's rule says.
+
+A formula that scales with `amount` is reused as written; an absolute one
+becomes the parent's ratio (`=amount*452.52845/579.17`). A linked
+transaction is not matched against the rules at all (a `tx_id` rule for it
+is an error) and cannot itself be the parent of another; `class_rule`
+reads `fee-of <tx_id>` and the link's note joins the row's `notes`. The
+first batch was drafted from the evidence: a shared wire reference number,
+else the same account and day; incoming wire fees and wires paired in
+date order, each wire's fee being the next fee posted (within five days);
+refunds by the same vendor, equal opposite amount and nearest earlier
+charge. Fees with no related transaction (monthly service,
+ATM, foreign transaction) are classified by rules like anything else:
+business only on an account used for the business, otherwise
+`not-relevant`; card interest and balance-transfer fees are
+`biz-interest-card`; a fee rebate is a reimbursement, `not-relevant`, not
+interest income.
 
 `classified-transactions.csv` is the stage 30 review columns (minus the
 stage 30 rule, which stays in the stage 30 file) plus `class`, the
@@ -331,7 +354,8 @@ One note per thing, in the file keyed by it, and nothing repeated:
 
 None of it goes into `CLAUDE.md`. Stage 40 carries the notes into the
 `notes` column of both classified outputs (the winning `tx_id` rule's note
-first, then the `manual-notes.csv` notes on the transaction) and of
+first, then the notes of the row's links, then the `manual-notes.csv`
+notes on the transaction) and of
 `receipts.csv` (per file), several joined with ` | `, so the review file
 shows a decided row's formula, result and reasoning together.
 
@@ -340,7 +364,8 @@ pairing from each side: `receipts.csv` lists every receipt
 row with its transaction's date, counterparty, amount, account and class
 and the notes on the file (rows without a transaction first), and `relevant-without-receipt.csv` lists
 the tax-relevant transactions that no receipt names and whose class expects
-one at that amount. The class list's `receipt_from` column holds the amount
+one at that amount; a refund and a purchase it fully refunds are left out,
+since nothing net is claimed for them. The class list's `receipt_from` column holds the amount
 from which a receipt is expected, blank meaning never. The report sorts by
 class in list order, then by the counterparty's total descending, then by
 date, so one vendor's missing receipts sit together.

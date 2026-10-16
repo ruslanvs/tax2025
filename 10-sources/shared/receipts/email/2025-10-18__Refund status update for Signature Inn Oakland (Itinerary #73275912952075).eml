@@ -1,0 +1,850 @@
+Received: from 10.197.36.75
+ by atlas218.free.mail.bf1.yahoo.com pod-id NONE with HTTPS; Sat, 18 Oct 2025 08:43:57 +0000
+Return-Path: <bounce-72_HTML-77724415-599820-526001751-416388@bounce.eg.expedia.com>
+X-Originating-Ip: [13.110.210.92]
+Received-SPF: pass (domain of bounce.eg.expedia.com designates 13.110.210.92 as permitted sender)
+Authentication-Results: atlas218.free.mail.bf1.yahoo.com;
+ dkim=pass header.i=@eg.expedia.com header.s=12dkim1 arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@s12.y.mc.salesforce.com header.s=fbldkim12 arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=bounce.eg.expedia.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=REJECT) header.from=eg.expedia.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: ruslanvs@yahoo.com; Sat, 18 Oct 2025 08:43:57 +0000
+X-YMailISG: 97RSKesWLDvPHFTQ7VOSTcU2SgPxBhOrkZwEAMUwoNVomrZq
+ S5wHoxZHVp7nLgXxfIpYYrzXwwTi78paHK.BAovx_nXSBQr1ln1zEkVkK5Pn
+ M8rPokQuil6WU1LyK2iZa8BF7yY4O27PqKn57P6CoUFuY0m6P.YC4_FK_zqQ
+ wjHyGLxuW5M3MHGCUPbaQsrg9A0koIX0oNLSnUXyBghGHk1h2Ar8WPwTbN8J
+ 0pN4wY95xPzac_QkGEMqq35F6dwehK8VyqFaunSrExU87ZrLHyouhWw81_sS
+ LBpTEoV8O2nPQ0vncmaPI47tpyyQC4s5jxReBt7gSbBfVXNDJFAH5l9Nnv9v
+ qz1zdstSv4urs6tueM4lSz83PPKJv.pTcXnaf0LRzkAHeznaWGSD5pxJ32TO
+ c7vdYckIKxolMYyopO68XKtfBtG6xbEnbI3sSxNplogrxoJvppq27ND.Yipx
+ 7FmsH1KWjttvXN5.zMqMGOIYg3YcnVz8av1D.l8Vslfv9vjvimwx9t0S8Eqi
+ yJk0_ZlOZSfQF5aeWIhf35l2RI2uQ5aF.NiM11sgS_MZuUpshQHM6iJPRjDp
+ AzyoefvriNAW3KTnyxt4J_iRpA3iIktscqvqoh8uPyw8KL9HH53q1R_z3e_m
+ PEPwn7LZHbRP6gGiAZR81wdgtDTimdg1HT8HQzz8dhu3VILUMYjdh526UNL5
+ m8yzNIOLNTyDlihsijkkuzBV1mb6l4RWlAMg5Iba0HhUKeYZHLq7n3FS_aft
+ zk4aKQzabHOgn5.cTdCXbxFQlV.Lt0eWGoU7xUSA2punguNwClKN7dZNND_H
+ aRg0Cm1f3ljIb32wqzrc3qGxdmzsX.JLYakXmeout1UDNtkmlAdD2m2eTprY
+ aiRkf9EYsks_OJC_Ne31PqJ96HfA_mW._tErwhCExnWn8d603V9CbwpJv0eS
+ p.B5ICYJqCaz6H2A6sBmXLwKfe4VmskLszNu6QIpIRz8YORe5oYSROHuEnMS
+ ickDhBu7lHBYotfywgX8A2ljNtL98RRtoq8VB0MChDHCVz._Dt9J3iEOEzDN
+ Jp3dN.r09pXUbRTH7TUK4tn_aiUEfYXYk_t7ot2cgZ_zo7_AQADbHuj1tKL_
+ qpE6dHWLHHKtOoUHVPI2YO1VxpCJCVBEyGqT.OKqxYZ8yLzPMFH35yGqAE0F
+ yD4vWRKX_Ayl82XvhCXgDqqOBw3wPUPeP8LDdxfSK_Z.cVcnKUGUqQJ.Lc.e
+ X45_jgXtsuKjWLrwRzdUDSZub.4KzcWrOwbt.p6LewQ0jC5.2tn_ECUUA_uh
+ tkc8tbZUWzHdv_z6
+Received: from 13.110.210.92 (EHLO mta17.eg.expedia.com)
+ by 10.197.36.75 with SMTPs
+ (version=TLS1_2 cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256);
+ Sat, 18 Oct 2025 08:43:57 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=12dkim1; d=eg.expedia.com;
+ h=From:To:Subject:Date:List-Help:MIME-Version:Reply-To:Message-ID:Content-Type;
+ i=expedia@eg.expedia.com;
+ bh=SOTTTPaJfdq3/F8yBfdYfK1VZ4XIoIMPqcnDbcMZxDU=;
+ b=mDxE1i2vbyftdb7NWNSDj1ptp8paq0Gol5nIlTLyPStWOFNDvx3TZkTbz7gwmsTgrjjQiO8GkGgU
+   M3Nka0kWVd2JNzaNgHvLwlyI+Opm5IV0suMJXY6SlBxWx+JeJh+s89lDXpt8mWqryngsIPNl7p2I
+   Zu6Nxzyli3UTj+RTmSYKWgTItbnyh5rYGKZ4aNTRfa84vG9gdP31gJ8Rse3i0j0/FtzCQLsFlvE9
+   Mj1LSunxQvBuPhrHYng49zQdfBXpBjCYXO7jQNY45FtQiPDjrTqBhkwa5BQOhnaXCZxNwhafPkSY
+   n4A/ELJJNao48ftD9hXcj517NrUVtfunIZn/xg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=fbldkim12; d=s12.y.mc.salesforce.com;
+ h=From:To:Subject:Date:List-Help:MIME-Version:Reply-To:Message-ID:Content-Type;
+ bh=SOTTTPaJfdq3/F8yBfdYfK1VZ4XIoIMPqcnDbcMZxDU=;
+ b=Y5kxQic0xN6uJ/ZmvAg5DUqEuvvRh09wrnNgATbuBf1bQWs+ox8cvh9ofdCXX2QE8Og8bUWRFiie
+   FfTgrR6DSNRbg2lajb12pe9qWZOSUuzarID+u5D+WN0OmDRE5U/0EN/EjnZLL8Eb6HjDby2g3+CD
+   DnU/rI+M44jw3OikeAXxHKmhw+7aicC7+7t905jMemckh/sS2mKGdPHjeoCGHfL2El874VGbD4fH
+   xJE8p/rtyJp/0pC2a/3QzhM7oqb4wasfnkGruLJLPO1jw0j9whT/SSiRyIMFP2pYfBE7BgyCIaXc
+   6eG84JaMXRts32vy6UkL6fTtaVTZQjYE8FtXrA==
+Received: by mta17.eg.expedia.com id hud9kq2fmd4n for <ruslanvs@yahoo.com>; Sat, 18 Oct 2025 08:43:56 +0000 (envelope-from <bounce-72_HTML-77724415-599820-526001751-416388@bounce.eg.expedia.com>)
+From: "Expedia.com" <expedia@eg.expedia.com>
+To: <ruslanvs@yahoo.com>
+Subject: Refund status update for Signature Inn Oakland (Itinerary #73275912952075)
+Date: Sat, 18 Oct 2025 02:43:56 -0600
+List-Help: <https://click.eg.expedia.com/subscription_center.aspx?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtaWQiOiI1MjYwMDE3NTEiLCJzIjoiNzc3MjQ0MTUiLCJsaWQiOiI3MiIsImoiOiI1OTk4MjAiLCJqYiI6IjQxNjM4OCIsImQiOiIxMjAwMzYifQ.4FC4M3a7AHi56yMpXz08TOgW1DkaG4WKdTLtE7CpShY>
+MIME-Version: 1.0
+x-messageKey: ed57b153-e3b7-4ae0-8b8c-228288020e86_31478333-070c-48bc-a3cb-d8a853f74ab5
+X-Delivery: Transactional
+X-SFMC-Stack: 12
+x-job: 526001751_599820
+Reply-To: "No Reply" <reply-febe11797c6c067d-72_HTML-77724415-526001751-416388@eg.expedia.com>
+Message-ID: <5b7b68e0-8cea-4291-b12b-cee0aa7f71ed@iad4s12mta428.xt.local>
+Content-Type: multipart/alternative;
+	boundary="kYl3EiwS5qpo=_?:"
+Content-Length: 61132
+
+This is a multi-part message in MIME format.
+
+--kYl3EiwS5qpo=_?:
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+
+
+--kYl3EiwS5qpo=_?:
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en">
+   <head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      
+         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <meta name="x-apple-disable-message-reformatting"> <meta name="color-scheme" content="light dark"> <meta name="supported-color-schemes" content="light dark">
+         <title></title>
+         
+
+
+
+    
+
+
+
+
+
+
+ <style> div, p, h1, h2, h3, h4, span {font-family: Helvetica, Arial, sans-serif;} @media screen { .button-primary, .button-secondary {font-weight: 500!important;} .badge {font-weight: 500!important;} } </style>  
+<style> @media screen { @font-face { font-display: swap; font-family: 'Centra No2'; src:url("https://a.travel-assets.com/egds/fonts/CentraNo2/CentraNo2-Book.woff2") format("woff2"); font-weight: normal; font-style: normal; mso-font-alt: "Centra No2"; mso-generic-font-family: swiss; } @font-face { font-display: swap; font-family: 'Centra No2'; src:url("https://a.travel-assets.com/egds/fonts/CentraNo2/CentraNo2-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; mso-font-alt: "Centra No2"; mso-generic-font-family: swiss; } @font-face { font-display: swap; font-family: 'Centra No2'; src:url("https://a.travel-assets.com/egds/fonts/CentraNo2/CentraNo2-Bold.woff2") format("woff2"); font-weight: bold; font-style: normal; mso-font-alt: "Centra No2"; mso-generic-font-family:
+ swiss; } p, h2, a, li, span { font-family: 'Centra No2', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif!important; } .h-dark, .heading, .custom-font-weight-500, .button__primary__link, .button__secondary__link { font-weight: 500!important; } } </style> <!--[if !mso]><!--> <style> #MessageViewBody, #mail-message-header {height:140px!important;} #MessageViewBody, #MessageWebViewDiv {width: 100% !important;} a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important; } </style> <style> :root { color-scheme: light dark; supported-color-schemes: light dark; } </style> 
+<style> .no-custom-font { font-family: Helvetica, Arial, sans-serif!important; } .border-radius {border-radius: 4px!important;} .border-radius-top-left { border-top-left-radius: 4px!important;} .border-radius-top-right{ border-top-right-radius: 4px!important;} .border-radius-bottom-left { border-bottom-left-radius: 4px!important;} .border-radius-bottom-right { border-bottom-right-radius: 4px!important;} </style> <style type="text/css"> ReadMsgBody{ width: 100%;} body {-webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;margin:0 !important;} </style> <!--<![endif]--><!--[if mso]> <noscript> <xml> <o:OfficeDocumentSettings> <o:PixelsPerInch>96</o:PixelsPerInch> </o:OfficeDocumentSettings> </xml> </noscript> <![endif]--> <!--[if true]> <style> body, table tr, table td, p, a, span {font-family: Arial, Helvetica, sans-serif !important;}</style> <![endif]--> <!--[if gte mso 9]> <style> sup { font-size: 90% !important; } </style> <![endif]-->
+<style> @media screen and (max-width: 600px) { .w100pc {width: 100%!important; height: auto!important;} .w100pc-only {width: 100%!important;} .w50pc {width: 50%!important; height: auto!important;} .w54 {width: 54px!important; height: auto!important;} .w32 {width: 32px!important; height: auto!important;} .h500 {height:500px!important;} .wauto {width: auto!important;} .hauto {height: auto!important;} .max-w-full {max-width: 100%!important;} .nomob {display: none!important;} .showmob {display: block!important;overflow: visible!important;float: none!important;width: 100%!important;height: auto!important;} .showmobtable {display: table!important;} .text-align-left {text-align: left!important;} .text-align-center {text-align: center!important;} .text-align-right {text-align: right!important;}
+ .m0 {margin: 0!important;} .mt-0 {margin-top: 0px!important;} .mt-24 {margin-top:24px!important} .mr-0 {margin-right: 0px!important;} .mr-8 {margin-right: 8px!important;} .ml-0 {margin-left: 0px!important;} .ml-8 {margin-left: 8px!important;} .ml-12 {margin-left: 12px!important;} .mb-0 {margin-bottom:0px!important;} .mb-12 {margin-bottom: 12px!important;} .mb-16 {margin-bottom:16px!important;} .marb8m {margin-bottom:8px!important;} .p0 {padding: 0!important;} .plr-8 {padding-left: 8px !important; padding-right: 8px !important;} .block {display: block!important;} .gutter-margin {margin-left: 32px!important; margin-right: 32px!important;} .gutter-padding {padding-left: 32px!important; padding-right: 32px!important;} .padtb64m {padding-top: 64px !important; padding-bottom: 64px !important;}
+ .pads16m {padding-right: 16px !important; padding-left: 16px !important;} .display-table table, .display-table tbody, .display-table tr {width: 100%!important; display: table!important;} .table-cell {display: table-cell!important;} .colsplit {width: 100%!important; float: left!important; display: block!important;} .display-header {width: 100%!important; display: table-header-group!important;} .display-footer {width: 100%!important;display: table-footer-group!important;} .responsive-td {width:100% !important;display:block !important;padding:0!important;} .clear-bg {background-image:none!important;} } </style> 
+<style> @media screen and (max-width: 480px) { .pads16m {padding-left: 16px!important;padding-right: 16px!important;} .button-full-width {display: block!important; text-align: center!important;} } </style>
+<style> @media (prefers-color-scheme: dark ) { /* Darkmode Icon Support */ .dark-img { display:inline-block!important; overflow: visible!important; float: none!important; max-height:inherit!important; max-width:inherit!important; line-height: normal!important; margin-top:0px!important; visibility:inherit!important; } .light-img { display:none; display:none !important; } /* Typography Core */ .paragraph, .p-dark { color: #F3F3F5 !important; } .heading, .h-dark { color: #FFFFFF !important; } .link { color: #80B2F4 !important; } .inverse-link { color: #FFFFFF !important; } /* Typography Additional */ .list-icon { color: #F3F3F5 !important; } .text-default { color: #F3F3F5 !important; } .text-negative { color: #F55669 !important; } .text-positive, .color-positive { color: #57CA61 !important; } /* Backgrounds & dividers */ .background-base, .section, .column, .column-no-stack, .one-col, .two-col-no-stack, .button__secondary__link, .card-secondary { background-color:
+ #0C0E1C !important; } .background-contrast { background-color: #191E3B !important; } .border-muted { border-color: #4D5167 !important; } /* Badges */ .badge-extra-high-tier { background-color: #C3C3CF !important; } .badge-high-tier { background-color: #FFB800 !important; } .badge-middle-tier { background-color: #707480 !important; } .badge-low-tier { background-color: #304CA2 !important; } .badge-utility-standard { background-color: #676A7D !important; color: #FFFFFF !important; } /* Banners */ .banner-critical { background-color: #CACCD2 !important; } .banner-error { background-color: #F55669 !important; } .banner-heading { color: #0C0E1C !important; } .banner-text { color: #0C0E1C !important; } .banner-link { color: #0C0E1C !important; } /* Buttons */ .button-primary { background-color: #3D84F0 !important; color: #0C0E1C !important; } .button-secondary { background-color: #0C0E1C !important; color: #FFFFFF !important; border-color: #4D5167 !important; }
+ .button-tertiary { color: #FFFFFF !important; } /* Cards */ .card { border-color: #4D5167 !important; } .card-primary { background-color: #0C0E1C !important; } .card-secondary { background-color: #191E3B !important; } .card-highlight, .color-accent-1-50 { background-color: #292929 !important; } /* Pill */ .pill { background-color: #0C0E1C !important; border-color: #676A7D !important; color: #F3F3F5 !important; } /* Themes */ .light-1-primary-container-variant { background-color: #292929 !important; } /* fallback for foundation token */ .color-brand-1 { background-color: #191E3B !important; } .p-emlcid {color:#0C0E1C !important;} } </style>
+<style type="text/css"> @media only screen and (max-width: 480px) { .container { width: 100% !important; } .footer { width:auto !important; margin-left:0; } .mobile-hidden { display:none !important; } .logo { display:block !important; padding:0 !important; } .header img{ max-width:100% !important; height:auto !important; max-height:auto !important; } .photo img { width:100% !important; max-width:100% !important; height:auto !important; } .drop { display:block !important; width: 100% !important; float:left; clear:both; } .footerlogo { display:block !important; width: 100% !important; padding-top:15px; float:left; clear:both; } .nav4, .nav5, .nav6 { display: none !important; } .tableBlock { width:100% !important; } .fluid, .fluid-centered { width: 100% !important; max-width: 100%
+ !important; height: auto !important; margin-left: auto !important; margin-right: auto !important; } .fluid-centered { margin-left: auto !important; margin-right: auto !important; } } @media only screen and (max-width: 600px) { .container { width:100% !important; } .mobile-hidden { display:none !important; } .logo { display:block !important; padding:0 !important; } .photo img { width:100% !important; height:auto !important; } .nav5, .nav6 { display: none !important; } .fluid, .fluid-centered { width: 100% !important; max-width: 100% !important; height: auto !important; margin-left: auto !important; margin-right: auto !important; } .fluid-centered { margin-left: auto !important; margin-right: auto !important; } } </style>
+      
+   </head>
+   <body id="body" class="body background-contrast" style="margin:0; padding: 0; background-color: #EFF3F7">
+   <div style="font-size: 0; line-height: 0; overflow: hidden;"><img src="https://click.eg.expedia.com/open.aspx?ffcb10-febe11797c6c067d-fe5f1370776c05787010-fe3411727364047c721171-ff961372-fe5a1377726600797411-fec1107173670c75&d=120036&bmt=0" width="1" height="1" alt=""></custom></div>
+   <!-- Preheader -->
+      
+      <!-- MODULE START: Preheader -->
+          <div style="visibility:hidden; color:transparent; display: none; font-size: 0px; line-height: 0px; max-height: 0px; max-width: 0px; width: 0px; opacity: 0; overflow: hidden;">
+               All set. Hope you like refunds.
+          </div>
+      <!-- MODULE END: Preheader -->
+      <!--[if !mso]><!-->
+      <div style="display: none; font-family: sans-serif; max-height: 0px; overflow:hidden;">Â âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ Â âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ Â âÂ â Â âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ Â âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ âÂ â</div>
+      <!--<![endif]-->
+      <div role="article" aria-roledescription="email" lang="en" style="font-family: Helvetica, Arial, sans-serif; padding: 0; margin: 0;" dir="LTR" class="expedia EXPEDIA">
+      <table role="presentation" width="100%" class="background-contrast" border="0" cellpadding="0" cellspacing="0" style="width:100%; background-color: #EFF3F7;" dir="LTR"><tbody><tr><td class="background-contrast" width="100%" valign="top" align="center" style="background-color: #EFF3F7;">
+      <table role="presentation" class="background-base w100pc" width="600" border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="background-base" width="100%" valign="top" style="background-color: #FFFFFF;">
+        
+        <!-- MODULE START: Header -->
+           
+              
+              <!-- MODULE START: Header -->
+
+<table role="presentation" class="background-base" width="100%" border="0" cellpadding="0" cellspacing="0" style="background-color: #FFFFFF;"><tr><td width="100%" align="center">
+  <table role="presentation" width="600" class="background-base w100pc" border="0" cellpadding="0" cellspacing="0" style="background-color: #FFFFFF;"><tr><td align="center" style="width: 100%; text-align:center; padding: 23px 32px 23px 29px;">
+    <a style="display:block; line-height: 0; text-decoration: none;" href="https://click.eg.expedia.com/?qs=560713abdc1ba97dbc3dc86c30730dc2df6d3c8ab353435002717a0a08d91be03fb026f1bcea899241eab8b17aea59899886171d3ae4abaaf7348287e75b5dfb">
+      <img class="light-img" src="https://image.eg.expedia.com/lib/fe3211727364047c721775/m/1/expedia_white_bg.png" alt="Expedia logo" height="33" style="font-family: sans-serif; font-size: 16px; border: 0; height: 33px; width: auto; line-height: 100%; outline: none; text-decoration: none; display: inline-block;" border="0">
+      <!--[if !mso]><!-->
+      <img class="dark-img" src="https://image.eg.expedia.com/lib/fe3211727364047c721775/m/1/Expedia_Logo_Dark.png" alt="Expedia logo" height="33" style="font-family: sans-serif; font-size: 16px; border: 0; height: 33px; width: auto; line-height: 100%; outline: none; text-decoration: none; display: none;" border="0">
+      <!--<![endif]-->
+    </a>
+  </td></tr></table>
+</td></tr><!--[if gt mso 15]><tr><td style="font-size:0;line-height:0.1pt;">&nbsp;</td></tr><![endif]--></table>
+<!-- divider -->
+  
+  <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+    <tr>
+       <td class="w100pc-only" width="100%" height="16" valign="top" style="height: 16px; line-height: 16px; border-top: 1px solid #DFE0E4; font-size: 16px;">&nbsp;</td>
+    </tr>
+ </table>
+
+<!-- MODULE END: Header -->
+ 
+           
+           
+        <!-- MODULE END: Header -->  <!-- MODULE START: Hero - No Image -->
+                <div class="wrapper" style="width:100%; padding: 0; margin: 0; text-align: center; font-size: 0; vertical-align: middle; background-color: #EFF3F7;" dir="LTR">
+                <div class="section" style="margin: 0 auto; max-width: 600px; overflow: hidden; background-color: #FFFFFF;">
+                <!--[if true]><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 450pt; text-align: center; background-color: #FFFFFF;" dir="LTR"><tr><td style="width:450pt; mso-line-height-rule:exactly;"><![endif]-->
+                        <div style="line-height:24px;height:24px;font-size:24px;">â</div>    <!--[if true]></td></tr></table><![endif]--> 
+                </div>
+            </div>
+            <div class="wrapper" style="width:100%; padding: 0; margin: 0; text-align: center; font-size: 0; vertical-align: middle; background-color: #EFF3F7;" dir="LTR">
+                <div class="section" style="margin: 0 auto; max-width: 600px; overflow: hidden; background-color: #FFFFFF;">
+                <!--[if true]><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 450pt; text-align: center; background-color: #FFFFFF;" dir="LTR"><tr><td style="width:450pt; mso-line-height-rule:exactly;"><![endif]-->
+                        <div class="column" style="display: inline-block; width: 100%; vertical-align: middle; overflow: hidden; font-family: Helvetica, Arial, sans-serif;" dir="LTR">
+                     
+                              
+                                    <h2 style="color: #191E3B; font-size: 28px; line-height: 114%; font-weight: normal; margin: 0px 32px 16px 32px; text-align: left;" class="typography__heading_4 h-dark custom-font gutter-margin">
+                                  Hi Ruslan, your refund is complete.      </h2>
+                        
+                        
+                          
+                            
+                                  <p style="color: #191E3B; font-size: 14px; line-height: 144%; margin: 0px 32px 16px 32px; text-align: left;" class="typography__paragraph_2 p-dark custom-font gutter-margin">
+                                  <strong style="">Itinerary</strong>: 73275912952075<br><br>Your bank let us know they've processed your refund, but it could take up to a week to show in your account. Please contact the bank with any questions. They'll have the latest info!      </p>
+                        
+                        
+                          
+                        
+                            </div>
+                <!--[if true]></td></tr></table><![endif]--> 
+                </div>
+            </div>
+            <div class="wrapper" style="width:100%; padding: 0; margin: 0; text-align: center; font-size: 0; vertical-align: middle; background-color: #EFF3F7;" dir="LTR">
+                <div class="section" style="margin: 0 auto; max-width: 600px; overflow: hidden; background-color: #FFFFFF;">
+                <!--[if true]><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 450pt; text-align: center; background-color: #FFFFFF;" dir="LTR"><tr><td style="width:450pt; mso-line-height-rule:exactly;"><![endif]-->
+                        <div style="line-height:8;height:8;font-size:8;">â</div>    <!--[if true]></td></tr></table><![endif]--> 
+                </div>
+            </div>
+                
+            <!-- MODULE END: Hero - No Image -->  <!-- MODULE START: List - Icon -->
+                <div class="wrapper" style="width:100%; padding: 0; margin: 0; text-align: center; font-size: 0; vertical-align: middle; background-color: #EFF3F7;" dir="LTR">
+                <div class="section" style="margin: 0 auto; max-width: 600px; overflow: hidden; background-color: #FFFFFF;">
+                <!--[if true]><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 450pt; text-align: center; background-color: #FFFFFF;" dir="LTR"><tr><td style="width:450pt; mso-line-height-rule:exactly;"><![endif]-->
+                        <div class="column" style="display: inline-block; width: 100%; vertical-align: middle; overflow: hidden; font-family: Helvetica, Arial, sans-serif;" dir="LTR">
+                     
+                                
+                                      </div>
+                <!--[if true]></td></tr></table><![endif]--> 
+                </div>
+            </div>
+            <div class="wrapper" style="width:100%; padding: 0; margin: 0; text-align: center; font-size: 0; vertical-align: middle; background-color: #EFF3F7;" dir="LTR">
+                <div class="section" style="margin: 0 auto; max-width: 600px; overflow: hidden; background-color: #FFFFFF;">
+                <!--[if true]><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 450pt; text-align: center; background-color: #FFFFFF;" dir="LTR"><tr><td style="width:450pt; mso-line-height-rule:exactly;"><![endif]-->
+                    <!--1-->
+                        <div class="column-no-stack" style="display: table; width: 100%; margin: 0 auto; max-width: 600px;">
+                        
+                        <!--[if true]>                         <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 100%;"><tr>                         <![endif]-->
+                        
+                    
+                     
+                        <!--[if true]>                             <td style="width: 5%;" valign="top">                         <![endif]-->
+                        <div class="" style="display: table-cell; width: 5%;vertical-align: top">
+                                    
+                                          <p style="margin: 0px 32px 8px 32px;margin-right: 0;" class="text-left typography__paragraph_2 p-dark custom-font">
+                                           
+                                               
+                                                   
+                                                   
+    <img alt="" class="light-img" src="https://image.eg.expedia.com/lib/fe3211727364047c721775/m/1/icon__check_circle_color__neutral__1__900__expedia.png" style="border: none; border-radius: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; min-width: 18px;  width: 18px; vertical-align: top;" width="18" aria-hidden="true" tabindex="-1" border="0">
+    
+      <!--[if !mso]><!-->
+      <img alt="" class="dark-img" src="https://image.eg.expedia.com/lib/fe3211727364047c721775/m/1/icon__check_circle_color__neutral__1__900_dark__expedia.png" style="display:none; border: none; border-radius: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; min-width: 18px;  width: 18px; vertical-align: top;" width="18" aria-hidden="true" tabindex="-1" border="0">
+      <!--<![endif]-->
+    
+    
+    
+
+
+                                               
+                                           
+                                        </p>
+                            
+                            
+                              
+                        </div>
+                        <!--[if true]>                             </td>                         <![endif]-->
+                        <!--[if true]>                             <td style="width: 95%;" valign="top">                         <![endif]-->
+                        <div class="" style="display: table-cell; width: 95%;vertical-align: top">
+                              
+                            
+                                          <p style="color: #191E3B; font-size: 14px; line-height: 144%; margin: 0px 32px 8px 32px; text-align: left; margin-left: 16px;" class="typography__paragraph_2 p-dark custom-font">
+                                             Refund started: Oct 17, 2025            </p>
+                            
+                            
+                              
+                        </div>
+                        <!--[if true]>                             </td>                         <![endif]-->
+                    <!--[if true]>                         </tr>                     </table>                     <![endif]-->
+                    </div>
+                    <!--2-->
+                        <div class="column-no-stack" style="display: table; width: 100%; margin: 0 auto; max-width: 600px;">
+                        
+                        <!--[if true]>                         <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 100%;"><tr>                         <![endif]-->
+                        
+                    
+                     
+                        <!--[if true]>                             <td style="width: 5%;" valign="top">                         <![endif]-->
+                        <div class="" style="display: table-cell; width: 5%;vertical-align: top">
+                                    
+                                          <p style="margin: 0px 32px 8px 32px;margin-right: 0;" class="text-left typography__paragraph_2 p-dark custom-font">
+                                           
+                                               
+                                                   
+                                                   
+    <img alt="" class="light-img" src="https://image.eg.expedia.com/lib/fe3211727364047c721775/m/1/icon__check_circle_color__neutral__1__900__expedia.png" style="border: none; border-radius: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; min-width: 18px;  width: 18px; vertical-align: top;" width="18" aria-hidden="true" tabindex="-1" border="0">
+    
+      <!--[if !mso]><!-->
+      <img alt="" class="dark-img" src="https://image.eg.expedia.com/lib/fe3211727364047c721775/m/1/icon__check_circle_color__neutral__1__900_dark__expedia.png" style="display:none; border: none; border-radius: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; min-width: 18px;  width: 18px; vertical-align: top;" width="18" aria-hidden="true" tabindex="-1" border="0">
+      <!--<![endif]-->
+    
+    
+    
+
+
+                                               
+                                           
+                                        </p>
+                            
+                            
+                              
+                        </div>
+                        <!--[if true]>                             </td>                         <![endif]-->
+                        <!--[if true]>                             <td style="width: 95%;" valign="top">                         <![endif]-->
+                        <div class="" style="display: table-cell; width: 95%;vertical-align: top">
+                              
+                            
+                                          <p style="color: #191E3B; font-size: 14px; line-height: 144%; margin: 0px 32px 8px 32px; text-align: left; margin-left: 16px;" class="typography__paragraph_2 p-dark custom-font">
+                                             Expedia sent to bank: Oct 17, 2025            </p>
+                            
+                            
+                              
+                        </div>
+                        <!--[if true]>                             </td>                         <![endif]-->
+                    <!--[if true]>                         </tr>                     </table>                     <![endif]-->
+                    </div>
+                    <!--3-->
+                        <div class="column-no-stack" style="display: table; width: 100%; margin: 0 auto; max-width: 600px;">
+                        
+                        <!--[if true]>                         <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 100%;"><tr>                         <![endif]-->
+                        
+                    
+                     
+                        <!--[if true]>                             <td style="width: 5%;" valign="top">                         <![endif]-->
+                        <div class="" style="display: table-cell; width: 5%;vertical-align: top">
+                                    
+                                          <p style="margin: 0px 32px 8px 32px;margin-right: 0;" class="text-left typography__paragraph_2 p-dark custom-font">
+                                           
+                                               
+                                                   
+                                                   
+    <img alt="" class="light-img" src="https://image.eg.expedia.com/lib/fe3211727364047c721775/m/1/icon__check_circle_color__neutral__1__900__expedia.png" style="border: none; border-radius: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; min-width: 18px;  width: 18px; vertical-align: top;" width="18" aria-hidden="true" tabindex="-1" border="0">
+    
+      <!--[if !mso]><!-->
+      <img alt="" class="dark-img" src="https://image.eg.expedia.com/lib/fe3211727364047c721775/m/1/icon__check_circle_color__neutral__1__900_dark__expedia.png" style="display:none; border: none; border-radius: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; min-width: 18px;  width: 18px; vertical-align: top;" width="18" aria-hidden="true" tabindex="-1" border="0">
+      <!--<![endif]-->
+    
+    
+    
+
+
+                                               
+                                           
+                                        </p>
+                            
+                            
+                              
+                        </div>
+                        <!--[if true]>                             </td>                         <![endif]-->
+                        <!--[if true]>                             <td style="width: 95%;" valign="top">                         <![endif]-->
+                        <div class="" style="display: table-cell; width: 95%;vertical-align: top">
+                              
+                            
+                                          <p style="color: #191E3B; font-size: 14px; line-height: 144%; margin: 0px 32px 8px 32px; text-align: left; margin-left: 16px;" class="typography__paragraph_2 p-dark custom-font">
+                                             Bank complete: Oct 17, 2025            </p>
+                            
+                            
+                              
+                        </div>
+                        <!--[if true]>                             </td>                         <![endif]-->
+                    <!--[if true]>                         </tr>                     </table>                     <![endif]-->
+                    </div>
+                    <!--4-->
+                        
+                    <!--5-->
+                        
+                <!--[if true]></td></tr></table><![endif]--> 
+                </div>
+            </div>
+            
+                
+            <!-- MODULE END: List - Icon -->
+            
+            <!-- MODULE START: Divider - Line -->
+                <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+                    <tbody>
+                      <tr>
+                        <td valign="top" class="" style="padding: 8px 32px 24px 32px;">  
+                          <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+                            <tbody><tr>
+                                  <td class="w100pc-only" width="100%" height="16" valign="top" style="height: 16px; line-height: 16px; mso-line-height-rule: exactly; border-top: 1px solid #DFE0E4;">Â </td>
+                            </tr>
+                          </tbody></table>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+            
+            
+            
+                
+            <!-- MODULE END: Divider - Line -->
+            
+            <!-- MODULE START: Table - 2 Columns -->
+                <div class="wrapper" style="width:100%; padding: 0; margin: 0; text-align: center; font-size: 0; vertical-align: middle; background-color: #EFF3F7;" dir="LTR">
+                <div class="section" style="margin: 0 auto; max-width: 600px; overflow: hidden; background-color: #FFFFFF;">
+                <!--[if true]><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 450pt; text-align: center; background-color: #FFFFFF;" dir="LTR"><tr><td style="width:450pt; mso-line-height-rule:exactly;"><![endif]-->
+                        <div class="column" style="display: inline-block; width: 100%; vertical-align: middle; overflow: hidden; font-family: Helvetica, Arial, sans-serif;" dir="LTR">
+                     
+                                 
+                                       <h2 style="color: #191E3B; font-size: 20px; line-height: 120%; font-weight: normal; margin: 0px 32px 24px 32px; text-align: left;" class="typography__heading_5 h-dark custom-font gutter-margin">
+                                            Refund Summary                  </h2>
+                        
+                        
+                          
+                    </div>
+                <!--[if true]></td></tr></table><![endif]--> 
+                </div>
+            </div>
+            <div class="wrapper" style="width:100%; padding: 0; margin: 0; text-align: center; font-size: 0; vertical-align: middle; background-color: #EFF3F7;" dir="LTR">
+                <div class="section" style="margin: 0 auto; max-width: 600px; overflow: hidden; background-color: #FFFFFF;">
+                <!--[if true]><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 450pt; text-align: center; background-color: #FFFFFF;" dir="LTR"><tr><td style="width:450pt; mso-line-height-rule:exactly;"><![endif]-->
+                        <div class="column-no-stack" style="display: table; width: 100%; margin: 0 auto; max-width: 600px;">
+                        
+                        <!--[if true]>                         <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 100%;"><tr>                         <![endif]-->
+                        
+                    
+                     
+                        <!--[if true]>                             <td style="width: 50%;" valign="top">                         <![endif]-->
+                        <div class="" style="display: table-cell; width: 50%;text-align: left">
+                                        
+                                              <h2 style="color: #191E3B; font-size: 20px; line-height: 120%; font-weight: normal; margin: 0px 32px 8px 32px;margin-right: 0;" class="text-left typography__heading_5 p-dark custom-font">
+                                                      Total                     </h2>
+                            
+                            
+                              
+                        </div>
+                        <!--[if true]>                             </td>                         <![endif]-->
+                        <!--[if true]>                             <td style="width: 50%;" valign="top">                         <![endif]-->
+                        <div class="" style="display: table-cell; width: 50%;text-align: right;">
+                                        
+                                              <h2 style="color: #191E3B; font-size: 20px; line-height: 120%; font-weight: normal; margin: 0px 32px 8px 32px;margin-left: 0;" class="text-right typography__heading_5 p-dark custom-font">
+                                                      $164.16                     </h2>
+                            
+                            
+                              
+                        </div>
+                        <!--[if true]>                             </td>                         <![endif]-->
+                    <!--[if true]>                         </tr>                     </table>                     <![endif]-->
+                    </div>
+                <!--[if true]></td></tr></table><![endif]--> 
+                </div>
+            </div>
+            <div class="wrapper" style="width:100%; padding: 0; margin: 0; text-align: center; font-size: 0; vertical-align: middle; background-color: #EFF3F7;" dir="LTR">
+                <div class="section" style="margin: 0 auto; max-width: 600px; overflow: hidden; background-color: #FFFFFF;">
+                <!--[if true]><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 450pt; text-align: center; background-color: #FFFFFF;" dir="LTR"><tr><td style="width:450pt; mso-line-height-rule:exactly;"><![endif]-->
+                        <div class="column" style="display: inline-block; width: 100%; vertical-align: middle; overflow: hidden; font-family: Helvetica, Arial, sans-serif;" dir="LTR">
+                     
+                                 
+                                       </div>
+                <!--[if true]></td></tr></table><![endif]--> 
+                </div>
+            </div>
+            <div class="wrapper" style="width:100%; padding: 0; margin: 0; text-align: center; font-size: 0; vertical-align: middle; background-color: #EFF3F7;" dir="LTR">
+                <div class="section" style="margin: 0 auto; max-width: 600px; overflow: hidden; background-color: #FFFFFF;">
+                <!--[if true]><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 450pt; text-align: center; background-color: #FFFFFF;" dir="LTR"><tr><td style="width:450pt; mso-line-height-rule:exactly;"><![endif]-->
+                        <div style="line-height:8;height:8;font-size:8;">â</div>    <!--[if true]></td></tr></table><![endif]--> 
+                </div>
+            </div>
+                
+            <!-- MODULE END: Table - 2 Columns -->
+            
+            <!-- MODULE START: Divider - Line -->
+                <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+                    <tbody>
+                      <tr>
+                        <td valign="top" class="" style="padding: 8px 32px 24px 32px;">  
+                          <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+                            <tbody><tr>
+                                  <td class="w100pc-only" width="100%" height="16" valign="top" style="height: 16px; line-height: 16px; mso-line-height-rule: exactly; border-top: 1px solid #DFE0E4;">Â </td>
+                            </tr>
+                          </tbody></table>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+            
+            
+            
+                
+            <!-- MODULE END: Divider - Line -->
+            
+            <!-- MODULE START: Itin Details - Image -->
+                <div class="wrapper" style="width:100%; padding: 0; margin: 0; text-align: center; font-size: 0; vertical-align: middle; background-color: #EFF3F7;" dir="LTR">
+                <div class="section" style="margin: 0 auto; max-width: 600px; overflow: hidden; background-color: #FFFFFF;">
+                <!--[if true]><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 450pt; text-align: center; background-color: #FFFFFF;" dir="LTR"><tr><td style="width:450pt; mso-line-height-rule:exactly;"><![endif]-->
+                        <div class="column" style="display: inline-block; width: 100%; vertical-align: middle; overflow: hidden; font-family: Helvetica, Arial, sans-serif;" dir="LTR">
+                     
+                                 
+                                       <h2 style="color: #191E3B; font-size: 16px; line-height: 126%; margin: 0px 32px 4px 32px; text-align: left;" class="typography__heading_6 h-dark custom-font gutter-margin">
+                                            Signature Inn Oakland               </h2>
+                        
+                        
+                          
+                                 
+                                 
+                                       <p style="font-size: 14px; line-height: 144%; color: #191E3B; margin: 0px 32px 4px 32px; text-align: left;" class="h-dark custom-font gutter-margin">
+                                            Oakland               </p>
+                        
+                        
+                          
+                                 <div style="line-height:12px;height:12px;font-size:12px;">â</div></div>
+                <!--[if true]></td></tr></table><![endif]--> 
+                </div>
+            </div>
+            <div class="wrapper" style="width:100%; padding: 0; margin: 0; text-align: center; font-size: 0; vertical-align: middle; background-color: #EFF3F7;" dir="LTR">
+                <div class="section" style="margin: 0 auto; max-width: 600px; overflow: hidden; background-color: #FFFFFF;">
+                <!--[if true]><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 450pt; text-align: center; background-color: #FFFFFF;" dir="LTR"><tr><td style="width:450pt; mso-line-height-rule:exactly;"><![endif]-->
+                        <div class="column" style="margin: 0 auto; max-width: 600px;">
+                        
+                        <!--[if true]>                         <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 100%;"><tr>                         <![endif]-->
+                        
+                    
+                     
+                        <!--[if true]>                             <td style="width: 300px;" valign="top">                         <![endif]-->
+                        <div class="max-w-full w100pc" style="display: inline-block; width: 100%; max-width: 300px;vertical-align: top;">
+                                         
+                                               <p style="margin: 0px 16px 16px 32px;text-align: left;" class=" gutter-margin ">
+                                                      
+                                                         <img width="256" style="display: inline-block; width: 100%; max-width: 256px; height: auto; border-radius:4px;" src="https://images.trvl-media.com/lodging/22000000/21570000/21568300/21568246/de6d4005_b.jpg" class="  max-w-full ">
+                                                      
+                                                   </p>
+                                                    
+                            
+                            
+                            
+                            
+                            
+                        </div>
+                        <!--[if true]>                             </td>                         <![endif]-->
+                        <!--[if true]>                             <td style="width: 300px;" valign="top">                         <![endif]-->
+                        <div class="max-w-full w100pc" style="display: inline-block; width: 100%; max-width: 300px;vertical-align: top;">
+                                           
+                                                 <p style="font-size: 14px; line-height: 144%; color: #191E3B; margin: 0px 32px 12px 16px; margin-left: 16px; text-align: left;" class=" gutter-margin p-dark custom-font gutter-margin ">
+                                                      <strong style="">Reserved for: </strong>Ruslan Suvorov<strong style=""><br><br>Nights: </strong>1<strong style=""><br><br>Check-in: </strong>Oct 16, 2025<strong style=""><br><br>Check-out: </strong>Oct 17, 2025                     </p>
+                            
+                            
+                              
+                                           
+                                                 
+                              
+                                           
+                                                 
+                              
+                                           
+                                                 
+                              
+                                           
+                                                 
+                              
+                        </div>
+                        <!--[if true]>                             </td>                         <![endif]-->
+                    <!--[if true]>                         </tr>                     </table>                     <![endif]-->
+                    </div>
+                <!--[if true]></td></tr></table><![endif]--> 
+                </div>
+            </div>
+            <div class="wrapper" style="width:100%; padding: 0; margin: 0; text-align: center; font-size: 0; vertical-align: middle; background-color: #EFF3F7;" dir="LTR">
+                <div class="section" style="margin: 0 auto; max-width: 600px; overflow: hidden; background-color: #FFFFFF;">
+                <!--[if true]><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 450pt; text-align: center; background-color: #FFFFFF;" dir="LTR"><tr><td style="width:450pt; mso-line-height-rule:exactly;"><![endif]-->
+                        <div class="column" style="display: inline-block; width: 100%; vertical-align: middle; overflow: hidden; font-family: Helvetica, Arial, sans-serif;" dir="LTR">
+                     
+                              
+                                    </div>
+                <!--[if true]></td></tr></table><![endif]--> 
+                </div>
+            </div>
+            
+                
+            <!-- MODULE END: Itin Details - Image -->
+            
+            <!-- MODULE START: Divider - Line -->
+                <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+                    <tbody>
+                      <tr>
+                        <td valign="top" class="" style="padding: 8px 32px 24px 32px;">  
+                          <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+                            <tbody><tr>
+                                  <td class="w100pc-only" width="100%" height="16" valign="top" style="height: 16px; line-height: 16px; mso-line-height-rule: exactly; border-top: 1px solid #DFE0E4;">Â </td>
+                            </tr>
+                          </tbody></table>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+            
+            
+            
+                
+            <!-- MODULE END: Divider - Line -->
+            
+            <!-- MODULE START: Icon Card - Secondary -->
+                <div class="wrapper" style="width:100%; padding: 0; margin: 0; text-align: center; font-size: 0; vertical-align: middle; background-color: #EFF3F7;" dir="LTR">
+                <div class="section" style="margin: 0 auto; max-width: 600px; overflow: hidden; background-color: #FFFFFF;">
+                <!--[if true]><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 450pt; text-align: center; background-color: #FFFFFF;" dir="LTR"><tr><td style="width:450pt; mso-line-height-rule:exactly;"><![endif]-->
+                        <div class="column-no-stack" style="display: table; width: 100%; margin: 0 auto; max-width: 600px;">
+                        
+                        <!--[if true]>                         <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 100%;"><tr>                         <![endif]-->
+                        
+                    
+                     
+                        <!--[if true]>                             <td style="width: 10%;" valign="top">                         <![endif]-->
+                        <div class=" w54" style="display: table-cell; width: 10%;vertical-align: top;">
+                                    
+                                          
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                          <p style="text-align: left; margin: 2px 32px 8px 32px; margin-right: 0px" class="">
+                                            
+                                                
+                                                    
+                                                        
+                                                        
+    <img alt="" class="light-img" src="https://image.eg.expedia.com/lib/fe3211727364047c721775/m/1/icon__chat_color__neutral__1__900__expedia.png" style="border: none; border-radius: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; min-width: 24px;  width: 24px; vertical-align: top;" width="24" aria-hidden="true" tabindex="-1" border="0">
+    
+      <!--[if !mso]><!-->
+      <img alt="" class="dark-img" src="https://image.eg.expedia.com/lib/fe3211727364047c721775/m/1/icon__chat_color__neutral__1__900_dark__expedia.png" style="display:none; border: none; border-radius: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; min-width: 24px;  width: 24px; vertical-align: top;" width="24" aria-hidden="true" tabindex="-1" border="0">
+      <!--<![endif]-->
+    
+    
+    
+
+
+                                                    
+                                                
+                                            
+                                            
+                                          </p>
+                            
+                            
+                              
+                        </div>
+                        <!--[if true]>                             </td>                         <![endif]-->
+                        <!--[if true]>                             <td style="width: 90%;" valign="top">                         <![endif]-->
+                        <div class=" wauto" style="display: table-cell; width: 90%;text-align: left;vertical-align: top;">
+                                    
+                                          <h2 style="text-align: left; margin: 4px 32px 8px 8px; margin-left: 12px; color: #191E3B; font-size: 16px; line-height: 126%; font-weight: normal;" class=" h-dark custom-font">
+                                            Have more to do?            </h2>
+                            
+                            
+                              
+                        </div>
+                        <!--[if true]>                             </td>                         <![endif]-->
+                    <!--[if true]>                         </tr>                     </table>                     <![endif]-->
+                    </div>
+                <!--[if true]></td></tr></table><![endif]--> 
+                </div>
+            </div>
+            <div class="wrapper" style="width:100%; padding: 0; margin: 0; text-align: center; font-size: 0; vertical-align: middle; background-color: #EFF3F7;" dir="LTR">
+                <div class="section" style="margin: 0 auto; max-width: 600px; overflow: hidden; background-color: #FFFFFF;">
+                <!--[if true]><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 450pt; text-align: center; background-color: #FFFFFF;" dir="LTR"><tr><td style="width:450pt; mso-line-height-rule:exactly;"><![endif]-->
+                        <div class="column-no-stack" style="display: table; width: 100%; margin: 0 auto; max-width: 600px;">
+                        
+                        <!--[if true]>                         <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 100%;"><tr>                         <![endif]-->
+                        
+                    
+                     
+                        <!--[if true]>                             <td style="width: 10%;" valign="top">                         <![endif]-->
+                        <div class=" w54" style="display: table-cell; width: 10%;vertical-align: top;">
+                                     <p style="text-align: left; margin: 0px 32px 0px 32px; margin-right: 0px; font-size: 0;" class="">Â </p>
+                        </div>
+                        <!--[if true]>                             </td>                         <![endif]-->
+                        <!--[if true]>                             <td style="width: 90%;" valign="top">                         <![endif]-->
+                        <div class=" wauto" style="display: table-cell; width: 90%;text-align: left; vertical-align: top;">
+                                    
+                                    
+                                          <p style="text-align: left; margin: 0px 32px 16px 32px; margin-left: 12px; color: #191E3B; font-size: 14px; line-height: 144%;" class=" p-dark custom-font">
+                                        Our Virtual Agent can help you to manage bookings and more. <a style="color: #1668E3;text-decoration: underline;" class="link" target="_blank" mc-deep-link="true" href="https://www.expedia.com/service/?langid=1033&EMLCID=US.TRC.ACTV.18c0f0078aa80bf04cd66d327dd3d254.EML&EMLDTL=DATE20251018-LANGEN_US.TESTX.VERSX.CAT02G255&cta=iconCardSecondary.general.link">Chat now.</a>          </p>
+                            
+                            
+                              
+                                    
+                                    
+                        </div>
+                        <!--[if true]>                             </td>                         <![endif]-->
+                    <!--[if true]>                         </tr>                     </table>                     <![endif]-->
+                    </div>
+                        
+                <!--[if true]></td></tr></table><![endif]--> 
+                </div>
+            </div>
+            <div class="wrapper" style="width:100%; padding: 0; margin: 0; text-align: center; font-size: 0; vertical-align: middle; background-color: #EFF3F7;" dir="LTR">
+                <div class="section" style="margin: 0 auto; max-width: 600px; overflow: hidden; background-color: #FFFFFF;">
+                <!--[if true]><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="width: 450pt; text-align: center; background-color: #FFFFFF;" dir="LTR"><tr><td style="width:450pt; mso-line-height-rule:exactly;"><![endif]-->
+                        <div style="line-height:24px;height:24px;font-size:24px;">â</div>    <!--[if true]></td></tr></table><![endif]--> 
+                </div>
+            </div>
+                
+            <!-- MODULE END: Icon Card - Secondary -->
+            
+            
+               
+              <!-- divider & spacer (full width) -->
+<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+    <tr>
+       <td class="w100pc-only" width="100%" height="16" valign="top" style="height: 16px; line-height: 16px; mso-line-height-rule: exactly; border-top: 1px solid #DFE0E4;">&nbsp;</td>
+    </tr>
+ </table>
+
+              
+<!-- app download -->
+
+  <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+      <td width="100%" valign="top" align="center" style="padding-bottom: 12px;">
+        <table role="presentation" border="0" cellspacing="0" cellpadding="0" dir="LTR">
+          <tr>
+            <td valign="middle" width="24">
+              <p style="margin-top: 0; margin-right: 12px; margin-bottom: 0; margin-left: 0;" class="">
+                <a aria-hidden="true" href="https://click.eg.expedia.com/u/?qs=560713abdc1ba97d066cbb2a71f1cad77072778042de421c9930d75565690bbfd363909927d4a2a78538442e1e5656e8aee0d9623e605c857f3f7f03bfecf1b6"  target="_blank">
+                  <img alt="Expedia logo" src="https://image.eg.expedia.com/lib/fe3211727364047c721775/m/1/mark__app__expedia.png" style="border: none; height: auto; line-height: 100%; outline: none; text-decoration: none; min-width: 24px; width: 24px; vertical-align: middle;" width="24" border="0">
+                </a>
+              </p>
+            </td>
+            <td valign="middle" align="left">
+                
+<p style="text-align: left; color: #191E3B; font-size: 14px; line-height: 18px; font-weight: normal; margin: 0 0 0px 0;" class="paragraph">
+
+Download the <a  class="link" href="https://click.eg.expedia.com/u/?qs=8e2603b48d6c0902a8628eb9a48bb02707ab028c6e221a70c1cf6610eb780b441565775b73301f3ccccc29750c888ac411883b1d3714b28ec1daa2bfcf216833"  style="color: #1668E3;text-decoration: underline;" target="_blank">Expedia app</a>
+
+</p>
+
+
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+               <!-- footer nav -->
+ <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" class="background-base">
+  <tr>
+    <td valign="top" align="center" width="100%">
+      <p style="color: #191E3B; font-size: 12px; line-height: 16px; font-weight: normal; margin: 0 32px 0px 32px;"> 
+         
+        <a class="link" target="_blank" style="display: inline-block; color: #191E3B; font-size: 12px; line-height: 16px; font-weight: normal; color: #1668E3; text-decoration: underline; margin: 0;  mso-line-height-rule:exactly;"  href="https://click.eg.expedia.com/u/?qs=8e2603b48d6c0902186fa4125c3d3a9fc9d7cf08269103879c80aa860fd55a3c1ec6e9776eae8338f5ca2cd98746ddc76bbf1b238e2e63e07888339ee26bea0c">Privacy statement</a> &nbsp;&nbsp;
+        
+        <a class="link" target="_blank" style="display: inline-block; color: #191E3B; font-size: 12px; line-height: 16px; font-weight: normal; color: #1668E3; text-decoration: underline; margin: 0;  mso-line-height-rule:exactly;"  href="https://click.eg.expedia.com/u/?qs=8e2603b48d6c09025bce06179e4c417a19168f38e034f3dddc78394e1f5ac585b7837f684edcf25e4e5bc49ba872ba78fa9a6a4d2e7fa3afbb084ffa10c2aca9">Customer service</a> &nbsp;&nbsp;
+         
+        <a class="link" href="https://view.eg.expedia.com/?qs=d5c48714f8af06750e51861be25c4f6c5b8ebe12eecaa8a4f684e26fe0fad16423cab2bf214badeaca7bba8794cfe23f5782e28cdadcc46d01b320e8e3bc3569326ba2562e7856d87e590e81861a39cc" style="color: #191E3B; font-size: 12px; line-height: 16px; font-weight: normal; color: #1668E3; text-decoration: underline; margin: 0;  mso-line-height-rule:exactly;">View online</a> 
+        
+      </p>
+    </td>
+  </tr>
+</table>
+            
+          
+          
+        
+          <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+            <tbody><tr>
+              <td valign="top" style="padding: 16px 32px 0px 32px; text-align: left; color: #191E3B; font-size: 12px; line-height: 134%; font-weight: normal;" class="typography__paragraph_3 custom-font">
+                
+                  
+                    <!-- divider & spacer (full width) -->
+<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+    <tr>
+       <td class="w100pc-only" width="100%" height="16" valign="top" style="height: 16px; line-height: 16px; mso-line-height-rule: exactly; border-top: 1px solid #DFE0E4;">&nbsp;</td>
+    </tr>
+ </table>
+
+                    
+
+                  
+                  
+                  
+                    
+  <!-- PII statement -->
+  
+<p style="text-align: left; color: #191E3B; font-size: 12px; line-height: 18px; font-weight: normal; margin: 0 0 16px 0;" class="paragraph">
+This email and its links may contain your personal information; please only forward to people you trust.
+
+</p>
+
+
+
+
+<!-- disclosure statements -->
+
+      
+<p style="text-align: left; color: #191E3B; font-size: 12px; line-height: 18px; font-weight: normal; margin: 0 0 16px 0;" class="paragraph">
+You are receiving this transactional email based on a recent booking, interaction with us, membership or account update on Expedia.com.
+
+</p>
+
+
+    
+  <!-- address -->
+  
+<p style="text-align: left; color: #191E3B; font-size: 12px; line-height: 18px; font-weight: normal; margin: 0 0 16px 0;" class="paragraph">
+Expedia, Inc. 1111 Expedia Group Way West, Seattle WA 98119, USA.
+
+</p>
+
+
+  
+<!-- emlcid
+  <p class="p-emlcid" style="font-size: 12px; line-height: 134%; font-weight: normal; text-align: left; color: #FFFFFF; word-break: break-all; word-break: break-word; word-wrap: break-word; text-decoration: none; margin: 0 0 16px 0;" aria-hidden="true">EMLCID=US.TRC.ACTV.18c0f0078aa80bf04cd66d327dd3d254.EML&EMLDTL=DATE20251018-LANGEN_US.TESTX.VERSX.CAT02G255</p>
+-->
+
+
+
+                  
+                
+                
+              </td>
+            </tr>
+          </tbody></table>
+        </td></tr></tbody></table>
+      </td></tr></tbody></table>
+      </div>
+
+         
+                  
+         
+         
+
+      
+   
+ 
+ 
+ 
+ 
+</body><!--Template Attributes:  Oct 17, 2025,Signature Inn Oakland,https://images.trvl-media.com/lodging/22000000/21570000/21568300/21568246/de6d4005_b.jpg,Ruslan Suvorov,Oct 17, 2025,Oct 16, 2025,Oct 17, 2025,73275912952075,1,Ruslan,Oct 17, 2025,$164.16,Oakland,https://www.expedia.com/service/?langid=1033-->
+</html>
+
+
+--kYl3EiwS5qpo=_?:--
+

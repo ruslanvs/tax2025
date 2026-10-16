@@ -22,6 +22,10 @@ Do not use any memory directory outside the repository.
   the next year, in both directions; a line a prior year's return actually
   deducted by its receipt date would get a `tx_id` rule making it
   `not-relevant` here (none so far: 2024 took the standard deductions).
+- A transaction that belongs to another (a fee, a refund) is a row in
+  `40-classification/manual-links.csv`, not a rule: stage 40 derives its
+  class from the related transaction. Relations are a closed list, each
+  validated and acted on; a relation nobody acts on is a note.
 - Classify transactions relevant to the tax return; everything else gets the
   single class `not-relevant` (no personal taxonomy). Blank = not reviewed yet.
   One exception: `priv-other-unrelated` (kind `not-relevant`) for private
@@ -477,7 +481,8 @@ Do not use any memory directory outside the repository.
   entries in this log now show the new name.
 - 2026-10-15: Bank fees (user: a fee is a fee, business when tied to a
   business expense, never the expense's own class). Convention in README:
-  a fee takes the kind of what it relates to but its own class. The three
+  a fee takes the kind of what it relates to but its own class (superseded
+  the same day by the links entry below, which derives it from the link). The three
   outgoing wire fees for the Babalau wires ($110) are `biz-other-bank-fees`
   (new class, Schedule C 27a) at the wires' 50/50; the 22 incoming $15 fees
   on the private wires stay `priv-other-unrelated` so the private net is
@@ -488,6 +493,30 @@ Do not use any memory directory outside the repository.
   (a reimbursement). The three Stripe ACH debits ($43) stay unclear with
   the Stripe gross-vs-net question: a negative-balance pull, refund or
   fee, only the Stripe report says.
+- 2026-10-15: Links between transactions (user: a dedicated relationship
+  CSV with fee-of / refund-of semantics; relations are child -> one parent,
+  the only many-to-many relation, receipt <-> transaction, has its own
+  table). `40-classification/manual-links.csv`
+  (`tx_id,related_to,relation,note`); stage 40 validates each row (both
+  ids, same account, date window per relation, a fee is money out, a
+  refund is money in and at most the purchase, no tx_id rule on the
+  child, no chains) and derives the child's class: fee-of -> FEE_CLASS
+  with the parent's formulas when the parent is business, the parent's
+  class when private / unclear / unreviewed, else not-relevant; refund-of
+  -> the purchase's class and formulas. An absolute parent formula becomes
+  a ratio. The three wire-fee rules are gone; the first batch was drafted
+  by a scratch script from reference numbers, same-day wires, incoming
+  wires and fees paired in date order (a greedy nearest-wire draft had
+  crossed the June pairs; cold review), and same-vendor equal-and-opposite pairs
+  (see README). Refunds offset their purchases in stage 50 by sign, as
+  verified on the Expedia pair (net 0.00 per person); a refund and a
+  purchase it fully refunds are left out of `relevant-without-receipt.csv`
+  since nothing net is claimed. The Expedia 73275912952075 pair (Signature
+  Inn Oakland, Oct 16-17, cancelled) got its document from Mail
+  (ruslanvs@yahoo.com Archive, "Refund status update", filed in
+  `shared/receipts/email/`, paired with both halves). Events (trip or
+  retreat membership) are the next relation, by rules with a date range,
+  not by this table; `pays` for transfer halves after that.
 - 2026-10-15: A deny on `Edit(~/Library/CloudStorage/Box-Box/**)` in
   `~/.claude/settings.json` blocked every edit here; the user removed it (an
   allow or `!` carve-out cannot override a `~/`-anchored deny).
@@ -581,9 +610,10 @@ Do not use any memory directory outside the repository.
    Jul, Arizona+Nevada Aug, Desert Hot Springs Sep, Dubai Dec).
 4. Receipts still missing on trips: the direct Azure Palm Hot Springs
    booking of 2025-09-09 ($336.00 plus the property charges on 09-10 to
-   09-12) has no receipt (user noted it); Expedia 73275912952075 (charged
-   and refunded 2025-10-17) has no download. `relevant-without-receipt.csv`
-   lists both.
+   09-12) has no receipt (user noted it); `relevant-without-receipt.csv`
+   lists it. (Expedia 73275912952075, Signature Inn Oakland, charged and
+   refunded 2025-10-17: settled 2026-10-15, the refund-status email is
+   filed and paired with both halves.)
 5. Photo receipts review with the user: the trip restaurants (Istanbul,
    Catalonia, Las Vegas, Sedona, Scottsdale, Lake Havasu, Bakersfield, San
    Jose, Palm Springs, Dubai) are `biz-meals` 50/50 (user 2026-10-14, Zinque

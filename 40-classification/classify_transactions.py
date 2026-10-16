@@ -62,6 +62,17 @@ files next to this script:
                                     with a tx_id rule is annotated in that rule's note, any
                                     other transaction or a receipt file here; a
                                     manual-receipts.csv row says only what the pairing needs.
+- manual-links.csv                  tx_id, related_to, relation, note: a transaction that
+                                    belongs to another one and takes its class from it.
+                                    "fee-of": a bank fee for that transaction, within -3..7
+                                    days on the same account, becomes biz-other-bank-fees
+                                    with the parent's formulas when the parent is business,
+                                    the parent's class when that is private, unclear or not
+                                    reviewed, otherwise not-relevant. "refund-of": money
+                                    back, at most the purchase, within 180 days on the same
+                                    account, takes the purchase's class and formulas. A linked
+                                    transaction is not matched against the rules (a tx_id
+                                    rule for it is an error) and cannot itself be a parent.
 
 Writes, next to this script:
 
@@ -135,6 +146,7 @@ RECEIPTS_FILE = STAGE_DIR / "manual-receipts.csv"
 RECEIPTS_OUT_FILE = STAGE_DIR / "receipts.csv"
 WITHOUT_RECEIPT_FILE = STAGE_DIR / "relevant-without-receipt.csv"
 NOTES_FILE = STAGE_DIR / "manual-notes.csv"
+LINKS_FILE = STAGE_DIR / "manual-links.csv"
 SOURCES_DIR = ROOT / "10-sources"
 
 CLASS_COLUMNS = ["class", "kind", "category", "subcategory", "form", "receipt_from", "note"]
@@ -144,6 +156,9 @@ UNREVIEWED_COLUMNS = ["counterparty", "count", "total_out", "total_in", "account
 RECEIPT_COLUMNS = ["receipt", "date", "vendor", "amount", "item", "tx_id", "note"]
 RECEIPTS_OUT_COLUMNS = RECEIPT_COLUMNS + ["tx_date", "tx_counterparty", "tx_amount", "tx_account", "tx_class", "notes"]
 NOTE_COLUMNS = ["tx_id", "receipt", "note"]
+LINK_COLUMNS = ["tx_id", "related_to", "relation", "note"]
+RELATIONS = {"fee-of": (-3, 7), "refund-of": (0, 180)}   # days from the related transaction to this one
+FEE_CLASS = "biz-other-bank-fees"
 AMOUNT_DIFFERS = "amount differs:"
 DATE_DIFFERS = "date differs:"
 RECEIPT_WINDOW = (-10, 40)                              # days from receipt date to transaction date
@@ -276,7 +291,7 @@ def evaluate(node, amount):
 
 
 def check_formulas(row, classes, where):
-    """Validate the formula cells against the class kind; return each person's compiled formula."""
+    """Validate the formula cells against the class kind (the text is evaluated per row later)."""
     kind = classes[row["class"]]["kind"]
     cells = [row[f"{p}_formula"] for p in PEOPLE]
     if kind not in SHARE_KINDS:
@@ -308,8 +323,9 @@ def load_rules(classes):
         seen.add(key)
         if row["tx_id"] and any(r["tx_id"] == row["tx_id"] for r in rules):
             raise StageError(f"{where}: a second rule for tx_id {row['tx_id']}; one transaction, one decision")
+        check_formulas(row, classes, where)
         rules.append({
-            "line": line, "class": row["class"], "formulas": check_formulas(row, classes, where),
+            "line": line, "class": row["class"],
             "ruslan_formula": row["ruslan_formula"], "elisa_formula": row["elisa_formula"],
             **{p: row[p] for p in PREDICATES},
             "pattern_re": compile_optional(row["pattern"], where, "pattern"),
@@ -400,6 +416,106 @@ def load_notes(by_id, receipts):
                 raise StageError(f"{where}: receipt {row['receipt']!r} is not a row of {RECEIPTS_FILE.name}, spelled as there")
             by_receipt[row["receipt"]].append(row["note"])
     return by_tx, by_receipt
+
+
+def load_links(by_id, rules):
+    """Read manual-links.csv: a transaction related to another one, whose class it then takes
+    its own from (see derive_from_links). Returns {child tx_id: [link rows]}."""
+    links, seen = defaultdict(list), set()
+    tx_rules = {r["tx_id"] for r in rules if r["tx_id"]}
+    for line, row in read_table(LINKS_FILE, LINK_COLUMNS):
+        where = f"{LINKS_FILE.name} line {line}"
+        if row["relation"] not in RELATIONS:
+            raise StageError(f"{where}: relation must be one of {sorted(RELATIONS)}, got {row['relation']!r}")
+        child, parent = by_id.get(row["tx_id"]), by_id.get(row["related_to"])
+        if child is None or parent is None or child is parent:
+            raise StageError(f"{where}: tx_id and related_to must be two different transactions in the data")
+        if (row["tx_id"], row["related_to"]) in seen:
+            raise StageError(f"{where}: duplicate of an earlier row")
+        seen.add((row["tx_id"], row["related_to"]))
+        if child["account"] != parent["account"]:
+            raise StageError(f"{where}: {row['tx_id']} and {row['related_to']} are on different accounts")
+        days = (date.fromisoformat(child["date"]) - date.fromisoformat(parent["date"])).days
+        low, high = RELATIONS[row["relation"]]
+        if not low <= days <= high:
+            raise StageError(f"{where}: {row['tx_id']} is {days:+d} days from {row['related_to']}, outside {low}..{high} for {row['relation']}")
+        c, p = Decimal(child["amount"]), Decimal(parent["amount"])
+        if row["relation"] == "fee-of" and c >= 0:
+            raise StageError(f"{where}: a fee is money out, {row['tx_id']} is {c}")
+        if row["relation"] == "refund-of" and not (c > 0 > p and c <= -p):
+            raise StageError(f"{where}: a refund is money in, at most what the purchase took out ({c} vs {p})")
+        if row["tx_id"] in tx_rules:
+            raise StageError(f"{where}: {row['tx_id']} takes its class from the link; remove its tx_id rule")
+        row["_line"] = line
+        links[row["tx_id"]].append(row)
+    for child, group in links.items():
+        if any(l["related_to"] in links for l in group):
+            raise StageError(f"{LINKS_FILE.name} line {group[0]['_line']}: {child} is related to a transaction that is itself related to another")
+        if len({l["relation"] for l in group}) > 1:
+            raise StageError(f"{LINKS_FILE.name} line {group[0]['_line']}: {child} has rows with different relations")
+    back = defaultdict(Decimal)
+    for group in links.values():
+        for link in group:
+            if link["relation"] == "refund-of":
+                back[link["related_to"]] += Decimal(by_id[link["tx_id"]]["amount"])
+    for parent, total in back.items():
+        if total > -Decimal(by_id[parent]["amount"]):
+            raise StageError(f"{LINKS_FILE.name}: the refunds of {parent} add up to {total}, more than its {by_id[parent]['amount']}")
+    return links
+
+
+def derived_formula(parent, person):
+    """The parent's formula for the child: as written when it scales with amount, else the parent's ratio."""
+    text = parent[f"{person}_formula"]
+    if not text or "amount" in text:
+        return text
+    return f"=amount*{parent[f'{person}_amount']}/{abs(Decimal(parent['amount']))}"
+
+
+def derive_from_links(by_id, links, classes):
+    """Class and formulas of a linked transaction from the one it relates to. A refund takes
+    the purchase's class and formulas, so it nets the right expense. A fee is a fee: FEE_CLASS
+    with the parent's formulas when the parent is business, the parent's class when that is
+    private, unclear or not yet reviewed, otherwise not-relevant."""
+    for child_id, group in links.items():
+        child, derived = by_id[child_id], set()
+        for link in group:
+            parent = by_id[link["related_to"]]
+            if link["relation"] == "refund-of":
+                cls = parent["class"]
+            elif parent["class"] and classes[parent["class"]]["kind"] in SHARE_KINDS:
+                cls = FEE_CLASS
+            elif parent["class"] in ("priv-other-unrelated", "unclear", ""):
+                cls = parent["class"]
+            else:
+                cls = "not-relevant"
+            shares = bool(cls) and classes[cls]["kind"] in SHARE_KINDS
+            formulas = {p: derived_formula(parent, p) if shares else "" for p in PEOPLE}
+            derived.add((cls, tuple(formulas[p] for p in PEOPLE)))
+        if len(derived) > 1:
+            raise StageError(f"{LINKS_FILE.name} line {group[0]['_line']}: the transactions {child_id} relates to disagree: {sorted(derived)}")
+        child["class"] = cls
+        child["class_rule"] = ", ".join(f"{l['relation']} {l['related_to']}" for l in group)
+        apply_formulas(child, formulas, f"{LINKS_FILE.name} line {group[0]['_line']}")
+        child["_state"] = state_of(child, classes)
+        child["_link_notes"] = [l["note"] for l in group if l["note"]]
+
+
+def apply_formulas(row, formulas, where):
+    """Write the row's formula cells and compute each person's amount from them."""
+    amount, filed = abs(Decimal(row["amount"])), {}
+    for p in PEOPLE:
+        row[f"{p}_formula"], row[f"{p}_amount"] = formulas[p], ""
+        if formulas[p]:
+            try:
+                filed[p] = evaluate(parse_formula(formulas[p], where)[0], amount).quantize(AMOUNT_PLACES)
+            except ArithmeticError as error:
+                raise StageError(f"{where}: {p}_formula fails on {row['tx_id']}: {error!r}")
+            row[f"{p}_amount"] = format(filed[p].normalize(), "f")
+    total = sum(filed.values(), Decimal(0))
+    if filed and (min(filed.values()) < 0 or total > amount or (amount and not total)):
+        raise StageError(f"{where}: filed amounts {row['ruslan_amount'] or 0} / {row['elisa_amount'] or 0} "
+                         f"on {row['tx_id']} must be positive and at most {amount} together")
 
 
 def load_receipts(by_id):
@@ -511,30 +627,22 @@ def main():
         raise StageError(f"{RULES_FILE.name}: tx_ids not in the data: {unknown}")
     receipts = load_receipts(by_id)
     notes_by_tx, notes_by_receipt = load_notes(by_id, receipts)
+    links = load_links(by_id, rules)
 
     for position, row in enumerate(rows):
         row["_position"] = position
-        rule = pick_rule(row, index)
+        rule = None if row["tx_id"] in links else pick_rule(row, index)   # a linked row's class is derived below
         row["class"] = rule["class"] if rule else ""
         row["class_rule"] = describe(rule) if rule else ""
-        amount, filed = abs(Decimal(row["amount"])), {}
-        for p in PEOPLE:
-            row[f"{p}_formula"] = rule[f"{p}_formula"] if rule else ""
-            row[f"{p}_amount"] = ""
-            if rule and rule["formulas"][p] is not None:
-                try:
-                    filed[p] = evaluate(rule["formulas"][p], amount).quantize(AMOUNT_PLACES)
-                except ArithmeticError as error:
-                    raise StageError(f"{RULES_FILE.name} line {rule['line']}: {p}_formula fails on {row['tx_id']}: {error!r}")
-                row[f"{p}_amount"] = format(filed[p].normalize(), "f")
-        total = sum(filed.values(), Decimal(0))
-        if filed and (min(filed.values()) < 0 or total > amount or (amount and not total)):
-            raise StageError(f"{RULES_FILE.name} line {rule['line']}: filed amounts {row['ruslan_amount'] or 0} / "
-                             f"{row['elisa_amount'] or 0} on {row['tx_id']} must be positive and at most {amount} together")
+        apply_formulas(row, {p: rule[f"{p}_formula"] if rule else "" for p in PEOPLE},
+                       f"{RULES_FILE.name} line {rule['line']}" if rule else RULES_FILE.name)
         row["_state"] = state_of(row, classes)
         row["receipt"] = ""
-        own = [rule["note"]] if rule and rule["tx_id"] and rule["note"] else []   # a tx_id rule's note is the row's note
-        row["notes"] = " | ".join(own + notes_by_tx.get(row["tx_id"], []))
+        row["_link_notes"] = []
+        row["_own_note"] = [rule["note"]] if rule and rule["tx_id"] and rule["note"] else []   # a tx_id rule's note is the row's note
+    derive_from_links(by_id, links, classes)
+    for row in rows:
+        row["notes"] = " | ".join(row["_own_note"] + row["_link_notes"] + notes_by_tx.get(row["tx_id"], []))
 
     for receipt in receipts:
         receipt["notes"] = " | ".join(notes_by_receipt.get(receipt["receipt"], []))
@@ -545,7 +653,15 @@ def main():
                            tx_account=tx["account"], tx_class=tx["class"])
     receipts.sort(key=lambda r: (bool(r["tx_id"]), r["date"], r["receipt"], r["tx_id"]))
     write_rows(RECEIPTS_OUT_FILE, receipts, RECEIPTS_OUT_COLUMNS)
-    without = [r for r in rows if r["_state"] == "relevant" and not r["receipt"] and needs_receipt(r, classes)]
+    refunded = defaultdict(Decimal)                      # a refund and a purchase it fully refunds claim nothing net
+    for child, group in links.items():
+        for link in group:
+            if link["relation"] == "refund-of":
+                refunded[link["related_to"]] += Decimal(by_id[child]["amount"])
+    settled = {child for child, group in links.items() if group[0]["relation"] == "refund-of"}
+    settled |= {parent for parent, back in refunded.items() if back == -Decimal(by_id[parent]["amount"])}
+    without = [r for r in rows if r["_state"] == "relevant" and not r["receipt"] and needs_receipt(r, classes)
+               and r["tx_id"] not in settled]
     totals = defaultdict(Decimal)
     for r in without:
         totals[(r["class"], r["counterparty"])] += abs(Decimal(r["amount"]))
@@ -604,6 +720,7 @@ def main():
           f"{len(without)} tax-relevant rows that expect a receipt and have none")
     log(f"Notes: {sum(map(len, notes_by_tx.values()))} on transactions, "
         f"{sum(map(len, notes_by_receipt.values()))} on receipt files")
+    log("Links: " + ", ".join(f"{sum(1 for g in links.values() for l in g if l['relation'] == rel)} {rel}" for rel in RELATIONS))
     log(f"Wrote {OUTPUT_FILE.relative_to(ROOT)}, {BY_DATE_FILE.relative_to(ROOT)}, {UNREVIEWED_FILE.relative_to(ROOT)}, "
           f"{RECEIPTS_OUT_FILE.relative_to(ROOT)} and {WITHOUT_RECEIPT_FILE.relative_to(ROOT)}")
     open_items = counts["unreviewed"] + counts["unclear"] + len(todo) + warnings
