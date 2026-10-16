@@ -517,6 +517,21 @@ Do not use any memory directory outside the repository.
   `shared/receipts/email/`, paired with both halves). Events (trip or
   retreat membership) are the next relation, by rules with a date range,
   not by this table; `pays` for transfer halves after that.
+- 2026-10-15: Second review batch (user, case by case): eDreams, FenbenLab,
+  Get Nektr, Ketone-IQ, Fullscript orders, Chase Account 2921, Micro
+  Center (but the adapter's tx_id rule), mobile check deposits and the
+  Islamic Center's monthly $320/$100 Citi debits are `not-relevant`; the
+  Islamic Center's other lines are donations; EGL Ship and every Zelle
+  with an individual on the Schwab account are `priv-other-unrelated` (a
+  Schwab-only rule where the person also appears on another account);
+  Fullscript payouts on Citi checking are Elisa's `biz-income-receipts`.
+  Passenger names on every airline charge, in `manual-notes.csv` from the
+  descriptions, the e-tickets and two emails found in Mail and filed
+  (Emirates itinerary CZERBJ with four e-tickets, Southwest A8TZTP):
+  the Emirates $11,645.12 is Diana, Sofiya, Deni and Adam only, no
+  Ruslan or Elisa, so its 50/50 business draft needs correcting; Turkish
+  is Ruslan and Elisa; flydubai all six; Qatar's 06-17 and 08-27 charges
+  have no passenger anywhere. Unclear rows 143 -> 39.
 - 2026-10-15: A deny on `Edit(~/Library/CloudStorage/Box-Box/**)` in
   `~/.claude/settings.json` blocked every edit here; the user removed it (an
   allow or `!` carve-out cannot override a `~/`-anchored deny).
@@ -555,31 +570,33 @@ Do not use any memory directory outside the repository.
    TODO rules, `classified-transactions.csv` the unclear rows first):
    a. Money in from individuals, one decision per source (the incoming
       wires and their fees are `priv-other-unrelated` since 2026-10-15):
-      Zelle on the
-      Schwab account (Ekaterina Konovalova $3,460, Galina Shubik $2,140,
-      Maxim Korablev $625, Lyudmyla Maltseva $250, Tatiana Li $200),
-      PayPal transfers $9,023, mobile check deposits $228, Unum $1,275:
-      income, gifts, repayments or private like the wires? (Christina Yi,
-      Bagila Orazaliyeva, Dandelion and cash deposits settled 2026-10-15.)
-   b. Money out, unexplained: transfers to Chase accounts 2921 / 9711 /
-      3191 ($2,182; 1123 is a family member's account and `excl-transfer`
-      since 2026-10-15, are these the same?); Zelle to 713-992-7565
-      $1,000; Viktoriia Korneeva $90. (Citi "Transfer to", the checks and
-      the $40 wire fee settled 2026-10-15; Victor Babalau wires settled
+      PayPal transfers $9,023 and Unum $1,275: income, gifts, repayments
+      or private like the wires? (Zelle with individuals on the Schwab
+      account is private since 2026-10-15; Christina Yi, Bagila
+      Orazaliyeva, Dandelion, cash and mobile check deposits settled.)
+   b. Money out, unexplained: transfers to Chase accounts 9711 / 3191
+      ($1,692; 1123 is `excl-transfer`, 2921 `not-relevant`, both
+      2026-10-15); Zelle to 713-992-7565 $1,000; Amprenta LLC $300.
+      (Citi "Transfer to", the checks, the $40 wire fee and Viktoriia
+      Korneeva settled 2026-10-15; Victor Babalau wires settled
       2026-10-15, no receipt or invoice filed yet.)
    c. Elisa's practice (Apex Energetics is `priv-other-unrelated` since
-      2026-10-15, Easyship too): Fullscript $8,603 out and payouts in,
-      EGL Ship $709, Uline $38, the Schwab supplement vendors
-      ($1,391 across P-Sciences, Get Nektr, Ketone-IQ, Sanare Lab,
-      FenbenLab, Kono Nutrition, Renue By Science; Queen of the Thrones is
-      Elisa's own health products, `ded-medical-supplements`, 2026-10-15),
-      Spotlight Humanity $107, Amprenta $300.
-   d. Islamic Center of Irvine recurring debits $5,510: tuition/classes or
-      donations (the receipted lines are already donations).
-   e. Flights: Qatar Airways $8,586, Spirit $293, Southwest $193, eDreams
-      $26 (whose trips?); Emirates and flydubai shares (family tickets on
-      the Dubai business trip); Delta (Sofiya's ticket).
-   f. Devices: Micro Center $490 (June); Apple Store settled 2026-10-15.
+      2026-10-15, Easyship and EGL Ship too; Fullscript settled
+      2026-10-15: orders unrelated, Citi payouts Elisa's income): Uline
+      $38, the remaining Schwab supplement vendors ($888 across
+      P-Sciences, Sanare Lab, Kono Nutrition, Renue By Science; Queen of
+      the Thrones is `ded-medical-supplements`, Get Nektr, Ketone-IQ and
+      FenbenLab unrelated, 2026-10-15), Spotlight Humanity $107.
+   d. Islamic Center of Irvine: settled 2026-10-15 (monthly $320/$100
+      unrelated, the rest donations).
+   e. Flights, passengers now in each row's notes (2026-10-15): Qatar
+      Airways $8,586 (Malika Denilova DOH-ALA on 08-26; the 06-17 and
+      08-27 charges name nobody and have no confirmation); Spirit (Diana,
+      Sofiya, Ruslan); Southwest $193 (Diana, Dec 20); Emirates $11,645 =
+      the four children's tickets only, still a 50/50 business draft to
+      correct; flydubai (all six, Dubai-Moscow); Delta (Sofiya). eDreams
+      settled as unrelated.
+   f. Devices: settled 2026-10-15 (Micro Center unrelated but the adapter).
    g. California DMV: settled 2026-10-15 ($75 vehicle license fee of the
       personal car, Schedule A; `deductions-by-counterparty.csv`).
    h. The 146 TODO rules in `classification.log`: 20 from 2024 (hotels
