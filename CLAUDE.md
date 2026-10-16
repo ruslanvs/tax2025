@@ -27,9 +27,8 @@ Do not use any memory directory outside the repository.
   class from the related transaction. Relations are a closed list, each
   validated and acted on; a relation nobody acts on is a note.
 - Classify transactions relevant to the tax return; everything else gets the
-  single class `not-relevant` (no personal taxonomy). Blank = not reviewed yet.
-  One exception: `priv-other-unrelated` (kind `not-relevant`) for private
-  money with individuals, summed in stage 50 for the user's own records.
+  single class `not-relevant` (no personal taxonomy, private money with
+  individuals included). Blank = not reviewed yet.
 - Donations come from the transaction data like everything else; receipts in
   `10-sources/shared/donation-receipts/` are support. `manual-donations.csv`
   is only for donations with a receipt but no bank line. The totals stage
@@ -613,6 +612,16 @@ Do not use any memory directory outside the repository.
   1123 alone), card payments to +4,496.18 (Synchrony $1,029.24, a card not
   in the data, and a Chase card gap of $3,466.94); Ruslan's business total
   +5,014.92 provisional.
+- 2026-10-15: `priv-other-unrelated` dropped in favour of `not-relevant`
+  (user: not ready to decide how private money should be told apart). Its
+  32 rules now say `not-relevant` with their notes kept ("private money
+  with an individual", the Schwab Zelle rule notes), so the distinction can
+  be rebuilt from the notes if it is wanted again; three Schwab-scoped
+  rules that only repeated their counterparty's `not-relevant` default
+  went (Korableva, Uzilevskiy, Shishkin; Korneeva's stays, her default is
+  `unclear`). Stage 50 no longer writes `private-by-counterparty.csv`; a
+  fee of a private transaction is `not-relevant` like any other fee of a
+  non-business line. The earlier entries above name the class as it was.
 
 ## Facts for later stages
 
@@ -652,7 +661,7 @@ Do not use any memory directory outside the repository.
    rule in `manual-classification-rules.csv`; `classification.log` lists the
    TODO rules, `classified-transactions.csv` the unclear rows first):
    a. Money in from individuals, one decision per source (the incoming
-      wires and their fees are `priv-other-unrelated` since 2026-10-15):
+      wires and their fees are `not-relevant`, see the 2026-10-15 entries):
       PayPal transfers $9,023 and Unum $1,275: income, gifts, repayments
       or private like the wires? (Zelle with individuals on the Schwab
       account is private since 2026-10-15; Christina Yi, Bagila
@@ -663,7 +672,7 @@ Do not use any memory directory outside the repository.
       (Citi "Transfer to", the checks, the $40 wire fee and Viktoriia
       Korneeva settled 2026-10-15; Victor Babalau wires settled
       2026-10-15, no receipt or invoice filed yet.)
-   c. Elisa's practice (Apex Energetics is `priv-other-unrelated` since
+   c. Elisa's practice (Apex Energetics is private, `not-relevant` since
       2026-10-15, Easyship and EGL Ship too; Fullscript settled
       2026-10-15: orders unrelated, Citi payouts Elisa's income): Uline
       $38, the remaining Schwab supplement vendors ($888 across

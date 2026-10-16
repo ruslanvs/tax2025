@@ -67,8 +67,8 @@ files next to this script:
                                     "fee-of": a bank fee for that transaction, within -3..7
                                     days on the same account, becomes biz-other-bank-fees
                                     with the parent's formulas when the parent is business,
-                                    the parent's class when that is private, unclear or not
-                                    reviewed, otherwise not-relevant. "refund-of": money
+                                    the parent's class when that is unclear or not reviewed,
+                                    otherwise not-relevant. "refund-of": money
                                     back, at most the purchase, within 180 days on the same
                                     account, takes the purchase's class and formulas.
                                     "part-of": an add-on charge for the related purchase (a
@@ -482,7 +482,7 @@ def derive_from_links(by_id, links, classes):
     """Class and formulas of a linked transaction from the one it relates to. A refund or a
     part (an add-on charge) takes the purchase's class and formulas. A fee is a fee: FEE_CLASS
     with the parent's formulas when the parent is business, the parent's class when that is
-    private, unclear or not yet reviewed, otherwise not-relevant."""
+    unclear or not yet reviewed, otherwise not-relevant."""
     for child_id, group in links.items():
         child, derived = by_id[child_id], set()
         for link in group:
@@ -491,7 +491,7 @@ def derive_from_links(by_id, links, classes):
                 cls = parent["class"]
             elif parent["class"] and classes[parent["class"]]["kind"] in SHARE_KINDS:
                 cls = FEE_CLASS
-            elif parent["class"] in ("priv-other-unrelated", "unclear", ""):
+            elif parent["class"] in ("unclear", ""):
                 cls = parent["class"]
             else:
                 cls = "not-relevant"

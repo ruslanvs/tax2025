@@ -240,10 +240,8 @@ and other non-events, `not-relevant` for lines evaluated as having no effect
 on the return (personal spending is personal only if it is not deductible;
 one rule per counterparty, no finer taxonomy), and `unclear` for lines
 evaluated but pending information, with the question in the rule note.
-One class of kind `not-relevant` is named on its own: `priv-other-unrelated`,
-private money with individuals (loans, repayments, purchases for others)
-that has no effect on the return but is summed in stage 50 for the user's
-own bookkeeping. The kind is what the scripts act on (shares, relevance,
+Private money with individuals (loans, repayments, purchases for others) is
+`not-relevant` like any other line without an effect on the return. The kind is what the scripts act on (shares, relevance,
 the review verdict); category and subcategory only label the reports. A
 blank class means not yet reviewed, so the review is done when no blanks
 remain. The
@@ -301,9 +299,8 @@ which stage 40 derives its class:
 - `fee-of`: a bank fee for the related transaction (within 3 days before
   to 7 days after it, same account). A fee is a fee: it becomes
   `biz-other-bank-fees` with the related transaction's formulas when that
-  is business, keeps the related class when that is `priv-other-unrelated`
-  (so the private net stays right), `unclear` or not yet reviewed, and is
-  `not-relevant` otherwise.
+  is business, keeps the related class when that is `unclear` or not yet
+  reviewed, and is `not-relevant` otherwise.
 - `refund-of`: money back for the related purchase (at most its amount,
   within 180 days, same account) takes the purchase's class and formulas,
   so it nets the right expense whatever the vendor's rule says.
@@ -473,8 +470,7 @@ counterparty; each class should net to zero once every account is in the
 data, and the run warns while one does not. Payments on a loan outside the
 data (the Tower Honda car loan, the SST personal loan) are `not-relevant`,
 not `excl-loan-payment`.
-`private-by-counterparty.csv` sums the `priv-other-unrelated` rows (in, out,
-net per person); it feeds nothing on the return. Groups sort by
+Groups sort by
 class order where they have a class, then total descending. Unreviewed and
 `unclear` rows feed nothing: while any exist the run ends with
 `PROVISIONAL`, otherwise `FINAL`; TODO notes and warnings are stage 40's
