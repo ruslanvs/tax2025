@@ -62,6 +62,13 @@ statement fill:
   `date,charity,amount,evidence,note`, for donations with a receipt in
   `donation-receipts/` but no matching bank line.
 
+Elisa's Stripe account is documented in `10-sources/elisa/stripe/`: the
+balance summary for the year as downloaded from the Stripe dashboard
+(Reports > Balance summary), as CSV and PDF, and
+`manual-stripe-activity.csv` (`category,count,gross,fee,net,note`), the
+PDF's "Balance change from activity" and "Payouts" tables transcribed, since
+the CSV carries only the totals. Stage 50 files the Stripe income from it.
+
 Business trips for the mileage deduction live in
 `10-sources/shared/manual-trips.csv`, one row per driven leg: `trip`, `date`,
 `from`, `to`, `miles`, `geocoded`, `route`, `stays`, `ruslan_share`,
@@ -235,8 +242,9 @@ specificity is the number of predicates set, and `tx_id` outranks everything.
 Among equally specific rules, one naming a counterparty wins outright over
 one that does not; rules still tied after that must agree on class and formulas
 or the run stops. Read in practice: "Chipotle -> not-relevant" (one
-predicate) is the everyday default; "Stripe, direction=in -> income" (two)
-refines it for deposits; a `tx_id` rule decides one transaction regardless.
+predicate) is the everyday default; "Fullscript, direction=out ->
+not-relevant" (two) refines a vendor for its orders; a `tx_id` rule decides
+one transaction regardless.
 A rule with only pattern, account or direction predicates is legal and is
 tested against every row, so one with two predicates outranks every
 one-predicate counterparty default it matches: add such rules deliberately.
@@ -410,7 +418,16 @@ Schedule C and `total` is entered nowhere. Business classes
 feed four files at increasing coarseness, `business-by-counterparty.csv`,
 `business-by-subcategory.csv` (one row per class, with its form line),
 `business-by-category.csv` and `business-by-person.csv`, which holds only
-the two figures that go on the returns. `donations-by-counterparty.csv` adds
+the two figures that go on the returns. `business-income-by-counterparty.csv`
+holds the business income as money received, each person's column being
+their Schedule C line 1. Stripe enters from its report, not the bank (see
+"Sources"): the gross charges as income, the customer refunds as
+`biz-other-refunds` and every Stripe fee as `biz-other-processor-fees`,
+all the owner's, so line 1 matches what a 1099-K would report; the run
+stops unless the report adds up to the downloaded summary, the balance is
+zero at both ends of the year, and its payouts equal the Stripe lines in
+the bank data (`excl-processor-payout`) in count and amount. Other income
+(Fullscript) is the bank lines as received. `donations-by-counterparty.csv` adds
 the rows of `10-sources/shared/manual-donations.csv` (a 2025 date, whole
 cents, the charity, and the receipt file under `10-sources/` in `evidence`;
 a row that repeats a bank donation is an error) and counts how many rows

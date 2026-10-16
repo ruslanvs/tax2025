@@ -14,6 +14,9 @@ Conventions:
 - Only rows whose class kind is `business` feed the business files, `ded-donations`
   the donations file, `ded-medical-*` the medical file. Unreviewed and `unclear` rows
   feed nothing; while any exist the run says the totals are PROVISIONAL.
+- Stripe is filed from its balance summary, not from the bank: gross charges as income, the
+  refunds and every Stripe fee as expenses, all the owner's (the folder under 10-sources).
+  The Stripe bank lines (excl-processor-payout) only reconcile it; see load_stripe.
 - Groups sort by class order in manual-classes.csv where the group has a class, then by
   total descending.
 - Transfers between our own accounts (`excl-transfer`) should net to zero once every
@@ -30,6 +33,10 @@ Writes, next to this script:
 - business-by-category.csv       category, count, total, ruslan, elisa
 - business-by-subcategory.csv    category, subcategory, class, form, count, total, ruslan, elisa
 - business-by-counterparty.csv   category, subcategory, class, counterparty, count, total, ruslan, elisa
+- business-income-by-counterparty.csv
+                                 class, form, counterparty, count, total, ruslan, elisa for
+                                 business-income rows, shown as money received (a debit
+                                 reduces it); each person's figure is Schedule C line 1
 - donations-by-counterparty.csv  counterparty, count, total, with_receipt (rows that name a
                                  receipt), manual (rows from manual-donations.csv)
 - medical-by-counterparty.csv    category, subcategory, class, counterparty, count, total
@@ -64,12 +71,22 @@ CLASSIFIED_FILE = ROOT / "40-classification" / "classified-transactions.csv"
 CLASSES_FILE = ROOT / "40-classification" / "manual-classes.csv"
 MANUAL_DONATIONS_FILE = ROOT / "10-sources" / "shared" / "manual-donations.csv"
 MANUAL_TRIPS_FILE = ROOT / "10-sources" / "shared" / "manual-trips.csv"
+STRIPE_OWNER = "elisa"                                  # the folder's owner is the Stripe account's
+STRIPE_DIR = ROOT / "10-sources" / STRIPE_OWNER / "stripe"
+STRIPE_ACTIVITY_FILE = STRIPE_DIR / "manual-stripe-activity.csv"
+STRIPE_SUMMARY_GLOB = "Balance_Summary_USD_*.csv"
+STRIPE_ACTIVITY_COLUMNS = ["category", "count", "gross", "fee", "net", "note"]
+STRIPE_SUMMARY_COLUMNS = ["category", "description", "net_amount", "currency"]
+STRIPE_CATEGORIES = ["Charge", "Refund", "Advance", "Advance Funding", "Fee", "Payout"]
+STRIPE_PAYOUT_CLASS = "excl-processor-payout"
+STRIPE_INCOME_CLASS, STRIPE_REFUND_CLASS, STRIPE_FEE_CLASS = "biz-income-receipts", "biz-other-refunds", "biz-other-processor-fees"
 
 OUTPUTS = {
     "business-by-person": ["ruslan", "elisa"],
     "business-by-category": ["category", "count", "total", "ruslan", "elisa"],
     "business-by-subcategory": ["category", "subcategory", "class", "form", "count", "total", "ruslan", "elisa"],
     "business-by-counterparty": ["category", "subcategory", "class", "counterparty", "count", "total", "ruslan", "elisa"],
+    "business-income-by-counterparty": ["class", "form", "counterparty", "count", "total", "ruslan", "elisa"],
     "donations-by-counterparty": ["counterparty", "count", "total", "with_receipt", "manual"],
     "medical-by-counterparty": ["category", "subcategory", "class", "counterparty", "count", "total"],
     "deductions-by-counterparty": ["category", "subcategory", "class", "form", "counterparty", "count", "total", "notes"],
@@ -216,12 +233,77 @@ def aggregate(rows, key_fields, sums, classes):
     for row in rows:
         key = tuple(row[f] for f in key_fields)
         g = groups.setdefault(key, {**{f: row[f] for f in key_fields}, "count": 0, **{c: 0 for c in sums}})
-        g["count"] += 1
+        g["count"] += row.get("_count", 1)              # a processor report line stands for many transactions
         for column, fn in sums.items():
             g[column] += fn(row)
     value = next(iter(sums))
     order = lambda g: (classes[g["class"]]["_order"] if "class" in g else 0, -g[value], *(g[f] for f in key_fields))
     return sorted(groups.values(), key=order)
+
+
+def load_stripe(rows, classes):
+    """Rows for the return from the Stripe balance summary, checked against the download and the bank.
+
+    manual-stripe-activity.csv transcribes the PDF's activity table (the downloaded CSV has only
+    the totals). Checks: each line's gross + fee = net; the lines add up to the downloaded CSV's
+    activity before fees, fees and activity; the balance is zero at both ends of the year (so
+    no charge of one year is paid out in another); the advance nets to zero; payouts equal the
+    activity and the Stripe lines in the bank data, in count and amount. Returns one row per
+    figure: gross charges as income, the refunds and all fees as expenses, the owner's in full.
+    """
+    summaries = sorted(STRIPE_DIR.glob(STRIPE_SUMMARY_GLOB))
+    if len(summaries) != 1:
+        raise StageError(f"expected one {STRIPE_SUMMARY_GLOB} in {STRIPE_DIR.relative_to(ROOT)}, found {len(summaries)}")
+    summary = {}
+    for row in read_csv(summaries[0], STRIPE_SUMMARY_COLUMNS):
+        summary[row["category"]] = money(row["net_amount"], f"{summaries[0].name} {row['category']}")
+    for key in ("starting_balance", "ending_balance"):
+        if summary.get(key) != 0:
+            raise StageError(f"{summaries[0].name}: {key} is {summary.get(key)}, not 0; a balance carried across the year needs handling")
+
+    where = STRIPE_ACTIVITY_FILE.name
+    lines = {}
+    for n, row in enumerate(read_csv(STRIPE_ACTIVITY_FILE, STRIPE_ACTIVITY_COLUMNS), 2):
+        if row["category"] not in STRIPE_CATEGORIES or row["category"] in lines:
+            raise StageError(f"{where} line {n}: category must be one of {STRIPE_CATEGORIES}, once each, got {row['category']!r}")
+        if not row["count"].isdigit():
+            raise StageError(f"{where} line {n}: count {row['count']!r} must be a whole number")
+        gross, fee, net = (money(row[c], f"{where} line {n} {c}") for c in ("gross", "fee", "net"))
+        if gross + fee != net:
+            raise StageError(f"{where} line {n}: gross {gross} + fee {fee} is not net {net}")
+        lines[row["category"]] = {"count": int(row["count"]), "gross": gross, "fee": fee, "net": net}
+    zero = {"count": 0, "gross": Decimal(0), "fee": Decimal(0), "net": Decimal(0)}
+    get = lambda c: lines.get(c, zero)
+    activity = [c for c in lines if c != "Payout"]
+    checks = [
+        ("activity before fees", sum(get(c)["gross"] for c in activity if c != "Fee"), summary.get("activity_gross")),
+        ("fees", sum(get(c)["fee"] for c in activity) + get("Fee")["gross"], summary.get("activity_fee")),
+        ("payout fees", get("Payout")["fee"], summary.get("payouts_fee")),
+        ("activity", sum(get(c)["net"] for c in activity), summary.get("activity")),
+        ("payouts", -get("Payout")["net"], summary.get("payouts")),
+        ("advance net", get("Advance")["net"] + get("Advance Funding")["net"], Decimal(0)),
+    ]
+    checks += [(f"{c} fee", get(c)["fee"], Decimal(0)) for c in ("Advance", "Advance Funding", "Fee", "Payout")]  # unfiled else
+    bank = [r for r in rows if r["class"] == STRIPE_PAYOUT_CLASS and r["counterparty"] == "Stripe"]
+    checks += [("payouts in the bank data", sum((money(r["amount"], r["tx_id"]) for r in bank), Decimal(0)), get("Payout")["net"]),
+               ("payout count in the bank data", len(bank), get("Payout")["count"])]
+    for name, ours, theirs in checks:
+        if ours != theirs:
+            raise StageError(f"Stripe {name}: {where} and the bank give {ours}, {summaries[0].name} or the report gives {theirs}")
+
+    def figure(cls, amount, count, label):
+        filed = f"{abs(amount)}"
+        return {"class": cls, "counterparty": "Stripe", "amount": f"{amount}", "tx_id": f"{where} {label}",
+                "ruslan_amount": filed if STRIPE_OWNER == "ruslan" else "", "elisa_amount": filed if STRIPE_OWNER == "elisa" else "",
+                "receipt": str(summaries[0].relative_to(ROOT / "10-sources")), "notes": "", "_count": count,
+                **{k: classes[cls][k] for k in ("category", "subcategory", "form")}}
+    figures = [figure(STRIPE_INCOME_CLASS, get("Charge")["gross"], get("Charge")["count"], "Charge gross")]
+    if get("Refund")["gross"]:
+        figures.append(figure(STRIPE_REFUND_CLASS, get("Refund")["gross"], get("Refund")["count"], "Refund"))
+    fees = get("Charge")["fee"] + get("Refund")["fee"] + get("Fee")["gross"]
+    if fees:
+        figures.append(figure(STRIPE_FEE_CLASS, fees, get("Charge")["count"] + get("Fee")["count"], "fees"))
+    return figures
 
 
 def main():
@@ -241,8 +323,9 @@ def main():
             row["subcategory"] = classes[row["class"]]["subcategory"]
             row["form"] = classes[row["class"]]["form"]
     spent = lambda r: -money(r["amount"], r["tx_id"])
+    stripe = load_stripe(rows, classes)
 
-    business = [r for r in rows if r["class"] and classes[r["class"]]["kind"] == "business"]
+    business = [r for r in rows + stripe if r["class"] and classes[r["class"]]["kind"] == "business"]
     sums = {"total": spent, "ruslan": lambda r: filed(r, "ruslan"), "elisa": lambda r: filed(r, "elisa")}
     written = [
         write("business-by-person", [{k: g[k] for k in ("ruslan", "elisa")} for g in aggregate(business, [], sums, classes)]),
@@ -250,6 +333,10 @@ def main():
         write("business-by-subcategory", aggregate(business, ["category", "subcategory", "class", "form"], sums, classes)),
         write("business-by-counterparty", aggregate(business, ["category", "subcategory", "class", "counterparty"], sums, classes)),
     ]
+
+    income = [r for r in rows + stripe if r["class"] and classes[r["class"]]["kind"] == "business-income"]
+    income_sums = {"total": lambda r: -spent(r), "ruslan": lambda r: -filed(r, "ruslan"), "elisa": lambda r: -filed(r, "elisa")}
+    written.append(write("business-income-by-counterparty", aggregate(income, ["class", "form", "counterparty"], income_sums, classes)))
 
     donations = [r for r in rows if r["class"] == "ded-donations"]
     for row in donations:
@@ -317,8 +404,10 @@ def main():
 
     sum_of = lambda rs, fn: sum((fn(r) for r in rs), Decimal(0))
     ruslan, elisa = sum_of(business, lambda r: filed(r, "ruslan")), sum_of(business, lambda r: filed(r, "elisa"))
-    log(f"Business: {len(business)} rows, spent {sum_of(business, spent):,.2f}; "
+    log(f"Business: {sum(r.get('_count', 1) for r in business)} items, spent {sum_of(business, spent):,.2f}; "
           f"Ruslan {ruslan:,.2f}, Elisa {elisa:,.2f}, the rest is personal")
+    log(f"Business income: {sum(r.get('_count', 1) for r in income)} items, received {sum_of(income, lambda r: -spent(r)):,.2f}; "
+        f"Ruslan {sum_of(income, lambda r: -filed(r, 'ruslan')):,.2f}, Elisa {sum_of(income, lambda r: -filed(r, 'elisa')):,.2f}")
     log(f"Donations: {len(donations)} rows, {sum_of(donations, spent):,.2f}; Medical: {len(medical)} rows, {sum_of(medical, spent):,.2f}; "
         f"other deductions: {len(other)} rows, {sum_of(other, spent):,.2f}")
     log(f"Mileage: {len(by_trip)} trips, {sum(t['miles'] for t in by_trip)} miles in {TAX_YEAR}; Ruslan {miles['ruslan']:,.0f}, "

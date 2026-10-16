@@ -556,6 +556,29 @@ Do not use any memory directory outside the repository.
   what the advisory work is and why her travel is Ruslan's expense, since
   a third party's travel paid by the business needs its own business
   purpose on record.
+- 2026-10-15: Stripe is Elisa's practice income (user), not Ruslan's as
+  the 2024-derived rule had it, and it is filed gross, as a 1099-K would
+  report it (user's choice, to avoid contradicting one). No 1099-K for
+  2025 was received or found in the Stripe dashboard (user, checked
+  2026-10-15); the income is reportable without one. The balance summary
+  for 2025 (CSV and PDF, downloaded 2026-10-15) is in
+  `10-sources/elisa/stripe/` with `manual-stripe-activity.csv`, the PDF's
+  activity table transcribed (the CSV has totals only): 61 charges
+  $67,871.00 gross with $3,004.56 fees, 1 refund $1,178.45, 47 standalone
+  Stripe fees $378.84, an advance of $636.40 netting to zero, 48 payouts
+  $63,309.15; balance zero on Jan 1 and Dec 31, so no year-boundary
+  timing. The 48 payouts are the 45 deposits and the 3 ACH pull-backs on
+  Citi 7055 (negative payouts covering a negative balance, $43.16), now
+  `excl-processor-payout` (new class). Stage 50 files Elisa's line 1
+  $67,871.00, `biz-other-refunds` $1,178.45 (27a per the CPA's 2025-09-02
+  note; Schedule C line 2 would be the textbook line, same tax) and
+  `biz-other-processor-fees` $3,383.40, net $63,309.15 = the bank, and stops
+  unless the transcription adds up to the downloaded CSV and the payouts
+  match the bank lines in count and amount. `business-income-by-
+  counterparty.csv` added: Elisa $68,668.08 with Fullscript ($797.08, bank
+  lines as received), Ruslan $0. The dashboard screenshot was deleted,
+  the report covers it. Open: what the $636.40 advance was (Stripe
+  Capital would be a loan, not income; it nets to zero in 2025).
 - 2026-10-15: A deny on `Edit(~/Library/CloudStorage/Box-Box/**)` in
   `~/.claude/settings.json` blocked every edit here; the user removed it (an
   allow or `!` carve-out cannot override a `~/`-anchored deny).
@@ -619,7 +642,7 @@ Do not use any memory directory outside the repository.
    g. California DMV: settled 2026-10-15 ($75 vehicle license fee of the
       personal car, Schedule A; `deductions-by-counterparty.csv`).
    h. The 146 TODO rules in `classification.log`: 20 from 2024 (hotels
-      50/50 per trip, Stripe gross vs net, Box split, card interest) and
+      50/50 per trip, Box split, card interest; Stripe settled 2026-10-15) and
       126 drafts from the sweep (trip meals and trip parking, local cafes
       as meals, personal-by-precedent merchants, foreign pharmacies,
       LeetCode, Pearson and the Kleppmann book, T-Mobile 25/25, Emirates
@@ -689,6 +712,15 @@ Do not use any memory directory outside the repository.
    counter-accounts outside the data or mis-paired halves). Resolve before
    trusting the exclusion.
 8. `50-totals/` (first cut built 2026-10-14): decide what the medical
-   deduction needs (by provider? by class? with the HSA 1099-SA?), whether
-   business income (Stripe gross vs net) joins, and whether the W-2, 1099
+   deduction needs (by provider? by class? with the HSA 1099-SA?), and
+   whether the W-2, 1099
    and loan-interest figures should be listed next to the bank cross-checks.
+9. Stripe (filed gross from the balance summary since 2026-10-15): find
+   out what the $636.40 advance and its funding were (Stripe Capital would
+   be a loan; it nets to zero in 2025); the itemized "Balance change from
+   activity" download would name it and list the 61 charges and 47 fees
+   line by line, a stronger base than the transcribed totals. Confirm with
+   the CPA the refund on 27a vs Schedule C line 2. No 1099-K is expected
+   anyway (2025 threshold $20,000 and 200 transactions; 61 charges).
+   Fullscript ($797.08, filed as received) is over the $600 1099-NEC/MISC
+   line: expect a form and cross-check it.
