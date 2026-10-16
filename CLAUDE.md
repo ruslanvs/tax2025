@@ -532,6 +532,30 @@ Do not use any memory directory outside the repository.
   Ruslan or Elisa, so its 50/50 business draft needs correcting; Turkish
   is Ruslan and Elisa; flydubai all six; Qatar's 06-17 and 08-27 charges
   have no passenger anywhere. Unclear rows 143 -> 39.
+- 2026-10-15: Flights by passenger (user): Ruslan's or Elisa's share of a
+  ticket is `biz-travel-transport`, a ticket without them is
+  `not-relevant`. Emirates CZERBJ ($11,645, the four children) is
+  unrelated, dropping $5,822.56 per person from the business totals;
+  flydubai 0RHK9W is business for Ruslan's and Elisa's per-passenger
+  receipts as fractions of the AED 9,424.50 booking (`=amount*1617/9424.50`
+  and `=amount*1596/9424.50`, the AED 274.50 of booking-level charges
+  spread the same way); Turkish VE7E7J stays 50/50 (both of them);
+  Ruslan's Spirit BKREYJ is his; Diana's and Sofiya's Spirit, Diana's
+  Southwest, Sofiya's Delta and Malika Denilova's Qatar ticket are
+  unrelated. Then (user): Qatar 06-17 and 08-27 were business-class
+  upgrades for Shirvani and Malika, unrelated; the $11 Spirit charge of
+  05-07 is the seat fee of Ruslan's BKREYJ flight, business. For it the
+  links table gained a third relation, `part-of`: an add-on charge for the
+  related purchase (seat or bag fee, hotel incidentals), the same way as
+  the purchase, -3..30 days, same account, taking its class and formulas;
+  the seat fee is `part-of` the ticket and follows it. Then (user):
+  Diana's two local flights (Spirit 01-11 $138.19 SNA-OAK, Southwest
+  12-13 $193.44 OAK-SNA) are Ruslan's `biz-travel-transport` at `=amount`:
+  he advises her on her business and the flights are for that. Sofiya's
+  Spirit and Delta flights stay unrelated. Evidence to keep for Diana's:
+  what the advisory work is and why her travel is Ruslan's expense, since
+  a third party's travel paid by the business needs its own business
+  purpose on record.
 - 2026-10-15: A deny on `Edit(~/Library/CloudStorage/Box-Box/**)` in
   `~/.claude/settings.json` blocked every edit here; the user removed it (an
   allow or `!` carve-out cannot override a `~/`-anchored deny).
@@ -589,13 +613,8 @@ Do not use any memory directory outside the repository.
       FenbenLab unrelated, 2026-10-15), Spotlight Humanity $107.
    d. Islamic Center of Irvine: settled 2026-10-15 (monthly $320/$100
       unrelated, the rest donations).
-   e. Flights, passengers now in each row's notes (2026-10-15): Qatar
-      Airways $8,586 (Malika Denilova DOH-ALA on 08-26; the 06-17 and
-      08-27 charges name nobody and have no confirmation); Spirit (Diana,
-      Sofiya, Ruslan); Southwest $193 (Diana, Dec 20); Emirates $11,645 =
-      the four children's tickets only, still a 50/50 business draft to
-      correct; flydubai (all six, Dubai-Moscow); Delta (Sofiya). eDreams
-      settled as unrelated.
+   e. Flights: settled 2026-10-15 by passenger (Ruslan's or Elisa's share
+      of a ticket is business travel, tickets without them unrelated).
    f. Devices: settled 2026-10-15 (Micro Center unrelated but the adapter).
    g. California DMV: settled 2026-10-15 ($75 vehicle license fee of the
       personal car, Schedule A; `deductions-by-counterparty.csv`).

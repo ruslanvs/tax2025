@@ -279,6 +279,9 @@ which stage 40 derives its class:
 - `refund-of`: money back for the related purchase (at most its amount,
   within 180 days, same account) takes the purchase's class and formulas,
   so it nets the right expense whatever the vendor's rule says.
+- `part-of`: an add-on charge for the related purchase (a seat or bag fee,
+  hotel incidentals; the same way as the purchase, within 3 days before to
+  30 days after, same account) takes its class and formulas.
 
 A formula that scales with `amount` is reused as written; an absolute one
 becomes the parent's ratio (`=amount*452.52845/579.17`). A linked

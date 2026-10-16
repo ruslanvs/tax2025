@@ -70,7 +70,11 @@ files next to this script:
                                     the parent's class when that is private, unclear or not
                                     reviewed, otherwise not-relevant. "refund-of": money
                                     back, at most the purchase, within 180 days on the same
-                                    account, takes the purchase's class and formulas. A linked
+                                    account, takes the purchase's class and formulas.
+                                    "part-of": an add-on charge for the related purchase (a
+                                    seat or bag fee, hotel incidentals), the same way as the
+                                    purchase, within -3..30 days on the same account, takes
+                                    its class and formulas too. A linked
                                     transaction is not matched against the rules (a tx_id
                                     rule for it is an error) and cannot itself be a parent.
 
@@ -157,7 +161,7 @@ RECEIPT_COLUMNS = ["receipt", "date", "vendor", "amount", "item", "tx_id", "note
 RECEIPTS_OUT_COLUMNS = RECEIPT_COLUMNS + ["tx_date", "tx_counterparty", "tx_amount", "tx_account", "tx_class", "notes"]
 NOTE_COLUMNS = ["tx_id", "receipt", "note"]
 LINK_COLUMNS = ["tx_id", "related_to", "relation", "note"]
-RELATIONS = {"fee-of": (-3, 7), "refund-of": (0, 180)}   # days from the related transaction to this one
+RELATIONS = {"fee-of": (-3, 7), "refund-of": (0, 180), "part-of": (-3, 30)}   # days from the related transaction to this one
 FEE_CLASS = "biz-other-bank-fees"
 AMOUNT_DIFFERS = "amount differs:"
 DATE_DIFFERS = "date differs:"
@@ -444,6 +448,8 @@ def load_links(by_id, rules):
             raise StageError(f"{where}: a fee is money out, {row['tx_id']} is {c}")
         if row["relation"] == "refund-of" and not (c > 0 > p and c <= -p):
             raise StageError(f"{where}: a refund is money in, at most what the purchase took out ({c} vs {p})")
+        if row["relation"] == "part-of" and (c == 0 or (c < 0) != (p < 0)):
+            raise StageError(f"{where}: a part of a purchase goes the same way as the purchase ({c} vs {p})")
         if row["tx_id"] in tx_rules:
             raise StageError(f"{where}: {row['tx_id']} takes its class from the link; remove its tx_id rule")
         row["_line"] = line
@@ -473,15 +479,15 @@ def derived_formula(parent, person):
 
 
 def derive_from_links(by_id, links, classes):
-    """Class and formulas of a linked transaction from the one it relates to. A refund takes
-    the purchase's class and formulas, so it nets the right expense. A fee is a fee: FEE_CLASS
+    """Class and formulas of a linked transaction from the one it relates to. A refund or a
+    part (an add-on charge) takes the purchase's class and formulas. A fee is a fee: FEE_CLASS
     with the parent's formulas when the parent is business, the parent's class when that is
     private, unclear or not yet reviewed, otherwise not-relevant."""
     for child_id, group in links.items():
         child, derived = by_id[child_id], set()
         for link in group:
             parent = by_id[link["related_to"]]
-            if link["relation"] == "refund-of":
+            if link["relation"] in ("refund-of", "part-of"):
                 cls = parent["class"]
             elif parent["class"] and classes[parent["class"]]["kind"] in SHARE_KINDS:
                 cls = FEE_CLASS
