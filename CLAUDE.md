@@ -636,6 +636,15 @@ Do not use any memory directory outside the repository.
   them were sweep drafts, so the TODO notes fell 140 -> 102. Business:
   Ruslan 49,035.27 -> 48,788.28, Elisa 39,784.90 -> 39,537.90. A new
   counterparty that would fall under the floor should get the same rule.
+- 2026-10-15: Apple app proceeds are Ruslan's business income (user):
+  Apple paid $2.38 by ACH on 2025-09-04 to the customer ContactBook Inc.
+  (CitiBusiness checking 207086182, not our account), who handed it over.
+  The customer's September statement is the evidence, filed as
+  `10-sources/ruslan/income/2025-09__ContactBook-Citi-statement__Apple-ACH-2.38.pdf`;
+  the money is the first row of `10-sources/ruslan/manual-transactions.csv`,
+  dated the last day of the month of receipt (user's convention for money
+  handed over), counterparty `Apple (app proceeds)`, `biz-income-receipts`
+  at `=amount` for Ruslan. No Apple deposit is in our own accounts.
 
 ## Facts for later stages
 
