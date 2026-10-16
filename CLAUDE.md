@@ -628,6 +628,14 @@ Do not use any memory directory outside the repository.
   its note. Korneeva's Schwab-scoped rule went, since it now repeated her
   default. Stage 40: 0 unreviewed, 0 unclear; no total moved (unclear rows
   fed nothing). The `unclear` class stays as the marker for future lines.
+- 2026-10-15: One-off offsite meals dropped (user): a `biz-meals`
+  counterparty with at most 2 lines under $25 in total is `not-relevant`.
+  40 counterparties, 44 lines, $493.99 (coffee shops, bakeries, ice cream;
+  Enjoy it Empuriabrava has a receipt but falls under the floor too); each
+  rule note says so and keeps the old note after "was biz-meals:". 38 of
+  them were sweep drafts, so the TODO notes fell 140 -> 102. Business:
+  Ruslan 49,035.27 -> 48,788.28, Elisa 39,784.90 -> 39,537.90. A new
+  counterparty that would fall under the floor should get the same rule.
 
 ## Facts for later stages
 
