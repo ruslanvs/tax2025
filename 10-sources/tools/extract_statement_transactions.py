@@ -389,7 +389,9 @@ def export_coverage(account_dir):
                 debit, credit = row[idx["Debit"]].strip(), row[idx["Credit"]].strip()
                 if debit and credit:
                     raise ExtractError(f"{path.name}: both Debit and Credit set on {day}")
-                amount = money(credit) if credit else -money(debit) if debit else Decimal(0)
+                # Debit is money out and Credit money in whatever sign the layout prints them with
+                # (Citi bank exports: both positive; Citi card exports: Credit negative).
+                amount = abs(money(credit)) if credit else -abs(money(debit)) if debit else Decimal(0)
                 keys[(day, f"{amount:.2f}")] += 1
     dates = sorted(d for d, _ in keys.elements())
     return dates[0], dates[-1], keys

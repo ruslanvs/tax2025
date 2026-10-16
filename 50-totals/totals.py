@@ -3,7 +3,8 @@
 
 Reads ../40-classification/classified-transactions.csv and manual-classes.csv, plus
 ../10-sources/shared/manual-donations.csv (donations with a receipt but no bank line) and
-../10-sources/shared/manual-trips.csv (driven legs of business trips).
+../10-sources/shared/manual-trips.csv (driven legs of business trips) and
+../10-sources/shared/manual-loan-interest.csv (each loan's interest for the year).
 
 Conventions:
 - Amounts are shown as money spent: an expense of -45.00 counts as 45.00, a refund as
@@ -19,8 +20,17 @@ Conventions:
   The Stripe bank lines (excl-processor-payout) only reconcile it; see load_stripe.
 - Groups sort by class order in manual-classes.csv where the group has a class, then by
   total descending.
-- Transfers between our own accounts (`excl-transfer`) should net to zero once every
-  account is in the data; the run prints the net per transfer counterparty as a check.
+- Loan interest is filed from the lenders' annual figures, not from the bank: a payment
+  mixes principal and interest, so its bank lines are `excl-loan-payment`. Each row of
+  manual-loan-interest.csv (loan, account, interest, evidence, class, ruslan_formula,
+  elisa_formula, note) names the class the interest goes to; a business class files it
+  with the row's formulas over `amount` = the interest (stage 40's grammar), any other
+  class is only listed in the log. A loan whose account is in the data must have a row,
+  all its rows in excl-loan-payment, and pay at least the interest. A note starting TODO keeps the
+  run PROVISIONAL.
+- Money moved between our own accounts (`excl-transfer`, `excl-card-payment`,
+  `excl-loan-payment`) should net to zero per class once every account is in the data;
+  the run prints the non-zero nets per counterparty as a check.
 - Mileage comes from manual-trips.csv (trip, date, from, to, miles, geocoded, route, stays,
   ruslan_share, elisa_share, note), one row per driven leg. Checks: whole positive miles,
   ISO date, each leg's `to` equal to the next leg's `from` within a trip, every trip
@@ -45,8 +55,9 @@ Writes, next to this script:
                                  category, subcategory, class, form, counterparty, count,
                                  total, notes (the rows' notes, where the deductible part
                                  of a line is stated)
-- transfers-net.csv              counterparty, count, net (money out minus money in) for
-                                 excl-transfer rows; non-zero nets are listed in the log
+- transfers-net.csv              class, counterparty, count, net (money out minus money in)
+                                 for excl-transfer, excl-card-payment and excl-loan-payment
+                                 rows; non-zero nets per class are listed in the log
 - private-by-counterparty.csv    counterparty, count, in, out, net (in minus out) for
                                  priv-other-unrelated rows: private money with individuals,
                                  off the return, summed for the user's own bookkeeping
@@ -60,6 +71,7 @@ Usage: python3 50-totals/totals.py
 import csv
 import re
 import sys
+sys.dont_write_bytecode = True                          # the stage 40 import below leaves no __pycache__
 from datetime import date
 from collections import defaultdict
 from decimal import Decimal, ROUND_HALF_UP
@@ -71,6 +83,10 @@ CLASSIFIED_FILE = ROOT / "40-classification" / "classified-transactions.csv"
 CLASSES_FILE = ROOT / "40-classification" / "manual-classes.csv"
 MANUAL_DONATIONS_FILE = ROOT / "10-sources" / "shared" / "manual-donations.csv"
 MANUAL_TRIPS_FILE = ROOT / "10-sources" / "shared" / "manual-trips.csv"
+LOAN_INTEREST_FILE = ROOT / "10-sources" / "shared" / "manual-loan-interest.csv"
+LOAN_INTEREST_COLUMNS = ["loan", "account", "interest", "evidence", "class", "ruslan_formula", "elisa_formula", "note"]
+LOAN_PAYMENT_CLASS = "excl-loan-payment"
+PAIRED_CLASSES = ["excl-transfer", "excl-card-payment", LOAN_PAYMENT_CLASS]   # both halves in the data: net zero
 STRIPE_OWNER = "elisa"                                  # the folder's owner is the Stripe account's
 STRIPE_DIR = ROOT / "10-sources" / STRIPE_OWNER / "stripe"
 STRIPE_ACTIVITY_FILE = STRIPE_DIR / "manual-stripe-activity.csv"
@@ -90,7 +106,7 @@ OUTPUTS = {
     "donations-by-counterparty": ["counterparty", "count", "total", "with_receipt", "manual"],
     "medical-by-counterparty": ["category", "subcategory", "class", "counterparty", "count", "total"],
     "deductions-by-counterparty": ["category", "subcategory", "class", "form", "counterparty", "count", "total", "notes"],
-    "transfers-net": ["counterparty", "count", "net"],
+    "transfers-net": ["class", "counterparty", "count", "net"],
     "private-by-counterparty": ["counterparty", "count", "in", "out", "net"],
     "mileage-by-trip": ["trip", "first", "last", "legs", "miles", "ruslan", "elisa", "stays", "note"],
     "mileage-by-person": ["person", "miles"],
@@ -107,6 +123,9 @@ SHARE = re.compile(r"0(\.\d+)?|1(\.0+)?")                # 0..1, the trips file'
 FILED = re.compile(r"\d+(\.\d{1,6})?")                   # a business amount as stage 40 writes it
 MANUAL_DONATION_COLUMNS = ["date", "charity", "amount", "evidence", "note"]
 CENT = Decimal("0.01")
+
+sys.path.insert(0, str(ROOT / "40-classification"))     # one formula grammar: stage 40's
+import classify_transactions as stage40
 
 
 LOG_FILE = STAGE_DIR / "totals.log"
@@ -306,6 +325,70 @@ def load_stripe(rows, classes):
     return figures
 
 
+def load_loan_interest(rows, classes):
+    """Business rows for loan interest from manual-loan-interest.csv (see the docstring above).
+    Returns (figures, loans whose note starts with TODO, one log line per loan)."""
+    figures, todo, lines, seen, named = [], [], [], set(), set()
+    accounts = {r["account"] for r in rows}
+    try:
+        table = stage40.read_table(LOAN_INTEREST_FILE, LOAN_INTEREST_COLUMNS)   # rejects ragged and multi-line rows
+    except stage40.StageError as error:
+        raise StageError(str(error))
+    for n, row in table:
+        where = f"{LOAN_INTEREST_FILE.name} line {n}"
+        if not row["loan"] or row["loan"] in seen:
+            raise StageError(f"{where}: loan must be named and appear once, got {row['loan']!r}")
+        seen.add(row["loan"])
+        if row["class"] not in classes:
+            raise StageError(f"{where}: unknown class {row['class']!r}")
+        if not row["evidence"] or not (SOURCES_DIR / row["evidence"]).is_file():
+            raise StageError(f"{where}: evidence must name the file under 10-sources that supports the row, got {row['evidence']!r}")
+        business = classes[row["class"]]["kind"] == "business"
+        if row["interest"] and not (MONEY.fullmatch(row["interest"]) and Decimal(row["interest"]) > 0):
+            raise StageError(f"{where}: interest {row['interest']!r} must be positive whole cents like 12.34")
+        if business and not row["interest"]:
+            raise StageError(f"{where}: a business class needs the year's interest")
+        if not business and (row["ruslan_formula"] or row["elisa_formula"]):
+            raise StageError(f"{where}: class {row['class']!r} is not business and must not have formulas")
+        if row["account"]:
+            named.add(row["account"])
+            if row["account"] not in accounts:
+                raise StageError(f"{where}: account {row['account']!r} is not in the data")
+            own = [r for r in rows if r["account"] == row["account"]]
+            stray = [r["tx_id"] for r in own if r["class"] != LOAN_PAYMENT_CLASS]
+            if stray:
+                raise StageError(f"{where}: rows of {row['account']} not in {LOAN_PAYMENT_CLASS}: {stray[:5]}")
+            paid = sum((money(r["amount"], r["tx_id"]) for r in own), Decimal(0))
+            if row["interest"] and Decimal(row["interest"]) > paid:
+                raise StageError(f"{where}: interest {row['interest']} is more than the {paid} paid into {row['account']}")
+        if row["note"].upper().startswith("TODO"):
+            todo.append(row["loan"])
+        lines.append(f"{row['loan']}: {row['interest'] or 'interest not on file'} -> {row['class']}")
+        if not business:
+            continue
+        interest, filed = Decimal(row["interest"]), {}
+        try:
+            for p in ("ruslan", "elisa"):
+                if row[f"{p}_formula"]:
+                    tree = stage40.parse_formula(row[f"{p}_formula"], where)[0]
+                    filed[p] = stage40.evaluate(tree, interest).quantize(stage40.AMOUNT_PLACES)
+        except stage40.StageError as error:
+            raise StageError(str(error))
+        except ArithmeticError as error:
+            raise StageError(f"{where}: a formula fails on {interest}: {error!r}")
+        if not filed or min(filed.values()) < 0 or sum(filed.values()) > interest or not sum(filed.values()):
+            raise StageError(f"{where}: a business class needs formulas giving positive amounts, at most {interest} together")
+        figures.append({"class": row["class"], "counterparty": row["loan"], "amount": f"{-interest}", "tx_id": where,
+                        **{f"{p}_amount": format(filed[p].normalize(), "f") if p in filed else "" for p in ("ruslan", "elisa")},
+                        "receipt": row["evidence"], "notes": row["note"],
+                        **{k: classes[row["class"]][k] for k in ("category", "subcategory", "form")}})
+    unnamed = sorted(a for a in accounts if "-loan-" in a and a not in named)   # stage 20's account kind marker
+    if unnamed:
+        raise StageError(f"{LOAN_INTEREST_FILE.name}: no row for the loan account(s) {unnamed}; state each loan's interest, "
+                         f"or list it with a non-business class if it is not claimed")
+    return figures, todo, lines
+
+
 def main():
     classes = {}
     for row in read_csv(CLASSES_FILE):
@@ -324,8 +407,9 @@ def main():
             row["form"] = classes[row["class"]]["form"]
     spent = lambda r: -money(r["amount"], r["tx_id"])
     stripe = load_stripe(rows, classes)
+    loans, loan_todo, loan_lines = load_loan_interest(rows, classes)
 
-    business = [r for r in rows + stripe if r["class"] and classes[r["class"]]["kind"] == "business"]
+    business = [r for r in rows + stripe + loans if r["class"] and classes[r["class"]]["kind"] == "business"]
     sums = {"total": spent, "ruslan": lambda r: filed(r, "ruslan"), "elisa": lambda r: filed(r, "elisa")}
     written = [
         write("business-by-person", [{k: g[k] for k in ("ruslan", "elisa")} for g in aggregate(business, [], sums, classes)]),
@@ -379,7 +463,7 @@ def main():
         g["notes"] = " | ".join(notes.get(tuple(g[k] for k in keys), []))
     written.append(write("deductions-by-counterparty", deductions))
 
-    transfers = aggregate([r for r in rows if r["class"] == "excl-transfer"], ["counterparty"], {"net": spent}, classes)
+    transfers = aggregate([r for r in rows if r["class"] in PAIRED_CLASSES], ["class", "counterparty"], {"net": spent}, classes)
     written.append(write("transfers-net", transfers))
 
     received = lambda r: max(money(r["amount"], r["tx_id"]), Decimal(0))
@@ -416,19 +500,23 @@ def main():
     if private:
         log(f"Private (off the return): {sum(g['count'] for g in private)} rows, in {sum_of(private, lambda g: g['in']):,.2f}, "
             f"out {sum_of(private, lambda g: g['out']):,.2f}, net {sum_of(private, lambda g: g['net']):+,.2f}")
-    net = sum_of(transfers, lambda g: g["net"])
-    if net:
-        log(f"WARNING transfers net to {net:+,.2f} instead of 0 (an account outside the data?): "
-              + "; ".join(f"{g['counterparty']} {g['net']:+,.2f}" for g in transfers if g["net"]))
+    log("Loan interest (lenders' figures): " + "; ".join(loan_lines))
+    nets = {c: sum_of([g for g in transfers if g["class"] == c], lambda g: g["net"]) for c in PAIRED_CLASSES}
+    nets = {c: net for c, net in nets.items() if net}
+    for c, net in nets.items():
+        log(f"WARNING {c} nets to {net:+,.2f} instead of 0 (an account outside the data?): "
+              + "; ".join(f"{g['counterparty']} {g['net']:+,.2f}" for g in transfers if g["class"] == c and g["net"]))
     log("Wrote " + ", ".join(str(p.relative_to(ROOT)) for p in written))
     pending = sum(1 for r in rows if not r["class"] or r["class"] == "unclear")
-    if pending or todo_trips or net:
+    if pending or todo_trips or loan_todo or nets:
         reasons = ([f"{pending} rows are unreviewed or unclear and feed nothing"] if pending else []) \
                   + ([f"{todo_trips} trip(s) carry a TODO"] if todo_trips else []) \
-                  + ([f"transfers net to {net:+,.2f}"] if net else [])
+                  + ([f"loan interest TODO: {', '.join(loan_todo)}"] if loan_todo else []) \
+                  + [f"{c} nets to {net:+,.2f}" for c, net in nets.items()]
         log("PROVISIONAL: " + "; ".join(reasons))
     else:
-        log("FINAL: every row has a class, no trip is TODO, transfers net to zero (stage 40's TODO notes and warnings are its own verdict)")
+        log("FINAL: every row has a class, no trip or loan is TODO, transfers and card and loan payments net to zero "
+            "(stage 40's TODO notes and warnings are its own verdict)")
     log.write(LOG_FILE)
 
 

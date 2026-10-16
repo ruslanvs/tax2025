@@ -582,6 +582,37 @@ Do not use any memory directory outside the repository.
 - 2026-10-15: A deny on `Edit(~/Library/CloudStorage/Box-Box/**)` in
   `~/.claude/settings.json` blocked every edit here; the user removed it (an
   allow or `!` carve-out cannot override a `~/`-anchored deny).
+- 2026-10-15: Sign audit: no sign errors. Every running balance agrees with
+  the signed amounts (Chase checking 1079, Schwab 362, Chase savings 24,
+  Capital One 1, Citi statement fills 57 + 5), card and loan payment halves
+  carry opposite signs, refunds reduce spend, income is negated back in
+  stage 50. Hardening from it: stage 20 now checks each running balance
+  and rejects raw signs a format does not use (Chase card and Apple Card by
+  type, Citi Debit/Credit, Schwab, Capital One, Tower, whose loan export
+  signs a payment negative); the statement tool's overlap comparison reads
+  Debit as out and Credit as in whatever sign the layout prints. Loans,
+  user's decisions the same day: Tower 63959 is the Bill Consolidation
+  personal loan ($508.53 a month), Tower 00210 the 2018 Honda Odyssey car
+  loan ($391.54, account not in the data); car loan payments and interest
+  are not deducted. SST is a personal loan, not a car loan (user, same
+  day); its interest is excluded only because its statements are missing. `excl-loan-principal` (which held
+  whole payments) became `excl-loan-payment`, both halves of a payment to a
+  loan account in the data; the loan accounts' own rows had been
+  `excl-transfer` and the Apple Card $29 of 12-15 sat in `excl-transfer` on
+  one side and `excl-card-payment` on the other, which was the whole
+  -14,443.52 of next step 7. Payments on loans outside the data are
+  `not-relevant` (SST by counterparty, the 12 Honda payments by tx_id since
+  both Tower loans share one description). `biz-vehicle-interest` is gone (no rule used it).
+  Interest was counted nowhere: it is now filed by stage 50 from
+  `10-sources/shared/manual-loan-interest.csv`, the lenders' annual figures
+  with the statement as evidence (Tower $1,556.55, Citi $3,458.37 as
+  `biz-interest-loan`, drafted Ruslan's at `=amount` with TODO; the Honda
+  $310.18 and SST, interest not on file, listed as `not-relevant`). Stage 50 nets
+  `excl-card-payment` and `excl-loan-payment` like transfers, per class.
+  Result: loan payments net to zero, transfers to +3,499.00 (Chase Account
+  1123 alone), card payments to +4,496.18 (Synchrony $1,029.24, a card not
+  in the data, and a Chase card gap of $3,466.94); Ruslan's business total
+  +5,014.92 provisional.
 
 ## Facts for later stages
 
@@ -594,6 +625,11 @@ Do not use any memory directory outside the repository.
   "Receipt thresholds, tax year 2025". Pub 463 for 2025 is the edition
   marked "For use in preparing 2025 Returns".
 - Citi loan 3314 statement of 2026-01-27 states $3,458.37 interest paid in 2025.
+- Tower FCU statements (one PDF a month covers both loans, filed under
+  `towerfcu-loan-63959/statements/`): Bill Consolidation 63959 at 7.99%,
+  $1,556.55 interest in 2025, balance 21,539.06 -> 16,993.25; Honda
+  Odyssey 00210 at 2.99%, $310.18. Tower's Tax Information page
+  (`misc/screenshot-2025-interest.png`) shows the same two figures.
 - Citi exports cover only the last 18 months; download them early next year.
 - `40-classification/manual-receipts.csv` has CRLF line endings (its first
   draft came from `csv.writer`); rewriting it through Python text mode turns
@@ -662,6 +698,15 @@ Do not use any memory directory outside the repository.
       personal, the net figure is right (cold review 2026-10-15). Also: who
       uses the renewed iPhone 14 bought 16 days after the iPhone 16 Pro Max;
       if a family member, it is personal.
+   k. Personal loan interest (2026-10-15): Tower Bill Consolidation
+      $1,556.55 and Citi Personal Loan 3314 $3,458.37 are drafted as
+      Ruslan's `biz-interest-loan` at `=amount` (TODO in
+      `10-sources/shared/manual-loan-interest.csv`). The deductible part is
+      what the loan proceeds paid for in the business (interest tracing):
+      what did each loan consolidate or fund, and whose business? The SST
+      personal loan (about $565 a month) is the third: its interest is
+      excluded until the user obtains its 2025 statements; then enter the
+      figure in that file and give it the same class and formulas.
 3. Trip attribution of transactions (which spending belongs to which trip)
    was tried and dropped as not worth it for the return; the trips file now
    covers what the mileage deduction needs. The user said all 2025 trips in
@@ -706,15 +751,23 @@ Do not use any memory directory outside the repository.
    and Sedona. Also fix the 2024-derived rules that class Grand Canyon
    dining and gift shops and Havasu Adventure Co as lodging. 2024 had
    15,596 business miles over 38 trips, split equally.
-7. Transfers do not net: `50-totals/transfers-net.csv` shows -14,443.52
-   over 199 `excl-transfer` rows (Elisa Salamova +47,411 and Ruslan's
-   own-transfer bucket -50,316 are the big ones, so the generic buckets hide
-   counter-accounts outside the data or mis-paired halves). Resolve before
-   trusting the exclusion.
+7. Money between our accounts does not fully net (`50-totals/transfers-net.csv`,
+   per class since 2026-10-15): transfers +3,499.00, which is exactly Chase
+   Account 1123 (a family member's account outside the data, user
+   2026-10-15); card payments +4,496.18: Synchrony and its TJX card
+   $1,029.24 (a card not in the data; is its spending relevant?) and Chase
+   cards, $18,520.76 paid from checking (Chase Card 4783 $9,276.76 from
+   Chase checking, "Chase Credit Card" $9,244.00 from Citi checking, card
+   not named) against $15,053.82 credited on card 4783, $3,466.94 apart
+   (some Citi debits may pay another Chase card, such as 6768, or a
+   payment posts across the year boundary).
+   Loan payments net to zero. Decide how a known outside account should be
+   marked so the verdict can reach FINAL.
 8. `50-totals/` (first cut built 2026-10-14): decide what the medical
    deduction needs (by provider? by class? with the HSA 1099-SA?), and
-   whether the W-2, 1099
-   and loan-interest figures should be listed next to the bank cross-checks.
+   whether the W-2 and 1099 figures should be listed next to the bank
+   cross-checks (loan interest is filed from the lenders' figures since
+   2026-10-15).
 9. Stripe (filed gross from the balance summary since 2026-10-15): find
    out what the $636.40 advance and its funding were (Stripe Capital would
    be a loan; it nets to zero in 2025); the itemized "Balance change from

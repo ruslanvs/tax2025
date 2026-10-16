@@ -69,6 +69,18 @@ balance summary for the year as downloaded from the Stripe dashboard
 PDF's "Balance change from activity" and "Payouts" tables transcribed, since
 the CSV carries only the totals. Stage 50 files the Stripe income from it.
 
+Loan interest is never on a bank line (a payment mixes principal and
+interest), so `10-sources/shared/manual-loan-interest.csv` states each
+loan's interest for the year from the lender: `loan`, `account` (the account
+folder when the loan is in the data), `interest`, `evidence` (the file under
+`10-sources/` that supports the row, normally the statement that prints the
+figure), `class`, `ruslan_formula`, `elisa_formula`, `note`. Business
+interest (`biz-interest-loan`) carries formulas over `amount` = the
+interest, as rules do; the loans whose interest is not claimed (the Tower
+Honda car loan, the SST personal loan whose statements are not on file) are
+listed as `not-relevant` so every loan's interest is accounted for, and
+stage 50 stops on a loan account in the data without a row.
+
 Business trips for the mileage deduction live in
 `10-sources/shared/manual-trips.csv`, one row per driven leg: `trip`, `date`,
 `from`, `to`, `miles`, `geocoded`, `route`, `stays`, `ruslan_share`,
@@ -168,6 +180,14 @@ list all later stages start from.
   backdated correction shifts the ids of every later row in that account.
 - Status columns are enforced where the bank exports one (Citi `Cleared`,
   Schwab and Tower `Posted`); anything else stops the run.
+- Signs are checked, not only converted. Each parser rejects a raw sign its
+  format does not use: a negative Citi Debit or a positive Citi card Credit,
+  a negative Schwab or Capital One amount, a Chase card or Apple Card type
+  whose sign disagrees with the amount (or a type with no known sign), a Tower
+  type that disagrees with the amount. Where a file carries a running balance
+  (Chase, Schwab, Capital One, the Citi statement fills), each balance must be
+  the previous one plus the amounts in between; the log names each file
+  checked. Loans are exempt: their balance moves by the principal only.
 - Only transactions dated in the tax year are kept; the log lists what was dropped,
   per-file totals and date ranges for cross-checking against statements, and
   accounts with no data.
@@ -441,9 +461,18 @@ legs (whole positive miles, dates, the chain from Home back to Home, shares
 identical within a trip), leaves out legs dated outside 2025, and reports
 each person's miles; TurboTax applies the standard mileage rate (70 cents
 per mile for 2025, Notice 2025-5). A trip whose note starts with `TODO`
-keeps the run `PROVISIONAL`. `transfers-net.csv` nets the
-`excl-transfer` rows per counterparty; they should net to zero once every
-account is in the data, and the run warns while they do not.
+keeps the run `PROVISIONAL`. Loan interest comes from
+`manual-loan-interest.csv` (see "Sources"): a business row files the
+interest with its formulas, any other class is only listed in the log; a
+loan account in the data must have a row there, all its rows in
+`excl-loan-payment` and pay at least the interest, and a note starting
+`TODO` keeps the run `PROVISIONAL`. `transfers-net.csv` nets the
+rows of the classes that move money between our own accounts
+(`excl-transfer`, `excl-card-payment`, `excl-loan-payment`) per class and
+counterparty; each class should net to zero once every account is in the
+data, and the run warns while one does not. Payments on a loan outside the
+data (the Tower Honda car loan, the SST personal loan) are `not-relevant`,
+not `excl-loan-payment`.
 `private-by-counterparty.csv` sums the `priv-other-unrelated` rows (in, out,
 net per person); it feeds nothing on the return. Groups sort by
 class order where they have a class, then total descending. Unreviewed and
@@ -492,8 +521,10 @@ is the list of what is left in the data:
   `unreviewed-counterparties.csv` and the top of `classified-transactions.csv`
   for rows without a class or `unclear`; `receipts.csv` (unpaired rows first,
   each with its reason) and `relevant-without-receipt.csv`;
-- stage 50 log: `PROVISIONAL` or `FINAL`, transfers that do not net
-  (`transfers-net.csv`), trips still `TODO` (`mileage-by-trip.csv`);
+- stage 50 log: `PROVISIONAL` or `FINAL`, transfers, card or loan payments
+  that do not net (`transfers-net.csv`), trips still `TODO`
+  (`mileage-by-trip.csv`), loan interest still `TODO`
+  (`10-sources/shared/manual-loan-interest.csv`);
 - `CLAUDE.md` "Next steps" for what is not data: receipts to fetch,
   decisions to take, designs not yet made.
 
@@ -501,8 +532,8 @@ Two checks gate copying numbers into TurboTax beyond stage 40's verdict:
 
 - the stage 20 log shows every account covering the whole year (no "no
   data" accounts, no gap before the first export row);
-- stage 50 prints `FINAL` (nothing pending, no trip `TODO`, transfers net
-  to zero) and `donations-by-counterparty.csv` shows a receipt for every
+- stage 50 prints `FINAL` (nothing pending, no trip or loan `TODO`,
+  transfers and card and loan payments net to zero) and `donations-by-counterparty.csv` shows a receipt for every
   charity (`with_receipt` equal to `count`), or the gap is known.
 
 One check lives in no file by design: the overlap between statement fills

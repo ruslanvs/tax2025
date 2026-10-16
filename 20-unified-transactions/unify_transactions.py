@@ -23,6 +23,11 @@ Conventions
   genuinely identical rows (e.g. two equal charges on one day) stay distinct.
 - Deterministic processing only: unknown formats, bad dates or bad amounts
   stop the run with an error instead of being silently skipped.
+- Signs are checked, not only converted: each parser rejects a raw sign its format
+  does not use (a type column that disagrees with the amount, a negative Debit), and
+  where the file carries a running balance (checking and savings), every balance must
+  equal the previous one plus the amounts in between. Loans are exempt: their balance
+  moves by the principal only, the interest is not a row.
 - Sort order: date, owner, account, source file, then the bank's own intra-day
   order read chronologically (newest-first exports are reversed; a file must be
   sorted by date one way or the other). Re-exporting the same data keeps the
@@ -165,13 +170,29 @@ def parse_chase_bank(get, kind, where):
     }
 
 
+# Raw sign each type carries in an export, as seen in the files: -1 negative, 1 positive.
+# A type not listed, or a row whose sign disagrees, stops the run.
+CHASE_CARD_SIGNS = {"sale": -1, "fee": -1, "return": 1, "payment": 1}
+APPLE_CARD_SIGNS = {"purchase": 1, "payment": -1}
+
+
+def require_sign(amount, tx_type, signs, fmt, where):
+    expected = signs.get(tx_type.strip().lower())
+    if expected is None:
+        raise SourceError(f"{where}: {fmt} type '{tx_type}' has no known sign; add it to the parser after checking a statement")
+    if amount != 0 and (amount > 0) != (expected > 0):
+        raise SourceError(f"{where}: {fmt} type '{tx_type}' with amount {amount}, expected the opposite sign")
+
+
 def parse_chase_card(get, kind, where):
     # Chase card exports are already signed from the account's view: charges negative.
+    amount = parse_amount(get("Amount"), where)
+    require_sign(amount, get("Type"), CHASE_CARD_SIGNS, "Chase card", where)
     return {
         "date": parse_date(get("Transaction Date"), where),
         "post_date": parse_date(get("Post Date"), where),
         "description": get("Description"),
-        "amount": parse_amount(get("Amount"), where),
+        "amount": amount,
         "source_category": get("Category"),
         "source_type": get("Type"),
     }
@@ -184,9 +205,9 @@ def parse_citi(get, kind, where):
         raise SourceError(f"{where}: both Debit and Credit populated")
     if kind == "credit-card":
         # Citi card exports put charges in Debit and payments/refunds in Credit as negative numbers.
-        if credit > 0:
-            raise SourceError(f"{where}: positive Credit on a Citi card row, check sign convention")
-        amount = -debit + abs(credit)
+        if credit > 0 or debit < 0:
+            raise SourceError(f"{where}: positive Credit or negative Debit on a Citi card row, check sign convention")
+        amount = -debit - credit
     else:
         if debit < 0 or credit < 0:
             raise SourceError(f"{where}: negative Debit/Credit on a Citi bank row, check sign convention")
@@ -207,6 +228,8 @@ def parse_schwab(get, kind, where):
     deposit = parse_amount(get("Deposit"), where)
     if withdrawal and deposit:
         raise SourceError(f"{where}: both Withdrawal and Deposit populated")
+    if withdrawal < 0 or deposit < 0:
+        raise SourceError(f"{where}: negative Withdrawal/Deposit on a Schwab row, check sign convention")
     return {
         "date": parse_date(get("Date"), where),
         "description": get("Description"),
@@ -218,12 +241,15 @@ def parse_schwab(get, kind, where):
 
 
 def parse_capital_one(get, kind, where):
+    # Capital One gives an unsigned amount; the type carries the sign.
     raw = parse_amount(get("Transaction Amount"), where)
+    if raw < 0:
+        raise SourceError(f"{where}: negative Capital One Transaction Amount, check sign convention")
     tx_type = get("Transaction Type").strip().lower()
     if tx_type == "debit":
-        amount = -abs(raw)
+        amount = -raw
     elif tx_type == "credit":
-        amount = abs(raw)
+        amount = raw
     else:
         raise SourceError(f"{where}: unknown Capital One Transaction Type '{tx_type}'")
     return {
@@ -237,11 +263,13 @@ def parse_capital_one(get, kind, where):
 
 def parse_apple_card(get, kind, where):
     # Apple Card exports purchases as positive and payments as negative; flip to account view.
+    raw = parse_amount(get("Amount (USD)"), where)
+    require_sign(raw, get("Type"), APPLE_CARD_SIGNS, "Apple Card", where)
     return {
         "date": parse_date(get("Transaction Date"), where),
         "post_date": parse_date(get("Clearing Date"), where),
         "description": get("Description"),
-        "amount": -parse_amount(get("Amount (USD)"), where),
+        "amount": -raw,
         "source_category": get("Category"),
         "source_type": get("Type"),
         "member": get("Purchased By"),
@@ -249,14 +277,17 @@ def parse_apple_card(get, kind, where):
 
 
 def parse_tower_fcu(get, kind, where):
+    # The loan export signs the amount as the change in what is owed (a payment, type Credit,
+    # is negative); the type carries the account-view sign. Only the loan layout is known.
+    if kind != "loan":
+        raise SourceError(f"{where}: Tower FCU sign convention is only known for a loan export")
     raw = parse_amount(get("Amount"), where)
     tx_type = get("Transaction Type").strip().lower()
-    if tx_type == "credit":
-        amount = abs(raw)
-    elif tx_type == "debit":
-        amount = -abs(raw)
-    else:
+    if tx_type not in ("credit", "debit"):
         raise SourceError(f"{where}: unknown Tower FCU Transaction Type '{tx_type}'")
+    if raw != 0 and (raw < 0) != (tx_type == "credit"):
+        raise SourceError(f"{where}: Tower FCU {tx_type} with amount {raw}, expected the opposite sign")
+    amount = -raw
     require_status(get("Posting Status"), {"posted"}, where)
     description = " ".join(get("Description").split())
     extended = get("Extended Description").strip()
@@ -366,6 +397,9 @@ def load_account_file(path, owner, account, kind, source_kind, log):
     ordered = all(b <= a for a, b in zip(dates, dates[1:])) if newest_first else all(a <= b for a, b in zip(dates, dates[1:]))
     if not ordered:
         raise SourceError(f"{relative}: rows are not sorted by date, cannot determine intra-day order")
+    checked = check_running_balance(parsed, newest_first, kind, relative)
+    if checked:
+        log.note(f"{relative}: running balance agrees with the amounts on {checked} rows")
     for line_number, row, fields in parsed:
         if not fields["date"].startswith(f"{TAX_YEAR}-"):
             dropped[fields["date"][:4]] += 1
@@ -380,6 +414,29 @@ def load_account_file(path, owner, account, kind, source_kind, log):
     repeated = sum(count - 1 for count in occurrences.values() if count > 1)
     log.file_summary(relative, format_name, len(rows), kept, dropped, repeated)
     return kept
+
+
+def check_running_balance(parsed, newest_first, kind, relative):
+    """Each stated balance must be the previous one plus the amounts since (rows without a
+    balance, as in statement fills that give one per day, accumulate). Proves the signs
+    against the bank's own arithmetic. Returns the number of balances checked."""
+    if kind == "loan":
+        return 0     # a loan's balance moves by the principal only; the interest is not a row
+    anchor, pending, checked = None, Decimal(0), 0
+    for line_number, _, fields in (reversed(parsed) if newest_first else parsed):
+        pending += fields["amount"]
+        text = (fields.get("balance") or "").strip()
+        if not text:
+            continue
+        balance = parse_amount(text, f"{relative} line {line_number} balance")
+        if anchor is not None:
+            if anchor + pending != balance:
+                raise SourceError(f"{relative} line {line_number}: balance {balance} is not the previous {anchor} "
+                                  f"plus {pending}; a sign or a row is wrong (rows read {'bottom-up' if newest_first else 'top-down'}, "
+                                  f"from the file's first and last dates)")
+            checked += 1
+        anchor, pending = balance, Decimal(0)
+    return checked
 
 
 def load_manual_file(path, owner, log):
