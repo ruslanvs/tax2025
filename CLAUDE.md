@@ -698,6 +698,33 @@ Do not use any memory directory outside the repository.
   fit their names: parking lines are meters and garages, card interest is
   interest plus Citi's balance-transfer fee (a finance charge, as in 2024)
   and two $0 membership fees, utilities and taxes as named.
+- 2026-10-15: Mileage audit against the transactions. The May 7-8
+  "Sunnyvale" trip was flown (Ruslan's Spirit BKREYJ SNA-OAK round trip,
+  no road fuel, Lyft both days; user: flown, Ruslan alone): its 787 driving
+  miles are gone and the Cherry Orchard Inn stay (Expedia 73100386156485
+  by tx_id, the inn's deposit and refund by counterparty) is Ruslan's at
+  `=amount`. The July trip did not end on 07-22: the receipts place it in
+  San Francisco and Tiburon on 07-22, Sacramento and Elk Grove on 07-23,
+  Fresno on 07-24 (nights stayed privately), so the last leg became six
+  legs, 567 miles instead of 396 (user approved). The New Year return ran
+  via Phoenix and I-10 (fuel at Tonopah and Quartzsite): Flagstaff -> Pilot
+  Tonopah -> Home, 493 instead of 466. New legs geocoded with Nominatim
+  and routed with OSRM like the draft; Elk Grove and Fresno only to the
+  city. 2024 claimed only the trip's Home -> Tempe leg (364 miles), so no
+  mile is counted in both years. Total 11,212 -> 10,623 miles. Seen, not
+  changed: FasTrak reloads ($30-55, year-round, so Orange County toll roads
+  too) stay personal like 2024's tolls unless the FasTrak statement ties
+  tolls to trips; the May trip's Lyft rides ($163 on 05-07 and 05-08) are
+  not claimed; the Oz Korean BBQ Elk Grove dinner ($457.98, 8 adults and 3
+  children) is a business meal by the trip-meal rule.
+- 2026-10-15: Mileage follow-ups (user): the Oz Korean BBQ Elk Grove
+  dinner is a business meal (TODO dropped); the May trip's four Lyft rides
+  of 05-07 and 05-08 ($162.58) are Ruslan's business travel by tx_id (the
+  $108.59 ride is over $75 and needs its Lyft receipt); FasTrak reloads
+  ($565) are business at the car's business-use share, 10,623 of 17,510
+  miles, split 50/50 like the miles ($171.39 each), under
+  `biz-vehicle-parking`, whose subcategory became "Parking fees and tolls
+  for work" (2024's "Parking fees for work" did not name tolls).
 
 ## Facts for later stages
 
@@ -715,6 +742,13 @@ Do not use any memory directory outside the repository.
   $1,556.55 interest in 2025, balance 21,539.06 -> 16,993.25; Honda
   Odyssey 00210 at 2.99%, $310.18. Tower's Tax Information page
   (`misc/screenshot-2025-interest.png`) shows the same two figures.
+- Honda Odyssey odometer: 90,021 on 2025-01-02 (photo taken during the
+  drive home from Flagstaff, `2024/Data_Processing/inputs/vehicles/Mileage
+  2025-01-02.jpeg`), 107,378 at the end of 2025 (user 2026-10-15, no
+  photo on file). Miles driven in 2025: at least 17,510 (the difference
+  plus the 153-mile 01-01 leg before the photo; part of the 01-02 drive
+  also preceded it). Business 10,623 (60.7%), commuting 0, other 6,887:
+  the Schedule C Part IV figures.
 - Citi exports cover only the last 18 months; download them early next year.
 - `40-classification/manual-receipts.csv` has CRLF line endings (its first
   draft came from `csv.writer`); rewriting it through Python text mode turns
@@ -823,11 +857,13 @@ Do not use any memory directory outside the repository.
    remain). Open from the photos: the small Azure Palm lines ($7.05, $13.05), the Maswik cafe
    and the Grand Canyon gift shops still sit under lodging rules.
 6. Trips review with the user: `10-sources/shared/manual-trips.csv`, trip
-   by trip. Known gaps the hotels do not reveal: the July trip has no stay
-   for the night of Jul 22 although Jul 23 was spent in Elk Grove and Jul
-   24 in Fresno (receipts), so the legs after Hyatt Centric need stops; the
-   August trip's Grand Canyon days (Aug 7-11 purchases) sit between Maswik
-   and Sedona. Also fix the 2024-derived rules that class Grand Canyon
+   by trip (13 trips, all TODO). Audited against fuel, parking and meal
+   receipts 2026-10-15 (see the decisions log): every remaining trip shows
+   road fuel on the route; the August loop agrees with its stays once card
+   posting lags are allowed for. Still open: the 10,623 miles split 50/50
+   give 5,311.5 each, so TurboTax needs whole miles chosen (5,312 / 5,311);
+   a photo or service record of the year-end odometer would back the
+   107,378 the user gave. Also fix the 2024-derived rules that class Grand Canyon
    dining and gift shops and Havasu Adventure Co as lodging. 2024 had
    15,596 business miles over 38 trips, split equally.
 7. Money between our accounts does not fully net (`50-totals/transfers-net.csv`,
