@@ -80,6 +80,7 @@ CLASSIFIED_FILE = ROOT / "40-classification" / "classified-transactions.csv"
 CLASSES_FILE = ROOT / "40-classification" / "manual-classes.csv"
 MANUAL_DONATIONS_FILE = ROOT / "10-sources" / "shared" / "manual-donations.csv"
 MANUAL_TRIPS_FILE = ROOT / "10-sources" / "shared" / "manual-trips.csv"
+MANUAL_LOCAL_TRIPS_FILE = ROOT / "10-sources" / "shared" / "manual-local-trips.csv"   # drives to local offsite sessions
 LOAN_INTEREST_FILE = ROOT / "10-sources" / "shared" / "manual-loan-interest.csv"
 LOAN_INTEREST_COLUMNS = ["loan", "account", "interest", "evidence", "class", "ruslan_formula", "elisa_formula", "note"]
 LOAN_PAYMENT_CLASS = "excl-loan-payment"
@@ -175,16 +176,19 @@ def filed(row, person):
 
 def load_trips():
     """Read the driven legs, check them, and return the tax-year legs grouped by trip."""
-    if not MANUAL_TRIPS_FILE.exists():
-        return {}, 0, set()
-    trips, outside = {}, 0
-    with open(MANUAL_TRIPS_FILE, newline="", encoding="utf-8") as fh:
-        reader = csv.DictReader(fh)
-        if reader.fieldnames != TRIP_COLUMNS:
-            raise StageError(f"{MANUAL_TRIPS_FILE.name}: columns must be {TRIP_COLUMNS}, got {reader.fieldnames}")
-        legs = [(reader.line_num, row) for row in reader]   # blank lines between trips are skipped
-    for line, row in legs:
-        where = f"{MANUAL_TRIPS_FILE.name} line {line}"
+    trips, outside, legs, owner = {}, 0, [], {}
+    for path in (MANUAL_TRIPS_FILE, MANUAL_LOCAL_TRIPS_FILE):
+        if not path.exists():
+            continue
+        with open(path, newline="", encoding="utf-8") as fh:
+            reader = csv.DictReader(fh)
+            if reader.fieldnames != TRIP_COLUMNS:
+                raise StageError(f"{path.name}: columns must be {TRIP_COLUMNS}, got {reader.fieldnames}")
+            for row in reader:                                # blank lines between trips are skipped
+                if owner.setdefault(row["trip"], path.name) != path.name:
+                    raise StageError(f"{path.name} line {reader.line_num}: trip {row['trip']!r} is also in {owner[row['trip']]}")
+                legs.append((f"{path.name} line {reader.line_num}", row))
+    for where, row in legs:
         try:
             when = date.fromisoformat(row["date"])
         except ValueError:

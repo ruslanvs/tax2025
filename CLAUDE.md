@@ -725,6 +725,24 @@ Do not use any memory directory outside the repository.
   miles, split 50/50 like the miles ($171.39 each), under
   `biz-vehicle-parking`, whose subcategory became "Parking fees and tolls
   for work" (2024's "Parking fees for work" did not name tolls).
+- 2026-10-15: Local drives to offsite sessions added (user's ask): the
+  home office is the principal place of business, so home -> session ->
+  home is business mileage. `10-sources/tools/draft_local_trips.py` drafts
+  `10-sources/shared/manual-local-trips.csv` from the `biz-meals` lines in
+  Orange County plus the receipted Shutters lunch in Santa Monica (08-27)
+  and `10-sources/shared/manual-venues.csv` (addresses from web listings,
+  OpenStreetMap and the user's Google Maps link for Bluestone Lane Old
+  Towne Orange; venues known only to the city are routed to the centre and
+  marked `city`). One trip per visit day (receipt date, else the card's
+  MM/DD, else the bank date), Home -> venues in bank order -> Home, 50/50.
+  219 days, 2,395 miles; Redshift Lake Forest is a 7-mile round trip on 177
+  of them. Stage 50 reads both trip files. Business miles 10,623 -> 13,018
+  (6,509 each, no half mile now); the FasTrak business share moved to
+  13,018/17,510 ($210.03 each). User the same day: the distances look
+  right, so a local trip is confirmed unless a venue behind one of its
+  charges is still TODO; every Redshift charge (labelled Lake Forest,
+  Laguna Hills or Irvine, and the online orders) is the one Lake Forest
+  shop. 4 local trips remain TODO (Blue Hummingbird Irvine).
 
 ## Facts for later stages
 
@@ -747,8 +765,9 @@ Do not use any memory directory outside the repository.
   2025-01-02.jpeg`), 107,378 at the end of 2025 (user 2026-10-15, no
   photo on file). Miles driven in 2025: at least 17,510 (the difference
   plus the 153-mile 01-01 leg before the photo; part of the 01-02 drive
-  also preceded it). Business 10,623 (60.7%), commuting 0, other 6,887:
-  the Schedule C Part IV figures.
+  also preceded it). Business 13,018 (74.3%: 10,623 on trips, 2,395 to
+  local offsite sessions), commuting 0, other 4,492: the Schedule C Part
+  IV figures.
 - Citi exports cover only the last 18 months; download them early next year.
 - `40-classification/manual-receipts.csv` has CRLF line endings (its first
   draft came from `csv.writer`); rewriting it through Python text mode turns
@@ -860,10 +879,11 @@ Do not use any memory directory outside the repository.
    by trip (13 trips, all TODO). Audited against fuel, parking and meal
    receipts 2026-10-15 (see the decisions log): every remaining trip shows
    road fuel on the route; the August loop agrees with its stays once card
-   posting lags are allowed for. Still open: the 10,623 miles split 50/50
-   give 5,311.5 each, so TurboTax needs whole miles chosen (5,312 / 5,311);
-   a photo or service record of the year-end odometer would back the
-   107,378 the user gave. Also fix the 2024-derived rules that class Grand Canyon
+   posting lags are allowed for. Still open: a photo or service record of
+   the year-end odometer would back the 107,378 the user gave. Local
+   offsite drives (`manual-local-trips.csv`, 219 days): confirmed except
+   the 4 days at Blue Hummingbird "Irvine" (which of its three Irvine
+   locations; routed to the city centre until then). Also fix the 2024-derived rules that class Grand Canyon
    dining and gift shops and Havasu Adventure Co as lodging. 2024 had
    15,596 business miles over 38 trips, split equally.
 7. Money between our accounts does not fully net (`50-totals/transfers-net.csv`,

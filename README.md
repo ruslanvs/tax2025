@@ -101,6 +101,21 @@ set the shares, and drop the `TODO` prefix once a trip is confirmed. A blank
 line separates trips for the reader; CSV readers skip it. The tool refuses to
 overwrite an existing trips file.
 
+The drives from home to local offsite sessions (the home office is the
+principal place of business, so they are business miles) live in
+`10-sources/shared/manual-local-trips.csv`, same columns, one trip per
+session day: Home -> each venue of the day -> Home, `stays` listing the
+day's meals. `10-sources/tools/draft_local_trips.py` writes it from the
+`biz-meals` lines and `10-sources/shared/manual-venues.csv`
+(`counterparty,match,venue,address,precision,evidence,note`: one address per
+venue, `match` a regex on the description for chains with several shops,
+`precision` address / name / city, `evidence` where the address comes
+from). The visit date is the paired receipt's date, else the date in the
+card description, else the bank date; days on a business trip are skipped,
+and so is an undated card line posted within three days after a trip. A
+meal in Orange County with no venue row stops the tool. Unlike the trips
+file it is rewritten on each run, so correct the venues, not the output.
+
 Donations are otherwise taken from the transaction data like everything else;
 the receipts in `10-sources/shared/donation-receipts/` are support, and the
 totals stage reconciles the two.
@@ -453,7 +468,8 @@ the medical deduction needs is not decided yet. `deductions-by-counterparty.csv`
 covers the remaining deduction classes (rent for the renter's credit, the
 car registration's vehicle license fee) with whole amounts and the rows'
 notes, where the deductible part of a line is stated. `mileage-by-trip.csv` and
-`mileage-by-person.csv` come from `manual-trips.csv`: the script checks the
+`mileage-by-person.csv` come from `manual-trips.csv` and
+`manual-local-trips.csv` (a trip id in one file only): the script checks the
 legs (whole positive miles, dates, the chain from Home back to Home, shares
 identical within a trip), leaves out legs dated outside 2025, and reports
 each person's miles; TurboTax applies the standard mileage rate (70 cents
