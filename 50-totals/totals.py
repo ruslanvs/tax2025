@@ -43,6 +43,14 @@ Writes, next to this script:
 - business-by-category.csv       category, count, total, ruslan, elisa
 - business-by-subcategory.csv    category, subcategory, class, form, count, total, ruslan, elisa
 - business-by-counterparty.csv   category, subcategory, class, counterparty, count, total, ruslan, elisa
+- turbotax-expenses-ruslan.csv / turbotax-expenses-elisa.csv
+                                 the person's business expenses as a summary for TurboTax's
+                                 expense upload: category, description (the subcategory),
+                                 amount, form, one row per class with an amount for that
+                                 person; meals at the full amount (TurboTax applies the 50%
+                                 limit). Left out because TurboTax takes them in their own
+                                 sections: the home office classes (Form 8829) and mileage
+                                 (miles, mileage-by-person.csv)
 - business-income-by-counterparty.csv
                                  class, form, counterparty, count, total, ruslan, elisa for
                                  business-income rows, shown as money received (a debit
@@ -101,6 +109,8 @@ OUTPUTS = {
     "business-by-subcategory": ["category", "subcategory", "class", "form", "count", "total", "ruslan", "elisa"],
     "business-by-counterparty": ["category", "subcategory", "class", "counterparty", "count", "total", "ruslan", "elisa"],
     "business-income-by-counterparty": ["class", "form", "counterparty", "count", "total", "ruslan", "elisa"],
+    "turbotax-expenses-ruslan": ["category", "description", "amount", "form"],
+    "turbotax-expenses-elisa": ["category", "description", "amount", "form"],
     "donations-by-counterparty": ["counterparty", "count", "total", "with_receipt", "manual"],
     "medical-by-counterparty": ["category", "subcategory", "class", "counterparty", "count", "total"],
     "deductions-by-counterparty": ["category", "subcategory", "class", "form", "counterparty", "count", "total", "notes"],
@@ -120,6 +130,7 @@ SHARE = re.compile(r"0(\.\d+)?|1(\.0+)?")                # 0..1, the trips file'
 FILED = re.compile(r"\d+(\.\d{1,6})?")                   # a business amount as stage 40 writes it
 MANUAL_DONATION_COLUMNS = ["date", "charity", "amount", "evidence", "note"]
 CENT = Decimal("0.01")
+HOME_OFFICE_FORM = "Form 8829"                         # home office classes: entered through Form 8829, not as expenses
 
 sys.path.insert(0, str(ROOT / "40-classification"))     # one formula grammar: stage 40's
 import classify_transactions as stage40
@@ -414,9 +425,14 @@ def main():
     written = [
         write("business-by-person", [{k: g[k] for k in ("ruslan", "elisa")} for g in aggregate(business, [], sums, classes)]),
         write("business-by-category", aggregate(business, ["category"], sums, classes)),
-        write("business-by-subcategory", aggregate(business, ["category", "subcategory", "class", "form"], sums, classes)),
+        write("business-by-subcategory", by_class := aggregate(business, ["category", "subcategory", "class", "form"], sums, classes)),
         write("business-by-counterparty", aggregate(business, ["category", "subcategory", "class", "counterparty"], sums, classes)),
     ]
+
+    for person in ("ruslan", "elisa"):                  # the upload summary: home office and miles go elsewhere in TurboTax
+        written.append(write(f"turbotax-expenses-{person}", [
+            {"category": g["category"], "description": g["subcategory"], "amount": g[person], "form": g["form"]}
+            for g in by_class if g[person].quantize(CENT, ROUND_HALF_UP) and not g["form"].startswith(HOME_OFFICE_FORM)]))
 
     income = [r for r in rows + stripe if r["class"] and classes[r["class"]]["kind"] == "business-income"]
     income_sums = {"total": lambda r: -spent(r), "ruslan": lambda r: -filed(r, "ruslan"), "elisa": lambda r: -filed(r, "elisa")}

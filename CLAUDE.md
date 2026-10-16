@@ -749,6 +749,15 @@ Do not use any memory directory outside the repository.
   related); the Norka VPN and the three subscriptions without a receipt
   ($7.99, $11.99, $18.99) are not related (user). This supersedes the
   unknown-subscription part of the renamed-classes entry above.
+- 2026-10-15: Stage 50 writes `turbotax-expenses-ruslan.csv` and
+  `turbotax-expenses-elisa.csv` for TurboTax's "Add your expenses as-is"
+  upload (one spreadsheet or one summary; TurboTax documents no format, so
+  a summary by category): one row per class, the person's amount, meals at
+  the full amount; home office (Form 8829) and mileage (miles) are left
+  out because TurboTax asks for them in their own sections. Ruslan
+  $40,670.42 + home office $8,044.83, Elisa $34,789.70 + $4,886.87, equal
+  to `business-by-person.csv`. Provisional like the rest until the TODOs
+  are settled.
 
 ## Facts for later stages
 

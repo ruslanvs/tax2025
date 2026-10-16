@@ -450,7 +450,14 @@ Schedule C and `total` is entered nowhere. Business classes
 feed four files at increasing coarseness, `business-by-counterparty.csv`,
 `business-by-subcategory.csv` (one row per class, with its form line),
 `business-by-category.csv` and `business-by-person.csv`, which holds only
-the two figures that go on the returns. `business-income-by-counterparty.csv`
+the two figures that go on the returns.
+`turbotax-expenses-ruslan.csv` and `turbotax-expenses-elisa.csv` are the
+summary for TurboTax's expense upload ("Add your expenses as-is", one
+spreadsheet or one summary per business): category, description, amount
+and form per class, meals at the full amount (TurboTax applies the 50%
+limit), without the home office classes (entered through Form 8829) and
+without mileage (entered as miles); upload plus home office equals the
+person's figure in `business-by-person.csv`. `business-income-by-counterparty.csv`
 holds the business income as money received, each person's column being
 their Schedule C line 1. Stripe enters from its report, not the bank (see
 "Sources"): the gross charges as income, the customer refunds as
