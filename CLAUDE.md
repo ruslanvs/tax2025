@@ -645,6 +645,59 @@ Do not use any memory directory outside the repository.
   dated the last day of the month of receipt (user's convention for money
   handed over), counterparty `Apple (app proceeds)`, `biz-income-receipts`
   at `=amount` for Ruslan. No Apple deposit is in our own accounts.
+- 2026-10-15: Consistency check against 2024 (2024's description rules
+  replayed on the 2025 lines, plus its manual and interest rows). Same
+  treatment and split wherever both years have the vendor (rent and
+  utilities 0.1261/0.0766, Cox 25/25, renter's insurance, hotels and
+  offsite meals 50/50, cloud, software, Hello Interview, TurboTax,
+  incorporation, Delaware, card interest Ruslan's). Fixed: Box's $15 plan
+  is personal again (12 tx_id rules), the $45 plan business, $540 as in
+  2024. Differences that are the user's 2025 decisions: Zaytoon, Eureka!,
+  Lyft, Sisterita, Salt & Straw as business; Elisa's devices, IKEA, the
+  Micro Center adapter; Namecheap for Elisa; one-off cafes dropped; Apex
+  unrelated; the DMV fee on Schedule A instead of $100 business; car loan
+  interest not deducted (2024 deducted the Honda's at 50.08% business
+  use). Open (next step 2l): T-Mobile, 2024 claimed a flat $40 x 12 = $480
+  per person as a manual expense, the 2025 draft is 25/25 of the bills
+  ($616.52 each); SST, 2024 deducted $470.89 of its interest (the rest
+  allocated to the ASPIRE / Coding Dojo cost, in Calc 2024.numbers), from
+  portal print-outs; 2024's personal loan interest ($6,796.50, all
+  Ruslan's) also had Discover and two SoFi loans, which have no 2025
+  payments in the data. 2024's PayByPhone rule (SF MTA meters, Elisa's,
+  "visiting Aika") was specific to 2024 and is not carried over.
+- 2026-10-15: Class categories and subcategories (what goes into TurboTax)
+  renamed to 2024's names wherever 2024 had the item: "Loan interest" /
+  "Credit card interest" and "Personal loan interest" (were "Interest paid"
+  / "..., business use"), "Home" / "Rent", "Renter's Insurance",
+  "Utilities" (were "Home office" / "..., home office share"), "Cell phone
+  service", "Internet service", "Website", "Mileage", "Parking fees for
+  work", "Incorporating services", "Internet Cloud Infrastructure and
+  Resources", "Other taxes and licenses expenses"; ", business share"
+  dropped from "Bank and account fees" and the registration class. Kept on
+  purpose: "Professional development and training (...)" (user's rename),
+  the generic office equipment, travel transport and small purchases
+  names (2024 had no general counterpart). The split lives in the
+  formulas, not the name. Class keys unchanged, so no rule changed.
+- 2026-10-15: T-Mobile at 2024's flat rate: $40 per person per month on
+  each of the 12 monthly bills (tx_id rules, `=40` each), $480 each for
+  the year; the vendor default is `not-relevant` (the $10 of 06-16 and
+  anything else). The bills rose from 2024's $160 a month to $172 in
+  January, about $200 from April and $230 from July; the bill emails show
+  only the balance, and the user confirmed there was no plan change, so
+  the rate is not scaled. Replaces the 25/25 draft ($616.52 each).
+- 2026-10-15: Line items reviewed under the renamed classes. Two new
+  classes: `biz-advertising-marketing` (Advertising / Online marketing and
+  SEO services, line 8) for Armil F. Velos's SEO work ($500, Ruslan), and
+  `biz-insurance` (Insurance / Device protection plans, line 15) for
+  AppleCare+ on Elisa's business iPhone 16 Pro Max ($13.99 a month from
+  04-03, 9 charges, $125.91, Elisa's; it had been Ruslan's cloud). Apple
+  (services) split by the receipts: iCloud+ 6 TB ($29.99 a month) is
+  Ruslan's data storage; Norka VPN with a Russian IP on Elisa's account
+  ($9.99 in Jan and Feb) is personal; $7.99 (05-02), $11.99 and $18.99
+  (12-29, 12-30) have no receipt and stay Ruslan's cloud as TODO. The rest
+  fit their names: parking lines are meters and garages, card interest is
+  interest plus Citi's balance-transfer fee (a finance charge, as in 2024)
+  and two $0 membership fees, utilities and taxes as named.
 
 ## Facts for later stages
 
@@ -726,6 +779,13 @@ Do not use any memory directory outside the repository.
       personal loan (about $565 a month) is the third: its interest is
       excluded until the user obtains its 2025 statements; then enter the
       figure in that file and give it the same class and formulas.
+   l. From the 2024 comparison (2026-10-15): T-Mobile settled (flat $40
+      per person per month as in 2024, see the decisions log). SST interest,
+      2024 deducted it; its 2025 figure needs the same portal print-outs
+      (Transaction Details pages, history filter "All", printed to PDF;
+      see `2024/Data_Processing/inputs/loans/SST/README.md`), and whether
+      a Coding Dojo share still applies. Discover and SoFi: paid off in
+      2024? No 2025 payments are in the data.
 3. Trip attribution of transactions (which spending belongs to which trip)
    was tried and dropped as not worth it for the return; the trips file now
    covers what the mileage deduction needs. The user said all 2025 trips in
