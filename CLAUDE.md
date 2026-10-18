@@ -10,7 +10,7 @@ Do not use any memory directory outside the repository.
   implementation. The 2025 project is built fresh and kept lean.
 - The numbered folders are the pipeline, one folder per stage: `10-sources`
   (inputs, written once) -> `20-unified-transactions` -> `30-counterparties`
-  -> `40-classification` -> `50-totals`. A stage folder holds its script, its hand-maintained inputs
+  -> `40-classification` -> `50-totals` -> `60-turbotax`. A stage folder holds its script, its hand-maintained inputs
   (named with `manual-`) and what it generates (everything else). Each stage
   reads only `10-sources` and earlier stages. Nothing writes into `10-sources`
   except you and the one-time tools in `10-sources/tools/`.
@@ -787,6 +787,29 @@ Do not use any memory directory outside the repository.
   Ashur Carpet Cleaning $300.00 on 06-17 (user); cleaning of an office
   alone would be a direct expense instead. Business totals: Ruslan
   $48,741.06, Elisa $39,702.26.
+- 2026-10-17: Stage 60 `60-turbotax/` (user): everything TurboTax-specific
+  moved out of stage 50. `turbotax.py` reads the stage 50 reports and
+  writes `expenses-ruslan.csv`, `expenses-elisa.csv` and
+  `home-expenses.csv`; it stops unless upload + home office matches
+  `business-by-person.csv` within rounding, and its log ends with stage
+  50's verdict. An entry sheet of the hand-typed figures was built and
+  dropped the same day (user: every figure already lives somewhere):
+  income stays in `business-income-by-counterparty.csv`, the 2024 home
+  office carryovers are not kept (TurboTax brings them forward from the
+  2024 return; user), and the
+  vehicle figures of Schedule C Part IV (odometer 89,868 -> 107,378 in the
+  new `10-sources/shared/manual-vehicle.csv`, commuting 0, total 17,510,
+  other = total - own business - commuting) are columns of stage 50's
+  `mileage-by-person.csv`, which also checks that the total holds both
+  people's business miles. The `50-totals/turbotax-*.csv` files
+  of the entries above are gone; stage 50 keeps only the check of the
+  home office lines against the areas.
+- 2026-10-17: Odometer start corrected from the photo's EXIF GPS (cold
+  review): taken 61 road miles past the Flagstaff hotel, so the year began
+  at 89,807, not 89,868; total 17,510 -> 17,571, other miles 11,001 ->
+  11,062 per person, FasTrak business share 13,018/17,571 ($209.30 each).
+  The photo is a compressed copy in `10-sources/shared/vehicle/` (user:
+  compress).
 
 ## Facts for later stages
 
@@ -807,11 +830,13 @@ Do not use any memory directory outside the repository.
 - Honda Odyssey odometer: 90,021 on 2025-01-02 (photo taken during the
   drive home from Flagstaff, `2024/Data_Processing/inputs/vehicles/Mileage
   2025-01-02.jpeg`), 107,378 at the end of 2025 (user 2026-10-15, no
-  photo on file). Miles driven in 2025: at least 17,510 (the difference
-  plus the 153-mile 01-01 leg before the photo; part of the 01-02 drive
-  also preceded it). Business 13,018 (74.3%: 10,623 on trips, 2,395 to
-  local offsite sessions), commuting 0, other 4,492: the Schedule C Part
-  IV figures.
+  photo on file). Start of the year 89,807: the photo (copy in
+  `10-sources/shared/vehicle/`) was taken on I-17 near Camp Verde (EXIF
+  GPS), 61 road miles past the Days Inn Flagstaff, after the 153-mile
+  01-01 leg, so 90,021 - 153 - 61. Miles driven in 2025: 17,571. Schedule
+  C Part IV per person: business 6,509, commuting 0, other 11,062 (the
+  spouse's business miles are "other" on one's own form), total 17,571;
+  both people's business miles together 13,018 (74.1% of the total).
 - For 2026 (user's plan, discussed 2026-10-15; not a 2025 item, a 2025
   payment can no longer be made on the cash method): Elisa may pay Ruslan
   for business consulting, about 30% of her net Stripe proceeds. On the
@@ -828,8 +853,8 @@ Do not use any memory directory outside the repository.
   the rules use exactly these fractions, recorded in `manual-home-office.csv`. Both Schedules C showed a loss (-28,231 and
   -3,445), so no home office deduction was allowed and the operating
   expenses carried over to 2025: Ruslan $7,563, Elisa $4,602 (line 43).
-  Enter them in TurboTax's 2025 home office section as prior-year
-  carryovers. Ruslan's 2025 Schedule C is again a loss, so his home
+  TurboTax brings them forward from the 2024 return; check that its home
+  office section shows these two figures. Ruslan's 2025 Schedule C is again a loss, so his home
   office deduction will again be limited and carried forward.
 - Citi exports cover only the last 18 months; download them early next year.
 - `40-classification/manual-receipts.csv` has CRLF line endings (its first

@@ -15,7 +15,8 @@ reads only `10-sources` and the stages before it.
 | `20-unified-transactions/` | stage 20: every account's transactions in one schema |
 | `30-counterparties/` | stage 30: a normalized `counterparty` name on every transaction, sorted for review |
 | `40-classification/` | stage 40: a `class` on every transaction from one rule file (most specific rule wins), the single review file |
-| `50-totals/` | stage 50: the numbers for TurboTax, aggregated per class, person and counterparty |
+| `50-totals/` | stage 50: the numbers for the returns, aggregated per class, person and counterparty |
+| `60-turbotax/` | stage 60: the stage 50 expenses in the shape TurboTax's screens take them (upload summaries, the home office screen) |
 
 Naming rule: a file a human edits carries `manual-` in its name. Everything else
 inside a stage folder is written by that stage's script and can be deleted and
@@ -27,6 +28,7 @@ python3 20-unified-transactions/unify_transactions.py
 python3 30-counterparties/name_counterparties.py
 python3 40-classification/classify_transactions.py
 python3 50-totals/totals.py
+python3 60-turbotax/turbotax.py
 ```
 
 ### Sources
@@ -68,6 +70,14 @@ balance summary for the year as downloaded from the Stripe dashboard
 `manual-stripe-activity.csv` (`category,count,gross,fee,net,note`), the
 PDF's "Balance change from activity" and "Payouts" tables transcribed, since
 the CSV carries only the totals. Stage 50 files the Stripe income from it.
+
+The vehicle's odometer readings live in `10-sources/shared/manual-vehicle.csv`
+(one row, the car both businesses use), backed by the photo in
+`10-sources/shared/vehicle/`: a compressed copy (2000 px, quality 80, EXIF
+kept, the recipe of `import_receipt_photos.py`) of the dashboard photo of
+2025-01-02, with the original's location and SHA-1 in the row's note. The
+start of the year is derived from it (the photo was taken partway home from
+Flagstaff, located by its GPS), the end is the user's year-end reading.
 
 The home office areas live in `10-sources/shared/manual-home-office.csv`
 (`person,office_area,home_area,evidence,note`, whole square feet, one row
@@ -444,7 +454,7 @@ report lists.
 ### Totals (stage 50)
 
 `50-totals/totals.py` aggregates the classified transactions into the numbers
-TurboTax asks for. Amounts are shown as money spent (an expense of -45.00
+the returns need (stage 60 arranges them for TurboTax). Amounts are shown as money spent (an expense of -45.00
 counts as 45.00, a refund as -45.00, so refunds net out); `total` is the whole
 transaction, `ruslan` / `elisa` each person's business amount as stage 40
 computed it from the rule's formula (summed exactly over the group, rounded
@@ -458,21 +468,7 @@ feed four files at increasing coarseness, `business-by-counterparty.csv`,
 `business-by-subcategory.csv` (one row per class, with its form line),
 `business-by-category.csv` and `business-by-person.csv`, which holds only
 the two figures that go on the returns.
-`turbotax-expenses-ruslan.csv` and `turbotax-expenses-elisa.csv` are the
-summary for TurboTax's expense upload ("Add your expenses as-is", one
-spreadsheet or one summary per business): category, description, amount
-and form per class, meals at the full amount (TurboTax applies the 50%
-limit), without the home office classes and mileage, which TurboTax takes
-in their own sections; upload plus home office equals the person's figure
-in `business-by-person.csv` up to rounding (each class is rounded on its
-own; the run warns if the gap is more than rounding can explain).
-`turbotax-home-expenses.csv` holds the whole home's rent, insurance,
-utilities and other upkeep such as cleaning (zeros for TurboTax's other
-fields) for the "Enter expenses for your entire home" screen; with the
-areas from `10-sources/shared/manual-home-office.csv` TurboTax computes each
-office's share, applies it, and limits the deduction to the business's
-income (carrying the rest forward). The pipeline's own home office figures
-use the same shares, so both agree. `business-income-by-counterparty.csv`
+`business-income-by-counterparty.csv`
 holds the business income as money received, each person's column being
 their Schedule C line 1. Stripe enters from its report, not the bank (see
 "Sources"): the gross charges as income, the customer refunds as
@@ -494,8 +490,15 @@ notes, where the deductible part of a line is stated. `mileage-by-trip.csv` and
 `manual-local-trips.csv` (a trip id in one file only): the script checks the
 legs (whole positive miles, dates, the chain from Home back to Home, shares
 identical within a trip), leaves out legs dated outside 2025, and reports
-each person's miles; TurboTax applies the standard mileage rate (70 cents
-per mile for 2025, Notice 2025-5). A trip whose note starts with `TODO`
+each person's miles with the other vehicle figures of Schedule C Part IV:
+total miles from the odometer readings in
+`10-sources/shared/manual-vehicle.csv` (`vehicle,odometer_start,odometer_end,
+commuting_miles,evidence,note`, one car for both; `evidence` a file under
+`10-sources`, the odometer photo in `shared/vehicle/`), commuting, and
+other = total - own business - commuting, with each person's business miles
+rounded down to whole miles (the log names any fraction dropped); the run stops if the total cannot hold
+both people's business miles plus commuting. TurboTax applies the standard
+mileage rate (70 cents per mile for 2025, Notice 2025-5). A trip whose note starts with `TODO`
 keeps the run `PROVISIONAL`. Loan interest comes from
 `manual-loan-interest.csv` (see "Sources"): a business row files the
 interest with its formulas, any other class is only listed in the log; a
@@ -540,11 +543,39 @@ It prints `Classification COMPLETE` only when all of these are depleted:
 
 Until then it prints `Classification OPEN` with the four counts.
 
+### Stage 60: TurboTax (`60-turbotax/turbotax.py`)
+
+Stage 60 classifies and computes nothing: it reads the stage 50 reports and
+arranges the expenses the way TurboTax's screens take them, and keeps a
+copy of `50-totals/mileage-by-person.csv` (the vehicle figures of Schedule C
+Part IV) so every file for TurboTax is in one folder. What is typed in by
+hand otherwise stays where it lives: business income in
+`50-totals/business-income-by-counterparty.csv`, the office and home areas in
+`10-sources/shared/manual-home-office.csv` (the prior-year home office
+carryovers TurboTax brings forward itself from the 2024 return).
+
+- `expenses-ruslan.csv` / `expenses-elisa.csv`: the summary for TurboTax's
+  expense upload ("Add your expenses as-is", one spreadsheet or one summary
+  per business): category, description, amount and form per class, meals at
+  the full amount (TurboTax applies the 50% limit), without the home office
+  classes and mileage, which TurboTax takes in their own sections.
+- `home-expenses.csv`: the whole home's rent, insurance, utilities and other
+  upkeep such as cleaning (zeros for TurboTax's other fields) for the "Enter
+  expenses for your entire home" screen. TurboTax applies each office's
+  share from the areas and limits the deduction to the business's income,
+  carrying the rest forward; the pipeline's own home office figures use the
+  same shares (stage 50 checks them against the areas), so both agree.
+
+The run stops unless each upload plus the person's home office amounts
+equals `business-by-person.csv` within rounding, and every Form 8829 class
+has a home office field. `turbotax.log` ends with stage 50's verdict, which
+these files inherit: while it says `PROVISIONAL`, so are they.
+
 #### Where the open items live
 
 Every stage keeps what it prints in a tracked log next to its outputs
 (`unified-transactions.log`, `counterparties.log`, `classification.log`,
-`totals.log`), so a reader who did not run the scripts sees the same
+`totals.log`, `turbotax.log`), so a reader who did not run the scripts sees the same
 verdicts, warnings and counts. Together with the files they point at, that
 is the list of what is left in the data:
 
@@ -559,6 +590,8 @@ is the list of what is left in the data:
   that do not net (`transfers-net.csv`), trips still `TODO`
   (`mileage-by-trip.csv`), loan interest still `TODO`
   (`10-sources/shared/manual-loan-interest.csv`);
+- stage 60 log: each upload plus home office against the business total,
+  and stage 50's verdict, which the TurboTax files inherit;
 - `CLAUDE.md` "Next steps" for what is not data: receipts to fetch,
   decisions to take, designs not yet made.
 
