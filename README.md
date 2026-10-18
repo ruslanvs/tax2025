@@ -69,6 +69,13 @@ balance summary for the year as downloaded from the Stripe dashboard
 PDF's "Balance change from activity" and "Payouts" tables transcribed, since
 the CSV carries only the totals. Stage 50 files the Stripe income from it.
 
+The home office areas live in `10-sources/shared/manual-home-office.csv`
+(`person,office_area,home_area,evidence,note`, whole square feet, one row
+per person, one home): facts entered in TurboTax as they are. The home
+office rules carry each person's share as exactly these fractions
+(`=amount*276/2192`, `=amount*168/2192`); stage 50 checks every home office
+line against the file and prints the areas in its log.
+
 Loan interest is never on a bank line (a payment mixes principal and
 interest), so `10-sources/shared/manual-loan-interest.csv` states each
 loan's interest for the year from the lender: `loan`, `account` (the account
@@ -289,7 +296,7 @@ Business and business-income classes carry each person's business amount as
 a formula in `ruslan_formula` / `elisa_formula`, evaluated per transaction: `=`
 followed by numbers, `amount` (the transaction's absolute amount in USD),
 `+ - * /` and parentheses, nothing else. `=amount` is all of it,
-`=amount*0.5` half, `=amount*0.1261` the home office share, `=(179.99+120.00+119.99)*1.0775`
+`=amount*0.5` half, `=amount*0.25` a quarter, `=(179.99+120.00+119.99)*1.0775`
 the business lines of a mixed receipt with their sales tax, `=400/653*amount`
 one dish on a foreign receipt, `=452.53` a figure taken as is. A formula
 that does not mention `amount` is absolute dollars and is allowed only on a `tx_id` rule,
@@ -353,7 +360,7 @@ to its neighbours of the same days, such as trips. Fix names in the stage 30
 rules and classes in the stage 40 rules, then rerun both.
 `unreviewed-counterparties.csv` lists what still has no class, biggest
 first. The first cut of rules carries the 2024 decisions over
-(home office shares 12.61% / 7.66%, offsite-session cafes and domestic hotels
+(offsite-session cafes and domestic hotels
 50/50, Ruslan's software stack, 2024's personal categories as `not-relevant`)
 and marks everything 2024 cannot answer as `unclear` with the question in
 the note.
@@ -443,7 +450,7 @@ transaction, `ruslan` / `elisa` each person's business amount as stage 40
 computed it from the rule's formula (summed exactly over the group, rounded
 to the cent once), reported per
 person since each of them files their own Schedule C; the rest of `total` is
-personal (rent at the home office percentages is most of it). Because each
+personal. Because each
 share is rounded on its own, `ruslan + elisa` can exceed `total` by a cent
 in a 50/50 group; each share is the correctly rounded figure for its
 Schedule C and `total` is entered nowhere. Business classes
@@ -455,12 +462,17 @@ the two figures that go on the returns.
 summary for TurboTax's expense upload ("Add your expenses as-is", one
 spreadsheet or one summary per business): category, description, amount
 and form per class, meals at the full amount (TurboTax applies the 50%
-limit), without the home office classes (entered through Form 8829) and
-without mileage (entered as miles); upload plus home office equals the
-person's figure in `business-by-person.csv`. `turbotax-home-expenses.csv`
-holds the whole home's rent, insurance and utilities (and zeros for
-TurboTax's other fields) for the home office screen, which applies each
-person's share itself. `business-income-by-counterparty.csv`
+limit), without the home office classes and mileage, which TurboTax takes
+in their own sections; upload plus home office equals the person's figure
+in `business-by-person.csv` up to rounding (each class is rounded on its
+own; the run warns if the gap is more than rounding can explain).
+`turbotax-home-expenses.csv` holds the whole home's rent, insurance,
+utilities and other upkeep such as cleaning (zeros for TurboTax's other
+fields) for the "Enter expenses for your entire home" screen; with the
+areas from `10-sources/shared/manual-home-office.csv` TurboTax computes each
+office's share, applies it, and limits the deduction to the business's
+income (carrying the rest forward). The pipeline's own home office figures
+use the same shares, so both agree. `business-income-by-counterparty.csv`
 holds the business income as money received, each person's column being
 their Schedule C line 1. Stripe enters from its report, not the bank (see
 "Sources"): the gross charges as income, the customer refunds as

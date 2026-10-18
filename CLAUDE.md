@@ -755,8 +755,9 @@ Do not use any memory directory outside the repository.
   a summary by category): one row per class, the person's amount, meals at
   the full amount; home office (Form 8829) and mileage (miles) are left
   out because TurboTax asks for them in their own sections. Ruslan
-  $40,670.42 + home office $8,044.83, Elisa $34,789.70 + $4,886.87, equal
-  to `business-by-person.csv`. Provisional like the rest until the TODOs
+  $40,670.42 + home office $8,032.86, Elisa $34,789.70 + $4,889.58,
+  within a cent of `business-by-person.csv` (each class rounded on its
+  own; stage 50 warns beyond rounding). Provisional like the rest until the TODOs
   are settled.
 - 2026-10-15: Stage 50 writes `turbotax-home-expenses.csv` for TurboTax's
   "Enter expenses for your entire home" screen: rent $61,300.00 (12
@@ -764,6 +765,28 @@ Do not use any memory directory outside the repository.
   deductible when paid under the 12-month rule), insurance $158.00,
   utilities $2,339.27 (CA Submeters, SCE, SoCalGas, Waste Management),
   casualty, repairs and other 0. TurboTax applies each person's share.
+- 2026-10-17: Cold review of the TurboTax summary files. Home office
+  shares now the filed 2024 fractions (`=amount*276/2192`,
+  `=amount*168/2192`): Ruslan 8,044.83 -> 8,032.86, Elisa 4,886.87 ->
+  4,889.58. Stage 50: the home office classes are the ones named in
+  HOME_FIELDS, checked against each class's form in both directions;
+  `biz-vehicle-mileage` is never an upload line; a net-negative class in
+  an upload file stops the run; upload + home office is checked against
+  the business total within rounding.
+- 2026-10-17: Home office: the usual computation stays (user, after trying
+  whole amounts without shares): the home office rules carry each
+  person's share as the filed 2024 areas, `=amount*276/2192` (Ruslan) and
+  `=amount*168/2192` (Elisa), and those areas are facts in the new
+  `10-sources/shared/manual-home-office.csv` (2,192 sq ft home, same as
+  2024). Stage 50 checks every home office line against that file and
+  logs the areas; the TurboTax report `turbotax-home-expenses.csv` holds
+  the whole-home amounts for the "entire home" screen, and the upload
+  files leave the home office out. Home cleaning is home office "Other
+  expenses" (not repairs: Pub 587 repairs keep the home in working order;
+  same Form 8829 result either way): new class `biz-home-other`, David
+  Ashur Carpet Cleaning $300.00 on 06-17 (user); cleaning of an office
+  alone would be a direct expense instead. Business totals: Ruslan
+  $48,741.06, Elisa $39,702.26.
 
 ## Facts for later stages
 
@@ -797,11 +820,12 @@ Do not use any memory directory outside the repository.
   `biz-income-receipts`), with a 1099-NEC by January 31. Needs a written
   agreement signed before the work, a fee an outside consultant would
   charge, and real payments from her business account; for spouses on a
-  joint return the only effect is SE tax, so it must have substance. Ask
+  joint return the effect is mainly SE tax (it also decides whether
+  Ruslan's Form 8829 carryover becomes usable), so it must have substance. Ask
   the CPA (alternatives: qualified joint venture or partnership).
 - 2024 Forms 8829 (`2024/2024_TaxReturn.pdf` pages 19-20, rendered):
-  Ruslan 276 of 2,192 sq ft = 12.59% (the pipeline uses 2024's 0.1261),
-  Elisa 168 of 2,192 = 7.66%. Both Schedules C showed a loss (-28,231 and
+  Ruslan 276 of 2,192 sq ft = 12.59%, Elisa 168 of 2,192 = 7.66%; the
+  the rules use exactly these fractions, recorded in `manual-home-office.csv`. Both Schedules C showed a loss (-28,231 and
   -3,445), so no home office deduction was allowed and the operating
   expenses carried over to 2025: Ruslan $7,563, Elisa $4,602 (line 43).
   Enter them in TurboTax's 2025 home office section as prior-year

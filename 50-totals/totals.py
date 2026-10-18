@@ -12,6 +12,10 @@ Conventions:
   `elisa` are the business amounts stage 40 computed from each rule's formula
   (ruslan_amount / elisa_amount, up to six decimals), summed exactly over the group and
   rounded to the cent once. The remainder of `total` is personal and is not reported.
+- Home office classes (the ones in HOME_FIELDS, form Form 8829) are business classes whose rules
+  carry each person's office share of the whole-home amount, the office area over the home's area;
+  the run checks every such line against the areas in manual-home-office.csv. TurboTax gets the
+  whole-home amounts (turbotax-home-expenses.csv) and the areas, and applies the shares itself.
 - Only rows whose class kind is `business` feed the business files, `ded-donations`
   the donations file, `ded-medical-*` the medical file. Unreviewed and `unclear` rows
   feed nothing; while any exist the run says the totals are PROVISIONAL.
@@ -48,13 +52,17 @@ Writes, next to this script:
                                  expense upload: category, description (the subcategory),
                                  amount, form, one row per class with an amount for that
                                  person; meals at the full amount (TurboTax applies the 50%
-                                 limit). Left out because TurboTax takes them in their own
-                                 sections: the home office classes (Form 8829) and mileage
-                                 (miles, mileage-by-person.csv)
+                                 limit). Not lines because TurboTax takes them in their own
+                                 sections: the home office classes (turbotax-home-expenses.csv)
+                                 and mileage (miles, mileage-by-person.csv); upload plus home
+                                 office equals business-by-person.csv within rounding
 - turbotax-home-expenses.csv     field, amount: the whole home's expenses for TurboTax's "Enter
                                  expenses for your entire home" screen (its six fields, in its
-                                 order), the full amounts of the home office classes; TurboTax
-                                 applies each person's business-use share
+                                 order): the full amounts of the home office classes; TurboTax
+                                 applies each office's share
+  The areas TurboTax needs with them (each office, the whole home) are facts in
+                                 ../10-sources/shared/manual-home-office.csv; the run checks
+                                 them and prints them in the log
 - business-income-by-counterparty.csv
                                  class, form, counterparty, count, total, ruslan, elisa for
                                  business-income rows, shown as money received (a debit
@@ -135,9 +143,12 @@ SHARE = re.compile(r"0(\.\d+)?|1(\.0+)?")                # 0..1, the trips file'
 FILED = re.compile(r"\d+(\.\d{1,6})?")                   # a business amount as stage 40 writes it
 MANUAL_DONATION_COLUMNS = ["date", "charity", "amount", "evidence", "note"]
 CENT = Decimal("0.01")
-HOME_OFFICE_FORM = "Form 8829"                         # home office classes: entered through Form 8829, not as expenses
+HOME_OFFICE_FORM = "Form 8829"                         # the form of the home office classes, cross-checked with HOME_FIELDS
+MANUAL_HOME_OFFICE_FILE = ROOT / "10-sources" / "shared" / "manual-home-office.csv"
+HOME_OFFICE_COLUMNS = ["person", "office_area", "home_area", "evidence", "note"]
+MILEAGE_CLASS = "biz-vehicle-mileage"                   # miles are entered as miles, never as an expense line
 HOME_FIELDS = [("Rent", "biz-home-rent"), ("Casualty losses", None), ("Insurance", "biz-home-insurance"),
-               ("Repairs and maintenance", None), ("Utilities", "biz-home-utilities"), ("Other expenses", None)]   # TurboTax's screen
+               ("Repairs and maintenance", None), ("Utilities", "biz-home-utilities"), ("Other expenses", "biz-home-other")]   # TurboTax's screen
 
 sys.path.insert(0, str(ROOT / "40-classification"))     # one formula grammar: stage 40's
 import classify_transactions as stage40
@@ -343,6 +354,39 @@ def load_stripe(rows, classes):
     return figures
 
 
+def load_home_areas():
+    """Each person's office area and the home's total area, as TurboTax's home office section asks them."""
+    areas, home_areas = [], set()
+    for n, row in enumerate(read_csv(MANUAL_HOME_OFFICE_FILE, HOME_OFFICE_COLUMNS), 2):
+        where = f"{MANUAL_HOME_OFFICE_FILE.name} line {n}"
+        if row["person"] not in ("ruslan", "elisa") or row["person"] in {a["person"] for a in areas}:
+            raise StageError(f"{where}: person must be ruslan or elisa, once each, got {row['person']!r}")
+        if not (re.fullmatch(r"[1-9]\d*", row["office_area"]) and re.fullmatch(r"[1-9]\d*", row["home_area"])):
+            raise StageError(f"{where}: office_area and home_area must be whole square feet")
+        if int(row["office_area"]) > int(row["home_area"]) or not row["evidence"]:
+            raise StageError(f"{where}: the office cannot be larger than the home, and evidence is required")
+        home_areas.add(row["home_area"])
+        areas.append({k: row[k] for k in ("person", "office_area", "home_area")})
+    if len(home_areas) > 1:
+        raise StageError(f"{MANUAL_HOME_OFFICE_FILE.name}: one home, one total area; got {sorted(home_areas)}")
+    if sum(int(a["office_area"]) for a in areas) > int(next(iter(home_areas), 0)):
+        raise StageError(f"{MANUAL_HOME_OFFICE_FILE.name}: the offices together are larger than the home")
+    return areas
+
+
+def check_home_shares(home_rows, areas):
+    """Each home office line's filed share must be that person's office area over the home's area, the
+    figures TurboTax applies to the whole-home amounts, so the formulas and the facts cannot drift apart."""
+    share = {a["person"]: Decimal(a["office_area"]) / Decimal(a["home_area"]) for a in areas}
+    for r in home_rows:
+        whole = abs(money(r["amount"], r["tx_id"]))
+        for person in ("ruslan", "elisa"):
+            got = abs(filed(r, person))
+            if abs(got - whole * share[person]) > Decimal("0.000001"):
+                raise StageError(f"{r['tx_id']} ({r['class']}): {person}'s home office amount {got} is not {whole} x "
+                                 f"{share[person]:.6f}, the office area over the home's area in {MANUAL_HOME_OFFICE_FILE.name}")
+
+
 def load_loan_interest(rows, classes):
     """Business rows for loan interest from manual-loan-interest.csv (see the docstring above).
     Returns (figures, loans whose note starts with TODO, one log line per loan)."""
@@ -429,22 +473,43 @@ def main():
 
     business = [r for r in rows + stripe + loans if r["class"] and classes[r["class"]]["kind"] == "business"]
     sums = {"total": spent, "ruslan": lambda r: filed(r, "ruslan"), "elisa": lambda r: filed(r, "elisa")}
+    by_class = aggregate(business, ["category", "subcategory", "class", "form"], sums, classes)
     written = [
         write("business-by-person", [{k: g[k] for k in ("ruslan", "elisa")} for g in aggregate(business, [], sums, classes)]),
         write("business-by-category", aggregate(business, ["category"], sums, classes)),
-        write("business-by-subcategory", by_class := aggregate(business, ["category", "subcategory", "class", "form"], sums, classes)),
+        write("business-by-subcategory", by_class),
         write("business-by-counterparty", aggregate(business, ["category", "subcategory", "class", "counterparty"], sums, classes)),
     ]
 
-    for person in ("ruslan", "elisa"):                  # the upload summary: home office and miles go elsewhere in TurboTax
-        written.append(write(f"turbotax-expenses-{person}", [
-            {"category": g["category"], "description": g["subcategory"], "amount": g[person], "form": g["form"]}
-            for g in by_class if g[person].quantize(CENT, ROUND_HALF_UP) and not g["form"].startswith(HOME_OFFICE_FORM)]))
+    # Home office classes: the ones mapped to a TurboTax field (the source of truth), and only those carry Form 8829.
+    home_classes = {cls for _, cls in HOME_FIELDS if cls}
+    for cls, row in classes.items():
+        if (cls in home_classes) != (HOME_OFFICE_FORM in row["form"]):
+            raise StageError(f"class {cls}: HOME_FIELDS and its form {row['form']!r} disagree on whether it is home office")
+    areas = load_home_areas()
+    check_home_shares([r for r in business if r["class"] in home_classes], areas)
 
-    home = {g["class"]: g["total"] for g in by_class if g["form"].startswith(HOME_OFFICE_FORM)}
-    unmapped = set(home) - {cls for _, cls in HOME_FIELDS}
-    if unmapped:
-        raise StageError(f"home office classes without a TurboTax field: {sorted(unmapped)}")
+    # TurboTax upload: home office (entered whole on its own screen) and miles (entered as miles) are not upload lines.
+    skipped = home_classes | {MILEAGE_CLASS}
+    person_rounded = lambda g, p: g[p].quantize(CENT, ROUND_HALF_UP)
+    for person in ("ruslan", "elisa"):
+        upload = [g for g in by_class if g["class"] not in skipped and person_rounded(g, person)]
+        negative = [g["class"] for g in upload if g[person] < 0]
+        if negative:
+            raise StageError(f"{person}: net refunds in {negative} would be negative expense lines in the TurboTax upload")
+        written.append(write(f"turbotax-expenses-{person}", [
+            {"category": g["category"], "description": g["subcategory"], "amount": g[person], "form": g["form"]} for g in upload]))
+        # each line is rounded on its own, the business total once: they may differ by half a cent per rounded figure
+        home_rows = [g for g in by_class if g["class"] in home_classes]
+        uploaded = sum((person_rounded(g, person) for g in upload), Decimal(0))
+        home_part = sum((person_rounded(g, person) for g in home_rows), Decimal(0))
+        business_total = sum((filed(r, person) for r in business), Decimal(0)).quantize(CENT, ROUND_HALF_UP)
+        if abs(uploaded + home_part - business_total) > CENT / 2 * (len(upload) + len(home_rows) + 1):
+            log(f"WARNING {person}: TurboTax upload {uploaded:,.2f} + home office {home_part:,.2f} = {uploaded + home_part:,.2f}, "
+                f"more than rounding away from the business total {business_total:,.2f}")
+
+    # TurboTax's home office screen takes the whole home's amounts; it applies each office's share from the areas.
+    home = {g["class"]: g["total"] for g in by_class if g["class"] in home_classes}
     written.append(write("turbotax-home-expenses", [{"field": f, "amount": home.get(cls, Decimal(0)) if cls else Decimal(0)}
                                                     for f, cls in HOME_FIELDS]))
 
@@ -523,6 +588,7 @@ def main():
     log(f"Mileage: {len(by_trip)} trips, {sum(t['miles'] for t in by_trip)} miles in {TAX_YEAR}; Ruslan {miles['ruslan']:,.0f}, "
           f"Elisa {miles['elisa']:,.0f}"
           + (f"; {outside} leg(s) outside {TAX_YEAR} left out" if outside else "") + (f"; {todo_trips} trip(s) still TODO" if todo_trips else ""))
+    log("Home office areas (manual-home-office.csv): " + "; ".join(f"{a['person']} {a['office_area']} of {a['home_area']} sq ft" for a in areas))
     log("Loan interest (lenders' figures): " + "; ".join(loan_lines))
     nets = {c: sum_of([g for g in transfers if g["class"] == c], lambda g: g["net"]) for c in PAIRED_CLASSES}
     nets = {c: net for c, net in nets.items() if net}
