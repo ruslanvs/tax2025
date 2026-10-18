@@ -101,7 +101,10 @@ def visit_date(row, receipt_dates):
     bank = date.fromisoformat(row["date"])
     m = DESCRIPTION_DATE.search(row["description"])
     if m:
-        day = date(bank.year, int(m.group(1)), int(m.group(2)))
+        try:
+            day = date(bank.year, int(m.group(1)), int(m.group(2)))
+        except ValueError:                                 # an MM/DD-looking number that is no date
+            return bank, False
         if day > bank:
             day = date(bank.year - 1, day.month, day.day)
         if (bank - day).days <= 10:

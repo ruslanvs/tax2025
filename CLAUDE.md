@@ -462,7 +462,9 @@ Do not use any memory directory outside the repository.
   $3,000 debit in those days); both `excl-card-payment` by tx_id, the
   bucket's vendor rule removed. The $40 Chase wire fee of 05-30 is the fee
   for the $2,266 Victor Babalau wire of the same day; the user then put it
-  with the wire (`biz-other-professional-development` 50/50). Medical and dental bills
+  with the wire (`biz-other-professional-development` 50/50; superseded by
+  the links entry below: as a `fee-of` the wire it is `biz-other-bank-fees`
+  at the wire's 50/50). Medical and dental bills
   stay `ded-medical-*` (user); a scan for medical-looking rows outside
   those classes found only the two Spain-trip pharmacies (TODO dropped,
   `ded-medical-pharmacy`), First Choice Hearing Aid (personal, user
@@ -814,6 +816,15 @@ Do not use any memory directory outside the repository.
   11,062 per person, FasTrak business share 13,018/17,571 ($209.30 each).
   The photo is a compressed copy in `10-sources/shared/vehicle/` (user:
   compress).
+- 2026-10-17: Cold review of the 22 commits since 2026-10-15 (no figure
+  wrong; outputs reproduce from HEAD). Stage 50 now stops if a meal a
+  local drive lists is no longer a `biz-meals` line of that counterparty
+  and amount within 10 days after the visit (the drives are drafted from
+  stage 40 output), if either trip file is missing, and treats a
+  lower-case "todo" trip note as TODO too. Seen, left as is: 22 Orange
+  County meal days on Citi card lines with no purchase date fall in the
+  three-day posting-lag skip and get no drive (about 150 miles
+  unclaimed, the conservative side).
 
 ## Facts for later stages
 
@@ -869,7 +880,7 @@ Do not use any memory directory outside the repository.
 
 1. Receipt pairs review with the user (built 2026-10-14, draft not yet
    reviewed): read `40-classification/receipts.csv` top to
-   bottom (27 unpaired rows first, then the pairs; the ones with a note are
+   bottom (30 unpaired rows first as of 2026-10-17, then the pairs; the ones with a note are
    the judgment calls: T-Mobile July bill vs autopay, Mill Rose Inn quote vs
    charge, Hotel Caza OneKeyCash, Box declined attempt, Costco and Cursor
    without an amount, Uber and flydubai AED; the trip folders' 29 rows are

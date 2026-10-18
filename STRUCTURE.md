@@ -17,7 +17,8 @@
 │   │   ├── accounts/<institution-kind-last4>/
 │   │   │   ├── csv/                   downloaded bank export (always used as-is)
 │   │   │   ├── statements/            PDF statements (evidence)
-│   │   │   └── csv-from-statements/   only where the export has a gap; produced once by tools/
+│   │   │   ├── csv-from-statements/   only where the export has a gap; produced once by tools/
+│   │   │   └── misc/                  other evidence for the account (e.g. a lender's tax-information screenshot)
 │   │   ├── manual-transactions.csv   transactions found in neither export nor statement fill
 │   │   ├── manual-stays.csv       (shared) hotel stays booked directly, for the trips draft
 │   │   ├── manual-trips.csv       (shared) driven legs of business trips, drafted once by tools/draft_trips.py
@@ -35,7 +36,9 @@
 │   │   │   ├── photos.csv         (shared) one row per photo: time taken, GPS, device, sizes, original SHA-1
 │   │   │   └── trips/<yyyy-mm-place>/  folios, paper receipts and tickets of one trip
 │   │   ├── donation-receipts/     (shared) support for donations found in the transaction data
-│   │   └── manual-donations.csv   (shared) donations with a receipt but no bank line
+│   │   ├── manual-donations.csv   (shared) donations with a receipt but no bank line
+│   │   ├── stripe/                (elisa) Stripe balance summary (CSV, PDF) and manual-stripe-activity.csv, its transcribed activity table
+│   │   └── income/                (ruslan) evidence for income received outside our accounts (the customer's statement for the Apple proceeds)
 ├── 20-unified-transactions/       stage 20
 │   ├── unify_transactions.py      10-sources -> unified-transactions.csv
 │   ├── unified-transactions.csv   generated

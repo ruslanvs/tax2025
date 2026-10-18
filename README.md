@@ -132,6 +132,10 @@ card description, else the bank date; days on a business trip are skipped,
 and so is an undated card line posted within three days after a trip. A
 meal in Orange County with no venue row stops the tool. Unlike the trips
 file it is rewritten on each run, so correct the venues, not the output.
+Stage 50 checks the file against the meals it rests on: every meal a local
+trip lists must still be a `biz-meals` line of that counterparty and amount,
+posted from the visit date to 10 days after, or the run stops and asks to
+rerun the tool. Both trip files are required.
 
 Donations are otherwise taken from the transaction data like everything else;
 the receipts in `10-sources/shared/donation-receipts/` are support, and the
@@ -468,7 +472,10 @@ Schedule C and `total` is entered nowhere. Business classes
 feed four files at increasing coarseness, `business-by-counterparty.csv`,
 `business-by-subcategory.csv` (one row per class, with its form line),
 `business-by-category.csv` and `business-by-person.csv`, which holds only
-the two figures that go on the returns.
+the two figures that go on the returns. TurboTax's own home office figures
+will differ from the pipeline's by a few dollars: Form 8829 rounds each
+office's share to two decimals (12.59%, 7.66%), the rules use the exact
+fractions (276/2192, 168/2192).
 `business-income-by-counterparty.csv`
 holds the business income as money received, each person's column being
 their Schedule C line 1. Stripe enters from its report, not the bank (see

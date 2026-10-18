@@ -216,12 +216,40 @@ def load_vehicle():
     return total, int(row["commuting_miles"])
 
 
+def check_local_trips(rows):
+    """Each local drive rests on the business meals it lists (`meals: <counterparty> <amount>; ...` on its
+    first leg): every one must still be a biz-meals line of that counterparty and amount, posted from the
+    visit date to 10 days after it (card posting lag). The local trips file is drafted from stage 40's
+    output, so a meal reclassified since would otherwise leave its drive claimed."""
+    meals = defaultdict(list)
+    for r in rows:
+        if r["class"] == "biz-meals":
+            meals[(r["counterparty"], -money(r["amount"], r["tx_id"]))].append(date.fromisoformat(r["date"]))
+    with open(MANUAL_LOCAL_TRIPS_FILE, newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        for row in reader:
+            if not row["stays"]:
+                continue
+            where = f"{MANUAL_LOCAL_TRIPS_FILE.name} line {reader.line_num}"
+            if not row["stays"].startswith("meals: "):
+                raise StageError(f"{where}: a local trip's first leg must list its meals as 'meals: <counterparty> <amount>; ...'")
+            visit = date.fromisoformat(row["date"])
+            for item in row["stays"][len("meals: "):].split("; "):
+                counterparty, _, amount = item.rpartition(" ")
+                key = (counterparty, money(amount, where))
+                match = next((d for d in meals.get(key, []) if 0 <= (d - visit).days <= 10), None)
+                if match is None:
+                    raise StageError(f"{where}: {counterparty} {amount} is no longer a biz-meals line posted "
+                                     f"{visit} to 10 days after; rerun 10-sources/tools/draft_local_trips.py")
+                meals[key].remove(match)                    # each meal backs one drive
+
+
 def load_trips():
     """Read the driven legs, check them, and return the tax-year legs grouped by trip."""
     trips, outside, legs, owner = {}, 0, [], {}
     for path in (MANUAL_TRIPS_FILE, MANUAL_LOCAL_TRIPS_FILE):
         if not path.exists():
-            continue
+            raise StageError(f"missing {path.relative_to(ROOT)}; its miles would silently drop out")
         with open(path, newline="", encoding="utf-8") as fh:
             reader = csv.DictReader(fh)
             if reader.fieldnames != TRIP_COLUMNS:
@@ -264,7 +292,7 @@ def load_trips():
                 raise StageError(f"{b['_line']}: leg dated {b['date']} comes after a leg dated {a['date']}")
             if (a["ruslan_share"], a["elisa_share"]) != (b["ruslan_share"], b["elisa_share"]):
                 raise StageError(f"{b['_line']}: shares differ from the first leg of trip {trip!r}")
-    todo = {t for t, legs in trips.items() if any(l["note"].startswith("TODO") for l in legs)}
+    todo = {t for t, legs in trips.items() if any(l["note"].upper().startswith("TODO") for l in legs)}
     return trips, outside, todo
 
 
@@ -549,6 +577,7 @@ def main():
 
 
     trips, outside, todo = load_trips()
+    check_local_trips(rows)
     by_trip, miles = [], {"ruslan": Decimal(0), "elisa": Decimal(0)}
     for trip, legs in trips.items():
         in_year = [l for l in legs if l["_date"].year == TAX_YEAR]
