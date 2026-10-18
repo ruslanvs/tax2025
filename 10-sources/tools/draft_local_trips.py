@@ -15,9 +15,14 @@ Inputs:
                                                           address, precision, evidence, note
 - 10-sources/shared/manual-trips.csv                      days on a business trip are skipped
 
-Visit date: the receipt's date when a receipt is paired, else the MM/DD a card description
-carries, else the bank date. A line with no date of its own posted within three days after
-a trip ends belongs to that trip (card posting lag) and is skipped. Local means a venue row
+Visit date: the receipt's date when a receipt is paired, else, for a card account, the date
+the export gives (card exports give the transaction date: on the Citi card statements every
+line whose Sale and Post dates differ sits in the export on its Sale date; that is the
+settlement day, the visit day for card-reader payments and often a day later for a tipped
+sit-down meal, which a receipt corrects), else the MM/DD a
+bank account's card description carries, else the bank date. A bank-account line with no date
+of its own posted within three days after a trip ends belongs to that trip (posting lag) and is
+skipped. Local means a venue row
 matches: a `biz-meals` line in Orange County without one stops the run, so a new venue is
 added to manual-venues.csv first; lines outside Orange County are trip meals and ignored
 unless a venue row names them.
@@ -79,7 +84,7 @@ def read(path):
 
 
 def trip_days():
-    """Days on a business trip, and the days just after one (for undated card lines)."""
+    """Days on a business trip, and the days just after one (for bank-account lines without a date)."""
     spans = defaultdict(list)
     for row in read(TRIPS):
         if row["trip"]:
@@ -99,6 +104,8 @@ def visit_date(row, receipt_dates):
     if row["tx_id"] in receipt_dates:
         return receipt_dates[row["tx_id"]], True
     bank = date.fromisoformat(row["date"])
+    if "card" in row["account"]:                       # card exports give the transaction date (stage 20's account kind)
+        return bank, True
     m = DESCRIPTION_DATE.search(row["description"])
     if m:
         try:

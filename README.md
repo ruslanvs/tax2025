@@ -127,14 +127,22 @@ day's meals. `10-sources/tools/draft_local_trips.py` writes it from the
 (`counterparty,match,venue,address,precision,evidence,note`: one address per
 venue, `match` a regex on the description for chains with several shops,
 `precision` address / name / city, `evidence` where the address comes
-from). The visit date is the paired receipt's date, else the date in the
-card description, else the bank date; days on a business trip are skipped,
-and so is an undated card line posted within three days after a trip. A
+from). The visit date is the paired receipt's date, else, for a card
+account, the export's date (card exports give the transaction date: on the
+Citi card statements every line whose Sale and Post dates differ sits in the
+export on its Sale date), else the date in a bank account's card
+description, else the bank date. The card export's date is the card's Sale
+date: the same day for card-reader payments (`SQ *`, `TST*`), often a day
+later for a tipped sit-down meal, so a receipt, required for the larger
+meals anyway, is what fixes such a day. Days on a business trip are
+skipped, and so is a bank-account line without a date of its own posted
+within three days after a trip (none in the 2025 data). A
 meal in Orange County with no venue row stops the tool. Unlike the trips
 file it is rewritten on each run, so correct the venues, not the output.
 Stage 50 checks the file against the meals it rests on: every meal a local
 trip lists must still be a `biz-meals` line of that counterparty and amount,
-posted from the visit date to 10 days after, or the run stops and asks to
+posted from 3 days before the visit date (a receipt dated after its bank
+line) to 10 days after, or the run stops and asks to
 rerun the tool. Both trip files are required.
 
 Donations are otherwise taken from the transaction data like everything else;

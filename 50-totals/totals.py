@@ -218,8 +218,8 @@ def load_vehicle():
 
 def check_local_trips(rows):
     """Each local drive rests on the business meals it lists (`meals: <counterparty> <amount>; ...` on its
-    first leg): every one must still be a biz-meals line of that counterparty and amount, posted from the
-    visit date to 10 days after it (card posting lag). The local trips file is drafted from stage 40's
+    first leg): every one must still be a biz-meals line of that counterparty and amount, posted from 3 days
+    before the visit (a receipt dated after its bank line) to 10 days after it (posting lag). The local trips file is drafted from stage 40's
     output, so a meal reclassified since would otherwise leave its drive claimed."""
     meals = defaultdict(list)
     for r in rows:
@@ -237,7 +237,7 @@ def check_local_trips(rows):
             for item in row["stays"][len("meals: "):].split("; "):
                 counterparty, _, amount = item.rpartition(" ")
                 key = (counterparty, money(amount, where))
-                match = next((d for d in meals.get(key, []) if 0 <= (d - visit).days <= 10), None)
+                match = next((d for d in meals.get(key, []) if -3 <= (d - visit).days <= 10), None)
                 if match is None:
                     raise StageError(f"{where}: {counterparty} {amount} is no longer a biz-meals line posted "
                                      f"{visit} to 10 days after; rerun 10-sources/tools/draft_local_trips.py")

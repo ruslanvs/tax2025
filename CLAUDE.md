@@ -821,10 +821,26 @@ Do not use any memory directory outside the repository.
   local drive lists is no longer a `biz-meals` line of that counterparty
   and amount within 10 days after the visit (the drives are drafted from
   stage 40 output), if either trip file is missing, and treats a
-  lower-case "todo" trip note as TODO too. Seen, left as is: 22 Orange
-  County meal days on Citi card lines with no purchase date fall in the
-  three-day posting-lag skip and get no drive (about 150 miles
-  unclaimed, the conservative side).
+  lower-case "todo" trip note as TODO too.
+- 2026-10-18: Card lines are dated in the local-drives draft: card exports
+  give the transaction date (on the Citi card statements, every line whose
+  Sale and Post dates differ sits in the export on its Sale date; Chase
+  and Apple export a Transaction Date), so `draft_local_trips.py` no
+  longer applies the three-day posting-lag skip to them; it had dropped
+  real Orange County visits right after trips. A first fix the same day
+  read the Sale date from the Citi PDF statements, assuming the export
+  carried the Post date; a cold review showed the export already is the
+  Sale date and that fix only half worked, so it was replaced by this
+  rule. zpizza is personal (user). Local drives 219 -> 232 days, 2,395 ->
+  2,486 miles; business miles 13,018 -> 13,109 (6,554.5 each, rounded
+  down to 6,554 for Part IV); FasTrak share 13,109/17,571 ($210.76 each).
+  Business totals: Ruslan $48,721.72, Elisa $39,682.93. Cold review the
+  same day: the export's date is the card's Sale date, the settlement
+  day, which for a tipped sit-down meal is often a day after the meal
+  (receipts fix those); every line the change admitted is a same-day
+  card-reader payment (Redshift). Stage 50's meal check now accepts a
+  bank line from 3 days before the visit (a receipt dated after its bank
+  line); zpizza's venue row went.
 
 ## Facts for later stages
 
@@ -849,9 +865,11 @@ Do not use any memory directory outside the repository.
   `10-sources/shared/vehicle/`) was taken on I-17 near Camp Verde (EXIF
   GPS), 61 road miles past the Days Inn Flagstaff, after the 153-mile
   01-01 leg, so 90,021 - 153 - 61. Miles driven in 2025: 17,571. Schedule
-  C Part IV per person: business 6,509, commuting 0, other 11,062 (the
-  spouse's business miles are "other" on one's own form), total 17,571;
-  both people's business miles together 13,018 (74.1% of the total).
+  C Part IV per person (2026-10-18): business 6,554, commuting 0, other
+  11,017 (the spouse's business miles are "other" on one's own form),
+  total 17,571; both people's business miles together 13,109 (74.6% of
+  the total). The forms get whole miles (6,554 each); the FasTrak share
+  and its stage 50 check use the unrounded 6,554.5 each (13,109).
 - For 2026 (user's plan, discussed 2026-10-15; not a 2025 item, a 2025
   payment can no longer be made on the cash method): Elisa may pay Ruslan
   for business consulting, about 30% of her net Stripe proceeds. On the
@@ -995,7 +1013,7 @@ Do not use any memory directory outside the repository.
    road fuel on the route; the August loop agrees with its stays once card
    posting lags are allowed for. Still open: a photo or service record of
    the year-end odometer would back the 107,378 the user gave. Local
-   offsite drives (`manual-local-trips.csv`, 219 days): confirmed except
+   offsite drives (`manual-local-trips.csv`, 232 days): confirmed except
    the 4 days at Blue Hummingbird "Irvine" (which of its three Irvine
    locations; routed to the city centre until then). Also fix the 2024-derived rules that class Grand Canyon
    dining and gift shops and Havasu Adventure Co as lodging. 2024 had
