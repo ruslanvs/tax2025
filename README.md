@@ -189,8 +189,9 @@ list all later stages start from.
   or `in`, and empty for a zero amount.
 - `owner` and `account` come from the folder path under `10-sources/`;
   `account_kind` (checking, savings, credit-card, loan, manual) from the folder name.
-- `date` is the bank's record date, as the export gives it; `post_date` is
-  kept where the bank exports one separately. It decides the tax year (cash
+- `date` is the record date as the export gives it: the bank's posting date
+  for bank accounts, the transaction date where a card export gives one;
+  `post_date` is kept where the export has it separately. It decides the tax year (cash
   method, decision 2026-10-15): a December purchase that the bank records in
   January belongs to the next year, in both directions (for donations
   this follows Pub 526: a bank-account payment counts on the date the

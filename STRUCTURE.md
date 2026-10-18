@@ -3,13 +3,15 @@
 ├── README.md                      project intent, workflow, conventions
 ├── CLAUDE.md                      Claude's memory for this project: agreements, decisions, next steps
 ├── STRUCTURE.md
-├── .gitignore                     .DS_Store
+├── .gitignore                     .DS_Store, __pycache__/, /notes.txt
+├── notes.txt                      personal scratch notes, git-ignored
 ├── 00-inbox/                      files awaiting sorting
 ├── 10-sources/                    everything the pipeline reads; written once, never generated
 │   ├── tools/
 │   │   ├── extract_statement_transactions.py   one-time: fills export gaps from PDF statements
 │   │   ├── export_mail_mailbox.js              one-time: exports an Apple Mail mailbox as .eml receipts
 │   │   ├── draft_trips.py                      one-time: drafts manual-trips.csv from the hotel stays (Nominatim + OSRM via curl)
+│   │   ├── draft_local_trips.py                draft: manual-local-trips.csv from the biz-meals lines and manual-venues.csv
 │   │   └── import_receipt_photos.py            one-time: files photographed receipts as compressed copies + photos.csv (exiftool, ImageMagick)
 │   ├── ruslan/ | elisa/ | shared/
 │   │   ├── accounts/<institution-kind-last4>/
@@ -19,6 +21,12 @@
 │   │   ├── manual-transactions.csv   transactions found in neither export nor statement fill
 │   │   ├── manual-stays.csv       (shared) hotel stays booked directly, for the trips draft
 │   │   ├── manual-trips.csv       (shared) driven legs of business trips, drafted once by tools/draft_trips.py
+│   │   ├── manual-local-trips.csv (shared) drives home -> local offsite sessions -> home, written by tools/draft_local_trips.py
+│   │   ├── manual-venues.csv      (shared) one address per offsite venue, for the local drives
+│   │   ├── manual-loan-interest.csv (shared) each loan's interest for the year from the lender, its class and formulas
+│   │   ├── manual-home-office.csv (shared) each office's area and the home's total area (Form 8829)
+│   │   ├── manual-vehicle.csv     (shared) the car's odometer readings and commuting miles, backed by vehicle/
+│   │   ├── vehicle/               (shared) the odometer photo, a compressed copy with EXIF kept
 │   │   ├── tax-forms/             W-2, 1099, 1095, ...
 │   │   ├── receipts/              supporting evidence for specific transactions (e.g. receipts/medical/)
 │   │   │   ├── email/             receipts exported from Mail, filed by whose expense they are
@@ -43,7 +51,7 @@
 │   ├── manual-classification-rules.csv  hand-maintained: predicates (counterparty, pattern, account, direction, tx_id) -> class, formulas (=amount*0.5)
 │   ├── manual-receipts.csv        hand-maintained (first draft by Claude): receipt file -> tx_id, with amount, item, note
 │   ├── manual-notes.csv           hand-maintained: free-form notes for the record, per transaction and/or receipt file
-│   ├── manual-links.csv           hand-maintained (first draft from the evidence): tx_id -> related_to, relation fee-of / refund-of; the class is derived
+│   ├── manual-links.csv           hand-maintained (first draft from the evidence): tx_id -> related_to, relation fee-of / refund-of / part-of; the class is derived
 │   ├── classify_transactions.py
 │   ├── classified-transactions.csv   generated: the review file, review columns + class, formulas and amounts, receipt, notes
 │   ├── classified-transactions-by-date.csv  generated: same rows sorted by date, then counterparty
@@ -51,7 +59,7 @@
 │   ├── receipts.csv               generated: every receipt row, paired or not, with its transaction beside it
 │   ├── relevant-without-receipt.csv  generated: tax-relevant rows above their class's receipt_from with no receipt, by class then vendor total
 │   └── classification.log         generated: the verdict, every TODO rule with its note, warnings
-└── 50-totals/                     stage 50
+├── 50-totals/                     stage 50
     ├── totals.py
     ├── business-by-person.csv        generated: one row, each person's business total
     ├── business-by-category.csv      generated: business spend per TurboTax category
@@ -60,10 +68,17 @@
     ├── donations-by-counterparty.csv generated: donations per charity, with receipt and manual-donation counts
     ├── medical-by-counterparty.csv   generated: medical spend per class and provider (first cut)
     ├── deductions-by-counterparty.csv generated: the other deduction classes (rent, car registration) with the rows' notes
-    ├── transfers-net.csv             generated: excl-transfer rows netted per counterparty (should be zero)
+    ├── business-income-by-counterparty.csv generated: business income per counterparty and person (Schedule C line 1)
+    ├── transfers-net.csv  generated: transfers, card and loan payments netted per class and counterparty (should be zero)
     ├── mileage-by-trip.csv           generated: miles per trip with each person's share
-    ├── mileage-by-person.csv         generated: miles per person (TurboTax applies the rate)
-    └── totals.log                    generated: PROVISIONAL or FINAL, transfer and trip warnings
+    ├── mileage-by-person.csv         generated: Schedule C Part IV per person: business, commuting, other, total miles
+    └── totals.log                    generated: PROVISIONAL or FINAL, transfer, trip, loan and vehicle lines
+└── 60-turbotax/                   stage 60: the stage 50 figures in the shape TurboTax's screens take them
+    ├── turbotax.py
+    ├── expenses-ruslan.csv / expenses-elisa.csv  generated: the expense upload summary per person (no home office, no mileage)
+    ├── home-expenses.csv             generated: the whole home's expenses in the six fields of the home office screen
+    ├── mileage-by-person.csv         generated: a copy of stage 50's file for the vehicle section
+    └── turbotax.log                  generated: upload + home office vs the business total, stage 50's verdict
 ```
 
 Inside a stage folder, files a human edits carry `manual-` in the name; everything

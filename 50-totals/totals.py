@@ -131,6 +131,7 @@ SHARE = re.compile(r"0(\.\d+)?|1(\.0+)?")                # 0..1, the trips file'
 FILED = re.compile(r"\d+(\.\d{1,6})?")                   # a business amount as stage 40 writes it
 MANUAL_DONATION_COLUMNS = ["date", "charity", "amount", "evidence", "note"]
 CENT = Decimal("0.01")
+TOLL_COUNTERPARTY = "FasTrak"                          # tolls claimed at the car's business-use share, checked below
 HOME_OFFICE_FORM = "Form 8829"                         # the form of the home office classes (Form 8829 -> Schedule C line 30)
 MANUAL_HOME_OFFICE_FILE = ROOT / "10-sources" / "shared" / "manual-home-office.csv"
 MANUAL_VEHICLE_FILE = ROOT / "10-sources" / "shared" / "manual-vehicle.csv"
@@ -560,6 +561,16 @@ def main():
                         "note": "; ".join(l["note"] for l in legs if l["note"])})
     written.append(write("mileage-by-trip", by_trip))
     total_miles, commuting = load_vehicle()
+    # the toll rule's formula copies the car's business-use share by hand: each person's share of a toll line
+    # must be that person's business miles over the year's total, or confirming a trip leaves it stale
+    for r in business:
+        if r["counterparty"] == TOLL_COUNTERPARTY:
+            whole_amount = abs(money(r["amount"], r["tx_id"]))
+            for p in miles:
+                expected = whole_amount * miles[p] / total_miles
+                if abs(abs(filed(r, p)) - expected) > Decimal("0.000001") * max(whole_amount, 1):
+                    raise StageError(f"{r['tx_id']} ({TOLL_COUNTERPARTY}): {p}'s share {abs(filed(r, p))} is not {whole_amount} x "
+                                     f"{miles[p]}/{total_miles} business miles; update the {TOLL_COUNTERPARTY} rule's formulas")
     if sum(miles.values()) + commuting > total_miles:   # one car: both people's business miles share its total
         raise StageError(f"{MANUAL_VEHICLE_FILE.name}: {total_miles} miles driven cannot hold {sum(miles.values())} business "
                          f"and {commuting} commuting miles")

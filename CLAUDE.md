@@ -17,8 +17,9 @@ Do not use any memory directory outside the repository.
 - Downloaded bank CSVs always win. Statement-derived rows only fill dates the
   export does not cover, are generated once, named
   `<account>__from-statements__<first>_<last>.csv`, reviewed and committed.
-- A transaction's year is its bank record date (cash method; the date the
-  export gives). A December charge the bank records in January belongs to
+- A transaction's year is its record date (cash method; the date the
+  export gives: the bank's posting date for bank accounts, the
+  transaction date where a card export gives one). A December charge the bank records in January belongs to
   the next year, in both directions; a line a prior year's return actually
   deducted by its receipt date would get a `tx_id` rule making it
   `not-relevant` here (none so far: 2024 took the standard deductions).
@@ -475,8 +476,11 @@ Do not use any memory directory outside the repository.
   development). Deductible when it maintains or improves skills used in
   the business already run (Reg. 1.162-5), not when it qualifies for a new
   trade; the evidence is the invoice or program description and who
-  attended, per Schedule C. For a program held outside North America,
-  §274(h) limits the travel costs of attending, not the fee. Earlier
+  attended, per Schedule C. For a meeting held outside North America,
+  §274(h) disallows the expenses allocable to it, the fee included,
+  unless holding it there was as reasonable as within North America
+  (corrected 2026-10-17 after a cold review; an earlier version of this
+  entry limited it to travel costs). Earlier
   entries in this log now show the new name.
 - 2026-10-15: Bank fees (user: a fee is a fee, business when tied to a
   business expense, never the expense's own class). Convention in README:
@@ -850,7 +854,7 @@ Do not use any memory directory outside the repository.
   the CPA (alternatives: qualified joint venture or partnership).
 - 2024 Forms 8829 (`2024/2024_TaxReturn.pdf` pages 19-20, rendered):
   Ruslan 276 of 2,192 sq ft = 12.59%, Elisa 168 of 2,192 = 7.66%; the
-  the rules use exactly these fractions, recorded in `manual-home-office.csv`. Both Schedules C showed a loss (-28,231 and
+  rules use exactly these fractions, recorded in `manual-home-office.csv`. Both Schedules C showed a loss (-28,231 and
   -3,445), so no home office deduction was allowed and the operating
   expenses carried over to 2025: Ruslan $7,563, Elisa $4,602 (line 43).
   TurboTax brings them forward from the 2024 return; check that its home
@@ -871,7 +875,7 @@ Do not use any memory directory outside the repository.
    without an amount, Uber and flydubai AED; the trip folders' 29 rows are
    paired too). The loose non-email receipts joined the table 2026-10-15
    and stage 40 now refuses an unlisted receipt file.
-   `relevant-without-receipt.csv` (135 rows: lodging, medical, and the
+   `relevant-without-receipt.csv` (130 rows: lodging, medical, and the
    meals over $75 the sweep made business) shows where evidence is still
    missing; a receipt is optional.
 2. Classification review with the user, in this order (everything is a
@@ -890,16 +894,17 @@ Do not use any memory directory outside the repository.
    f. Devices: settled 2026-10-15 (Micro Center unrelated but the adapter).
    g. California DMV: settled 2026-10-15 ($75 vehicle license fee of the
       personal car, Schedule A; `deductions-by-counterparty.csv`).
-   h. The 146 TODO rules in `classification.log`: 20 from 2024 (hotels
-      50/50 per trip, Box split, card interest; Stripe settled 2026-10-15) and
-      126 drafts from the sweep (trip meals and trip parking, local cafes
-      as meals, personal-by-precedent merchants, foreign pharmacies,
-      LeetCode, Pearson and the Kleppmann book, T-Mobile 25/25, Emirates
-      and flydubai, Delta). Dropping the TODO prefix accepts a draft;
+   h. The 98 TODO notes in `classification.log` (2026-10-17): hotels
+      50/50 per trip and card interest from 2024, and the sweep drafts
+      (trip meals and trip parking, local cafes as meals,
+      personal-by-precedent merchants, foreign pharmacies, LeetCode,
+      Pearson and the Kleppmann book, flydubai, Delta); Box and T-Mobile
+      are settled (2026-10-15). Dropping the TODO prefix accepts a draft;
       changing the class rejects it; "accept all trip meals" or similar
       is enough for Claude to strip the prefixes in bulk.
-   i. Year boundary: settled 2026-10-15, the bank record date governs (see
-      the decisions log); nothing excluded, the 2024 return deducted no
+   i. Year boundary: settled 2026-10-15, the record date the export gives
+      governs (the bank's posting date, a card export's transaction date;
+      see the agreements and the decisions log); nothing excluded, the 2024 return deducted no
       donations.
    j. Device business-use shares: Elisa's iPhone 16, iPhone 14 and MacBook
       are at 100% while T-Mobile service is 25/25; the IKEA pillow is
@@ -927,6 +932,16 @@ Do not use any memory directory outside the repository.
       see `2024/Data_Processing/inputs/loans/SST/README.md`), and whether
       a Coding Dojo share still applies. Discover and SoFi: paid off in
       2024? No 2025 payments are in the data.
+   m. Victor Babalau retreats ($14,016, 50/50, the largest deduction on
+      either Schedule C): held in Spain; the user's §274(h) reason
+      (2026-10-17): the event's particular experience and benefits are not
+      easily available elsewhere. Still to file: the program description
+      (what made it unique, dates, place, organiser) and an invoice or
+      confirmation naming Ruslan and Elisa as attendees; with them the
+      reason is evidenced, without them it is only stated. For the CPA:
+      the July Istanbul and Spain trip's travel costs (flights, lodging,
+      meals) follow the foreign-travel allocation rules too (a trip over a
+      week with personal days is allocated by days).
 3. Trip attribution of transactions (which spending belongs to which trip)
    was tried and dropped as not worth it for the return; the trips file now
    covers what the mileage deduction needs. The user said all 2025 trips in
