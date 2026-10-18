@@ -457,7 +457,10 @@ spreadsheet or one summary per business): category, description, amount
 and form per class, meals at the full amount (TurboTax applies the 50%
 limit), without the home office classes (entered through Form 8829) and
 without mileage (entered as miles); upload plus home office equals the
-person's figure in `business-by-person.csv`. `business-income-by-counterparty.csv`
+person's figure in `business-by-person.csv`. `turbotax-home-expenses.csv`
+holds the whole home's rent, insurance and utilities (and zeros for
+TurboTax's other fields) for the home office screen, which applies each
+person's share itself. `business-income-by-counterparty.csv`
 holds the business income as money received, each person's column being
 their Schedule C line 1. Stripe enters from its report, not the bank (see
 "Sources"): the gross charges as income, the customer refunds as

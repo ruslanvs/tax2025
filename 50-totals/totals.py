@@ -51,6 +51,10 @@ Writes, next to this script:
                                  limit). Left out because TurboTax takes them in their own
                                  sections: the home office classes (Form 8829) and mileage
                                  (miles, mileage-by-person.csv)
+- turbotax-home-expenses.csv     field, amount: the whole home's expenses for TurboTax's "Enter
+                                 expenses for your entire home" screen (its six fields, in its
+                                 order), the full amounts of the home office classes; TurboTax
+                                 applies each person's business-use share
 - business-income-by-counterparty.csv
                                  class, form, counterparty, count, total, ruslan, elisa for
                                  business-income rows, shown as money received (a debit
@@ -111,6 +115,7 @@ OUTPUTS = {
     "business-income-by-counterparty": ["class", "form", "counterparty", "count", "total", "ruslan", "elisa"],
     "turbotax-expenses-ruslan": ["category", "description", "amount", "form"],
     "turbotax-expenses-elisa": ["category", "description", "amount", "form"],
+    "turbotax-home-expenses": ["field", "amount"],
     "donations-by-counterparty": ["counterparty", "count", "total", "with_receipt", "manual"],
     "medical-by-counterparty": ["category", "subcategory", "class", "counterparty", "count", "total"],
     "deductions-by-counterparty": ["category", "subcategory", "class", "form", "counterparty", "count", "total", "notes"],
@@ -131,6 +136,8 @@ FILED = re.compile(r"\d+(\.\d{1,6})?")                   # a business amount as 
 MANUAL_DONATION_COLUMNS = ["date", "charity", "amount", "evidence", "note"]
 CENT = Decimal("0.01")
 HOME_OFFICE_FORM = "Form 8829"                         # home office classes: entered through Form 8829, not as expenses
+HOME_FIELDS = [("Rent", "biz-home-rent"), ("Casualty losses", None), ("Insurance", "biz-home-insurance"),
+               ("Repairs and maintenance", None), ("Utilities", "biz-home-utilities"), ("Other expenses", None)]   # TurboTax's screen
 
 sys.path.insert(0, str(ROOT / "40-classification"))     # one formula grammar: stage 40's
 import classify_transactions as stage40
@@ -433,6 +440,13 @@ def main():
         written.append(write(f"turbotax-expenses-{person}", [
             {"category": g["category"], "description": g["subcategory"], "amount": g[person], "form": g["form"]}
             for g in by_class if g[person].quantize(CENT, ROUND_HALF_UP) and not g["form"].startswith(HOME_OFFICE_FORM)]))
+
+    home = {g["class"]: g["total"] for g in by_class if g["form"].startswith(HOME_OFFICE_FORM)}
+    unmapped = set(home) - {cls for _, cls in HOME_FIELDS}
+    if unmapped:
+        raise StageError(f"home office classes without a TurboTax field: {sorted(unmapped)}")
+    written.append(write("turbotax-home-expenses", [{"field": f, "amount": home.get(cls, Decimal(0)) if cls else Decimal(0)}
+                                                    for f, cls in HOME_FIELDS]))
 
     income = [r for r in rows + stripe if r["class"] and classes[r["class"]]["kind"] == "business-income"]
     income_sums = {"total": lambda r: -spent(r), "ruslan": lambda r: -filed(r, "ruslan"), "elisa": lambda r: -filed(r, "elisa")}
