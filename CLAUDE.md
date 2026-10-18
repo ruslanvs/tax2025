@@ -841,6 +841,31 @@ Do not use any memory directory outside the repository.
   card-reader payment (Redshift). Stage 50's meal check now accepts a
   bank line from 3 days before the visit (a receipt dated after its bank
   line); zpizza's venue row went.
+- 2026-10-18: Review of the 24 commits since 2026-10-15 (two findings, no
+  current figure affected): a local drive now lists each meal's tx_id
+  (`meals: <counterparty> <amount> tx <tx_id>`), and stage 50 checks that
+  exact transaction is still a `biz-meals` line of that counterparty and
+  amount, backing one drive (matching by counterparty and amount in a date
+  window let another same-priced Redshift line keep a reclassified meal's
+  drive); a linked child keeps its parent's formula only when it is
+  proportional to amount (f(0) = 0, f(2a) = 2 f(a)), otherwise it gets the
+  parent's computed ratio (`=amount-20` on $100 would have given a $50
+  refund $30 instead of $40). Outputs unchanged but for the tx ids.
+- 2026-10-18: Relationships live as key columns in the file whose row owns
+  them, never inside text (a three-model consultation, Fable's proposal
+  adopted; a generic relationship table and a separate drive-meal table
+  were rejected). Both trip files: `stays` renamed `evidence` (words for
+  the reader: hotel receipts, or a local drive's meal labels) and a new
+  `tx_ids` column on a trip's first leg (space-separated, blank on the
+  out-of-town trips so far). Stage 50 checks every id exists and backs one
+  trip; a local drive must name at least one meal (an empty list used to
+  pass), each still a `biz-meals` line paid out, and its `evidence` must
+  equal the labels rebuilt from the ids. `mileage-by-trip.csv` shows
+  `evidence`. Links: one row per child (child -> one parent, as decided;
+  stage 40 had accepted several agreeing parents). A relation that needs
+  attributes of its own gets its own table, as receipts have. Later, when
+  needed: lodging charges in the out-of-town trips' `tx_ids`, a `tx_id`
+  column in `manual-stays.csv`, transfer halves as a `pays` link.
 
 ## Facts for later stages
 

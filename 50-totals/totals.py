@@ -37,8 +37,8 @@ Conventions:
 - Money moved between our own accounts (`excl-transfer`, `excl-card-payment`,
   `excl-loan-payment`) should net to zero per class once every account is in the data;
   the run prints the non-zero nets per counterparty as a check.
-- Mileage comes from manual-trips.csv (trip, date, from, to, miles, geocoded, route, stays,
-  ruslan_share, elisa_share, note), one row per driven leg. Checks: whole positive miles,
+- Mileage comes from manual-trips.csv and manual-local-trips.csv (trip, date, from, to, miles,
+  geocoded, route, evidence, tx_ids, ruslan_share, elisa_share, note), one row per driven leg. Checks: whole positive miles,
   ISO date, each leg's `to` equal to the next leg's `from` within a trip, every trip
   starting and ending at Home, shares 0..1 summing to at most 1 and identical on all legs
   of a trip. Legs dated outside TAX_YEAR are reported and left out. Each person's miles are
@@ -64,8 +64,8 @@ Writes, next to this script:
 - transfers-net.csv              class, counterparty, count, net (money out minus money in)
                                  for excl-transfer, excl-card-payment and excl-loan-payment
                                  rows; non-zero nets per class are listed in the log
-- mileage-by-trip.csv            trip, first, last, legs, miles, ruslan, elisa, stays, note (dates,
-                                 stays and note from all legs; legs and miles from TAX_YEAR legs)
+- mileage-by-trip.csv            trip, first, last, legs, miles, ruslan, elisa, evidence, note (dates,
+                                 evidence and note from all legs; legs and miles from TAX_YEAR legs)
 - mileage-by-person.csv          person, business_miles, commuting_miles, other_miles, total_miles:
                                  the vehicle figures of Schedule C Part IV per person; business
                                  miles from the trip files (TurboTax applies the standard rate),
@@ -116,10 +116,10 @@ OUTPUTS = {
     "medical-by-counterparty": ["category", "subcategory", "class", "counterparty", "count", "total"],
     "deductions-by-counterparty": ["category", "subcategory", "class", "form", "counterparty", "count", "total", "notes"],
     "transfers-net": ["class", "counterparty", "count", "net"],
-    "mileage-by-trip": ["trip", "first", "last", "legs", "miles", "ruslan", "elisa", "stays", "note"],
+    "mileage-by-trip": ["trip", "first", "last", "legs", "miles", "ruslan", "elisa", "evidence", "note"],
     "mileage-by-person": ["person", "business_miles", "commuting_miles", "other_miles", "total_miles"],
 }
-TRIP_COLUMNS = ["trip", "date", "from", "to", "miles", "geocoded", "route", "stays", "ruslan_share", "elisa_share", "note"]
+TRIP_COLUMNS = ["trip", "date", "from", "to", "miles", "geocoded", "route", "evidence", "tx_ids", "ruslan_share", "elisa_share", "note"]
 HOME_PREFIX = "Home, "
 CLASSIFIED_COLUMNS = ["counterparty", "class", "description", "amount", "date", "account", "owner", "direction",
                       "ruslan_formula", "elisa_formula", "ruslan_amount", "elisa_amount", "class_rule", "tx_id", "receipt", "notes"]
@@ -216,32 +216,42 @@ def load_vehicle():
     return total, int(row["commuting_miles"])
 
 
-def check_local_trips(rows):
-    """Each local drive rests on the business meals it lists (`meals: <counterparty> <amount>; ...` on its
-    first leg): every one must still be a biz-meals line of that counterparty and amount, posted from 3 days
-    before the visit (a receipt dated after its bank line) to 10 days after it (posting lag). The local trips file is drafted from stage 40's
-    output, so a meal reclassified since would otherwise leave its drive claimed."""
-    meals = defaultdict(list)
-    for r in rows:
-        if r["class"] == "biz-meals":
-            meals[(r["counterparty"], -money(r["amount"], r["tx_id"]))].append(date.fromisoformat(r["date"]))
-    with open(MANUAL_LOCAL_TRIPS_FILE, newline="", encoding="utf-8") as fh:
-        reader = csv.DictReader(fh)
-        for row in reader:
-            if not row["stays"]:
-                continue
-            where = f"{MANUAL_LOCAL_TRIPS_FILE.name} line {reader.line_num}"
-            if not row["stays"].startswith("meals: "):
-                raise StageError(f"{where}: a local trip's first leg must list its meals as 'meals: <counterparty> <amount>; ...'")
-            visit = date.fromisoformat(row["date"])
-            for item in row["stays"][len("meals: "):].split("; "):
-                counterparty, _, amount = item.rpartition(" ")
-                key = (counterparty, money(amount, where))
-                match = next((d for d in meals.get(key, []) if -3 <= (d - visit).days <= 10), None)
-                if match is None:
-                    raise StageError(f"{where}: {counterparty} {amount} is no longer a biz-meals line posted "
-                                     f"{visit} to 10 days after; rerun 10-sources/tools/draft_local_trips.py")
-                meals[key].remove(match)                    # each meal backs one drive
+def check_trip_tx_ids(rows):
+    """The transactions a trip rests on, in its first leg's `tx_ids` (space-separated, the other legs
+    empty): each must exist and back one trip only, across both trip files. A local drive must name at
+    least one, each a biz-meals line paid out, and its `evidence` must read exactly as those meals'
+    labels (`<counterparty> <amount>; ...` in the same order), so the text cannot drift from the keys;
+    the file is drafted from stage 40's output, and a meal reclassified since stops the run here."""
+    by_id, used = {r["tx_id"]: r for r in rows}, {}
+    for path in (MANUAL_TRIPS_FILE, MANUAL_LOCAL_TRIPS_FILE):
+        local, seen = path == MANUAL_LOCAL_TRIPS_FILE, set()
+        with open(path, newline="", encoding="utf-8") as fh:
+            reader = csv.DictReader(fh)
+            for row in reader:
+                where, first = f"{path.name} line {reader.line_num}", row["trip"] not in seen
+                seen.add(row["trip"])
+                ids = row["tx_ids"].split()
+                if not first:
+                    if ids or (local and row["evidence"]):
+                        raise StageError(f"{where}: tx_ids{' and evidence' if local else ''} belong on the trip's first leg only")
+                    continue
+                if local and not ids:
+                    raise StageError(f"{where}: a local drive must name the meals it rests on in tx_ids")
+                labels = []
+                for tx_id in ids:
+                    tx = by_id.get(tx_id)
+                    if not re.fullmatch(r"[0-9a-f]{12}", tx_id) or tx is None:
+                        raise StageError(f"{where}: tx_id {tx_id!r} is not a transaction in the data")
+                    if tx_id in used:
+                        raise StageError(f"{where}: {tx_id} already backs {used[tx_id]}")
+                    used[tx_id] = f"trip {row['trip']!r}"
+                    if local and (tx["class"] != "biz-meals" or tx["direction"] != "out"):
+                        raise StageError(f"{where}: {tx_id} ({tx['counterparty']} {tx['amount']}) is no longer a biz-meals "
+                                         f"line; rerun 10-sources/tools/draft_local_trips.py")
+                    labels.append(f"{tx['counterparty']} {-money(tx['amount'], tx_id)}")
+                if local and row["evidence"] != "; ".join(labels):
+                    raise StageError(f"{where}: evidence {row['evidence']!r} is not the label of its tx_ids "
+                                     f"({'; '.join(labels)!r}); rerun 10-sources/tools/draft_local_trips.py")
 
 
 def load_trips():
@@ -577,7 +587,7 @@ def main():
 
 
     trips, outside, todo = load_trips()
-    check_local_trips(rows)
+    check_trip_tx_ids(rows)
     by_trip, miles = [], {"ruslan": Decimal(0), "elisa": Decimal(0)}
     for trip, legs in trips.items():
         in_year = [l for l in legs if l["_date"].year == TAX_YEAR]
@@ -586,7 +596,7 @@ def main():
         for p in miles:
             miles[p] += shares[p]
         by_trip.append({"trip": trip, "first": legs[0]["date"], "last": legs[-1]["date"], "legs": len(in_year), "miles": total_miles,
-                        "ruslan": whole(shares["ruslan"]), "elisa": whole(shares["elisa"]), "stays": "; ".join(l["stays"] for l in legs if l["stays"]),
+                        "ruslan": whole(shares["ruslan"]), "elisa": whole(shares["elisa"]), "evidence": "; ".join(l["evidence"] for l in legs if l["evidence"]),
                         "note": "; ".join(l["note"] for l in legs if l["note"])})
     written.append(write("mileage-by-trip", by_trip))
     total_miles, commuting = load_vehicle()

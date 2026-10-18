@@ -36,7 +36,7 @@ SOURCES_DIR = Path(__file__).resolve().parent.parent
 EXPEDIA_DIR = SOURCES_DIR / "shared" / "receipts" / "expedia"
 STAYS_FILE = SOURCES_DIR / "shared" / "manual-stays.csv"
 TRIPS_FILE = SOURCES_DIR / "shared" / "manual-trips.csv"
-TRIP_COLUMNS = ["trip", "date", "from", "to", "miles", "geocoded", "route", "stays", "ruslan_share", "elisa_share", "note"]
+TRIP_COLUMNS = ["trip", "date", "from", "to", "miles", "geocoded", "route", "evidence", "tx_ids", "ruslan_share", "elisa_share", "note"]
 STAY_COLUMNS = ["hotel", "address", "checkin", "checkout", "evidence", "note"]
 HOME = ("Home", "141 Baluster, Irvine, CA, 92618")
 USER_AGENT = "us-taxes-2025-trips/1.0 (ruslanvs@yahoo.com)"
@@ -185,7 +185,7 @@ def main():
             ga, gb = geocode(*a), geocode(*b)
             rows.append({"trip": trip_id, "date": leave.isoformat(), "from": f"{a[0]}, {a[1]}", "to": f"{b[0]}, {b[1]}",
                          "miles": miles_between(ga, gb), "geocoded": f"{ga[2]}/{gb[2]}", "route": maps_link(a[1], b[1]),
-                         "stays": evidence if k == 0 else "", "ruslan_share": "0.5", "elisa_share": "0.5",
+                         "evidence": evidence if k == 0 else "", "tx_ids": "", "ruslan_share": "0.5", "elisa_share": "0.5",
                          "note": "TODO confirm stops, miles and split" if k == 0 else ""})
         print(f"{trip_id}: {len(trip)} stays, {sum(r['miles'] for r in rows if r['trip'] == trip_id)} miles, "
               + " > ".join(s["hotel"][:28] for s in trip))

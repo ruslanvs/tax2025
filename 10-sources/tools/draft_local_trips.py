@@ -150,7 +150,7 @@ def main():
                 if venue["venue"] in (s["venue"] for s in stops):
                     continue                                      # back at a venue already visited that day
                 stops.append(venue)
-            meals.append(f"{meal['counterparty']} {meal['amount'][1:]}")
+            meals.append((f"{meal['counterparty']} {meal['amount'][1:]}", meal["tx_id"]))
         names = " + ".join(s["venue"] for s in stops)
         route, seen = [], set()                                   # venues known only to the same city or address: one stop
         for s in stops:
@@ -166,7 +166,8 @@ def main():
             ga, gb = geocode(a_label.split(",")[0], a_addr), geocode(b_label.split(",")[0], b_addr)
             rows.append({"trip": trip, "date": day.isoformat(), "from": a_label, "to": b_label,
                          "miles": miles(ga, gb), "geocoded": f"{a_prec}/{b_prec}", "route": maps_link(a_addr, b_addr),
-                         "stays": "meals: " + "; ".join(meals) if i == 0 else "", "ruslan_share": "0.5", "elisa_share": "0.5",
+                         "evidence": "; ".join(label for label, _ in meals) if i == 0 else "",
+                         "tx_ids": " ".join(tx_id for _, tx_id in meals) if i == 0 else "", "ruslan_share": "0.5", "elisa_share": "0.5",
                          "note": note if i == 0 else ""})
     with open(OUTPUT, "w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=TRIP_COLUMNS, lineterminator="\n")

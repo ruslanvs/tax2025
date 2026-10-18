@@ -100,11 +100,14 @@ stage 50 stops on a loan account in the data without a row.
 
 Business trips for the mileage deduction live in
 `10-sources/shared/manual-trips.csv`, one row per driven leg: `trip`, `date`,
-`from`, `to`, `miles`, `geocoded`, `route`, `stays`, `ruslan_share`,
-`elisa_share`, `note`. A trip starts and ends at `Home, ...`, each leg's `to`
-is the next leg's `from`, `route` is the Google Maps directions link that
-shows the miles, and `stays`, on the first leg of a trip, names the hotel
-receipts that place you there.
+`from`, `to`, `miles`, `geocoded`, `route`, `evidence`, `tx_ids`,
+`ruslan_share`, `elisa_share`, `note`. A trip starts and ends at `Home, ...`,
+each leg's `to` is the next leg's `from`, `route` is the Google Maps
+directions link that shows the miles, and on the first leg of a trip
+`evidence` names, in words, what places you there (the hotel receipts) and
+`tx_ids` lists the transactions the trip rests on, space-separated (blank
+on the out-of-town trips so far). A relationship lives as a key column in
+the file whose row owns it, never inside text: text is for the reader.
 The first draft was written once by `10-sources/tools/draft_trips.py` from
 the hotel stays: the Expedia receipts (which print the hotel address and
 dates) plus `10-sources/shared/manual-stays.csv` for stays booked directly
@@ -121,8 +124,8 @@ overwrite an existing trips file.
 The drives from home to local offsite sessions (the home office is the
 principal place of business, so they are business miles) live in
 `10-sources/shared/manual-local-trips.csv`, same columns, one trip per
-session day: Home -> each venue of the day -> Home, `stays` listing the
-day's meals. `10-sources/tools/draft_local_trips.py` writes it from the
+session day: Home -> each venue of the day -> Home, `tx_ids` naming the
+day's meals and `evidence` their labels (`<counterparty> <amount>; ...`). `10-sources/tools/draft_local_trips.py` writes it from the
 `biz-meals` lines and `10-sources/shared/manual-venues.csv`
 (`counterparty,match,venue,address,precision,evidence,note`: one address per
 venue, `match` a regex on the description for chains with several shops,
@@ -139,11 +142,11 @@ skipped, and so is a bank-account line without a date of its own posted
 within three days after a trip (none in the 2025 data). A
 meal in Orange County with no venue row stops the tool. Unlike the trips
 file it is rewritten on each run, so correct the venues, not the output.
-Stage 50 checks the file against the meals it rests on: every meal a local
-trip lists must still be a `biz-meals` line of that counterparty and amount,
-posted from 3 days before the visit date (a receipt dated after its bank
-line) to 10 days after, or the run stops and asks to
-rerun the tool. Both trip files are required.
+Stage 50 checks both trip files' `tx_ids`: each id must be a transaction
+in the data backing one trip only, on a trip's first leg; a local drive must
+name at least one, each still a `biz-meals` line paid out, and its
+`evidence` must equal the labels rebuilt from those ids, so the text cannot
+drift from the keys. Otherwise the run stops and asks to rerun the tool. Both trip files are required.
 
 Donations are otherwise taken from the transaction data like everything else;
 the receipts in `10-sources/shared/donation-receipts/` are support, and the
@@ -338,8 +341,9 @@ error, because a decision would silently stop applying.
 #### Links between transactions
 
 A transaction that belongs to another one is not classified by a rule but
-by a row in `manual-links.csv` (`tx_id,related_to,relation,note`), from
-which stage 40 derives its class:
+by a row in `manual-links.csv` (`tx_id,related_to,relation,note`), one row
+per transaction (a child has one parent; a second row for it is an error),
+from which stage 40 derives its class:
 
 - `fee-of`: a bank fee for the related transaction (within 3 days before
   to 7 days after it, same account). A fee is a fee: it becomes
@@ -353,8 +357,10 @@ which stage 40 derives its class:
   hotel incidentals; the same way as the purchase, within 3 days before to
   30 days after, same account) takes its class and formulas.
 
-A formula that scales with `amount` is reused as written; an absolute one
-becomes the parent's ratio (`=amount*452.52845/579.17`). A linked
+A formula proportional to `amount` (zero at zero, doubling with it, like
+`=amount*0.5`) is reused as written; any other, an absolute figure or an
+offset like `=amount-20`, becomes the parent's computed ratio
+(`=amount*452.52845/579.17`). A linked
 transaction is not matched against the rules at all (a `tx_id` rule for it
 is an error) and cannot itself be the parent of another; `class_rule`
 reads `fee-of <tx_id>` and the link's note joins the row's `notes`. The

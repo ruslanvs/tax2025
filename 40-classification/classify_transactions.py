@@ -434,9 +434,9 @@ def load_links(by_id, rules):
         child, parent = by_id.get(row["tx_id"]), by_id.get(row["related_to"])
         if child is None or parent is None or child is parent:
             raise StageError(f"{where}: tx_id and related_to must be two different transactions in the data")
-        if (row["tx_id"], row["related_to"]) in seen:
-            raise StageError(f"{where}: duplicate of an earlier row")
-        seen.add((row["tx_id"], row["related_to"]))
+        if row["tx_id"] in seen:                           # child -> one parent: one row per child
+            raise StageError(f"{where}: {row['tx_id']} already has a link; a transaction relates to one parent only")
+        seen.add(row["tx_id"])
         if child["account"] != parent["account"]:
             raise StageError(f"{where}: {row['tx_id']} and {row['related_to']} are on different accounts")
         days = (date.fromisoformat(child["date"]) - date.fromisoformat(parent["date"])).days
@@ -471,9 +471,15 @@ def load_links(by_id, rules):
 
 
 def derived_formula(parent, person):
-    """The parent's formula for the child: as written when it scales with amount, else the parent's ratio."""
+    """The parent's formula for the child: as written when it is proportional to amount (f(0) = 0 and
+    f(2a) = 2 f(a), e.g. =amount*0.5), else the parent's computed ratio (an absolute figure like =452.53
+    or an offset like =amount-20 would give a refund or fee the wrong share)."""
     text = parent[f"{person}_formula"]
-    if not text or "amount" in text:
+    if not text:
+        return text
+    tree = parse_formula(text, f"formula of {parent['tx_id']}")[0]
+    one, two, zero = (evaluate(tree, Decimal(n)) for n in (1, 2, 0))
+    if zero == 0 and two == 2 * one:
         return text
     return f"=amount*{parent[f'{person}_amount']}/{abs(Decimal(parent['amount']))}"
 
