@@ -27,11 +27,12 @@ matches: a `biz-meals` line in Orange County without one stops the run, so a new
 added to manual-venues.csv first; lines outside Orange County are trip meals and ignored
 unless a venue row names them.
 
-Distances and routes as in draft_trips.py (Nominatim geocoding, OSRM driving distance,
+Distances and routes as in draft_trips.py (a venue's checked lat/lon, else Nominatim geocoding; OSRM driving distance,
 Google Maps link per leg, both through curl). The `geocoded` column carries the venue
-file's precision, not the geocoder's. A trip's note carries the TODO note of any venue row
-behind one of the day's charges (an address still to confirm), else says the trip is
-confirmed: the user checked the venues and distances on 2026-10-15.
+file's precision, not the geocoder's. A trip's note starts with TODO and names the open
+question of every venue row behind one of the day's charges (resolve/questions.py decides what
+is open: an imprecise address, missing evidence, an explicit question); a trip whose venues are
+all settled reads "offsite session". What settled a venue is the venue row's basis and evidence.
 
 The output is a source like any other: run once, review, commit; rerun only when the meals
 or the venues change (the file is rewritten).
@@ -48,6 +49,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from draft_trips import ToolError, geocode, maps_link, miles_between, TRIP_COLUMNS   # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent / "resolve"))
+from questions import venue_key, venue_question   # noqa: E402
 
 SOURCES_DIR = Path(__file__).resolve().parent.parent
 ROOT = SOURCES_DIR.parent
@@ -59,9 +62,14 @@ OUTPUT = SOURCES_DIR / "shared" / "manual-local-trips.csv"
 TAX_YEAR = 2025
 HOME_ADDRESS = "141 Baluster, Irvine, CA, 92618"
 HOME = "Home, " + HOME_ADDRESS
+# (lon, lat) of Home's door, or None to geocode the address. Nominatim knows only the street Baluster
+# (33.66662, -117.71573), the point the user confirmed the distances with on 2026-10-15; the Census
+# geocoder's door (33.67009, -117.71293) lies 464 m away and adds 1-3 miles to every leg. Set it from
+# a Google Maps pin of the house when there is one.
+HOME_AT = None
 MEALS_CLASS = "biz-meals"
 POSTING_LAG = 3
-CONFIRMED = "offsite session; venue and miles confirmed by the user 2026-10-15"
+SETTLED = "offsite session"
 OC = re.compile(r"IRVINE|TUSTIN|LAKE ?FOREST|LAGUNA|MISSION VIEJO|RANCHO MISSIO|ALISO|SANTA ANA|COSTA MESA|NEWPORT|"
                 r"ORANGE|FOUNTAIN VAL|HUNTINGTON|ANAHEIM|DANA POINT|SAN CLEMENTE|LADERA|FOOTHILL RANCH|TRABUCO|"
                 r"SAN JUAN CAP|YORBA|FULLERTON|GARDEN GROVE|CORONA DEL MAR|gosq\.com", re.I)
@@ -158,12 +166,18 @@ def main():
                 route.append(s)
                 seen.add(s["address"])
         trip = f"{day.isoformat()} offsite: {names}"
-        todo = [v["note"] for v, _ in sessions[day] if v["note"].startswith("TODO")]   # every charge's venue row, not only the stops
-        note = "; ".join(dict.fromkeys(todo)) if todo else CONFIRMED
-        points = [(HOME, HOME_ADDRESS, "address")] + [(f"{s['venue']}, {s['address']}", s["address"], s["precision"]) for s in route] \
-            + [(HOME, HOME_ADDRESS, "address")]
-        for i, ((a_label, a_addr, a_prec), (b_label, b_addr, b_prec)) in enumerate(zip(points, points[1:])):
-            ga, gb = geocode(a_label.split(",")[0], a_addr), geocode(b_label.split(",")[0], b_addr)
+        try:
+            todo = [f"{venue_key(v).rstrip('|')}: {q[1]}" for v, _ in sessions[day] if (q := venue_question(v))]   # every charge's venue, not only the stops
+        except ValueError as error:
+            raise ToolError(f"{VENUES.name}: {error}")
+        note = "TODO venue " + "; ".join(dict.fromkeys(todo)) if todo else SETTLED
+        points = [(HOME, HOME_ADDRESS, "address", HOME_AT)] \
+            + [(f"{s['venue']}, {s['address']}", s["address"], s["precision"], (s["lon"], s["lat"]) if s["lat"] else None) for s in route] \
+            + [(HOME, HOME_ADDRESS, "address", HOME_AT)]
+        for i, ((a_label, a_addr, a_prec, a_at), (b_label, b_addr, b_prec, b_at)) in enumerate(zip(points, points[1:])):
+            # a venue's checked door (lat/lon) wins: re-geocoding its address can land on the street's midpoint
+            ga = a_at or geocode(a_label.split(",")[0], a_addr)[:2]
+            gb = b_at or geocode(b_label.split(",")[0], b_addr)[:2]
             rows.append({"trip": trip, "date": day.isoformat(), "from": a_label, "to": b_label,
                          "miles": miles(ga, gb), "geocoded": f"{a_prec}/{b_prec}", "route": maps_link(a_addr, b_addr),
                          "evidence": "; ".join(label for label, _ in meals) if i == 0 else "",

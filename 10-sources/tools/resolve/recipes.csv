@@ -1,0 +1,14 @@
+kind,step,method,model,prompt,accept
+venue-address,1,osm-name,,,never accepted alone (OSM is incomplete): lists candidates
+venue-address,2,exif-gps,,,part of every check: each paired receipt photo within 150 m of the proposed door; an OSM object at the photo places a door the geocoders miss
+venue-address,3,web-search,sonnet,prompts/venue-address-3.md,the page carries the venue's name; the quote with street number and name is on it; the address geocodes to a door in the city; basis web
+venue-address,4,web-search,fable,prompts/venue-address-4.md,as step 3; runs only after step 3 failed its check or was blocked, with that attempt as input
+venue-address,5,user,,,
+venue-evidence,1,osm-name,,,one OpenStreetMap object of that name in the city within 0.1 mile of the recorded address; basis map. If only the coordinates are missing: door-geocode of the recorded address, basis kept
+venue-evidence,2,web-search,sonnet,prompts/venue-address-3.md,as venue-address step 3
+venue-evidence,3,web-search,fable,prompts/venue-address-4.md,as venue-address step 4
+venue-evidence,4,user,,,
+chain-branch,1,osm-name,,,never accepted alone: lists the candidates
+chain-branch,2,exif-gps,,,part of the check as for venue-address step 2
+chain-branch,3,eliminate,fable,prompts/chain-branch-3.md,the distinguishing identifier occurs literally in the card descriptors, not the city, and one candidate survives; then checked as web
+chain-branch,4,user,,,

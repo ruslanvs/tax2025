@@ -5,6 +5,7 @@
 ├── STRUCTURE.md
 ├── .gitignore                     .DS_Store, __pycache__/, /notes.txt
 ├── notes.txt                      personal scratch notes, git-ignored
+├── .claude/skills/resolve-questions/  the runner: works the open venue questions down 10-sources/tools/resolve/recipes.csv
 ├── 00-inbox/                      files awaiting sorting
 ├── 10-sources/                    everything the pipeline reads; written once, never generated
 │   ├── tools/
@@ -12,7 +13,8 @@
 │   │   ├── export_mail_mailbox.js              one-time: exports an Apple Mail mailbox as .eml receipts
 │   │   ├── draft_trips.py                      one-time: drafts manual-trips.csv from the hotel stays (Nominatim + OSRM via curl)
 │   │   ├── draft_local_trips.py                draft: manual-local-trips.csv from the biz-meals lines and manual-venues.csv
-│   │   └── import_receipt_photos.py            one-time: files photographed receipts as compressed copies + photos.csv (exiftool, ImageMagick)
+│   │   ├── import_receipt_photos.py            one-time: files photographed receipts as compressed copies + photos.csv (exiftool, ImageMagick)
+│   │   └── resolve/                            open venue questions: questions.py (what is open), resolve.py (OSM step, checks, remainder), recipes.csv, prompts/, attempts.csv
 │   ├── ruslan/ | elisa/ | shared/
 │   │   ├── accounts/<institution-kind-last4>/
 │   │   │   ├── csv/                   downloaded bank export (always used as-is)
@@ -75,6 +77,7 @@
     ├── transfers-net.csv  generated: transfers, card and loan payments netted per class and counterparty (should be zero)
     ├── mileage-by-trip.csv           generated: miles per trip with each person's share
     ├── mileage-by-person.csv         generated: Schedule C Part IV per person: business, commuting, other, total miles
+    ├── open-questions.csv            generated: every open item of the hand-maintained inputs (venues, trips, loans, TODO rules)
     └── totals.log                    generated: PROVISIONAL or FINAL, transfer, trip, loan and vehicle lines
 └── 60-turbotax/                   stage 60: the stage 50 figures in the shape TurboTax's screens take them
     ├── turbotax.py

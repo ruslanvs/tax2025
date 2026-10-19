@@ -118,6 +118,7 @@ OUTPUTS = {
     "transfers-net": ["class", "counterparty", "count", "net"],
     "mileage-by-trip": ["trip", "first", "last", "legs", "miles", "ruslan", "elisa", "evidence", "note"],
     "mileage-by-person": ["person", "business_miles", "commuting_miles", "other_miles", "total_miles"],
+    "open-questions": ["file", "key", "kind", "question"],
 }
 TRIP_COLUMNS = ["trip", "date", "from", "to", "miles", "geocoded", "route", "evidence", "tx_ids", "ruslan_share", "elisa_share", "note"]
 HOME_PREFIX = "Home, "
@@ -135,11 +136,16 @@ TOLL_COUNTERPARTY = "FasTrak"                          # tolls claimed at the ca
 HOME_OFFICE_FORM = "Form 8829"                         # the form of the home office classes (Form 8829 -> Schedule C line 30)
 MANUAL_HOME_OFFICE_FILE = ROOT / "10-sources" / "shared" / "manual-home-office.csv"
 MANUAL_VEHICLE_FILE = ROOT / "10-sources" / "shared" / "manual-vehicle.csv"
+MANUAL_VENUES_FILE = ROOT / "10-sources" / "shared" / "manual-venues.csv"
+RULES_FILE = ROOT / "40-classification" / "manual-classification-rules.csv"
+RULE_PREDICATES = ["counterparty", "pattern", "account", "direction", "tx_id"]
 VEHICLE_COLUMNS = ["vehicle", "odometer_start", "odometer_end", "commuting_miles", "evidence", "note"]
 HOME_OFFICE_COLUMNS = ["person", "office_area", "home_area", "evidence", "note"]
 
 sys.path.insert(0, str(ROOT / "40-classification"))     # one formula grammar: stage 40's
 import classify_transactions as stage40
+sys.path.insert(0, str(ROOT / "10-sources" / "tools" / "resolve"))   # what is open about a venue: one definition
+from questions import VENUE_COLUMNS, venue_key, venue_question   # noqa: E402
 
 
 LOG_FILE = STAGE_DIR / "totals.log"
@@ -214,6 +220,37 @@ def load_vehicle():
     if total <= 0:
         raise StageError(f"{where}: the odometer must go up over the year")
     return total, int(row["commuting_miles"])
+
+
+def check_local_venues(trips):
+    """A local drive is drafted from manual-venues.csv: each stop must still read `<venue>, <address>`
+    of a venue row, and a drive carries a TODO exactly when one of its stops has an open question;
+    otherwise the venues changed after drafting and 10-sources/tools/draft_local_trips.py must run
+    again. A venue's coordinates are not in the drive, so after changing only `lat`/`lon` rerun the
+    drafter by hand (the resolve-questions skill does)."""
+    stops = {}
+    for _, row in stage40_table(MANUAL_VENUES_FILE, VENUE_COLUMNS):
+        try:
+            stops[f"{row['venue']}, {row['address']}"] = venue_question(row)
+        except ValueError as error:
+            raise StageError(f"{MANUAL_VENUES_FILE.name} {venue_key(row)!r}: {error}")
+    for trip, legs in trips.items():
+        if not legs[0]["_line"].startswith(MANUAL_LOCAL_TRIPS_FILE.name):
+            continue
+        for leg in legs:
+            for end in (leg["from"], leg["to"]):
+                if end.startswith(HOME_PREFIX):
+                    continue
+                if end not in stops:
+                    raise StageError(f"{leg['_line']}: stop {end!r} is no venue of {MANUAL_VENUES_FILE.name}; "
+                                     f"rerun 10-sources/tools/draft_local_trips.py")
+                if stops[end] and not legs[0]["note"].upper().startswith("TODO"):
+                    raise StageError(f"{leg['_line']}: venue {end!r} has an open question but the drive is not TODO; "
+                                     f"rerun 10-sources/tools/draft_local_trips.py")
+        ends = [e for leg in legs for e in (leg["from"], leg["to"]) if not e.startswith(HOME_PREFIX)]
+        if legs[0]["note"].upper().startswith("TODO") and not any(stops[e] for e in ends):
+            raise StageError(f"{legs[0]['_line']}: drive {trip!r} is TODO but its venues are settled; "
+                             f"rerun 10-sources/tools/draft_local_trips.py")
 
 
 def check_trip_tx_ids(rows):
@@ -438,6 +475,32 @@ def check_home_shares(home_rows, areas):
                                  f"{share[person]:.6f}, the office area over the home's area in {MANUAL_HOME_OFFICE_FILE.name}")
 
 
+def open_questions(trips, loan_todo):
+    """Every open item in the hand-maintained inputs, one row each, keyed where it lives: venues
+    (questions.py decides), trips and loans whose note starts with TODO, and stage 40's TODO rules
+    (drafts to accept or change). 10-sources/tools/resolve works on the venue rows."""
+    out = []
+    for _, row in stage40_table(MANUAL_VENUES_FILE, VENUE_COLUMNS):
+        try:
+            q = venue_question(row)
+        except ValueError as error:
+            raise StageError(f"{MANUAL_VENUES_FILE.name} {venue_key(row)!r}: {error}")
+        if q:
+            out.append({"file": MANUAL_VENUES_FILE.name, "key": venue_key(row).rstrip("|"), "kind": q[0], "question": q[1]})
+    for trip, legs in trips.items():
+        notes = [l["note"] for l in legs if l["note"].upper().startswith("TODO")]
+        if notes:
+            out.append({"file": legs[0]["_line"].split(" line ")[0], "key": trip, "kind": "trip", "question": notes[0]})
+    for _, row in stage40_table(LOAN_INTEREST_FILE, LOAN_INTEREST_COLUMNS):
+        if row["loan"] in loan_todo:
+            out.append({"file": LOAN_INTEREST_FILE.name, "key": row["loan"], "kind": "loan", "question": row["note"]})
+    for _, row in stage40_table(RULES_FILE, RULE_PREDICATES + ["class", "ruslan_formula", "elisa_formula", "note"]):
+        if row["note"].upper().startswith("TODO"):
+            key = "; ".join(f"{k}={row[k]}" for k in RULE_PREDICATES if row[k])
+            out.append({"file": RULES_FILE.name, "key": key, "kind": "rule-draft", "question": f"{row['class']}: {row['note']}"})
+    return out
+
+
 def load_loan_interest(rows, classes):
     """Business rows for loan interest from manual-loan-interest.csv (see the docstring above).
     Returns (figures, loans whose note starts with TODO, one log line per loan)."""
@@ -587,6 +650,7 @@ def main():
 
 
     trips, outside, todo = load_trips()
+    check_local_venues(trips)
     check_trip_tx_ids(rows)
     by_trip, miles = [], {"ruslan": Decimal(0), "elisa": Decimal(0)}
     for trip, legs in trips.items():
@@ -622,6 +686,8 @@ def main():
                                                 "other_miles": total_miles - whole_miles[p] - commuting, "total_miles": total_miles}
                                                for p in miles]))
     todo_trips = len(todo)
+    questions = open_questions(trips, loan_todo)
+    written.append(write("open-questions", questions))
 
     sum_of = lambda rs, fn: sum((fn(r) for r in rs), Decimal(0))
     ruslan, elisa = sum_of(business, lambda r: filed(r, "ruslan")), sum_of(business, lambda r: filed(r, "elisa"))
@@ -643,16 +709,22 @@ def main():
     for c, net in nets.items():
         log(f"WARNING {c} nets to {net:+,.2f} instead of 0 (an account outside the data?): "
               + "; ".join(f"{g['counterparty']} {g['net']:+,.2f}" for g in transfers if g["class"] == c and g["net"]))
+    kinds = defaultdict(int)
+    for q in questions:
+        kinds[q["kind"]] += 1
+    log(f"Open questions (open-questions.csv): {len(questions)}" + (": " + ", ".join(f"{k} {n}" for k, n in sorted(kinds.items())) if kinds else ""))
     log("Wrote " + ", ".join(str(p.relative_to(ROOT)) for p in written))
     pending = sum(1 for r in rows if not r["class"] or r["class"] == "unclear")
-    if pending or todo_trips or loan_todo or nets:
+    open_venues = sum(1 for q in questions if q["file"] == MANUAL_VENUES_FILE.name)
+    if pending or todo_trips or loan_todo or nets or open_venues:
         reasons = ([f"{pending} rows are unreviewed or unclear and feed nothing"] if pending else []) \
+                  + ([f"{open_venues} venue question(s) open"] if open_venues else []) \
                   + ([f"{todo_trips} trip(s) carry a TODO"] if todo_trips else []) \
                   + ([f"loan interest TODO: {', '.join(loan_todo)}"] if loan_todo else []) \
                   + [f"{c} nets to {net:+,.2f}" for c, net in nets.items()]
         log("PROVISIONAL: " + "; ".join(reasons))
     else:
-        log("FINAL: every row has a class, no trip or loan is TODO, transfers and card and loan payments net to zero "
+        log("FINAL: every row has a class, no trip, loan or venue is open, transfers and card and loan payments net to zero "
             "(stage 40's TODO notes and warnings are its own verdict)")
     log.write(LOG_FILE)
 

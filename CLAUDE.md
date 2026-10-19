@@ -867,6 +867,99 @@ Do not use any memory directory outside the repository.
   needed: lodging charges in the out-of-town trips' `tx_ids`, a `tx_id`
   column in `manual-stays.csv`, transfer halves as a `pays` link.
 
+- 2026-10-18: Open questions resolved by a ladder before they reach the
+  user (two three-model consultations; Fable's design with Codex's
+  refinements). Provenance is a field: `manual-venues.csv` gained `basis`
+  (user / map / web / document / bank), `lat`, `lon`, `checked` and
+  `question` (`<kind>: <text>`); no confidence column.
+  `10-sources/tools/resolve/questions.py` derives what is open from those
+  fields (kinds venue-address, venue-evidence, chain-branch), shared by
+  stage 50 and the resolver. `resolve.py` runs the OpenStreetMap step and
+  checks every model proposal in code before writing a venue row (page
+  fetched, quote with street number and the venue's name word on it, the
+  address geocoded to a door by the Census geocoder or Nominatim with a
+  house number or an OSM object at a receipt photo's GPS, every receipt
+  photo within 150 m); `recipes.csv` is the ladder, `prompts/` the model
+  prompts, `attempts.csv` every attempt; the `resolve-questions` skill runs
+  it. First run on the 25 open venues: OSM settled 10, Sonnet web search 7,
+  Fable escalation 3 (Seabutter, Fonda Moderna, Pieology) and the photo
+  fallback placed Parakeet's door; 4 left for the user (both Blue
+  Hummingbirds, Par Fogo, Center Cut Grill). Findings on the way: Finney's,
+  Fonda Moderna and Spa Food House had been routed to the city centre; the
+  Census geocoder was the missing tool (Nominatim falls back to a road's
+  midpoint without a house number). `draft_local_trips.py` takes its TODO
+  from the venue questions and no longer stamps "confirmed by the user":
+  local TODO trips 4 -> 7, which the stamp had hidden. The drafter also
+  re-geocoded each venue's address instead of using its checked door (the
+  same road-midpoint error); it now uses `lat`/`lon` when present. User's
+  answers the same day: Blue Hummingbird Irvine is the Coffee Roastery,
+  13844 Alton Pkwy, for every visit (the user's Google Maps link); PAR*FOGO
+  is Fogo de Chao, 623 Spectrum Center Dr (PAR* is the POS prefix); Center
+  Cut Grill (a mobile caterer) is `not-relevant`; Blue Hummingbird Rancho
+  Mission Viejo is Canyon Coffee, 75 Esencia Dr (the user's Maps link;
+  `resolve.py answer` now takes a Maps link and stores its pin, for doors
+  the geocoders cannot place). No venue question is left. Local drives
+  2,486 -> 2,405 miles (the Irvine visits are 2-8 mile round trips, not
+  16-21 to the city centre), business miles 13,109 -> 13,028 (6,514 each
+  on Part IV), FasTrak share 13,028/17,571. Stage 50 writes
+  `open-questions.csv` (venues, TODO trips and loans, stage 40's TODO
+  rules; 111 today). Business totals: Ruslan $48,691.81, Elisa
+  $39,653.02.
+- 2026-10-18: Cold review of the resolver (staged). Little Arabia had been
+  accepted at 638 N Brookhurst from a web listing while its paired receipt
+  (`IMG_8227.jpeg`) prints 660 S Brookhurst: now basis `document`, the
+  receipt as evidence (a receipt that prints the address beats the web).
+  Sajj had been accepted from a single OpenStreetMap hit although its row
+  said "one of several Irvine Sajj": reopened as a chain-branch question;
+  OSM now only confirms a recorded address. The checks were too weak: the
+  name test now needs the counterparty's name as a phrase on the page (a
+  first word passed "Little", "Dandelion"), the quote the street number and
+  street name, a city an exact match (not a substring of "Orange County"),
+  every receipt photo within 150 m (was any); the eliminate identifier
+  must occur in the card descriptors, not the city. Under them Sana's,
+  Dandelion, Fonda Moderna and Spa Food House reopened with their
+  candidates as the question. A settled venue needs `lat`/`lon` (Redshift,
+  behind 194 drives, had none; its door was geocoded, no drive changed);
+  `document` and `map` bases are checked. `resolve.py check` is now
+  `apply`; `answer` is keyed by venue and logs its evidence; attempts log
+  the recipe's prompt. Stage 50 stays PROVISIONAL while a venue question
+  is open and stops if a local drive is stale against the venues. Local
+  drives 2,406 miles, business miles 13,029 (6,514 each on Part IV),
+  FasTrak 13,029/17,571; business totals Ruslan $48,691.83, Elisa
+  $39,653.03; 5 venue questions, 7 local drives TODO. User's answers the
+  same day: Little Arabia, Dandelion Cafe (4106 Newport Pl) and Sana'a
+  Cafe (22621 Lake Forest Dr) by Google Maps links, whose pins are now the
+  doors (Little Arabia's pin is about 70 m from the receipt's 660 S
+  Brookhurst; `answer` now also confirms a settled venue); Sajj, Fonda
+  Moderna and Spa Food House are personal (`not-relevant`, venue rows
+  gone). No venue question is left. Local drives 231 days, 2,375 miles;
+  business miles 12,998 (6,499 each on Part IV); FasTrak 12,998/17,571;
+  business totals Ruslan $48,600.67, Elisa $39,561.88.
+- 2026-10-18: Second cold review of the resolver (figures all consistent;
+  no venue was open, so nothing moved). Hardening for future runs:
+  `apply` holds a venue with a paired receipt but no photo GPS as
+  `candidates` until the receipt is read (the Little Arabia case is now
+  code, not only an instruction); a proposal's method and model must be
+  the recipe's for its step (a chain branch can no longer be accepted by
+  a web-search proposal); the eliminate identifier must be more than the
+  venue's name, the city or a payment prefix and appear on the surviving
+  branch's page; the quote needs the street number followed by the street
+  name ("1" in "Suite 1" no longer passes); the Nominatim door must carry
+  the queried house number; the OSM step matches the whole name and an
+  exact city, and confirms only a row already at address precision; each
+  accept is written before its attempt is logged; `answer` refuses a Maps
+  pin more than 300 m from the geocoded address; `questions.py` checks
+  precision and that `lat`/`lon` are numbers in California. Stage 50 also
+  stops on a drive left TODO after its venues settled. Home is still
+  geocoded to the street Baluster (Nominatim has no house number): the
+  Census door is 464 m away and would add 273 miles (1-3 per leg), so it
+  stays as the user confirmed the distances on 2026-10-15 until a Maps pin
+  of the house sets `HOME_AT` in `draft_local_trips.py`. Open questions:
+  108 (93 rule drafts, 13 trips, 2 loans, no venue). Not changed, for the
+  user to decide: `resolve.py` and `draft_local_trips.py` are repeatable
+  tools that rewrite files in `10-sources` (the agreement names one-time
+  tools), and `attempts.csv` is a log kept there.
+
 ## Facts for later stages
 
 - Receipt thresholds for tax year 2025, verified 2026-10-14 against the
@@ -890,11 +983,11 @@ Do not use any memory directory outside the repository.
   `10-sources/shared/vehicle/`) was taken on I-17 near Camp Verde (EXIF
   GPS), 61 road miles past the Days Inn Flagstaff, after the 153-mile
   01-01 leg, so 90,021 - 153 - 61. Miles driven in 2025: 17,571. Schedule
-  C Part IV per person (2026-10-18): business 6,554, commuting 0, other
-  11,017 (the spouse's business miles are "other" on one's own form),
-  total 17,571; both people's business miles together 13,109 (74.6% of
-  the total). The forms get whole miles (6,554 each); the FasTrak share
-  and its stage 50 check use the unrounded 6,554.5 each (13,109).
+  C Part IV per person (2026-10-18, venues settled): business 6,499,
+  commuting 0, other 11,072 (the spouse's business miles are "other" on
+  one's own form), total 17,571; both people's business miles together
+  12,998 (74.0% of the total). The forms get whole miles (6,499 each,
+  exact); the FasTrak share and its stage 50 check use the same 12,998.
 - For 2026 (user's plan, discussed 2026-10-15; not a 2025 item, a 2025
   payment can no longer be made on the cash method): Elisa may pay Ruslan
   for business consulting, about 30% of her net Stripe proceeds. On the
@@ -1038,9 +1131,10 @@ Do not use any memory directory outside the repository.
    road fuel on the route; the August loop agrees with its stays once card
    posting lags are allowed for. Still open: a photo or service record of
    the year-end odometer would back the 107,378 the user gave. Local
-   offsite drives (`manual-local-trips.csv`, 232 days): confirmed except
-   the 4 days at Blue Hummingbird "Irvine" (which of its three Irvine
-   locations; routed to the city centre until then). Also fix the 2024-derived rules that class Grand Canyon
+   offsite drives (`manual-local-trips.csv`, 231 days): settled
+   2026-10-18, no venue question left; a new one shows in `python3
+   10-sources/tools/resolve/resolve.py remainder` and is answered with
+   `resolve.py answer "<key>" "<address>" [maps-link]`. Also fix the 2024-derived rules that class Grand Canyon
    dining and gift shops and Havasu Adventure Co as lodging. 2024 had
    15,596 business miles over 38 trips, split equally.
 7. Money between our accounts does not fully net (`50-totals/transfers-net.csv`,

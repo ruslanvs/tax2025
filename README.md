@@ -127,10 +127,16 @@ principal place of business, so they are business miles) live in
 session day: Home -> each venue of the day -> Home, `tx_ids` naming the
 day's meals and `evidence` their labels (`<counterparty> <amount>; ...`). `10-sources/tools/draft_local_trips.py` writes it from the
 `biz-meals` lines and `10-sources/shared/manual-venues.csv`
-(`counterparty,match,venue,address,precision,evidence,note`: one address per
-venue, `match` a regex on the description for chains with several shops,
-`precision` address / name / city, `evidence` where the address comes
-from). The visit date is the paired receipt's date, else, for a card
+(`counterparty,match,venue,address,precision,basis,lat,lon,evidence,checked,question,note`:
+one address per venue, `match` a regex on the description for chains with
+several shops, `precision` address / name / city, `basis` where the address
+comes from (user, map, web, document, bank), `lat`/`lon` the door, `evidence`
+the link or file, `checked` the date it was verified, `question` an open
+question as `<kind>: <text>`). What is open about a venue is derived from
+those fields by `10-sources/tools/resolve/questions.py` (an imprecise
+address, a basis without the evidence it needs, an explicit question), and a
+local trip's note starts with TODO and names the open questions of its
+venues; a trip whose venues are all settled reads "offsite session". The visit date is the paired receipt's date, else, for a card
 account, the export's date (card exports give the transaction date: on the
 Citi card statements every line whose Sale and Post dates differ sits in the
 export on its Sale date), else the date in a bank account's card
@@ -593,6 +599,35 @@ equals `business-by-person.csv` within rounding, and every Form 8829 class
 has a home office field. `turbotax.log` ends with stage 50's verdict, which
 these files inherit: while it says `PROVISIONAL`, so are they.
 
+#### Resolving open questions
+
+Venue questions are worked down a ladder before they reach the user
+(`10-sources/tools/resolve/`, run by the `resolve-questions` skill):
+`recipes.csv` lists the steps per kind, `prompts/` the model prompts,
+`resolve.py` the deterministic steps and the checks, `attempts.csv` every
+attempt with its outcome (accepted, candidates, failed, blocked), inputs hash,
+prompt and rationale. Models only propose; `resolve.py apply` writes a
+proposal only if code can re-verify it: the page fetches and carries the
+venue's name as a phrase and the quoted address with its street number and
+street name; the address geocodes to a door in the city (Census geocoder,
+Nominatim with a house number, or an OpenStreetMap object at a receipt
+photo's GPS); every receipt photo lies within 150 m. A receipt that prints
+the address beats the web (basis `document`). The order: OpenStreetMap by
+name in the city, which only confirms an address already recorded (OSM is
+incomplete, so one hit never picks a venue; a recorded address missing only
+its coordinates gets its door geocoded); Sonnet web search; Fable with the
+rejected attempt as input; for a chain branch, Fable elimination with an
+identifier that must occur in the card descriptors; then the user, as the
+list of `resolve.py remainder`, answered with `resolve.py answer "<key>"
+"<address>" [maps-link]` (keyed by venue; a Google Maps link's pin is the
+door). A network failure is retried once and logged as blocked, the tool's
+limit, not a question for the user. Every settled venue has `lat`/`lon`, and
+the drives are routed from them. Stage 50 imports the open-question rules
+from `questions.py` (as it imports stage 40's formula grammar), stays
+PROVISIONAL while a venue question is open, and stops if a local drive's
+stops no longer read as venue rows or a venue with an open question backs a
+drive not marked TODO (rerun the drafter).
+
 #### Where the open items live
 
 Every stage keeps what it prints in a tracked log next to its outputs
@@ -608,6 +643,11 @@ is the list of what is left in the data:
   `unreviewed-counterparties.csv` and the top of `classified-transactions.csv`
   for rows without a class or `unclear`; `receipts.csv` (unpaired rows first,
   each with its reason) and `relevant-without-receipt.csv`;
+- stage 50 `open-questions.csv` (`file,key,kind,question`): every open item
+  of the hand-maintained inputs in one list, keyed where it lives: venues
+  (`venue-address`, `venue-evidence`, `chain-branch`), trips and loans whose
+  note starts with TODO, and stage 40's TODO rules (`rule-draft`); the log
+  counts them by kind;
 - stage 50 log: `PROVISIONAL` or `FINAL`, transfers, card or loan payments
   that do not net (`transfers-net.csv`), trips still `TODO`
   (`mileage-by-trip.csv`), loan interest still `TODO`
