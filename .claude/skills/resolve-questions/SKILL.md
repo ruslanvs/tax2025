@@ -46,7 +46,9 @@ or `resolve.py answer`.
    answers by number ("3: 1100 S Coast Hwy, Laguna Beach, CA, 92651", "5: skip", or a Google Maps
    link); record each by its key, never the number, with
    `resolve.py answer "<key>" "<address>" [maps-link]` (basis user, today's date, the door from the
-   geocoder or the link's pin), then step 8.
+   geocoder or the link's pin), then step 8. A "skip" has no resolver command: it means the venue's
+   meals are not offsite sessions, so they get a stage 40 rule (`not-relevant`, or a tx_id rule) and
+   the venue row is deleted, as Sajj, Fonda Moderna and Spa Food House were on 2026-10-18.
 
 Stopping rule: if fewer than half of the venue questions settle without the user, stop building and
 finish the rest by hand with the user.

@@ -26,6 +26,7 @@
 │   │   ├── manual-trips.csv       (shared) driven legs of business trips, drafted once by tools/draft_trips.py
 │   │   ├── manual-local-trips.csv (shared) drives home -> local offsite sessions -> home, written by tools/draft_local_trips.py
 │   │   ├── manual-venues.csv      (shared) one address per offsite venue, for the local drives
+│   │   ├── manual-away.csv        (shared) who was away from home when and where, flown trips included, with the file that dates it
 │   │   ├── manual-loan-interest.csv (shared) each loan's interest for the year from the lender, its class and formulas
 │   │   ├── manual-home-office.csv (shared) each office's area and the home's total area (Form 8829)
 │   │   ├── manual-vehicle.csv     (shared) the car's odometer readings and commuting miles, backed by vehicle/
@@ -66,6 +67,7 @@
 │   └── classification.log         generated: the verdict, every TODO rule with its note, warnings
 ├── 50-totals/                     stage 50
     ├── totals.py
+    ├── manual-open-items.csv         hand-maintained: open items no input row owns (a missing account, a reconciliation, a CPA question), with kind and money at stake; a row goes when settled
     ├── business-by-person.csv        generated: one row, each person's business total
     ├── business-by-category.csv      generated: business spend per TurboTax category
     ├── business-by-subcategory.csv   generated: one row per business class with its form line
@@ -77,7 +79,7 @@
     ├── transfers-net.csv  generated: transfers, card and loan payments netted per class and counterparty (should be zero)
     ├── mileage-by-trip.csv           generated: miles per trip with each person's share
     ├── mileage-by-person.csv         generated: Schedule C Part IV per person: business, commuting, other, total miles
-    ├── open-questions.csv            generated: every open item of the hand-maintained inputs (venues, trips, loans, TODO rules)
+    ├── open-questions.csv            generated: every open item in one list by severity (inconsistencies found in code, missing data incl. manual-open-items.csv, drafts), with the money at stake
     └── totals.log                    generated: PROVISIONAL or FINAL, transfer, trip, loan and vehicle lines
 └── 60-turbotax/                   stage 60: the stage 50 figures in the shape TurboTax's screens take them
     ├── turbotax.py

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-time draft of the local drives to offsite sessions: 10-sources/shared/manual-local-trips.csv.
+"""Draft of the local drives to offsite sessions: 10-sources/shared/manual-local-trips.csv.
 
 The home office is the principal place of business, so the drive from home to an offsite
 session (a `biz-meals` line in Orange County, or a receipted local day trip such as
@@ -29,13 +29,16 @@ unless a venue row names them.
 
 Distances and routes as in draft_trips.py (a venue's checked lat/lon, else Nominatim geocoding; OSRM driving distance,
 Google Maps link per leg, both through curl). The `geocoded` column carries the venue
-file's precision, not the geocoder's. A trip's note starts with TODO and names the open
+file's precision, not the geocoder's. A day when nobody was home (driven trips in manual-trips.csv,
+absences in manual-away.csv) gets no drive; when one person was away, or the day's meals do not
+agree on whose session it was, the drive carries a TODO note for stage 50 to surface. A drive's
+shares follow its meals: 0.5/0.5 when every meal is both people's, 1 when they are one person's. A trip's note starts with TODO and names the open
 question of every venue row behind one of the day's charges (resolve/questions.py decides what
 is open: an imprecise address, missing evidence, an explicit question); a trip whose venues are
 all settled reads "offsite session". What settled a venue is the venue row's basis and evidence.
 
-The output is a source like any other: run once, review, commit; rerun only when the meals
-or the venues change (the file is rewritten).
+The output is a source like any other: review and commit it; the tool is repeatable and rewrites
+the file, so rerun it whenever the meals or the venues change and correct the venues, not the output.
 
 Usage: python3 10-sources/tools/draft_local_trips.py
 """
@@ -50,13 +53,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from draft_trips import ToolError, geocode, maps_link, miles_between, TRIP_COLUMNS   # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent / "resolve"))
-from questions import venue_key, venue_question   # noqa: E402
+from questions import venue_key, venue_question, visit_date, load_away, away_on, session_people, PEOPLE, compile_venues, venue_for   # noqa: E402
 
 SOURCES_DIR = Path(__file__).resolve().parent.parent
 ROOT = SOURCES_DIR.parent
 CLASSIFIED = ROOT / "40-classification" / "classified-transactions-by-date.csv"
 RECEIPTS = ROOT / "40-classification" / "manual-receipts.csv"
 VENUES = SOURCES_DIR / "shared" / "manual-venues.csv"
+AWAY = SOURCES_DIR / "shared" / "manual-away.csv"
 TRIPS = SOURCES_DIR / "shared" / "manual-trips.csv"
 OUTPUT = SOURCES_DIR / "shared" / "manual-local-trips.csv"
 TAX_YEAR = 2025
@@ -72,8 +76,9 @@ POSTING_LAG = 3
 SETTLED = "offsite session"
 OC = re.compile(r"IRVINE|TUSTIN|LAKE ?FOREST|LAGUNA|MISSION VIEJO|RANCHO MISSIO|ALISO|SANTA ANA|COSTA MESA|NEWPORT|"
                 r"ORANGE|FOUNTAIN VAL|HUNTINGTON|ANAHEIM|DANA POINT|SAN CLEMENTE|LADERA|FOOTHILL RANCH|TRABUCO|"
-                r"SAN JUAN CAP|YORBA|FULLERTON|GARDEN GROVE|CORONA DEL MAR|gosq\.com", re.I)
-DESCRIPTION_DATE = re.compile(r"(?:Purchase |\s)(\d\d)/(\d\d)(?:\s|$)")
+                r"SAN JUAN CAP|YORBA|FULLERTON|GARDEN GROVE|CORONA DEL MAR|BREA|BUENA PARK|CYPRESS|WESTMINSTER|"
+                r"SEAL BEACH|STANTON|PLACENTIA|LA HABRA|LOS ALAMITOS|LA PALMA|VILLA PARK|RANCHO SANTA M|MIDWAY CITY|"
+                r"gosq\.com", re.I)
 
 
 _miles = {}
@@ -107,56 +112,35 @@ def trip_days():
     return away, after
 
 
-def visit_date(row, receipt_dates):
-    """(date, dated): dated is False when only the bank date was available."""
-    if row["tx_id"] in receipt_dates:
-        return receipt_dates[row["tx_id"]], True
-    bank = date.fromisoformat(row["date"])
-    if "card" in row["account"]:                       # card exports give the transaction date (stage 20's account kind)
-        return bank, True
-    m = DESCRIPTION_DATE.search(row["description"])
-    if m:
-        try:
-            day = date(bank.year, int(m.group(1)), int(m.group(2)))
-        except ValueError:                                 # an MM/DD-looking number that is no date
-            return bank, False
-        if day > bank:
-            day = date(bank.year - 1, day.month, day.day)
-        if (bank - day).days <= 10:
-            return day, True
-    return bank, False
-
-
 def main():
-    venues = read(VENUES)
-    for v in venues:
-        v["_re"] = re.compile(v["match"], re.I) if v["match"] else None
+    venues = compile_venues(read(VENUES))
     receipt_dates = {}
     for r in read(RECEIPTS):
         if r["tx_id"] and r["date"]:
             receipt_dates.setdefault(r["tx_id"], date.fromisoformat(r["date"]))
-    away, after = trip_days()
+    trip, after = trip_days()
+    try:
+        away = load_away(read(AWAY))                              # who was away when, flown trips included
+    except ValueError as error:
+        raise ToolError(f"{AWAY.name}: {error}")
     sessions = defaultdict(list)                                  # visit date -> [(venue row, meal row)]
     for row in read(CLASSIFIED):
         if row["class"] != MEALS_CLASS or row["direction"] != "out":
             continue
-        venue = next((v for v in venues if v["counterparty"] == row["counterparty"]
-                      and (v["_re"] is None or v["_re"].search(row["description"]))), None)
+        venue = venue_for(row, venues)
         if venue is None:
             if OC.search(row["description"]):
                 raise ToolError(f"no venue in {VENUES.name} for {row['counterparty']!r} ({row['description']!r}); add one")
             continue                                              # a meal on a trip
         day, dated = visit_date(row, receipt_dates)
-        if day.year != TAX_YEAR or day in away or (not dated and day in after):
-            continue
+        if day.year != TAX_YEAR or day in trip or len(away_on(away, day)) == len(PEOPLE) or (not dated and day in after):
+            continue                                              # a trip day, or nobody was home
         sessions[day].append((venue, row))
     rows = []
     for day in sorted(sessions):
         stops, meals = [], []
         for venue, meal in sessions[day]:
-            if not stops or stops[-1]["venue"] != venue["venue"]:
-                if venue["venue"] in (s["venue"] for s in stops):
-                    continue                                      # back at a venue already visited that day
+            if venue["venue"] not in (s["venue"] for s in stops):   # back at a venue already visited: no new stop, the meal still counts
                 stops.append(venue)
             meals.append((f"{meal['counterparty']} {meal['amount'][1:]}", meal["tx_id"]))
         names = " + ".join(s["venue"] for s in stops)
@@ -170,7 +154,18 @@ def main():
             todo = [f"{venue_key(v).rstrip('|')}: {q[1]}" for v, _ in sessions[day] if (q := venue_question(v))]   # every charge's venue, not only the stops
         except ValueError as error:
             raise ToolError(f"{VENUES.name}: {error}")
-        note = "TODO venue " + "; ".join(dict.fromkeys(todo)) if todo else SETTLED
+        # whose session: the people the day's meals give a share to (a drive's split follows its meals)
+        people = session_people([meal for _, meal in sessions[day]])
+        gone = away_on(away, day) & (people or set(PEOPLE))
+        parts = []
+        if todo:
+            parts.append("venue " + "; ".join(dict.fromkeys(todo)))
+        if gone:
+            parts.append("away: " + " and ".join(sorted(gone)) + " away that day (manual-away.csv); a session here is impossible, decide the day's meals by rule")
+        if people is None:
+            parts.append("shares: the day's meals split differently; whose session?")
+        note = "TODO " + " | ".join(parts) if parts else SETTLED
+        share = {p: (f"{1 / len(people):g}" if p in people else "0") for p in PEOPLE} if people else {p: "0.5" for p in PEOPLE}
         points = [(HOME, HOME_ADDRESS, "address", HOME_AT)] \
             + [(f"{s['venue']}, {s['address']}", s["address"], s["precision"], (s["lon"], s["lat"]) if s["lat"] else None) for s in route] \
             + [(HOME, HOME_ADDRESS, "address", HOME_AT)]
@@ -181,7 +176,7 @@ def main():
             rows.append({"trip": trip, "date": day.isoformat(), "from": a_label, "to": b_label,
                          "miles": miles(ga, gb), "geocoded": f"{a_prec}/{b_prec}", "route": maps_link(a_addr, b_addr),
                          "evidence": "; ".join(label for label, _ in meals) if i == 0 else "",
-                         "tx_ids": " ".join(tx_id for _, tx_id in meals) if i == 0 else "", "ruslan_share": "0.5", "elisa_share": "0.5",
+                         "tx_ids": " ".join(tx_id for _, tx_id in meals) if i == 0 else "", "ruslan_share": share["ruslan"], "elisa_share": share["elisa"],
                          "note": note if i == 0 else ""})
     with open(OUTPUT, "w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=TRIP_COLUMNS, lineterminator="\n")

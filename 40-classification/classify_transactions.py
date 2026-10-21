@@ -213,6 +213,8 @@ def read_table(path, columns):
         for row in reader:
             if None in row:
                 raise StageError(f"{path.name} line {reader.line_num}: more fields than columns (a comma in an unquoted cell?)")
+            if None in row.values():
+                raise StageError(f"{path.name} line {reader.line_num}: fewer fields than columns")
             if any("\n" in (v or "") for v in row.values()):
                 raise StageError(f"{path.name} line {reader.line_num}: a cell spans several lines; keep every cell on one line")
             rows.append((reader.line_num, {k: (v or "").strip() for k, v in row.items()}))

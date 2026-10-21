@@ -9,11 +9,15 @@ Do not use any memory directory outside the repository.
 - `US_Taxes/2024/Data_Processing` is a reference for intent only, never for
   implementation. The 2025 project is built fresh and kept lean.
 - The numbered folders are the pipeline, one folder per stage: `10-sources`
-  (inputs, written once) -> `20-unified-transactions` -> `30-counterparties`
+  (inputs, written by you and the tools, never by a stage) -> `20-unified-transactions` -> `30-counterparties`
   -> `40-classification` -> `50-totals` -> `60-turbotax`. A stage folder holds its script, its hand-maintained inputs
   (named with `manual-`) and what it generates (everything else). Each stage
   reads only `10-sources` and earlier stages. Nothing writes into `10-sources`
-  except you and the one-time tools in `10-sources/tools/`.
+  except you and the tools in `10-sources/tools/`: the one-time ones
+  (statement fills, the trips draft, the photo import) and the repeatable
+  ones, which rewrite what they draft and are rerun on purpose
+  (`draft_local_trips.py` rewrites `manual-local-trips.csv`, `resolve.py`
+  edits `manual-venues.csv` and appends its `attempts.csv` log).
 - Downloaded bank CSVs always win. Statement-derived rows only fill dates the
   export does not cover, are generated once, named
   `<account>__from-statements__<first>_<last>.csv`, reviewed and committed.
@@ -843,7 +847,8 @@ Do not use any memory directory outside the repository.
   line); zpizza's venue row went.
 - 2026-10-18: Review of the 24 commits since 2026-10-15 (two findings, no
   current figure affected): a local drive now lists each meal's tx_id
-  (`meals: <counterparty> <amount> tx <tx_id>`), and stage 50 checks that
+  (then as text, `meals: <counterparty> <amount> tx <tx_id>`; since the
+  next entry as the `tx_ids` column), and stage 50 checks that
   exact transaction is still a `biz-meals` line of that counterparty and
   amount, backing one drive (matching by counterparty and amount in a date
   window let another same-priced Redshift line keep a reclassified meal's
@@ -960,6 +965,93 @@ Do not use any memory directory outside the repository.
   tools that rewrite files in `10-sources` (the agreement names one-time
   tools), and `attempts.csv` is a log kept there.
 
+- 2026-10-18: Whole-project review (outputs reproduce from HEAD; no sign
+  or formula error found by three independent reads). Fixed: stage 20
+  writes its ERROR line into its log on failure like the other stages;
+  stage 30 rejects ragged and multi-line rule rows and keys its
+  stale-pattern check on pattern and account; `draft_local_trips.py` keeps
+  a meal when a venue recurs non-consecutively in one day (it had dropped
+  it from `tx_ids` silently; no 2025 day has that pattern), knows the
+  remaining Orange County cities (Brea, Buena Park, Cypress, Westminster,
+  Seal Beach, Stanton, Placentia, La Habra, Los Alamitos, La Palma, Villa
+  Park, Rancho Santa Margarita, Midway City: a meal there without a venue
+  row now stops the tool instead of passing as a trip meal) and says it is
+  repeatable; not rerun (network; the code fixes change none of today's
+  rows, as a re-derivation without routing confirmed). The 2024-derived
+  Grand Canyon and Havasu Adventure lodging rules covered no lodging:
+  gift shops, the general store, the park entrance and the jet-ski
+  outfitter ($792.20 at 50/50 under Hotels) are drafted `not-relevant`
+  and the Maswik cafe a trip meal by tx_id (all TODO, as the user's Next
+  step 6 asked). The AWS and Auth0 notes lost an Apple comment copied by
+  mistake. The `10-sources` agreement now names the repeatable tools that
+  write there; README states stage 50's full FINAL conditions; the skill
+  says what a "skip" answer means; Next steps corrected (T-Mobile,
+  Eureka!/Parakeet, 53 photos, 94 TODO rules, the 13 trips, Chase 6768).
+  Found and left for the user: the Chase United Explorer card 6768 is an
+  account outside the 2025 data (step 7), the HSA distributions of
+  $8,395.51 (step 8), and step 10. Business totals: Ruslan 48,600.67 ->
+  48,216.73, Elisa 39,561.88 -> 39,177.94.
+
+- 2026-10-19: Open items differentiated by severity (user: an inconsistency
+  between recorded facts must be addressed, a draft only confirmed; one
+  list, nothing hand-ranked). `open-questions.csv` now carries `severity`
+  (1 inconsistency, 2 missing data, 3 draft or decision) and `at_stake`
+  (business amounts, interest, miles at 70 cents), sorted top-down.
+  Severity 1 is found in code from keys: the new
+  `10-sources/shared/manual-away.csv` (who was away when, flown trips
+  included: Ruslan May 7-8, both Jun 30 - Jul 11 and Dec 18-31, each with
+  the ticket or booking that dates it) against the local drives (a share
+  for someone away) and the meals (split between both on a day exactly one
+  was away: a joint session is impossible wherever it was, so Peet's
+  Oakland is caught as well as Redshift); offsite-session parking on a day
+  no drive, trip or absence covers; the same receipt document twice with
+  the same item label on one transaction (two documents of different kinds
+  about one payment stay legitimate). Severity 2: a paired class that does
+  not net to zero, and `50-totals/manual-open-items.csv`
+  (`key,kind,at_stake,question,note`) for items no input row owns, nine
+  rows today. The drafter reads the away file (nobody home: no drive; one
+  away or meals that disagree: a TODO note), and a drive's shares now
+  follow its meals (0.5/0.5 or 1; every current drive is unchanged); its
+  `visit_date` moved to `resolve/questions.py` with `load_away` and
+  `session_people`, so stage 50 and the drafter share one definition, and
+  stage 50's drive check expects the TODO exactly when a venue is open, a
+  person was away or the meals disagree, and checks the shares. The two
+  May drives were hand-marked with the note the drafter now writes (not
+  rerun: network). Four rules reopened with TODO (TurboTax, FreeTaxUSA,
+  Costco membership, the Bright Angel dinner). Open questions: 139
+  (inconsistency 13, missing-data 6, decision 5, loan 2, rule-draft 98,
+  trip 15). No total moved.
+
+- 2026-10-19: Three-model review of the staged set (Claude, Codex, Gemini;
+  user: the away calendar must not narrow what counts as an
+  inconsistency). Fixed: whereabouts are one fact built from
+  `manual-away.csv` (now with `where`; people together write the same
+  text) and the driven trips of `manual-trips.csv`, read two ways in stage
+  50, certainly away (absences, a trip's interior days) against drives
+  from home and local-venue meals, and travelling (every day a trip or
+  absence touches) that a meal away from the local venues must fall on and
+  that excuses trip parking; so a local meal in the middle of a driven
+  trip, a trip meal with no trip, a meal at a local venue while everyone
+  was away, and two people on different trips are all caught, not only
+  the one-away case. Parking is checked on the exact day and by place (a
+  local drive that day to a venue in the city the meter names): 13 meter
+  lines surface, six with no session that day and seven parked in Laguna
+  or Newport Beach while the drive went to Lake Forest. Smaller: a "0"
+  share is not participation; a Feb 29 description date no longer raises;
+  stage 30 and 40 readers reject a row with too few fields; the receipt
+  duplicate key keeps the extension; a drive whose meals disagree must be
+  0.5/0.5; severity 2 is printed in the log; `tx_ids` are validated before
+  the drive checks; stage 50 judges a drive's venue questions over every
+  charge's venue as the drafter does. `manual-open-items.csv` kinds are
+  `missing-data` and `decision` only (an inconsistency is found, never
+  typed); its three keyed rows became TODO notes on the Oz Korean BBQ,
+  Cafe de Palma, Uber and Citi interest rules. Open questions 152:
+  inconsistency 26, missing-data 6, decision 2, loan 2, rule-draft 101,
+  trip 15. Not done, needs the user: `tx_ids` on the out-of-town trips and
+  a `tx_id` in `manual-stays.csv`, so lodging and transport (charged before
+  the travel) can be checked against trips by key; and the receipt photos'
+  GPS and time (`photos.csv`) as a further whereabouts fact.
+
 ## Facts for later stages
 
 - Receipt thresholds for tax year 2025, verified 2026-10-14 against the
@@ -1041,7 +1133,7 @@ Do not use any memory directory outside the repository.
    f. Devices: settled 2026-10-15 (Micro Center unrelated but the adapter).
    g. California DMV: settled 2026-10-15 ($75 vehicle license fee of the
       personal car, Schedule A; `deductions-by-counterparty.csv`).
-   h. The 98 TODO notes in `classification.log` (2026-10-17): hotels
+   h. The 101 TODO notes in `classification.log` (2026-10-19): hotels
       50/50 per trip and card interest from 2024, and the sweep drafts
       (trip meals and trip parking, local cafes as meals,
       personal-by-precedent merchants, foreign pharmacies, LeetCode,
@@ -1054,7 +1146,8 @@ Do not use any memory directory outside the repository.
       see the agreements and the decisions log); nothing excluded, the 2024 return deducted no
       donations.
    j. Device business-use shares: Elisa's iPhone 16, iPhone 14 and MacBook
-      are at 100% while T-Mobile service is 25/25; the IKEA pillow is
+      are at 100% while T-Mobile service is a flat $40 a month per person
+      (2024's rate, settled 2026-10-15); the IKEA pillow is
       personal. Expensing items near $1,000 relies on the $2,500 de minimis
       safe harbor election (statement with the return): confirm with the CPA.
       The iPhone 16 cost ($1,137.95) is net of the $370 trade-in of an
@@ -1092,8 +1185,13 @@ Do not use any memory directory outside the repository.
 3. Trip attribution of transactions (which spending belongs to which trip)
    was tried and dropped as not worth it for the return; the trips file now
    covers what the mileage deduction needs. The user said all 2025 trips in
-   the data were business trips (Arizona Jan, Istanbul+Spain Jul, Bay Area
-   Jul, Arizona+Nevada Aug, Desert Hot Springs Sep, Dubai Dec).
+   the data were business trips, naming the six with hotel receipts
+   (Arizona Jan, Istanbul+Spain Jul, Bay Area Jul, Arizona+Nevada Aug,
+   Desert Hot Springs Sep, Dubai Dec); `manual-trips.csv` holds 13 driven
+   trips, the nine others being Bay Area runs (Jan 23 Oakland, Feb 19
+   Berkeley, Apr 25, May 16, Nov 3 and Nov 19 Mountain View, Aug 21
+   Oakland, Sep 16 San Francisco, Oct 14 Emeryville), each still TODO in
+   step 6; the flown May 7-8 Sunnyvale trip is in no trips file.
 4. Receipts still missing on trips: the direct Azure Palm Hot Springs
    booking of 2025-09-09 ($336.00 plus the property charges on 09-10 to
    09-12) has no receipt (user noted it); `relevant-without-receipt.csv`
@@ -1119,12 +1217,15 @@ Do not use any memory directory outside the repository.
    Lyft rides with trip receipts (LAX Jul 11, California Jul 18, San
    Francisco and Santa Clara Sep 18, LAX Dec 18) by tx_id while the Lyft
    default stays not-relevant; Yotel Istanbul Airport (Jul 2, EUR 135) is
-   `biz-travel-lodging` 50/50; Parakeet Cafe, Zaytoon and Eureka! are
-   `biz-meals` 50/50 vendor-wide (user 2026-10-14, the latter two moved
+   `biz-travel-lodging` 50/50; Zaytoon is `biz-meals` 50/50 vendor-wide,
+   Parakeet Cafe by default with the four exceptions and Eureka! by
+   exception only, as above (user 2026-10-14; Zaytoon and Eureka! moved
    from the 2024 not-relevant rules); the photo of another owner's DMV
-   registration card was removed as irrelevant (user 2026-10-14; 52 photos
-   remain). Open from the photos: the small Azure Palm lines ($7.05, $13.05), the Maswik cafe
-   and the Grand Canyon gift shops still sit under lodging rules.
+   registration card was removed as irrelevant (user 2026-10-14; 52
+   photos remained, 53 since the Urth Caffe photo of 2026-10-15). Open
+   from the photos: the small Azure Palm lines ($7.05, $13.05) still sit
+   under the lodging rule; the Maswik cafe is a trip-meal draft and the
+   Grand Canyon gift shops a not-relevant draft since 2026-10-18.
 6. Trips review with the user: `10-sources/shared/manual-trips.csv`, trip
    by trip (13 trips, all TODO). Audited against fuel, parking and meal
    receipts 2026-10-15 (see the decisions log): every remaining trip shows
@@ -1134,8 +1235,8 @@ Do not use any memory directory outside the repository.
    offsite drives (`manual-local-trips.csv`, 231 days): settled
    2026-10-18, no venue question left; a new one shows in `python3
    10-sources/tools/resolve/resolve.py remainder` and is answered with
-   `resolve.py answer "<key>" "<address>" [maps-link]`. Also fix the 2024-derived rules that class Grand Canyon
-   dining and gift shops and Havasu Adventure Co as lodging. 2024 had
+   `resolve.py answer "<key>" "<address>" [maps-link]`. The 2024-derived rules that classed Grand Canyon shops and Havasu
+   Adventure Co as lodging were redrafted on 2026-10-18 (TODO). 2024 had
    15,596 business miles over 38 trips, split equally.
 7. Money between our accounts does not fully net (`50-totals/transfers-net.csv`,
    per class since 2026-10-15): transfers +3,499.00, which is exactly Chase
@@ -1144,13 +1245,30 @@ Do not use any memory directory outside the repository.
    $1,029.24 (a card not in the data; is its spending relevant?) and Chase
    cards, $18,520.76 paid from checking (Chase Card 4783 $9,276.76 from
    Chase checking, "Chase Credit Card" $9,244.00 from Citi checking, card
-   not named) against $15,053.82 credited on card 4783, $3,466.94 apart
-   (some Citi debits may pay another Chase card, such as 6768, or a
-   payment posts across the year boundary).
-   Loan payments net to zero. Decide how a known outside account should be
-   marked so the verdict can reach FINAL.
+   not named) against $15,053.82 credited on card 4783, $3,466.94 apart: exactly
+   the three Citi debits of 01-21 ($40), 03-19 ($250) and 03-25
+   ($3,176.94), which pay the Chase United Explorer card 6768, an account
+   of the 2024 project (export `Chase6768_Activity...`) with no folder in
+   2025, and open all year (Chase checking shows a $95 payment to it on
+   11-28, made and cancelled). Download its 2025 export into
+   `10-sources/shared/accounts/chase-cred-card-6768/csv/` and classify it
+   (review 2026-10-18). Chase Freedom Flex 5066 was in 2024 too and leaves
+   no trace in 2025: confirm it was closed. Synchrony: the TJX card and a
+   second account (650159008450414, payments from 08-07 declining $50 to
+   $41, a financing plan opened about July 2025): identify it; if it is
+   CareCredit, the financed bill is a 2025 medical expense at its charge
+   date, and the payments are not.
+   Loan payments net to zero. The missing accounts are rows of
+   `50-totals/manual-open-items.csv`; decide how a known outside account
+   should be marked so the verdict can reach FINAL.
 8. `50-totals/` (first cut built 2026-10-14): decide what the medical
-   deduction needs (by provider? by class? with the HSA 1099-SA?), and
+   deduction needs (by provider? by class?). The HSA comes first: the two
+   1099-SA forms show $8,395.51 distributed in 2025 (Optum $7,933.36, Wex
+   $462.15). Bills paid with the HSA card (Mastercard 7714, see the Sand
+   Canyon Dental receipt note) are not in the data, and bills paid from
+   the accounts and reimbursed from the HSA must come out of the Schedule
+   A total of $22,528; the 2024 project had a Wex expense export, 2025 has
+   none yet (review 2026-10-18; a row of `50-totals/manual-open-items.csv`). Also
    whether the W-2 and 1099 figures should be listed next to the bank
    cross-checks (loan interest is filed from the lenders' figures since
    2026-10-15).
@@ -1164,3 +1282,16 @@ Do not use any memory directory outside the repository.
    anyway (2025 threshold $20,000 and 200 transactions; 61 charges).
    Fullscript ($797.08, filed as received) is over the $600 1099-NEC/MISC
    line: expect a form and cross-check it.
+10. Open items live in `50-totals/open-questions.csv`, by severity (1 an
+   inconsistency between recorded facts, found in code; 2 data known to be
+   missing; 3 a draft or decision to confirm) with the money at stake, and
+   the items no input row owns in `50-totals/manual-open-items.csv` (the
+   Chase 6768 and Freedom Flex cards, the Synchrony account, the HSA
+   reconciliation, the family-sized meals, the CPA questions on Ruslan's
+   profit motive, the meals' business purpose and the Citi interest). Work
+   the list top-down; a settled row is deleted and its decision logged
+   here. The review findings of 2026-10-18 that had a key became TODO rules
+   (TurboTax, FreeTaxUSA, the Costco membership, the Bright Angel and Oz
+   Korean BBQ dinners, the Dubai meals and rides, the Citi interest) or
+   inconsistencies the code now finds (the May 7-8 sessions, the meters
+   parked away from the day's session, the duplicate Uber receipts).

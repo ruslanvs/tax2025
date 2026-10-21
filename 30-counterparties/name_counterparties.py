@@ -81,6 +81,12 @@ def load_rules():
         seen = set()
         for row in reader:
             line = reader.line_num
+            if None in row:
+                raise StageError(f"{RULES_FILE.name} line {line}: more fields than columns (a comma in an unquoted cell?)")
+            if None in row.values():
+                raise StageError(f"{RULES_FILE.name} line {line}: fewer fields than columns")
+            if any("\n" in (v or "") for v in row.values()):
+                raise StageError(f"{RULES_FILE.name} line {line}: a cell spans several lines; keep every cell on one line")
             pattern = row["pattern"] or ""
             account = (row["account"] or "").strip()
             counterparty = (row["counterparty"] or "").strip()
@@ -97,7 +103,7 @@ def load_rules():
                 account_re = re.compile(account, re.IGNORECASE) if account else None
             except re.error as error:
                 raise StageError(f"{RULES_FILE.name} line {line}: bad regular expression: {error}")
-            rules.append({"line": line, "pattern": pattern, "description_re": description_re,
+            rules.append({"line": line, "pattern": pattern, "account": account, "description_re": description_re,
                           "account_re": account_re, "counterparty": counterparty})
     return rules
 
@@ -135,7 +141,7 @@ def main():
             conflict = ", ".join(f"{m['pattern']!r} -> {m['counterparty']}" for m in matches)
             raise StageError(f"tx {row['tx_id']} ({row['description']!r}) matches rules with different counterparties: {conflict}")
         for m in matches:
-            used[m["pattern"]] += 1
+            used[(m["pattern"], m["account"])] += 1
         row["counterparty"] = matches[0]["counterparty"] if matches else ""
         row["counterparty_rule"] = matches[0]["pattern"] if matches else ""
         row["_position"] = position
@@ -169,7 +175,8 @@ def main():
     matched = sum(1 for r in rows if r["counterparty"])
     log(f"Rules: {len(rules)}; transactions: {len(rows)}; named: {matched}; unmatched: {len(rows) - matched} "
           f"in {len(groups)} description groups")
-    stale = [r["pattern"] for r in rules if used[r["pattern"]] == 0]
+    stale = [r["pattern"] + (f" (account {r['account']})" if r["account"] else "") for r in rules
+             if used[(r["pattern"], r["account"])] == 0]
     if stale:
         log(f"WARNING rules matching nothing: {stale}")
     log(f"Wrote {OUTPUT_FILE.relative_to(ROOT)} and {UNMATCHED_FILE.relative_to(ROOT)}")

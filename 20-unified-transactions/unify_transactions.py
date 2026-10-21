@@ -624,5 +624,6 @@ if __name__ == "__main__":
     try:
         main()
     except SourceError as error:
+        LOG_FILE.write_text(f"ERROR: {error}\n", encoding="utf-8")   # the tracked log then says the last run failed, not a stale verdict
         print(f"ERROR: {error}", file=sys.stderr)
         sys.exit(1)

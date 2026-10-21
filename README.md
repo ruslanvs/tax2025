@@ -143,16 +143,34 @@ export on its Sale date), else the date in a bank account's card
 description, else the bank date. The card export's date is the card's Sale
 date: the same day for card-reader payments (`SQ *`, `TST*`), often a day
 later for a tipped sit-down meal, so a receipt, required for the larger
-meals anyway, is what fixes such a day. Days on a business trip are
-skipped, and so is a bank-account line without a date of its own posted
-within three days after a trip (none in the 2025 data). A
-meal in Orange County with no venue row stops the tool. Unlike the trips
-file it is rewritten on each run, so correct the venues, not the output.
+meals anyway, is what fixes such a day. Days on a business trip and
+days when nobody was home (`manual-away.csv`, below) are skipped, and so
+is a bank-account line without a date of its own posted within three days
+after a trip (none in the 2025 data). A day when one person was away, or
+whose meals do not agree on whose session it was, gets its drive with a
+`TODO away:` or `TODO shares:` note for stage 50 to surface; a drive's
+shares follow its meals (0.5/0.5 when every meal is both people's, 1 when
+they are one person's). A meal in Orange County with no venue row stops
+the tool. Unlike the trips file it is rewritten on each run, so correct
+the venues, not the output.
 Stage 50 checks both trip files' `tx_ids`: each id must be a transaction
 in the data backing one trip only, on a trip's first leg; a local drive must
 name at least one, each still a `biz-meals` line paid out, and its
 `evidence` must equal the labels rebuilt from those ids, so the text cannot
 drift from the keys. Otherwise the run stops and asks to rerun the tool. Both trip files are required.
+
+Who was away from home when, and where, lives in
+`10-sources/shared/manual-away.csv` (`person,from,to,where,evidence,note`,
+one row per person and absence, flown trips included; people together
+write the same `where`; `evidence` the file under `10-sources/` that dates
+the absence: a ticket, a ride to the airport, a booking email). Stage 50
+joins it with the driven trips of `manual-trips.csv` into each person's
+whereabouts, in two readings: certainly away (an absence, or a trip's
+interior days, since on the day of leaving or returning one can still be
+home), which a drive from home or a meal at a local venue contradicts; and
+travelling (every day a trip or absence touches), which a meal away from
+the local venues must fall on. The drafter reads the absences too, so a
+day nobody was home gets no drive.
 
 Donations are otherwise taken from the transaction data like everything else;
 the receipts in `10-sources/shared/donation-receipts/` are support, and the
@@ -539,11 +557,36 @@ counterparty; each class should net to zero once every account is in the
 data, and the run warns while one does not. Payments on a loan outside the
 data (the Tower Honda car loan, the SST personal loan) are `not-relevant`,
 not `excl-loan-payment`.
-Groups sort by
+`open-questions.csv` (`severity,kind,file,key,at_stake,question`) is every
+open item in one list, keyed where it lives and sorted so it reads
+top-down: severity 1, an inconsistency between recorded facts, which the
+run finds from keys and never from a typed label (whereabouts against the
+drives and meals: a local drive with a share for someone certainly away
+that day, a meal at a `manual-venues.csv` venue while a person it is filed
+for was certainly away, a meal away from the local venues on a day no trip
+or absence of a person it is filed for touches, a meal split between both
+while they travelled apart; offsite-session parking without a local drive
+that day to a venue in the city the meter names, unless everyone it is
+filed for was travelling; the same receipt document twice, same name but
+for the date prefix and a `__N` suffix, same item label, paired with one
+transaction); severity 2, data known to be missing (a paired class that
+does not net to zero, and the rows of `50-totals/manual-open-items.csv`,
+`key,kind,at_stake,question,note`, kinds `missing-data` or `decision`, for
+open items no input row owns: a missing account, a reconciliation, a
+question for the CPA; a row is deleted when settled and the decision goes
+to the log; an item that has a key, a rule or a transaction, is a TODO
+note there instead); severity 3,
+drafts and decisions to confirm (venue questions, trips and loans whose
+note starts with TODO, stage 40's TODO rules, `decision` rows). `at_stake`
+is what the item is worth: the business amount a draft rule's rows carry
+(the whole amount when the draft says not-relevant), interest, or miles
+at the standard rate. Anything of severity 1 or 2 keeps the run
+`PROVISIONAL` and is printed in the log. Groups sort by
 class order where they have a class, then total descending. Unreviewed and
-`unclear` rows feed nothing: while any exist the run ends with
-`PROVISIONAL`, otherwise `FINAL`; TODO notes and warnings are stage 40's
-verdict, so read both.
+`unclear` rows feed nothing. The run ends with `FINAL` only when none
+exist, no inconsistency was found, `manual-open-items.csv` is empty, no
+trip or loan note starts with `TODO`, no venue question is open and every
+paired class nets to zero; otherwise `PROVISIONAL`, with the reasons. TODO notes and warnings are stage 40's verdict, so read both.
 
 #### When is classification done?
 
@@ -625,8 +668,10 @@ limit, not a question for the user. Every settled venue has `lat`/`lon`, and
 the drives are routed from them. Stage 50 imports the open-question rules
 from `questions.py` (as it imports stage 40's formula grammar), stays
 PROVISIONAL while a venue question is open, and stops if a local drive's
-stops no longer read as venue rows or a venue with an open question backs a
-drive not marked TODO (rerun the drafter).
+stops no longer read as venue rows, or a drive's TODO disagrees with its
+inputs (an open venue, a person away that day, meals that disagree on
+whose session it was), or its shares are not its meals' (rerun the
+drafter).
 
 #### Where the open items live
 
@@ -643,11 +688,13 @@ is the list of what is left in the data:
   `unreviewed-counterparties.csv` and the top of `classified-transactions.csv`
   for rows without a class or `unclear`; `receipts.csv` (unpaired rows first,
   each with its reason) and `relevant-without-receipt.csv`;
-- stage 50 `open-questions.csv` (`file,key,kind,question`): every open item
-  of the hand-maintained inputs in one list, keyed where it lives: venues
-  (`venue-address`, `venue-evidence`, `chain-branch`), trips and loans whose
-  note starts with TODO, and stage 40's TODO rules (`rule-draft`); the log
-  counts them by kind;
+- stage 50 `open-questions.csv` (`severity,kind,file,key,at_stake,question`):
+  every open item in one list, keyed where it lives, inconsistencies
+  between recorded facts first (severity 1), data known to be missing
+  second (2, including `50-totals/manual-open-items.csv`), drafts and
+  decisions last (3: venues, trips and loans whose note starts with TODO,
+  stage 40's TODO rules, `decision` rows), each with the money at stake;
+  the log counts them by kind and prints every inconsistency;
 - stage 50 log: `PROVISIONAL` or `FINAL`, transfers, card or loan payments
   that do not net (`transfers-net.csv`), trips still `TODO`
   (`mileage-by-trip.csv`), loan interest still `TODO`
@@ -661,7 +708,8 @@ Two checks gate copying numbers into TurboTax beyond stage 40's verdict:
 
 - the stage 20 log shows every account covering the whole year (no "no
   data" accounts, no gap before the first export row);
-- stage 50 prints `FINAL` (nothing pending, no trip or loan `TODO`,
+- stage 50 prints `FINAL` (no inconsistency or missing data, nothing
+  pending, no trip or loan `TODO`, no venue question or manual open item,
   transfers and card and loan payments net to zero) and `donations-by-counterparty.csv` shows a receipt for every
   charity (`with_receipt` equal to `count`), or the gap is known.
 
