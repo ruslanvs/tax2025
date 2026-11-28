@@ -1167,6 +1167,24 @@ Do not use any memory directory outside the repository.
   of COMPLETE, zero formula results, partial refunds, the resolver's
   retry and run-once claims).
 
+- 2026-11-28: Third review the same day, rules against principles. User's
+  decisions: the four `ded-medical-supplements` vendors (Wild Forest
+  Herbs, Health Supply, Allday Supplement, Queen of the Thrones,
+  $1,800.26) stay medical while the Fullscript orders and the other
+  Schwab supplement vendors stay `not-relevant` (made `not-relevant`
+  and reinstated the same day); Hello Interview and
+  LeetCode are inexpensive sources of software development advice,
+  Ruslan's business expenses (LeetCode's TODO dropped, the job-search
+  clause removed from the profit-motive open item); Pearson stays TODO,
+  the user does not remember the purchase. README no longer says that
+  receipts never change a class or that a missing receipt disqualifies
+  nothing: the Parakeet and Eureka! rules decide by receipt, and that is
+  the user's rule; the scripts still derive no class from one. TODO notes
+  109 -> 108; no business total moved. Proposed, awaiting the user: FINAL
+  only when `open-questions.csv` is empty (every kind blocks, severity
+  only orders); a `deductible_formula` on deduction rules so the car
+  registration files $75, not $327.
+
 ## Facts for later stages
 
 - Receipt thresholds for tax year 2025, verified 2026-10-14 against the
@@ -1248,10 +1266,10 @@ Do not use any memory directory outside the repository.
    f. Devices: settled 2026-10-15 (Micro Center unrelated but the adapter).
    g. California DMV: settled 2026-10-15 ($75 vehicle license fee of the
       personal car, Schedule A; `deductions-by-counterparty.csv`).
-   h. The 109 TODO notes in `classification.log` (2026-11-28): hotels
+   h. The 108 TODO notes in `classification.log` (2026-11-28): hotels
       50/50 per trip and card interest from 2024, the sweep drafts
       (trip meals and trip parking, local cafes as meals,
-      personal-by-precedent merchants, LeetCode, Pearson and the
+      personal-by-precedent merchants, Pearson and the
       Kleppmann book) and the review questions (TurboTax, FreeTaxUSA,
       Costco, the Bright Angel, Oz Korean BBQ and Cafe de Palma meals,
       Diana's Southwest flight); Box, T-Mobile, the foreign pharmacies,

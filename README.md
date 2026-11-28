@@ -457,9 +457,9 @@ too, so stale notes cannot linger. A row without a `tx_id` needs a note
 saying why. The first draft was written by Claude from
 the email receipts (amount and date matching, Expedia by itinerary number,
 Dubai rides by AED to USD) and is reviewed by hand like any other manual
-file. Receipts never change a class: they are evidence, and a decision taken
-because of one is a `tx_id` rule whose note cites it. Not having a receipt
-disqualifies nothing.
+file. A receipt is evidence and the
+scripts derive no class from one: a decision taken because of a receipt,
+or because one is missing, is a rule whose note says so.
 
 #### Notes
 
