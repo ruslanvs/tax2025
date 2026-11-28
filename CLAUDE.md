@@ -1140,6 +1140,33 @@ Do not use any memory directory outside the repository.
   the Lyft of 06-30 ($110.23, the day of the LAX departure) is personal
   while the return ride and the Dec 18 ride are business.
 
+- 2026-11-28: Second review the same day, facts against facts (stages
+  rerun clean from HEAD; no figure wrong). User's decisions: hotel nights
+  with two or three rooms (about $7,280 of the lodging, per the Expedia
+  receipts and folios) stay claimed whole at 50/50, and flights stay
+  split by passenger; the guest-count question (Pub 463: the taxpayer's
+  own meal and a business guest's) is raised for every meal whose receipt
+  prints more than two guests, not only the four lines of 2026-10-18:
+  TODO on Zaytoon (five receipted visits, 3 to 8 guests), Zaytinya, The
+  Hudson Sedona, Zinque (8 each), Kabab City, Milligram, the Azure Palm
+  lunch (3 each) and Eureka! Berkeley 09-18 (4), $2,581.75 in all. Left
+  open as questions: the Autogrill meals at Dubai airport on Dec 26, the
+  evening the children were in transit there (Emirates EK216 landed
+  19:30, flydubai FZ 967 left 23:10 with all six), in the Autogrill
+  rule's TODO; the 08-09 leg of the Grand Canyon trip, routed Sedona to
+  Lake Havasu direct (233 miles) while the Zinque receipt photo places
+  the car in Scottsdale at 16:52, in the trip's TODO note. The Grand
+  Canyon rule note's sum corrected ($364.38). TODO notes 101 -> 109; no
+  total moved. Found and not acted on: the Crazy Horse Campgrounds $35 of
+  08-10 reads as a day-use fee, not a night; Peet's at Oakland airport
+  05-08 is Ruslan's alone; no ticket to Dubai for Ruslan and Elisa and no
+  Dubai hotel is in the data (Chase 6768?); `8deff6faacd9` and
+  `98fa34eea315` have a note in both the rule and `manual-notes.csv`;
+  the README, docstring and prompt mismatches against the code listed in
+  that review (home office "differ" vs "agree", stale-pattern condition
+  of COMPLETE, zero formula results, partial refunds, the resolver's
+  retry and run-once claims).
+
 ## Facts for later stages
 
 - Receipt thresholds for tax year 2025, verified 2026-10-14 against the
@@ -1221,7 +1248,7 @@ Do not use any memory directory outside the repository.
    f. Devices: settled 2026-10-15 (Micro Center unrelated but the adapter).
    g. California DMV: settled 2026-10-15 ($75 vehicle license fee of the
       personal car, Schedule A; `deductions-by-counterparty.csv`).
-   h. The 101 TODO notes in `classification.log` (2026-11-28): hotels
+   h. The 109 TODO notes in `classification.log` (2026-11-28): hotels
       50/50 per trip and card interest from 2024, the sweep drafts
       (trip meals and trip parking, local cafes as meals,
       personal-by-precedent merchants, LeetCode, Pearson and the
