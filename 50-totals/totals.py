@@ -55,14 +55,16 @@ Writes, next to this script:
                                  class, form, counterparty, count, total, ruslan, elisa for
                                  business-income rows, shown as money received (a debit
                                  reduces it); each person's figure is Schedule C line 1
-- donations-by-counterparty.csv  counterparty, count, total, with_receipt (rows that name a
+- donations-by-counterparty.csv  counterparty, count, total, deductible (stage 40's
+                                 deductible_amount, the whole amount unless the rule has a
+                                 deductible_formula), with_receipt (rows that name a
                                  receipt), manual (rows from manual-donations.csv)
-- medical-by-counterparty.csv    category, subcategory, class, counterparty, count, total
+- medical-by-counterparty.csv    category, subcategory, class, counterparty, count, total,
+                                 deductible
                                  (a first cut; what medical needs is not decided yet)
 - deductions-by-counterparty.csv the other deduction classes (today the car registration):
                                  category, subcategory, class, form, counterparty, count,
-                                 total, notes (the rows' notes, where the deductible part
-                                 of a line is stated)
+                                 total, deductible, notes (the rows' notes)
 - transfers-net.csv              class, counterparty, count, net (money out minus money in)
                                  for excl-transfer, excl-card-payment and excl-loan-payment
                                  rows; non-zero nets per class are listed in the log
@@ -137,9 +139,9 @@ OUTPUTS = {
     "business-by-subcategory": ["category", "subcategory", "class", "form", "count", "total", "ruslan", "elisa"],
     "business-by-counterparty": ["category", "subcategory", "class", "counterparty", "count", "total", "ruslan", "elisa"],
     "business-income-by-counterparty": ["class", "form", "counterparty", "count", "total", "ruslan", "elisa"],
-    "donations-by-counterparty": ["counterparty", "count", "total", "with_receipt", "manual"],
-    "medical-by-counterparty": ["category", "subcategory", "class", "counterparty", "count", "total"],
-    "deductions-by-counterparty": ["category", "subcategory", "class", "form", "counterparty", "count", "total", "notes"],
+    "donations-by-counterparty": ["counterparty", "count", "total", "deductible", "with_receipt", "manual"],
+    "medical-by-counterparty": ["category", "subcategory", "class", "counterparty", "count", "total", "deductible"],
+    "deductions-by-counterparty": ["category", "subcategory", "class", "form", "counterparty", "count", "total", "deductible", "notes"],
     "transfers-net": ["class", "counterparty", "count", "net"],
     "mileage-by-trip": ["trip", "first", "last", "legs", "miles", "ruslan", "elisa", "evidence", "note"],
     "mileage-by-person": ["person", "business_miles", "commuting_miles", "other_miles", "total_miles"],
@@ -148,8 +150,6 @@ OUTPUTS = {
 }
 TRIP_COLUMNS = ["trip", "date", "from", "to", "miles", "geocoded", "route", "evidence", "tx_ids", "ruslan_share", "elisa_share", "note"]
 HOME_PREFIX = "Home, "
-CLASSIFIED_COLUMNS = ["counterparty", "class", "description", "amount", "date", "account", "owner", "direction",
-                      "ruslan_formula", "elisa_formula", "ruslan_amount", "elisa_amount", "class_rule", "tx_id", "receipt", "notes"]
 SOURCES_DIR = ROOT / "10-sources"
 TAX_YEAR = 2025
 MONEY = re.compile(r"\d+\.\d\d")                       # positive whole cents
@@ -178,6 +178,7 @@ HOME_OFFICE_COLUMNS = ["person", "office_area", "home_area", "evidence", "note"]
 
 sys.path.insert(0, str(ROOT / "40-classification"))     # one formula grammar: stage 40's
 import classify_transactions as stage40
+CLASSIFIED_COLUMNS = stage40.OUTPUT_COLUMNS                # the classified files, as stage 40 writes them
 sys.path.insert(0, str(ROOT / "10-sources" / "tools" / "resolve"))   # what is open about a venue: one definition
 from questions import (VENUE_COLUMNS, venue_key, venue_question, holders, compile_venues, venue_for, visit_date,   # noqa: E402
                        session_meals, session)
@@ -231,6 +232,15 @@ def filed(row, person):
         return Decimal(0)
     if not FILED.fullmatch(text):
         raise StageError(f"{row['tx_id']}: {person}_amount {text!r} must be a positive number with up to 6 decimals")
+    return Decimal(text).copy_sign(-money(row["amount"], row["tx_id"]))
+
+
+def deductible(row):
+    """The deductible part of a deduction row as stage 40 computed it (the whole amount unless its
+    rule has a deductible_formula), signed like the spend."""
+    text = row["deductible_amount"]
+    if not FILED.fullmatch(text):
+        raise StageError(f"{row['tx_id']}: deductible_amount {text!r} must be a number from 0 with up to 6 decimals")
     return Decimal(text).copy_sign(-money(row["amount"], row["tx_id"]))
 
 
@@ -679,8 +689,8 @@ def open_questions(trips, loan_todo, rows, classes, found):
     recorded facts, 2 data known to be missing, 3 a draft or decision to confirm) and the money at
     stake, so the list reads top-down: the inconsistencies `found` in code and the manual open items,
     then venues (questions.py decides), trips and loans whose note starts with TODO, and stage 40's
-    TODO rules (drafts to accept or change; at stake: the business amount their rows carry, or the
-    whole amount when the draft says not-relevant). 10-sources/tools/resolve works on the venue rows."""
+    TODO rules (drafts to accept or change; at stake: the business amount their rows carry, the
+    deductible part for a deduction class, or the whole amount when the draft says not-relevant). 10-sources/tools/resolve works on the venue rows."""
     out = list(found) + load_open_items()
     local_legs = [l for legs in trips.values() for l in legs if l["_line"].startswith(MANUAL_LOCAL_TRIPS_FILE.name)]
     for _, row in stage40_table(MANUAL_VENUES_FILE, VENUE_COLUMNS):
@@ -713,8 +723,9 @@ def open_questions(trips, loan_todo, rows, classes, found):
         raise StageError(str(error))
     for rule in rules:
         if rule["todo"]:
-            business = classes[rule["class"]]["kind"] in stage40.SHARE_KINDS
-            stake = sum((abs(filed(r, "ruslan")) + abs(filed(r, "elisa")) if business else abs(money(r["amount"], r["tx_id"]))
+            kind = classes[rule["class"]]["kind"]
+            stake = sum((abs(filed(r, "ruslan")) + abs(filed(r, "elisa")) if kind in stage40.SHARE_KINDS
+                         else abs(deductible(r)) if kind == "deduction" else abs(money(r["amount"], r["tx_id"]))
                          for r in won[rule["line"]]), Decimal(0))
             key = "; ".join(f"{k}={rule[k]}" for k in RULE_PREDICATES if rule[k])
             out.append({"file": RULES_FILE.name, "key": key, "kind": "rule-draft", "at_stake": stake,
@@ -847,16 +858,16 @@ def main():
             raise StageError(f"{where}: amount {row['amount']!r} must be positive whole cents like 50.00")
         if (row["charity"], row["date"], "-" + row["amount"]) in banked:
             raise StageError(f"{where}: a bank line already has this donation (same charity, date and amount)")
-        donations.append({"counterparty": row["charity"], "amount": "-" + row["amount"],
+        donations.append({"counterparty": row["charity"], "amount": "-" + row["amount"], "deductible_amount": row["amount"],
                           "receipt": row["evidence"], "tx_id": where, "manual": 1})
-    donation_sums = {"total": spent, "with_receipt": lambda r: 1 if r["receipt"] else 0, "manual": lambda r: r["manual"]}
+    donation_sums = {"total": spent, "deductible": deductible, "with_receipt": lambda r: 1 if r["receipt"] else 0, "manual": lambda r: r["manual"]}
     written.append(write("donations-by-counterparty", aggregate(donations, ["counterparty"], donation_sums, classes)))
 
     medical = [r for r in rows if r["class"].startswith("ded-medical")]
-    written.append(write("medical-by-counterparty", aggregate(medical, ["category", "subcategory", "class", "counterparty"], {"total": spent}, classes)))
+    written.append(write("medical-by-counterparty", aggregate(medical, ["category", "subcategory", "class", "counterparty"], {"total": spent, "deductible": deductible}, classes)))
 
-    # the other deduction classes (today the car registration; no rule uses ded-rent): whole amounts, with the rows' notes, since
-    # the deductible part of such a line is often stated in its tx_id rule's note rather than computed
+    # the other deduction classes (today the car registration; no rule uses ded-rent): the whole amounts, the deductible part
+    # stage 40 computed from the rule's deductible_formula, and the rows' notes
     other = [r for r in rows if r["class"] and classes[r["class"]]["kind"] == "deduction"
              and r["class"] != "ded-donations" and not r["class"].startswith("ded-medical")]
     keys = ["category", "subcategory", "class", "form", "counterparty"]
@@ -864,7 +875,7 @@ def main():
     for r in other:
         if r["notes"] and r["notes"] not in notes.setdefault(tuple(r[k] for k in keys), []):
             notes[tuple(r[k] for k in keys)].append(r["notes"])
-    deductions = aggregate(other, keys, {"total": spent}, classes)
+    deductions = aggregate(other, keys, {"total": spent, "deductible": deductible}, classes)
     for g in deductions:
         g["notes"] = " | ".join(notes.get(tuple(g[k] for k in keys), []))
     written.append(write("deductions-by-counterparty", deductions))
@@ -938,8 +949,9 @@ def main():
           f"Ruslan {ruslan:,.2f}, Elisa {elisa:,.2f}, the rest is personal")
     log(f"Business income: {sum(r.get('_count', 1) for r in income)} items, received {sum_of(income, lambda r: -spent(r)):,.2f}; "
         f"Ruslan {sum_of(income, lambda r: -filed(r, 'ruslan')):,.2f}, Elisa {sum_of(income, lambda r: -filed(r, 'elisa')):,.2f}")
-    log(f"Donations: {len(donations)} rows, {sum_of(donations, spent):,.2f}; Medical: {len(medical)} rows, {sum_of(medical, spent):,.2f}; "
-        f"other deductions: {len(other)} rows, {sum_of(other, spent):,.2f}")
+    log(f"Deductible part: donations {len(donations)} rows, {sum_of(donations, deductible):,.2f}; medical {len(medical)} rows, "
+        f"{sum_of(medical, deductible):,.2f}; other deductions {len(other)} rows, {sum_of(other, deductible):,.2f} "
+        f"(paid {sum_of(donations, spent):,.2f}, {sum_of(medical, spent):,.2f}, {sum_of(other, spent):,.2f})")
     log(f"Mileage: {len(by_trip)} trips, {sum(t['miles'] for t in by_trip)} miles in {TAX_YEAR}; Ruslan {whole_miles['ruslan']:,}, "
           f"Elisa {whole_miles['elisa']:,}"
           + (f"; {outside} leg(s) outside {TAX_YEAR} left out" if outside else "") + (f"; {todo_trips} trip(s) still TODO" if todo_trips else ""))

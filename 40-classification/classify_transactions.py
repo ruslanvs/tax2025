@@ -34,7 +34,13 @@ files next to this script:
     tx_id rule, since it would otherwise hit every row of a vendor). Numbers, amount,
     + - * / and parentheses, nothing else; evaluated in Decimal. The results, positive and
     together at most the amount, are written per row as ruslan_amount / elisa_amount;
-    other classes must leave the formula cells blank.
+    other classes must leave these cells blank.
+    A deduction class may carry a deductible_formula in the same grammar, the deductible
+    part of the line ("=75": the vehicle license fee inside a $327 registration); blank
+    means the whole amount. Its result, from 0 (kept for the record, nothing deductible)
+    to the amount, is written per
+    row as deductible_amount for every row of a deduction class; other classes must leave
+    the cell blank.
     A rule whose note starts with "TODO" is a provisional decision.
 
 - manual-receipts.csv               receipts paired with transactions, one row per
@@ -82,7 +88,8 @@ Writes, next to this script:
 
 - classified-transactions.csv     stage 30 review columns (minus the stage 30 rule) + class,
                                   the share formulas, ruslan_amount / elisa_amount (their
-                                  results) and class_rule (the winning rule, rendered as its
+                                  results), deductible_formula / deductible_amount (the
+                                  deductible part of a deduction row) and class_rule (the winning rule, rendered as its
                                   predicates with values,
                                   e.g. "counterparty=Stripe direction=in"; long patterns are
                                   cut to a searchable prefix), sorted for review: unreviewed
@@ -155,7 +162,7 @@ SOURCES_DIR = ROOT / "10-sources"
 
 CLASS_COLUMNS = ["class", "kind", "category", "subcategory", "form", "receipt_from", "note"]
 PREDICATES = ["counterparty", "pattern", "account", "direction", "tx_id"]
-RULE_COLUMNS = PREDICATES + ["class", "ruslan_formula", "elisa_formula", "note"]
+RULE_COLUMNS = PREDICATES + ["class", "ruslan_formula", "elisa_formula", "deductible_formula", "note"]
 UNREVIEWED_COLUMNS = ["counterparty", "count", "total_out", "total_in", "accounts"]
 RECEIPT_COLUMNS = ["receipt", "date", "vendor", "amount", "item", "tx_id", "note"]
 RECEIPTS_OUT_COLUMNS = RECEIPT_COLUMNS + ["tx_date", "tx_counterparty", "tx_amount", "tx_account", "tx_class", "notes"]
@@ -167,7 +174,9 @@ AMOUNT_DIFFERS = "amount differs:"
 DATE_DIFFERS = "date differs:"
 RECEIPT_WINDOW = (-10, 40)                              # days from receipt date to transaction date
 OUTPUT_COLUMNS = ["counterparty", "class", "description", "amount", "date", "account", "owner", "direction",
-                  "ruslan_formula", "elisa_formula", "ruslan_amount", "elisa_amount", "class_rule", "tx_id", "receipt", "notes"]
+                  "ruslan_formula", "elisa_formula", "ruslan_amount", "elisa_amount", "deductible_formula", "deductible_amount",
+                  "class_rule", "tx_id", "receipt", "notes"]
+FORMULA_CELLS = ["ruslan_formula", "elisa_formula", "deductible_formula"]
 
 KINDS = ["business", "business-income", "income", "payment", "deduction", "exclude", "not-relevant", "unclear"]
 SHARE_KINDS = {"business", "business-income"}           # classes that need a Ruslan/Elisa split
@@ -247,9 +256,10 @@ def load_classes():
 
 
 def needs_receipt(row, classes):
-    """True when the class expects a receipt from this amount on (blank receipt_from = never)."""
+    """True when the class expects a receipt from this amount on (blank receipt_from = never; the amount
+    paid counts, not its deductible part, but a deduction row with nothing deductible expects none)."""
     threshold = classes[row["class"]]["receipt_from"] if row["class"] else ""
-    return bool(threshold) and abs(Decimal(row["amount"])) >= Decimal(threshold)
+    return bool(threshold) and abs(Decimal(row["amount"])) >= Decimal(threshold) and row["deductible_amount"] != "0"
 
 
 def parse_formula(text, where):
@@ -300,6 +310,11 @@ def check_formulas(row, classes, where):
     """Validate the formula cells against the class kind (the text is evaluated per row later)."""
     kind = classes[row["class"]]["kind"]
     cells = [row[f"{p}_formula"] for p in PEOPLE]
+    if row["deductible_formula"]:
+        if kind != "deduction":
+            raise StageError(f"{where}: class {row['class']!r} ({kind}) must not have a deductible_formula")
+        if not parse_formula(row["deductible_formula"], where)[1] and not row["tx_id"]:
+            raise StageError(f"{where}: a deductible_formula without amount is absolute dollars and needs a tx_id rule")
     if kind not in SHARE_KINDS:
         if any(cells):
             raise StageError(f"{where}: class {row['class']!r} ({kind}) must not have formulas")
@@ -332,7 +347,7 @@ def load_rules(classes):
         check_formulas(row, classes, where)
         rules.append({
             "line": line, "class": row["class"],
-            "ruslan_formula": row["ruslan_formula"], "elisa_formula": row["elisa_formula"],
+            **{c: row[c] for c in FORMULA_CELLS},
             **{p: row[p] for p in PREDICATES},
             "pattern_re": compile_optional(row["pattern"], where, "pattern"),
             "account_re": compile_optional(row["account"], where, "account"),
@@ -376,8 +391,8 @@ def pick_rule(row, index):
         return None
     best = max((r["specificity"], bool(r["counterparty"])) for r in matches)
     top = [r for r in matches if (r["specificity"], bool(r["counterparty"])) == best]
-    if len({(r["class"], r["ruslan_formula"], r["elisa_formula"]) for r in top}) > 1:
-        detail = ", ".join(f"line {r['line']} -> {r['class']} {r['ruslan_formula']}/{r['elisa_formula']}" for r in top)
+    if len({(r["class"], *(r[c] for c in FORMULA_CELLS)) for r in top}) > 1:
+        detail = ", ".join(f"line {r['line']} -> {r['class']} {'/'.join(r[c] for c in FORMULA_CELLS)}" for r in top)
         raise StageError(f"tx {row['tx_id']} ({row['description']!r}) matches equally specific rules that disagree: {detail}")
     top[0]["hits"] += 1
     return top[0]
@@ -473,7 +488,7 @@ def load_links(by_id, rules):
 
 
 def derived_formula(parent, person):
-    """The parent's formula for the child: as written when it is proportional to amount (f(0) = 0 and
+    """The parent's formula (`person` is ruslan, elisa or deductible) for the child: as written when it is proportional to amount (f(0) = 0 and
     f(2a) = 2 f(a), e.g. =amount*0.5), else the parent's computed ratio (an absolute figure like =452.53
     or an offset like =amount-20 would give a refund or fee the wrong share)."""
     text = parent[f"{person}_formula"]
@@ -505,12 +520,14 @@ def derive_from_links(by_id, links, classes):
                 cls = "not-relevant"
             shares = bool(cls) and classes[cls]["kind"] in SHARE_KINDS
             formulas = {p: derived_formula(parent, p) if shares else "" for p in PEOPLE}
-            derived.add((cls, tuple(formulas[p] for p in PEOPLE)))
+            deductible = derived_formula(parent, "deductible")      # kept only if the child's class is a deduction
+            derived.add((cls, tuple(formulas[p] for p in PEOPLE), deductible))
         if len(derived) > 1:
             raise StageError(f"{LINKS_FILE.name} line {group[0]['_line']}: the transactions {child_id} relates to disagree: {sorted(derived)}")
         child["class"] = cls
         child["class_rule"] = ", ".join(f"{l['relation']} {l['related_to']}" for l in group)
         apply_formulas(child, formulas, f"{LINKS_FILE.name} line {group[0]['_line']}")
+        apply_deductible(child, deductible, classes, f"{LINKS_FILE.name} line {group[0]['_line']}")
         child["_state"] = state_of(child, classes)
         child["_link_notes"] = [l["note"] for l in group if l["note"]]
 
@@ -530,6 +547,24 @@ def apply_formulas(row, formulas, where):
     if filed and (min(filed.values()) < 0 or total > amount or (amount and not total)):
         raise StageError(f"{where}: filed amounts {row['ruslan_amount'] or 0} / {row['elisa_amount'] or 0} "
                          f"on {row['tx_id']} must be positive and at most {amount} together")
+
+
+def apply_deductible(row, formula, classes, where):
+    """Write the row's deductible_formula and deductible_amount: for a deduction class the formula's
+    result, or the whole amount when there is none; blank for every other class."""
+    row["deductible_formula"] = row["deductible_amount"] = ""
+    if not row["class"] or classes[row["class"]]["kind"] != "deduction":
+        return
+    row["deductible_formula"] = formula
+    amount = abs(Decimal(row["amount"]))
+    try:
+        part = evaluate(parse_formula(formula, where)[0], amount).quantize(AMOUNT_PLACES) if formula else amount
+    except ArithmeticError as error:
+        raise StageError(f"{where}: deductible_formula fails on {row['tx_id']}: {error!r}")
+    part = part or Decimal(0)                               # a negative zero (=0*-1) is zero
+    if not 0 <= part <= amount:
+        raise StageError(f"{where}: deductible amount {part} on {row['tx_id']} must be from 0 to {amount}")
+    row["deductible_amount"] = format(part.normalize(), "f")
 
 
 def load_receipts(by_id):
@@ -631,7 +666,7 @@ def main():
     if not reader.fieldnames:
         raise StageError(f"{INPUT_FILE.relative_to(ROOT)} is empty")
     needed = [c for c in OUTPUT_COLUMNS if c not in reader.fieldnames
-              and c not in ("class", "ruslan_formula", "elisa_formula", "ruslan_amount", "elisa_amount", "class_rule", "receipt", "notes")]
+              and c not in ("class", *FORMULA_CELLS, "ruslan_amount", "elisa_amount", "deductible_amount", "class_rule", "receipt", "notes")]
     if needed:
         raise StageError(f"stage 30 output lacks columns {needed}")
     by_id = {r["tx_id"]: r for r in rows}
@@ -650,6 +685,8 @@ def main():
         row["class_rule"] = describe(rule) if rule else ""
         apply_formulas(row, {p: rule[f"{p}_formula"] if rule else "" for p in PEOPLE},
                        f"{RULES_FILE.name} line {rule['line']}" if rule else RULES_FILE.name)
+        apply_deductible(row, rule["deductible_formula"] if rule else "", classes,
+                         f"{RULES_FILE.name} line {rule['line']}" if rule else RULES_FILE.name)
         row["_state"] = state_of(row, classes)
         row["receipt"] = ""
         row["_link_notes"] = []

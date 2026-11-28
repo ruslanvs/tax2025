@@ -54,7 +54,7 @@
 │   └── counterparties.log                 generated: what the run printed
 ├── 40-classification/             stage 40
 │   ├── manual-classes.csv         hand-maintained: allowed classes and the TurboTax line each feeds
-│   ├── manual-classification-rules.csv  hand-maintained: predicates (counterparty, pattern, account, direction, tx_id) -> class, formulas (=amount*0.5)
+│   ├── manual-classification-rules.csv  hand-maintained: predicates (counterparty, pattern, account, direction, tx_id) -> class, formulas (=amount*0.5; deductible_formula for the deductible part of a deduction line)
 │   ├── manual-receipts.csv        hand-maintained (first draft by Claude): receipt file -> tx_id, with amount, item, note
 │   ├── manual-notes.csv           hand-maintained: free-form notes for the record, per transaction and/or receipt file
 │   ├── manual-links.csv           hand-maintained (first draft from the evidence): tx_id -> related_to, relation fee-of / refund-of / part-of; the class is derived
@@ -72,9 +72,9 @@
     ├── business-by-category.csv      generated: business spend per TurboTax category
     ├── business-by-subcategory.csv   generated: one row per business class with its form line
     ├── business-by-counterparty.csv  generated: business spend per class and counterparty, with each person's amount
-    ├── donations-by-counterparty.csv generated: donations per charity, with receipt and manual-donation counts
-    ├── medical-by-counterparty.csv   generated: medical spend per class and provider (first cut)
-    ├── deductions-by-counterparty.csv generated: the deduction classes without a report of their own (today the car registration; no rule uses ded-rent) with the rows' notes
+    ├── donations-by-counterparty.csv generated: donations per charity, paid and deductible, with receipt and manual-donation counts
+    ├── medical-by-counterparty.csv   generated: medical spend per class and provider, paid and deductible (first cut)
+    ├── deductions-by-counterparty.csv generated: the deduction classes without a report of their own (today the car registration; no rule uses ded-rent): paid, deductible, the rows' notes
     ├── business-income-by-counterparty.csv generated: business income per counterparty and person (Schedule C line 1)
     ├── transfers-net.csv  generated: transfers, card and loan payments netted per class and counterparty (should be zero)
     ├── mileage-by-trip.csv           generated: miles per trip with each person's share

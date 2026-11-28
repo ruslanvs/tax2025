@@ -454,7 +454,7 @@ Do not use any memory directory outside the repository.
   personal car's, and only its $75 vehicle license fee is deductible, as
   personal property tax on Schedule A line 5c: new class
   `ded-car-registration` (kind deduction, no formula; the $75 is in the
-  rule note), and stage 50 gained `deductions-by-counterparty.csv` for the
+  rule note; superseded 2026-11-28: the rule's `deductible_formula`), and stage 50 gained `deductions-by-counterparty.csv` for the
   deduction classes that had no report (rent, this one), carrying the rows'
   notes so the deductible part is visible next to the whole amount
   (TurboTax: Cars and Other Things You Own > Car Registration Fees). A
@@ -1182,8 +1182,19 @@ Do not use any memory directory outside the repository.
   the user's rule; the scripts still derive no class from one. TODO notes
   109 -> 108; no business total moved. Proposed, awaiting the user: FINAL
   only when `open-questions.csv` is empty (every kind blocks, severity
-  only orders); a `deductible_formula` on deduction rules so the car
-  registration files $75, not $327.
+  only orders).
+- 2026-11-28: Deduction rules got an optional `deductible_formula`
+  (user: the deductible part of the registration is just the $75), same
+  grammar as the business formulas, blank = the whole amount, `=0` = kept
+  for the record with nothing deductible (cold review), absolute
+  dollars only on a `tx_id` rule; stage 40 writes `deductible_amount` on
+  every row of a deduction class (a linked refund or add-on takes the
+  parent's share) and stage 50's donations, medical and deductions
+  reports gained a `deductible` column next to `total`; the log line
+  reports the deductible sums. The DMV rule has `=75`: other deductions
+  75.00 of 327.00 paid; donations and medical unchanged. The column is
+  also where an HSA-reimbursed part of a medical bill will come out
+  (next step 8). The rules file gained the column on every row.
 
 ## Facts for later stages
 

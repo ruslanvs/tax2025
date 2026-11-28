@@ -342,7 +342,7 @@ class.
 
 `manual-classification-rules.csv` holds every rule, all of the same shape:
 columns `counterparty,pattern,account,direction,tx_id,class,ruslan_formula,
-elisa_formula,note`. The first five are predicates, each optional, at least
+elisa_formula,deductible_formula,note`. The first five are predicates, each optional, at least
 one required: `counterparty` is the exact stage 30 name, `pattern` a regex on
 the description, `account` a regex on the account folder, `direction` in/out,
 `tx_id` one transaction. A rule matches a row when all its predicates hold.
@@ -375,8 +375,17 @@ positive and together at most the amount; stage 40 writes them per row as
 `ruslan_amount` / `elisa_amount` (up to six decimals, exact for the usual
 fractions) next to the formulas, and stage 50 sums those and rounds once per
 group. The formula in the rule, with a note naming the receipt lines it
-comes from, is the trail for a split receipt. Other classes must leave the
-formula cells blank. Edit the rules, and read the classified outputs that
+comes from, is the trail for a split receipt. Other classes must leave
+these cells blank. A deduction class may carry a `deductible_formula` in the
+same grammar: the deductible part of the line (`=75`, the vehicle license
+fee inside a $327 registration; later, the part of a medical bill the HSA
+did not reimburse), absolute dollars again only on a `tx_id` rule. Blank
+means the whole amount; stage 40 writes the result, from zero (a line kept
+for the record with nothing deductible: `=0` on a `tx_id` rule,
+`=amount*0` for a whole vendor; such a row is not listed as missing a
+receipt) to the amount, as `deductible_amount` on every row of a deduction class, and
+a refund or add-on linked to such a row takes the same share. Other
+classes must leave it blank. Edit the rules, and read the classified outputs that
 repeat the formulas, in a text editor: a spreadsheet would try to evaluate
 the `=` cells. One transaction may have one `tx_id` rule; a `tx_id` no
 longer in the data, or a `tx_id` rule that no longer wins its row, is an
@@ -421,7 +430,8 @@ interest income.
 
 `classified-transactions.csv` is the stage 30 review columns (minus the
 stage 30 rule, which stays in the stage 30 file) plus `class`, the
-formulas and their results (`ruslan_amount`, `elisa_amount`), `class_rule`
+formulas and their results (`ruslan_amount`, `elisa_amount`), a deduction
+row's `deductible_formula` and `deductible_amount`, `class_rule`
 (the winning rule's predicates with values), `receipt` and `notes`,
 sorted for review: unreviewed rows first, then `unclear`, then the
 tax-relevant classes grouped by class, then `not-relevant`, then `exclude`;
@@ -548,11 +558,14 @@ the rows of `10-sources/shared/manual-donations.csv` (a 2025 date, whole
 cents, the charity, and the receipt file under `10-sources/` in `evidence`;
 a row that repeats a bank donation is an error) and counts how many rows
 carry a receipt, the reconciliation the donation receipts need. `medical-by-counterparty.csv` is a first cut; what
-the medical deduction needs is not decided yet. `deductions-by-counterparty.csv`
+the medical deduction needs is not decided yet. The deduction reports carry
+`total` (what was paid) and `deductible` (stage 40's `deductible_amount`
+summed and rounded once per group; a manual donation is deductible in
+full), and the log line reports the deductible sums (before the 7.5% AGI
+floor on medical, which TurboTax applies). `deductions-by-counterparty.csv`
 covers the remaining deduction classes (today only the car registration's
 vehicle license fee; no rule uses `ded-rent`, all rent is `biz-home-rent`)
-with whole amounts and the rows'
-notes, where the deductible part of a line is stated. `mileage-by-trip.csv` and
+with the rows' notes. `mileage-by-trip.csv` and
 `mileage-by-person.csv` come from `manual-trips.csv` and
 `manual-local-trips.csv` (a trip id in one file only): the script checks the
 legs (whole positive miles, dates, the chain from Home back to Home, shares
@@ -603,8 +616,9 @@ note starts with TODO, stage 40's TODO rules, the file's `decision` rows
 such as a question for the CPA, and `travel-day`: a meal at a local venue
 on the day a person it is filed for flew out or back, possible but to
 confirm). `at_stake` is what the item is worth: the business amount a
-draft rule's rows carry, matched as stage 40 matches rules (the whole
-amount when the draft says not-relevant), interest, or miles at the
+draft rule's rows carry, matched as stage 40 matches rules (the deductible
+part for a deduction class, the whole amount when the draft says
+not-relevant), interest, or miles at the
 standard rate; a `decision` row carries no typed figure that a run would
 make stale. Unpaired receipts and relevant rows without a receipt are not
 in the list; they stay in stage 40's files, below. Anything of severity 1
