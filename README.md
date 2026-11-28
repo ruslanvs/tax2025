@@ -11,7 +11,7 @@ reads only `10-sources` and the stages before it.
 | Folder | Role |
 |---|---|
 | `00-inbox/` | files not yet sorted |
-| `10-sources/` | everything the pipeline reads: downloaded bank exports and statements, one-time statement fills, tax forms, receipts, manual entries. Written once, never generated |
+| `10-sources/` | everything the pipeline reads: downloaded bank exports and statements, one-time statement fills, tax forms, receipts, manual entries. Never written by a stage; the tools in `10-sources/tools/` draft some of it, and the repeatable ones rewrite what they draft |
 | `20-unified-transactions/` | stage 20: every account's transactions in one schema |
 | `30-counterparties/` | stage 30: a normalized `counterparty` name on every transaction, sorted for review |
 | `40-classification/` | stage 40: a `class` on every transaction from one rule file (most specific rule wins), the single review file |
@@ -497,12 +497,12 @@ date, so one vendor's missing receipts sit together.
 
 | `receipt_from` | Classes | Rule |
 |---|---|---|
-| 75 | business expenses other than lodging | Treas. Reg. §1.274-5(c)(2)(iii)(A): documentary evidence is required for "any other expenditure of $75 or more". Publication 463 (2025 edition, "For use in preparing 2025 Returns"), chapter 5, Documentary evidence: no receipt needed when "your expense, other than lodging, is less than $75", but a record of amount, date, place and business purpose is still required; the bank line plus the rule note supply it |
+| 75 | business expenses other than lodging (bank fees excepted, below) | Treas. Reg. §1.274-5(c)(2)(iii)(A): documentary evidence is required for "any other expenditure of $75 or more". Publication 463 (2025 edition, "For use in preparing 2025 Returns"), chapter 5, Documentary evidence: no receipt needed when "your expense, other than lodging, is less than $75", but a record of amount, date, place and business purpose is still required; the bank line plus the rule note supply it |
 | 0 | `biz-travel-lodging` | same regulation and chapter: documentary evidence is required for "any expenditure for lodging while traveling away from home", whatever the amount |
 | 0 | `ded-medical-*` except transport | Publication 502 (2025 edition) sets no dollar threshold, only "you should keep records of your medical and dental expenses to support your deduction"; the project keeps every one |
 | 75 | `ded-medical-transport` | parking and mileage for medical visits; no threshold in Publication 502, the $75 convention is applied by analogy |
 | 250 | `ded-donations` | IRC §170(f)(8), IRS Topic 506: a contemporaneous written acknowledgment is required for a contribution of $250 or more; below that §170(f)(17) requires a bank record or a written communication naming the organization, the amount and the date, which the bank line gives |
-| blank | income, taxes paid, rent, loan and card interest, mileage, customer refunds, refunds of principal, transfers | evidenced by the W-2, 1099s, statements, the lease, the trip log or the Stripe record, not by receipts |
+| blank | income, taxes paid, bank fees, rent, loan and card interest, mileage, customer refunds, refunds of principal, transfers | evidenced by the W-2, 1099s, statements, the lease, the trip log or the Stripe record, not by receipts |
 
 The mileage rate itself: 70 cents per mile for business use from January 1,
 2025, IRS Notice 2025-5 (verified 2026-10-14 on irs.gov).
@@ -549,8 +549,9 @@ cents, the charity, and the receipt file under `10-sources/` in `evidence`;
 a row that repeats a bank donation is an error) and counts how many rows
 carry a receipt, the reconciliation the donation receipts need. `medical-by-counterparty.csv` is a first cut; what
 the medical deduction needs is not decided yet. `deductions-by-counterparty.csv`
-covers the remaining deduction classes (rent for the renter's credit, the
-car registration's vehicle license fee) with whole amounts and the rows'
+covers the remaining deduction classes (today only the car registration's
+vehicle license fee; no rule uses `ded-rent`, all rent is `biz-home-rent`)
+with whole amounts and the rows'
 notes, where the deductible part of a line is stated. `mileage-by-trip.csv` and
 `mileage-by-person.csv` come from `manual-trips.csv` and
 `manual-local-trips.csv` (a trip id in one file only): the script checks the
@@ -607,8 +608,9 @@ amount when the draft says not-relevant), interest, or miles at the
 standard rate; a `decision` row carries no typed figure that a run would
 make stale. Unpaired receipts and relevant rows without a receipt are not
 in the list; they stay in stage 40's files, below. Anything of severity 1
-or 2 keeps the run
-`PROVISIONAL` and is printed in the log. Groups sort by
+or 2, and every row of `manual-open-items.csv` (its `decision` rows
+included), keeps the run
+`PROVISIONAL`; severity 1 and 2 are printed in the log. Groups sort by
 class order where they have a class, then total descending. Unreviewed and
 `unclear` rows feed nothing. The run ends with `FINAL` only when none
 exist, no inconsistency was found, `manual-open-items.csv` is empty, no

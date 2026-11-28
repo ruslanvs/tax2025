@@ -5,14 +5,15 @@ The home office is the principal place of business, so the drive from home to an
 session (a `biz-meals` line in Orange County, or a receipted local day trip such as
 Shutters in Santa Monica) and back is business mileage. Each session day becomes one trip:
 Home -> each venue of the day, in the bank's order -> Home, one leg per hop, in the same
-columns as manual-trips.csv, split 50/50 like the meals.
+columns as manual-trips.csv, with the shares of its meals.
 
 Inputs:
 - 40-classification/classified-transactions-by-date.csv  the `biz-meals` lines
 - 40-classification/manual-receipts.csv                   a paired receipt's date is the visit date
 - 10-sources/shared/manual-venues.csv                     counterparty, match (regex on the
                                                           description, blank = any), venue,
-                                                          address, precision, evidence, note
+                                                          address, precision, basis, lat, lon,
+                                                          evidence, checked, question, note
 - 10-sources/shared/manual-trips.csv                      days a driven trip touches get no drive
 - 10-sources/shared/manual-away.csv                       who was away from home when
 

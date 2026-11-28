@@ -59,7 +59,7 @@ Writes, next to this script:
                                  receipt), manual (rows from manual-donations.csv)
 - medical-by-counterparty.csv    category, subcategory, class, counterparty, count, total
                                  (a first cut; what medical needs is not decided yet)
-- deductions-by-counterparty.csv the other deduction classes (rent, car registration):
+- deductions-by-counterparty.csv the other deduction classes (today the car registration):
                                  category, subcategory, class, form, counterparty, count,
                                  total, notes (the rows' notes, where the deductible part
                                  of a line is stated)
@@ -855,7 +855,7 @@ def main():
     medical = [r for r in rows if r["class"].startswith("ded-medical")]
     written.append(write("medical-by-counterparty", aggregate(medical, ["category", "subcategory", "class", "counterparty"], {"total": spent}, classes)))
 
-    # the other deduction classes (rent, car registration): whole amounts, with the rows' notes, since
+    # the other deduction classes (today the car registration; no rule uses ded-rent): whole amounts, with the rows' notes, since
     # the deductible part of such a line is often stated in its tx_id rule's note rather than computed
     other = [r for r in rows if r["class"] and classes[r["class"]]["kind"] == "deduction"
              and r["class"] != "ded-donations" and not r["class"].startswith("ded-medical")]

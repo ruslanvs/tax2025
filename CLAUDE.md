@@ -887,10 +887,10 @@ Do not use any memory directory outside the repository.
   photo within 150 m); `recipes.csv` is the ladder, `prompts/` the model
   prompts, `attempts.csv` every attempt; the `resolve-questions` skill runs
   it. First run on the 25 open venues: OSM settled 10, Sonnet web search 7,
-  Fable escalation 3 (Seabutter, Fonda Moderna, Pieology) and the photo
+  Fable escalation 3 (Seabutter, Fonda Modena, Pieology) and the photo
   fallback placed Parakeet's door; 4 left for the user (both Blue
   Hummingbirds, Par Fogo, Center Cut Grill). Findings on the way: Finney's,
-  Fonda Moderna and Spa Food House had been routed to the city centre; the
+  Fonda Modena and Spa Food House had been routed to the city centre; the
   Census geocoder was the missing tool (Nominatim falls back to a road's
   midpoint without a house number). `draft_local_trips.py` takes its TODO
   from the venue questions and no longer stamps "confirmed by the user":
@@ -922,7 +922,7 @@ Do not use any memory directory outside the repository.
   street name, a city an exact match (not a substring of "Orange County"),
   every receipt photo within 150 m (was any); the eliminate identifier
   must occur in the card descriptors, not the city. Under them Sana's,
-  Dandelion, Fonda Moderna and Spa Food House reopened with their
+  Dandelion, Fonda Modena and Spa Food House reopened with their
   candidates as the question. A settled venue needs `lat`/`lon` (Redshift,
   behind 194 drives, had none; its door was geocoded, no drive changed);
   `document` and `map` bases are checked. `resolve.py check` is now
@@ -1114,6 +1114,32 @@ Do not use any memory directory outside the repository.
   a trip date or share that does not parse as a one-line error naming the
   trip, where it used to end in a traceback.
 
+- 2026-11-28: Whole-project cold review for contradictions (every stage
+  reruns clean from HEAD; no arithmetic, sign or formula error). Two
+  recorded facts contradicted a rule's reason. The Dubai TODOs of
+  2026-10-18 asked about the four children's part of the Uber rides and
+  the Cafe de Palma meals, but the children left LAX on Dec 25 (Emirates
+  CZERBJ) and the rides and meals are Dec 23 to the morning of Dec 26:
+  the Uber TODO is dropped (back to the user's 50/50 of 2026-10-14), the
+  Cafe de Palma TODO now asks what the receipts raise, two meals "for 3"
+  split between two. Diana's Southwest flight (OAK-SNA Dec 20, $193.44,
+  Ruslan's business as advisory travel) falls two days after Ruslan left
+  for Dubai: reopened as a TODO, class unchanged. The Islamic Center
+  donation rule's note no longer says the monthly debits "stay unclear".
+  TODO notes stay 101, no total moved. Docs corrected: `10-sources` is
+  not "never generated" (the repeatable tools); `deductions-by-
+  counterparty.csv` holds only the car registration today (no rule uses
+  `ded-rent`); every row of `manual-open-items.csv`, decision rows
+  included, keeps stage 50 PROVISIONAL, which is what the code does (the
+  user's call of 2026-10-21 whether it should is still open); bank fees
+  expect no receipt; Fonda Modena's spelling. Left for the user: Parakeet
+  Cafe's "over $75" is applied per line, so the 06-19 visit is part
+  personal ($84.37) and part business ($7.80, $12.98), and the 04-18 and
+  05-04 visits exceed $75 as visits but not per line; the Parakeet 11-24
+  receipts read "to go" ($144.91) on a line filed as an offsite session;
+  the Lyft of 06-30 ($110.23, the day of the LAX departure) is personal
+  while the return ride and the Dec 18 ride are business.
+
 ## Facts for later stages
 
 - Receipt thresholds for tax year 2025, verified 2026-10-14 against the
@@ -1195,12 +1221,14 @@ Do not use any memory directory outside the repository.
    f. Devices: settled 2026-10-15 (Micro Center unrelated but the adapter).
    g. California DMV: settled 2026-10-15 ($75 vehicle license fee of the
       personal car, Schedule A; `deductions-by-counterparty.csv`).
-   h. The 101 TODO notes in `classification.log` (2026-10-19): hotels
-      50/50 per trip and card interest from 2024, and the sweep drafts
+   h. The 101 TODO notes in `classification.log` (2026-11-28): hotels
+      50/50 per trip and card interest from 2024, the sweep drafts
       (trip meals and trip parking, local cafes as meals,
-      personal-by-precedent merchants, foreign pharmacies, LeetCode,
-      Pearson and the Kleppmann book, flydubai, Delta); Box and T-Mobile
-      are settled (2026-10-15). Dropping the TODO prefix accepts a draft;
+      personal-by-precedent merchants, LeetCode, Pearson and the
+      Kleppmann book) and the review questions (TurboTax, FreeTaxUSA,
+      Costco, the Bright Angel, Oz Korean BBQ and Cafe de Palma meals,
+      Diana's Southwest flight); Box, T-Mobile, the foreign pharmacies,
+      flydubai and Delta are settled (2026-10-15). Dropping the TODO prefix accepts a draft;
       changing the class rejects it; "accept all trip meals" or similar
       is enough for Claude to strip the prefixes in bulk.
    i. Year boundary: settled 2026-10-15, the record date the export gives
@@ -1353,8 +1381,8 @@ Do not use any memory directory outside the repository.
    meals' business purpose). Work the list top-down; a settled row is
    deleted and its decision logged here. The review findings of 2026-10-18
    that had a key became TODO rules (TurboTax, FreeTaxUSA, the Costco
-   membership, the Bright Angel and Oz Korean BBQ dinners, the Dubai meals
-   and rides, the Citi interest), inconsistencies the code now finds (the
+   membership, the Bright Angel and Oz Korean BBQ dinners, the Cafe de
+   Palma meals in Dubai, the Citi interest), inconsistencies the code now finds (the
    meters parked away from the day's session, the duplicate Uber receipts)
    or `travel-day` questions (the May 7-8 Redshift sessions on the days
    Ruslan flew out and back). Receipt gaps stay in stage 40's files (step

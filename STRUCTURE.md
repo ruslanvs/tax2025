@@ -7,7 +7,7 @@
 ├── notes.txt                      personal scratch notes, git-ignored
 ├── .claude/skills/resolve-questions/  the runner: works the open venue questions down 10-sources/tools/resolve/recipes.csv
 ├── 00-inbox/                      files awaiting sorting
-├── 10-sources/                    everything the pipeline reads; written once, never generated
+├── 10-sources/                    everything the pipeline reads; never written by a stage (the tools in tools/ draft some of it)
 │   ├── tools/
 │   │   ├── extract_statement_transactions.py   one-time: fills export gaps from PDF statements
 │   │   ├── export_mail_mailbox.js              one-time: exports an Apple Mail mailbox as .eml receipts
@@ -74,7 +74,7 @@
     ├── business-by-counterparty.csv  generated: business spend per class and counterparty, with each person's amount
     ├── donations-by-counterparty.csv generated: donations per charity, with receipt and manual-donation counts
     ├── medical-by-counterparty.csv   generated: medical spend per class and provider (first cut)
-    ├── deductions-by-counterparty.csv generated: the other deduction classes (rent, car registration) with the rows' notes
+    ├── deductions-by-counterparty.csv generated: the deduction classes without a report of their own (today the car registration; no rule uses ded-rent) with the rows' notes
     ├── business-income-by-counterparty.csv generated: business income per counterparty and person (Schedule C line 1)
     ├── transfers-net.csv  generated: transfers, card and loan payments netted per class and counterparty (should be zero)
     ├── mileage-by-trip.csv           generated: miles per trip with each person's share

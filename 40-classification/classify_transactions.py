@@ -110,7 +110,7 @@ Writes, next to this script:
 
 Both classified outputs carry a `receipt` column listing the receipts paired with the row
 and a `notes` column with the winning tx_id rule's note (a decided transaction's one note,
-kept with its formula) followed by the manual-notes.csv notes on it, several separated by
+kept with its formula), then its manual-links.csv note, then the manual-notes.csv notes on it, several separated by
 " | "; receipts.csv carries the notes on each file the same way.
 Receipts never change a class; they are evidence, and a decision taken because of one is a
 tx_id rule whose note cites it. Not having a receipt disqualifies nothing.
