@@ -145,7 +145,8 @@ date: the same day for card-reader payments (`SQ *`, `TST*`), often a day
 later for a tipped sit-down meal, so a receipt, required for the larger
 meals anyway, is what fixes such a day. Which days get a drive and what
 it says is one definition shared with stage 50
-(`10-sources/tools/resolve/questions.py`): no drive on a day a driven trip
+(`10-sources/tools/resolve/questions.py`, over the calendar of
+`whereabouts.py` next to it): no drive on a day a driven trip
 of `manual-trips.csv` touches (the car was on the trip; a coffee on the way
 out or back is a detour of the trip's leg), nor for a bank-account line
 without a date of its own posted within three days after a trip or absence
@@ -174,9 +175,14 @@ Who was away from home when, and where, lives in
 `10-sources/shared/manual-away.csv` (`person,from,to,where,evidence,note`,
 one row per person and absence, flown trips included; people together
 write the same `where`; `evidence` the file under `10-sources/` that dates
-the absence: a ticket, a ride to the airport, a booking email). Stage 50
-and the drafter join it with the driven trips of `manual-trips.csv` into
-each person's whereabouts, in two readings: certainly away (the interior
+the absence: a ticket, a ride to the airport, a booking email). It holds
+the absences the car stayed home for; a driven trip is an absence too, read
+from `manual-trips.csv` for every person with a share on it, so no date is
+typed twice. `10-sources/tools/resolve/whereabouts.py` builds the one
+calendar from both for stage 50 and the drafter, and stage 50 writes it as
+`50-totals/whereabouts.csv` (`person,from,to,where,car,source`; `car` is
+`away` for a driven trip, whose `where` reads `trip <id>`). Each absence is
+read two ways: certainly away (the interior
 days of an absence or a trip, since on the day of leaving or returning one
 can still be home), which a drive from home or a meal at a local venue
 contradicts; and travelling (every day a trip or absence touches), which a

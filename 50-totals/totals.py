@@ -75,6 +75,10 @@ Writes, next to this script:
                                  car for both), other = total - own business - commuting;
                                  commuting is the car's one figure, shown on both rows
 
+- whereabouts.csv               person, from, to, where, car, source: the calendar the checks use, the
+                                 absences of manual-away.csv (car `home`) and the driven trips (car
+                                 `away`, where `trip <id>`), one row per person and absence
+
 - open-questions.csv            severity, kind, file, key, at_stake, question: the open items in one
                                  list, inconsistencies between recorded facts first (severity 1, found
                                  in code from manual-away.csv and the driven trips against each other,
@@ -89,7 +93,7 @@ Writes, next to this script:
 
 Also reads ../10-sources/shared/manual-away.csv (person, from, to, where, evidence, note: who was away
 from home when and where, flown trips included; with the driven trips it is each person's whereabouts,
-see spans_of and resolve/questions.py), ../40-classification/classified-transactions-by-date.csv (the
+see load_whereabouts and resolve/whereabouts.py), ../40-classification/classified-transactions-by-date.csv (the
 day's meals in bank order, as the drafter of the local drives reads them) and manual-open-items.csv
 next to this script (key, kind, at_stake, question, note: open items no input row owns, deleted when
 settled), see open_questions.
@@ -139,6 +143,7 @@ OUTPUTS = {
     "transfers-net": ["class", "counterparty", "count", "net"],
     "mileage-by-trip": ["trip", "first", "last", "legs", "miles", "ruslan", "elisa", "evidence", "note"],
     "mileage-by-person": ["person", "business_miles", "commuting_miles", "other_miles", "total_miles"],
+    "whereabouts": ["person", "from", "to", "where", "car", "source"],
     "open-questions": ["severity", "kind", "file", "key", "at_stake", "question"],
 }
 TRIP_COLUMNS = ["trip", "date", "from", "to", "miles", "geocoded", "route", "evidence", "tx_ids", "ruslan_share", "elisa_share", "note"]
@@ -166,7 +171,6 @@ SEVERITY = {"inconsistency": 1, "missing-data": 2}                      # anythi
 MILEAGE_RATE = Decimal("0.70")                          # Notice 2025-5; only to say what a mileage question is worth
 PARKING_CLASS = "biz-vehicle-parking"
 MEALS_CLASS = "biz-meals"
-POSTING_LAG = 3                                         # days a bank-account line without a date of its own may trail the visit
 RULES_FILE = ROOT / "40-classification" / "manual-classification-rules.csv"
 RULE_PREDICATES = ["counterparty", "pattern", "account", "direction", "tx_id"]
 VEHICLE_COLUMNS = ["vehicle", "odometer_start", "odometer_end", "commuting_miles", "evidence", "note"]
@@ -175,8 +179,10 @@ HOME_OFFICE_COLUMNS = ["person", "office_area", "home_area", "evidence", "note"]
 sys.path.insert(0, str(ROOT / "40-classification"))     # one formula grammar: stage 40's
 import classify_transactions as stage40
 sys.path.insert(0, str(ROOT / "10-sources" / "tools" / "resolve"))   # what is open about a venue: one definition
-from questions import (VENUE_COLUMNS, AWAY_COLUMNS, PEOPLE, venue_key, venue_question, absences, whereabouts, conflicts, days,   # noqa: E402
-                       places, flown, holders, compile_venues, venue_for, visit_date, session_meals, session, TRIPS_FILE as TRIPS_SOURCE)
+from questions import (VENUE_COLUMNS, venue_key, venue_question, holders, compile_venues, venue_for, visit_date,   # noqa: E402
+                       session_meals, session)
+import whereabouts   # noqa: E402
+from whereabouts import AWAY_COLUMNS, PEOPLE, POSTING_LAG   # noqa: E402
 
 
 LOG_FILE = STAGE_DIR / "totals.log"
@@ -253,7 +259,7 @@ def load_vehicle():
     return total, int(row["commuting_miles"])
 
 
-def check_local_drives(trips, sessions, venues, away, travel):
+def check_local_drives(trips, sessions, venues, where):
     """The local drives are drafted from the meals, manual-venues.csv, manual-trips.csv and
     manual-away.csv by 10-sources/tools/draft_local_trips.py, with one definition of a session day
     and its drive (resolve/questions.py: session_meals, session). Each session day must have its drive
@@ -267,7 +273,7 @@ def check_local_drives(trips, sessions, venues, away, travel):
     expected = {}
     for day, meals in sessions.items():
         try:
-            drive = session(day, meals, venues, away, travel)
+            drive = session(day, meals, venues, where)
         except ValueError as error:
             raise StageError(f"{MANUAL_VENUES_FILE.name}: {error}")
         if drive:
@@ -288,19 +294,19 @@ def check_local_drives(trips, sessions, venues, away, travel):
                          f"a trip or absence covers it, or everyone was away); {rerun}")
     for day, (drive, meals) in sorted(expected.items()):
         trip, legs = drives[day]
-        where = legs[0]["_line"]
+        line = legs[0]["_line"]
         if trip != drive["trip"]:
-            raise StageError(f"{where}: drive {trip!r} should be {drive['trip']!r}; {rerun}")
+            raise StageError(f"{line}: drive {trip!r} should be {drive['trip']!r}; {rerun}")
         if [l["to"] for l in legs[:-1]] != drive["stops"]:
-            raise StageError(f"{where}: drive {trip!r} stops at {[l['to'] for l in legs[:-1]]}, its meals' venues are {drive['stops']}; {rerun}")
+            raise StageError(f"{line}: drive {trip!r} stops at {[l['to'] for l in legs[:-1]]}, its meals' venues are {drive['stops']}; {rerun}")
         if legs[0]["tx_ids"].split() != [m["tx_id"] for m in meals]:
-            raise StageError(f"{where}: drive {trip!r} rests on {legs[0]['tx_ids'].split()}, the day's local meals are "
+            raise StageError(f"{line}: drive {trip!r} rests on {legs[0]['tx_ids'].split()}, the day's local meals are "
                              f"{[m['tx_id'] for m in meals]}; {rerun}")
         for p in PEOPLE:
             if Decimal(legs[0][f"{p}_share"] or 0) != Decimal(drive["share"][p]):
-                raise StageError(f"{where}: {p}_share is {legs[0][p + '_share']!r}, its meals say {drive['share'][p]}; {rerun}")
+                raise StageError(f"{line}: {p}_share is {legs[0][p + '_share']!r}, its meals say {drive['share'][p]}; {rerun}")
         if legs[0]["note"] != drive["note"]:
-            raise StageError(f"{where}: drive {trip!r} notes {legs[0]['note']!r}, the venues, absences and meals say {drive['note']!r}; {rerun}")
+            raise StageError(f"{line}: drive {trip!r} notes {legs[0]['note']!r}, the venues, absences and meals say {drive['note']!r}; {rerun}")
 
 
 def check_trip_tx_ids(rows):
@@ -340,12 +346,15 @@ def check_trip_tx_ids(rows):
 
 
 def load_trips():
-    """Read the driven legs, check them, and return the tax-year legs grouped by trip."""
+    """Read the driven legs, check them, and return them grouped by trip (every leg, also those dated
+    outside the tax year, which are counted in `outside` and left out of the miles later)."""
     trips, outside, legs, owner = {}, 0, [], {}
     for path in (MANUAL_TRIPS_FILE, MANUAL_LOCAL_TRIPS_FILE):
         if not path.exists():
             raise StageError(f"missing {path.relative_to(ROOT)}; its miles would silently drop out")
         for line, row in stage40_table(path, TRIP_COLUMNS):      # ragged rows (a comma in an unquoted note) are an error
+            if not row["trip"]:
+                raise StageError(f"{path.name} line {line}: trip is required (the id that groups a trip's legs)")
             if owner.setdefault(row["trip"], path.name) != path.name:
                 raise StageError(f"{path.name} line {line}: trip {row['trip']!r} is also in {owner[row['trip']]}")
             legs.append((f"{path.name} line {line}", row))
@@ -519,30 +528,22 @@ def check_home_shares(home_rows, areas):
                                  f"{share[person]:.6f}, the office area over the home's area in {MANUAL_HOME_OFFICE_FILE.name}")
 
 
-def spans_of(trips):
-    """Whereabouts spans (resolve/questions.py): the absences of manual-away.csv, and each driven trip
-    of manual-trips.csv for every person with a share on it. Also the days a driven trip touches (the
-    car was away) and the posting-lag days after every span."""
+def load_whereabouts(trips):
+    """The calendar of resolve/whereabouts.py: the absences of manual-away.csv and the driven trips of
+    manual-trips.csv for every person with a share on them."""
     try:
-        spans = absences([row for _, row in stage40_table(MANUAL_AWAY_FILE, AWAY_COLUMNS)])
+        return whereabouts.load([row for _, row in stage40_table(MANUAL_AWAY_FILE, AWAY_COLUMNS)],
+                                [l for legs in trips.values() for l in legs
+                                 if not l["_line"].startswith(MANUAL_LOCAL_TRIPS_FILE.name)])
     except ValueError as error:
-        raise StageError(f"{MANUAL_AWAY_FILE.name}: {error}")
-    car_days = set()
-    for trip, legs in trips.items():
-        if legs[0]["_line"].startswith(MANUAL_LOCAL_TRIPS_FILE.name):
-            continue
-        first, last = min(l["_date"] for l in legs), max(l["_date"] for l in legs)
-        car_days |= set(days(first, last))
-        spans += [(p, first, last, f"trip {trip}", TRIPS_SOURCE) for p in PEOPLE if Decimal(legs[0][f"{p}_share"] or 0) > 0]
-    lag_days = {last + timedelta(days=n) for _, _, last, _, _ in spans for n in range(1, POSTING_LAG + 1)}
-    return spans, car_days, lag_days
+        raise StageError(str(error))
 
 
-def inconsistencies(rows, by_id, trips, spans, away, travel, receipts, venues):
+def inconsistencies(rows, by_id, trips, where, receipts, venues):
     """Contradictions between recorded facts, found from their keys, as open-question rows of kind
     `inconsistency`, plus the `travel-day` questions (severity 3). The whereabouts records against each
     other: a person certainly away by one absence or trip and recorded elsewhere the same day. Whereabouts
-    (see spans_of) against: a local drive with a share for someone certainly away that day; a meal at a
+    (see load_whereabouts) against: a local drive with a share for someone certainly away that day; a meal at a
     local venue (a manual-venues.csv row) while a person it is filed for was certainly away; a meal away
     from the local venues on a day no trip or absence of a person it is filed for touches; a meal split
     between both while they travelled apart. A meal at a local venue on the day a person it is filed for
@@ -556,20 +557,19 @@ def inconsistencies(rows, by_id, trips, spans, away, travel, receipts, venues):
     def add(file, key, amount, question, kind="inconsistency"):
         out.append({"file": file, "key": key, "kind": kind, "at_stake": amount, "question": question})
     def at(person, day):
-        return f"{person} away at {' / '.join(sorted(places(away, person, day)))}"
-    for a, b in conflicts(spans):
-        miles = sum(int(l["miles"]) for x in (a, b) if x[3].startswith("trip ") for l in trips[x[3][5:]])
-        add(a[4] if a[4] == b[4] else f"{a[4]} and {b[4]}", f"{a[0]} {max(a[1], b[1])}",
+        return f"{person} away at {' / '.join(sorted(where.away(person, day)))}"
+    for a, b in where.conflicts():
+        miles = sum(int(l["miles"]) for x in (a, b) if x.trip for l in trips[x.trip])
+        add(a.source if a.source == b.source else f"{a.source} and {b.source}", f"{a.person} {max(a.first, b.first)}",
             miles * MILEAGE_RATE if miles else "",
-            f"{a[0]} is recorded at {a[3]!r} ({a[4]}, {a[1]} to {a[2]}) and at {b[3]!r} ({b[4]}, {b[1]} to {b[2]}) on the same "
-            f"day(s), one of them certainly away; fix the records")
+            f"{a.person} is recorded at {a} and at {b} on the same day(s), one of them certainly away; fix the records")
     drives = defaultdict(list)                                     # day -> local drives (their legs)
     for trip, legs in trips.items():
         if not legs[0]["_line"].startswith(MANUAL_LOCAL_TRIPS_FILE.name):
             continue
         drives[legs[0]["_date"]].append(legs)
         shared = {p for p in PEOPLE if Decimal(legs[0][f"{p}_share"] or 0) > 0}
-        gone = [p for p in sorted(shared) if places(away, p, legs[0]["_date"])]
+        gone = [p for p in sorted(shared) if where.away(p, legs[0]["_date"])]
         if gone:
             add(MANUAL_LOCAL_TRIPS_FILE.name, trip, sum(int(l["miles"]) for l in legs) * MILEAGE_RATE,
                 f"a drive from home with a share for {', '.join(at(p, legs[0]['_date']) for p in gone)} that day; "
@@ -584,7 +584,7 @@ def inconsistencies(rows, by_id, trips, spans, away, travel, receipts, venues):
     def travelling(r, day):
         """The people a local-venue meal is filed for who flew out or back that day (an absence's first or last
         day, not certainly away); a driven trip's first or last day needs no question, the meal was on the way."""
-        return [p for p in sorted(holders(r)) if flown(travel, p, day) and not places(away, p, day)]
+        return [p for p in sorted(holders(r)) if where.without_car(p, day) and not where.away(p, day)]
 
     def meal_problem(r, day):
         if day.year != TAX_YEAR:
@@ -592,16 +592,16 @@ def inconsistencies(rows, by_id, trips, spans, away, travel, receipts, venues):
         who = holders(r)
         venue = venue_for(r, venues)
         if venue:
-            gone = [p for p in sorted(who) if places(away, p, day)]
+            gone = [p for p in sorted(who) if where.away(p, day)]
             return (f"a meal at the local venue {venue['venue']} while {', '.join(at(p, day) for p in gone)}; "
                     f"whose meal, or personal? (a tx_id rule)") if gone else None
-        home = [p for p in sorted(who) if not places(travel, p, day)]
+        home = [p for p in sorted(who) if not where.travel(p, day)]
         if home:
             return (f"a meal away from the local venues on a day no trip or absence of {' or '.join(home)} touches "
                     f"(a venue row if it is an offsite session, else the trip or absence that covers it)")
-        if len(who) == 2 and not (places(travel, "ruslan", day) & places(travel, "elisa", day)):
-            return (f"a meal split between both while apart (ruslan at {' / '.join(sorted(places(travel, 'ruslan', day)))}, "
-                    f"elisa at {' / '.join(sorted(places(travel, 'elisa', day)))}); whose meal? (a tx_id rule)")
+        if len(who) == 2 and not (where.travel("ruslan", day) & where.travel("elisa", day)):
+            return (f"a meal split between both while apart (ruslan at {' / '.join(sorted(where.travel('ruslan', day)))}, "
+                    f"elisa at {' / '.join(sorted(where.travel('elisa', day)))}); whose meal? (a tx_id rule)")
         return None
 
     for r in rows:
@@ -616,7 +616,7 @@ def inconsistencies(rows, by_id, trips, spans, away, travel, receipts, venues):
             if all(problems):
                 add(RULES_FILE.name, r["tx_id"], abs(filed(r, "ruslan")) + abs(filed(r, "elisa")), f"{label}: {problems[0]}")
             elif dated and day.year == TAX_YEAR and venue_for(r, venues) and (who := travelling(r, day)):
-                trips_of = ", ".join(f"{p} flew to or back from {' / '.join(sorted(flown(travel, p, day)))}" for p in who)
+                trips_of = ", ".join(f"{p} flew to or back from {' / '.join(sorted(where.without_car(p, day)))}" for p in who)
                 add(RULES_FILE.name, r["tx_id"], abs(filed(r, "ruslan")) + abs(filed(r, "elisa")),
                     f"{label}: a meal at the local venue {venue_for(r, venues)['venue']} on the day {trips_of} "
                     f"({MANUAL_AWAY_FILE.name}); a session before leaving or after returning is possible: confirm it, "
@@ -624,7 +624,7 @@ def inconsistencies(rows, by_id, trips, spans, away, travel, receipts, venues):
         elif r["class"] == PARKING_CLASS and r["counterparty"] != TOLL_COUNTERPARTY:
             day, _ = visit_date(r, receipt_dates)
             who = holders(r)
-            if who and all(places(travel, p, day) for p in who):
+            if who and all(where.travel(p, day) for p in who):
                 continue                                           # trip parking
             label = f"{r['counterparty']} {-money(r['amount'], r['tx_id'])} on {day} ({r['description'][:40]})"
             # a drive counts for the meter only when everyone the meter is filed for has a share in it
@@ -884,8 +884,7 @@ def main():
     venues = compile_venues([row for _, row in stage40_table(MANUAL_VENUES_FILE, VENUE_COLUMNS)])
     trips, outside, todo = load_trips()
     check_trip_tx_ids(rows)                                            # before the drive checks read a drive's meals
-    spans, car_days, lag_days = spans_of(trips)
-    away, travel = whereabouts(spans)
+    where = load_whereabouts(trips)
     receipt_dates = {}
     for r in receipt_rows:
         if r["tx_id"] and r["date"]:
@@ -893,8 +892,9 @@ def main():
     by_date = read_csv(stage40.BY_DATE_FILE, CLASSIFIED_COLUMNS)       # the drafter's order: the day's meals in bank order
     if {r["tx_id"] for r in by_date} != set(by_id):
         raise StageError(f"{stage40.BY_DATE_FILE.name} and {CLASSIFIED_FILE.name} list different transactions; rerun stage 40")
-    sessions = session_meals(by_date, receipt_dates, venues, TAX_YEAR, car_days, lag_days)
-    check_local_drives(trips, sessions, venues, away, travel)
+    sessions = session_meals(by_date, receipt_dates, venues, TAX_YEAR, where)
+    check_local_drives(trips, sessions, venues, where)
+    written.append(write("whereabouts", where.rows()))
     by_trip, miles = [], {"ruslan": Decimal(0), "elisa": Decimal(0)}
     for trip, legs in trips.items():
         in_year = [l for l in legs if l["_date"].year == TAX_YEAR]
@@ -929,7 +929,7 @@ def main():
                                                 "other_miles": total_miles - whole_miles[p] - commuting, "total_miles": total_miles}
                                                for p in miles]))
     todo_trips = len(todo)
-    found = inconsistencies(rows, by_id, trips, spans, away, travel, receipt_rows, venues) + missing
+    found = inconsistencies(rows, by_id, trips, where, receipt_rows, venues) + missing
     questions = open_questions(trips, loan_todo, rows, classes, found)
     written.append(write("open-questions", questions))
 

@@ -14,7 +14,7 @@
 │   │   ├── draft_trips.py                      one-time: drafts manual-trips.csv from the hotel stays (Nominatim + OSRM via curl)
 │   │   ├── draft_local_trips.py                draft: manual-local-trips.csv from the biz-meals lines and manual-venues.csv
 │   │   ├── import_receipt_photos.py            one-time: files photographed receipts as compressed copies + photos.csv (exiftool, ImageMagick)
-│   │   └── resolve/                            open venue questions: questions.py (what is open), resolve.py (OSM step, checks, remainder), recipes.csv, prompts/, attempts.csv
+│   │   └── resolve/                            open venue questions: questions.py (what is open, the session days), whereabouts.py (who was away when: absences and driven trips as one calendar), resolve.py (OSM step, checks, remainder), recipes.csv, prompts/, attempts.csv
 │   ├── ruslan/ | elisa/ | shared/
 │   │   ├── accounts/<institution-kind-last4>/
 │   │   │   ├── csv/                   downloaded bank export (always used as-is)
@@ -79,6 +79,7 @@
     ├── transfers-net.csv  generated: transfers, card and loan payments netted per class and counterparty (should be zero)
     ├── mileage-by-trip.csv           generated: miles per trip with each person's share
     ├── mileage-by-person.csv         generated: Schedule C Part IV per person: business, commuting, other, total miles
+    ├── whereabouts.csv               generated: the calendar the checks use, one row per person and absence (manual-away.csv and the driven trips)
     ├── open-questions.csv            generated: every open item in one list by severity (inconsistencies found in code, missing data incl. manual-open-items.csv, drafts), with the money at stake
     └── totals.log                    generated: PROVISIONAL or FINAL, transfer, trip, loan and vehicle lines
 └── 60-turbotax/                   stage 60: the stage 50 figures in the shape TurboTax's screens take them

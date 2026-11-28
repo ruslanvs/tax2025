@@ -1091,6 +1091,29 @@ Do not use any memory directory outside the repository.
   travel-day 3, trip 15. No total moved. Not done, the user's call: whether
   a `decision` row should block FINAL as a missing account does.
 
+- 2026-11-27: Absences are a first-class thing (user). The calendar of who
+  was away when moved out of `resolve/questions.py` into
+  `10-sources/tools/resolve/whereabouts.py`: an `Absence` record (person,
+  dates, place, whether the car was away, source file, trip id) and one
+  `Whereabouts` object (`away`, `travel`, `without_car`, `car_away`, `lag`,
+  `conflicts`) built by one `load` from `manual-away.csv` and the driven
+  trips, used by the drafter and stage 50 alike; the two separate builders,
+  the five values passed around and the test of a place text starting with
+  `trip ` are gone. Data unchanged: the away file keeps the absences the
+  car stayed home for, driven trips are read from the trips file, no date
+  typed twice (the alternative, every absence as a row of the away file,
+  was not taken). Stage 50 writes the calendar as `whereabouts.csv` (31
+  rows). The rules are unchanged but two: an away-file place that
+  happened to start with `trip ` is no longer taken for a driven trip, and
+  a trip leg without a trip id now stops stage 50 (it had been counted as
+  a trip named "").
+  Every other output is byte-identical but the "Wrote" line of
+  `totals.log`, which names the new file; the drafter was not rerun (stage
+  50's check that the drives are what it would write passes, and a run
+  with the network stubbed wrote the same file). The drafter also reports
+  a trip date or share that does not parse as a one-line error naming the
+  trip, where it used to end in a traceback.
+
 ## Facts for later stages
 
 - Receipt thresholds for tax year 2025, verified 2026-10-14 against the

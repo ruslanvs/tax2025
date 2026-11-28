@@ -27,8 +27,9 @@ added to manual-venues.csv first; lines outside Orange County are trip meals and
 unless a venue row names them.
 
 Which days get a drive and what it says is one definition with stage 50, in resolve/questions.py
-(session_meals, session): no drive on a day a driven trip of manual-trips.csv touches (the car was
-on the trip; a stop on the way out or back is a detour of the trip's leg), nor for a bank-account
+(session_meals, session) over the calendar of resolve/whereabouts.py: no drive on a day a driven
+trip of manual-trips.csv touches (the car was on the trip; a stop on the way out or back is a
+detour of the trip's leg), nor for a bank-account
 line without a date of its own posted within three days after a trip or absence (posting lag), nor
 when everyone the day's meals are filed for was certainly away (an absence's interior days; stage
 50 lists such meals as inconsistencies). A drive's shares follow its meals: 0.5/0.5 when every
@@ -54,16 +55,14 @@ Usage: python3 10-sources/tools/draft_local_trips.py
 import csv
 import re
 import sys
-from collections import defaultdict
-from datetime import date, timedelta
-from decimal import Decimal
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from draft_trips import ToolError, geocode, maps_link, miles_between, TRIP_COLUMNS   # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent / "resolve"))
-from questions import (absences, whereabouts, conflicts, days, session_meals, session, compile_venues, venue_for,   # noqa: E402
-                       PEOPLE, TRIPS_FILE as TRIPS_SOURCE)
+from questions import session_meals, session, compile_venues, venue_for   # noqa: E402
+import whereabouts   # noqa: E402
 
 SOURCES_DIR = Path(__file__).resolve().parent.parent
 ROOT = SOURCES_DIR.parent
@@ -81,7 +80,6 @@ HOME = "Home, " + HOME_ADDRESS
 # geocoder's door (33.67009, -117.71293) lies 464 m away and adds 1-3 miles to every leg. Set it from
 # a Google Maps pin of the house when there is one.
 HOME_AT = None
-POSTING_LAG = 3
 OC = re.compile(r"IRVINE|TUSTIN|LAKE ?FOREST|LAGUNA|MISSION VIEJO|RANCHO MISSIO|ALISO|SANTA ANA|COSTA MESA|NEWPORT|"
                 r"ORANGE|FOUNTAIN VAL|HUNTINGTON|ANAHEIM|DANA POINT|SAN CLEMENTE|LADERA|FOOTHILL RANCH|TRABUCO|"
                 r"SAN JUAN CAP|YORBA|FULLERTON|GARDEN GROVE|CORONA DEL MAR|BREA|BUENA PARK|CYPRESS|WESTMINSTER|"
@@ -104,19 +102,6 @@ def read(path):
         return list(csv.DictReader(fh))
 
 
-def trip_spans():
-    """The driven trips as whereabouts spans, one per person with a share: (person, first, last, `trip <id>`, source)."""
-    legs = defaultdict(list)
-    for row in read(TRIPS):
-        if row["trip"]:
-            legs[row["trip"]].append(row)
-    spans = []
-    for trip, rows in legs.items():
-        first, last = min(date.fromisoformat(r["date"]) for r in rows), max(date.fromisoformat(r["date"]) for r in rows)
-        spans += [(p, first, last, f"trip {trip}", TRIPS_SOURCE) for p in PEOPLE if Decimal(rows[0][f"{p}_share"] or 0) > 0]
-    return spans, {d for rows in legs.values() for d in days(min(date.fromisoformat(r["date"]) for r in rows), max(date.fromisoformat(r["date"]) for r in rows))}
-
-
 def main():
     venues = compile_venues(read(VENUES))
     receipt_dates = {}
@@ -124,15 +109,11 @@ def main():
         if r["tx_id"] and r["date"]:
             receipt_dates.setdefault(r["tx_id"], date.fromisoformat(r["date"]))
     try:
-        spans = absences(read(AWAY))                                  # who was away when, flown trips included
+        where = whereabouts.load(read(AWAY), read(TRIPS))             # absences and driven trips, one calendar
     except ValueError as error:
-        raise ToolError(f"{AWAY.name}: {error}")
-    trips, car_days = trip_spans()
-    spans += trips
-    for a, b in conflicts(spans):
-        raise ToolError(f"{a[0]} is recorded at {a[3]!r} ({a[4]}, {a[1]} to {a[2]}) and at {b[3]!r} ({b[4]}, {b[1]} to {b[2]}); fix the records")
-    away, travel = whereabouts(spans)
-    lag_days = {last + timedelta(days=n) for _, _, last, _, _ in spans for n in range(1, POSTING_LAG + 1)}
+        raise ToolError(str(error))
+    for a, b in where.conflicts():
+        raise ToolError(f"{a.person} is recorded at {a} and at {b}; fix the records")
     meals = []
     for row in read(CLASSIFIED):
         if row["class"] != "biz-meals" or row["direction"] != "out":
@@ -140,11 +121,11 @@ def main():
         if venue_for(row, venues) is None and OC.search(row["description"]):
             raise ToolError(f"no venue in {VENUES.name} for {row['counterparty']!r} ({row['description']!r}); add one")
         meals.append(row)
-    sessions = session_meals(meals, receipt_dates, venues, TAX_YEAR, car_days, lag_days)
+    sessions = session_meals(meals, receipt_dates, venues, TAX_YEAR, where)
     rows = []
     for day in sorted(sessions):
         try:
-            drive = session(day, sessions[day], venues, away, travel)
+            drive = session(day, sessions[day], venues, where)
         except ValueError as error:
             raise ToolError(f"{VENUES.name}: {error}")
         if drive is None:
