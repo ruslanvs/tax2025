@@ -1020,7 +1020,8 @@ Do not use any memory directory outside the repository.
   rerun: network). Four rules reopened with TODO (TurboTax, FreeTaxUSA,
   Costco membership, the Bright Angel dinner). Open questions: 139
   (inconsistency 13, missing-data 6, decision 5, loan 2, rule-draft 98,
-  trip 15). No total moved.
+  trip 15; the counts and part of the design are superseded by the two
+  entries below, the same day and 2026-10-21). No total moved.
 
 - 2026-10-19: Three-model review of the staged set (Claude, Codex, Gemini;
   user: the away calendar must not narrow what counts as an
@@ -1051,6 +1052,44 @@ Do not use any memory directory outside the repository.
   a `tx_id` in `manual-stays.csv`, so lodging and transport (charged before
   the travel) can be checked against trips by key; and the receipt photos'
   GPS and time (`photos.csv`) as a further whereabouts fact.
+- 2026-10-21: Three-model review of commit 6f750dd (Claude, Codex, Gemini).
+  Two defects: the two May drive notes had been hand-edited with an
+  unquoted comma, so the rows had 13 fields and stage 50, reading the trip
+  files with a plain reader, silently truncated them (both trip files are
+  now read with stage 40's strict reader); and an absence's first and last
+  days counted as certainly away while a driven trip's did not, so the May
+  7-8 Redshift sessions were listed as impossible although the Spirit
+  ticket has Ruslan leaving SNA at 3:16 PM on 05-07 and landing back at
+  3:32 PM on 05-08. Whereabouts are now one definition in
+  `resolve/questions.py` for stage 50 and the drafter (`absences`,
+  `whereabouts`, `conflicts`): dates are the granularity, a span's boundary
+  days are travelling, its interior days certainly away, and a person
+  certainly away by one record and recorded elsewhere that day is an
+  inconsistency (none today). A local-venue meal on the day someone flew
+  out or back is a `travel-day` question (severity 3, 3 today: the May
+  Redshift lines), not nothing and not a contradiction; a driven trip's
+  boundary days need none (the meal was on the way; the car's days get no
+  local drive, the rationale the drafter's trip-day skip lacked). The
+  session day and its drive are one definition too (`session_meals`,
+  `session`): stage 50 rebuilds every session day from the meals in bank
+  order (`classified-transactions-by-date.csv`) and requires the drives to
+  be exactly what the drafter would write (one per session day, none
+  elsewhere, same stops, meals, shares, note), so a newly eligible meal
+  without a drive or a changed venue address stops the run. Parking: a
+  drive counts for a meter only when the people the meter is filed for all
+  have a share in it, stops are matched to venues by their whole label, and
+  the city of an address is the part before the two-letter state (a
+  city-only address no longer yields "CA"). Rule-draft stakes match rows
+  with stage 40's own `pick_rule` instead of the shortened `class_rule`
+  text (every stake unchanged). The two `decision` rows of
+  `manual-open-items.csv` lost their typed figures (they had already
+  drifted). The drafter was rerun (network available): 231 days, 2,375
+  miles, only the two May notes changed. Docs: step 1 says 122 rows, step
+  10 no longer lists the family meals and Citi interest as manual rows,
+  README states the `decision` rows' severity once. Open questions 150:
+  inconsistency 21, missing-data 6, decision 2, loan 2, rule-draft 101,
+  travel-day 3, trip 15. No total moved. Not done, the user's call: whether
+  a `decision` row should block FINAL as a missing account does.
 
 ## Facts for later stages
 
@@ -1114,7 +1153,7 @@ Do not use any memory directory outside the repository.
    without an amount, Uber and flydubai AED; the trip folders' 29 rows are
    paired too). The loose non-email receipts joined the table 2026-10-15
    and stage 40 now refuses an unlisted receipt file.
-   `relevant-without-receipt.csv` (130 rows: lodging, medical, and the
+   `relevant-without-receipt.csv` (122 rows: lodging, medical, and the
    meals over $75 the sweep made business) shows where evidence is still
    missing; a receipt is optional.
 2. Classification review with the user, in this order (everything is a
@@ -1287,11 +1326,13 @@ Do not use any memory directory outside the repository.
    missing; 3 a draft or decision to confirm) with the money at stake, and
    the items no input row owns in `50-totals/manual-open-items.csv` (the
    Chase 6768 and Freedom Flex cards, the Synchrony account, the HSA
-   reconciliation, the family-sized meals, the CPA questions on Ruslan's
-   profit motive, the meals' business purpose and the Citi interest). Work
-   the list top-down; a settled row is deleted and its decision logged
-   here. The review findings of 2026-10-18 that had a key became TODO rules
-   (TurboTax, FreeTaxUSA, the Costco membership, the Bright Angel and Oz
-   Korean BBQ dinners, the Dubai meals and rides, the Citi interest) or
-   inconsistencies the code now finds (the May 7-8 sessions, the meters
-   parked away from the day's session, the duplicate Uber receipts).
+   reconciliation, and two CPA questions: Ruslan's profit motive and the
+   meals' business purpose). Work the list top-down; a settled row is
+   deleted and its decision logged here. The review findings of 2026-10-18
+   that had a key became TODO rules (TurboTax, FreeTaxUSA, the Costco
+   membership, the Bright Angel and Oz Korean BBQ dinners, the Dubai meals
+   and rides, the Citi interest), inconsistencies the code now finds (the
+   meters parked away from the day's session, the duplicate Uber receipts)
+   or `travel-day` questions (the May 7-8 Redshift sessions on the days
+   Ruslan flew out and back). Receipt gaps stay in stage 40's files (step
+   1).

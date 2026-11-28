@@ -42,7 +42,9 @@ Conventions:
   ISO date, each leg's `to` equal to the next leg's `from` within a trip, every trip
   starting and ending at Home, shares 0..1 summing to at most 1 and identical on all legs
   of a trip. Legs dated outside TAX_YEAR are reported and left out. Each person's miles are
-  miles x share summed exactly and rounded once; TurboTax applies the rate.
+  miles x share summed exactly and rounded once; TurboTax applies the rate. The local drives
+  must be what 10-sources/tools/draft_local_trips.py would write today from the meals, the
+  venues, the trips and the absences (see check_local_drives), else the run stops.
 
 Writes, next to this script:
 - business-by-person.csv         one row: ruslan, elisa
@@ -73,18 +75,24 @@ Writes, next to this script:
                                  car for both), other = total - own business - commuting;
                                  commuting is the car's one figure, shown on both rows
 
-- open-questions.csv            severity, kind, file, key, at_stake, question: every open item in
-                                 one list, inconsistencies between recorded facts first (severity 1,
-                                 found in code from manual-away.csv, the drives, the meals, the parking
-                                 lines and the receipt pairs), data known to be missing second (2: a
-                                 paired class that does not net to zero, rows of manual-open-items.csv),
-                                 drafts and decisions to confirm last (3), each with the money at stake
-                                 (business amounts, interest, or miles at the standard rate)
+- open-questions.csv            severity, kind, file, key, at_stake, question: the open items in one
+                                 list, inconsistencies between recorded facts first (severity 1, found
+                                 in code from manual-away.csv and the driven trips against each other,
+                                 the drives, the meals, the parking lines and the receipt pairs), data
+                                 known to be missing second (2: a paired class that does not net to
+                                 zero, the missing-data rows of manual-open-items.csv), drafts and
+                                 decisions to confirm last (3: venues, trips, loans, stage 40's TODO
+                                 rules, decision rows, a local meal on the day someone flew out or
+                                 back), each with the money at stake (business amounts, interest, or
+                                 miles at the standard rate). Unpaired receipts and relevant rows
+                                 without a receipt stay in stage 40's files.
 
 Also reads ../10-sources/shared/manual-away.csv (person, from, to, where, evidence, note: who was away
-from home when and where, flown trips included; with the driven trips it is each person's whereabouts)
-and manual-open-items.csv next to this script (key, kind, at_stake,
-question, note: open items no input row owns, deleted when settled), see open_questions.
+from home when and where, flown trips included; with the driven trips it is each person's whereabouts,
+see spans_of and resolve/questions.py), ../40-classification/classified-transactions-by-date.csv (the
+day's meals in bank order, as the drafter of the local drives reads them) and manual-open-items.csv
+next to this script (key, kind, at_stake, question, note: open items no input row owns, deleted when
+settled), see open_questions.
 
 Usage: python3 50-totals/totals.py
 """
@@ -167,8 +175,8 @@ HOME_OFFICE_COLUMNS = ["person", "office_area", "home_area", "evidence", "note"]
 sys.path.insert(0, str(ROOT / "40-classification"))     # one formula grammar: stage 40's
 import classify_transactions as stage40
 sys.path.insert(0, str(ROOT / "10-sources" / "tools" / "resolve"))   # what is open about a venue: one definition
-from questions import (VENUE_COLUMNS, AWAY_COLUMNS, PEOPLE, venue_key, venue_question, load_away, add_absence, places, away_on,   # noqa: E402
-                       holders, compile_venues, venue_for, visit_date, session_people)
+from questions import (VENUE_COLUMNS, AWAY_COLUMNS, PEOPLE, venue_key, venue_question, absences, whereabouts, conflicts, days,   # noqa: E402
+                       places, flown, holders, compile_venues, venue_for, visit_date, session_meals, session, TRIPS_FILE as TRIPS_SOURCE)
 
 
 LOG_FILE = STAGE_DIR / "totals.log"
@@ -245,47 +253,54 @@ def load_vehicle():
     return total, int(row["commuting_miles"])
 
 
-def check_local_venues(trips, away, by_id, venues):
-    """A local drive is drafted from manual-venues.csv, manual-away.csv and the meals: each stop must
-    still read `<venue>, <address>` of a venue row; a drive carries a TODO exactly when a stop has an
-    open question, a person with a share was away that day, or the day's meals disagree on whose
-    session it was; and its shares are the meals' (0.5/0.5 for both, 1 for one person). Otherwise the
-    inputs changed after drafting and 10-sources/tools/draft_local_trips.py must run again. A venue's
+def check_local_drives(trips, sessions, venues, away, travel):
+    """The local drives are drafted from the meals, manual-venues.csv, manual-trips.csv and
+    manual-away.csv by 10-sources/tools/draft_local_trips.py, with one definition of a session day
+    and its drive (resolve/questions.py: session_meals, session). Each session day must have its drive
+    and no other day one, and a drive must read as the drafter would write it today: the same trip id,
+    stops (its meals' venues, one per address, in bank order), meals (`tx_ids`), shares and note
+    (TODO exactly when a venue is open, a person was certainly away or travelling, or the meals
+    disagree). Otherwise the inputs changed after drafting and the drafter must run again. A venue's
     coordinates are not in the drive, so after changing only `lat`/`lon` rerun the drafter by hand
     (the resolve-questions skill does)."""
-    stops, questions = {}, {}
-    for row in venues:
+    rerun = "rerun 10-sources/tools/draft_local_trips.py"
+    expected = {}
+    for day, meals in sessions.items():
         try:
-            questions[venue_key(row)] = venue_question(row)
+            drive = session(day, meals, venues, away, travel)
         except ValueError as error:
-            raise StageError(f"{MANUAL_VENUES_FILE.name} {venue_key(row)!r}: {error}")
-        stops[f"{row['venue']}, {row['address']}"] = questions[venue_key(row)]
+            raise StageError(f"{MANUAL_VENUES_FILE.name}: {error}")
+        if drive:
+            expected[day] = (drive, meals)
+    drives = {}
     for trip, legs in trips.items():
-        if not legs[0]["_line"].startswith(MANUAL_LOCAL_TRIPS_FILE.name):
-            continue
-        ends = [e for leg in legs for e in (leg["from"], leg["to"]) if not e.startswith(HOME_PREFIX)]
-        for leg, end in ((leg, e) for leg in legs for e in (leg["from"], leg["to"]) if not e.startswith(HOME_PREFIX)):
-            if end not in stops:
-                raise StageError(f"{leg['_line']}: stop {end!r} is no venue of {MANUAL_VENUES_FILE.name}; "
-                                 f"rerun 10-sources/tools/draft_local_trips.py")
-        meals = [by_id[t] for t in legs[0]["tx_ids"].split()]              # check_trip_tx_ids ran first
-        people = session_people(meals)
-        gone = away_on(away, legs[0]["_date"]) & (people or set(PEOPLE))
-        open_venues = {venue_key(v) for m in meals if (v := venue_for(m, venues)) and questions[venue_key(v)]}   # every charge's venue, as the drafter
-        reasons = ([f"venue {k!r} has an open question" for k in sorted(open_venues)]
-                   + ([f"{' and '.join(sorted(gone))} away that day"] if gone else [])
-                   + (["its meals disagree on whose session it was"] if people is None else []))
-        is_todo = legs[0]["note"].upper().startswith("TODO")
-        if reasons and not is_todo:
-            raise StageError(f"{legs[0]['_line']}: {reasons[0]} but drive {trip!r} is not TODO; rerun 10-sources/tools/draft_local_trips.py")
-        if is_todo and not reasons:
-            raise StageError(f"{legs[0]['_line']}: drive {trip!r} is TODO but its venues are settled, nobody was away and its "
-                             f"meals agree; rerun 10-sources/tools/draft_local_trips.py")
-        for p in PEOPLE:                                                   # the drafter writes 0.5/0.5 when the meals disagree
-            want = (Decimal(1) / len(people) if p in people else Decimal(0)) if people else Decimal("0.5")
-            if Decimal(legs[0][f"{p}_share"] or 0) != want:
-                raise StageError(f"{legs[0]['_line']}: {p}_share is {legs[0][p + '_share']!r}, its meals say {want:g}; "
-                                 f"rerun 10-sources/tools/draft_local_trips.py")
+        if legs[0]["_line"].startswith(MANUAL_LOCAL_TRIPS_FILE.name):
+            if legs[0]["_date"] in drives:
+                raise StageError(f"{legs[0]['_line']}: a second drive on {legs[0]['date']}; one session day, one drive; {rerun}")
+            drives[legs[0]["_date"]] = (trip, legs)
+    for day in sorted(set(expected) - set(drives)):
+        drive, meals = expected[day]
+        raise StageError(f"{MANUAL_LOCAL_TRIPS_FILE.name}: no drive on {day} for {'; '.join(m['counterparty'] + ' ' + m['amount'][1:] for m in meals)} "
+                         f"({'local meals that make a session day' if len(meals) > 1 else 'a local meal that makes a session day'}); {rerun}")
+    for day in sorted(set(drives) - set(expected)):
+        trip, legs = drives[day]
+        raise StageError(f"{legs[0]['_line']}: drive {trip!r} is on a day that is no session day now (its meals are reclassified, "
+                         f"a trip or absence covers it, or everyone was away); {rerun}")
+    for day, (drive, meals) in sorted(expected.items()):
+        trip, legs = drives[day]
+        where = legs[0]["_line"]
+        if trip != drive["trip"]:
+            raise StageError(f"{where}: drive {trip!r} should be {drive['trip']!r}; {rerun}")
+        if [l["to"] for l in legs[:-1]] != drive["stops"]:
+            raise StageError(f"{where}: drive {trip!r} stops at {[l['to'] for l in legs[:-1]]}, its meals' venues are {drive['stops']}; {rerun}")
+        if legs[0]["tx_ids"].split() != [m["tx_id"] for m in meals]:
+            raise StageError(f"{where}: drive {trip!r} rests on {legs[0]['tx_ids'].split()}, the day's local meals are "
+                             f"{[m['tx_id'] for m in meals]}; {rerun}")
+        for p in PEOPLE:
+            if Decimal(legs[0][f"{p}_share"] or 0) != Decimal(drive["share"][p]):
+                raise StageError(f"{where}: {p}_share is {legs[0][p + '_share']!r}, its meals say {drive['share'][p]}; {rerun}")
+        if legs[0]["note"] != drive["note"]:
+            raise StageError(f"{where}: drive {trip!r} notes {legs[0]['note']!r}, the venues, absences and meals say {drive['note']!r}; {rerun}")
 
 
 def check_trip_tx_ids(rows):
@@ -297,33 +312,31 @@ def check_trip_tx_ids(rows):
     by_id, used = {r["tx_id"]: r for r in rows}, {}
     for path in (MANUAL_TRIPS_FILE, MANUAL_LOCAL_TRIPS_FILE):
         local, seen = path == MANUAL_LOCAL_TRIPS_FILE, set()
-        with open(path, newline="", encoding="utf-8") as fh:
-            reader = csv.DictReader(fh)
-            for row in reader:
-                where, first = f"{path.name} line {reader.line_num}", row["trip"] not in seen
-                seen.add(row["trip"])
-                ids = row["tx_ids"].split()
-                if not first:
-                    if ids or (local and row["evidence"]):
-                        raise StageError(f"{where}: tx_ids{' and evidence' if local else ''} belong on the trip's first leg only")
-                    continue
-                if local and not ids:
-                    raise StageError(f"{where}: a local drive must name the meals it rests on in tx_ids")
-                labels = []
-                for tx_id in ids:
-                    tx = by_id.get(tx_id)
-                    if not re.fullmatch(r"[0-9a-f]{12}", tx_id) or tx is None:
-                        raise StageError(f"{where}: tx_id {tx_id!r} is not a transaction in the data")
-                    if tx_id in used:
-                        raise StageError(f"{where}: {tx_id} already backs {used[tx_id]}")
-                    used[tx_id] = f"trip {row['trip']!r}"
-                    if local and (tx["class"] != "biz-meals" or tx["direction"] != "out"):
-                        raise StageError(f"{where}: {tx_id} ({tx['counterparty']} {tx['amount']}) is no longer a biz-meals "
-                                         f"line; rerun 10-sources/tools/draft_local_trips.py")
-                    labels.append(f"{tx['counterparty']} {-money(tx['amount'], tx_id)}")
-                if local and row["evidence"] != "; ".join(labels):
-                    raise StageError(f"{where}: evidence {row['evidence']!r} is not the label of its tx_ids "
-                                     f"({'; '.join(labels)!r}); rerun 10-sources/tools/draft_local_trips.py")
+        for line, row in stage40_table(path, TRIP_COLUMNS):
+            where, first = f"{path.name} line {line}", row["trip"] not in seen
+            seen.add(row["trip"])
+            ids = row["tx_ids"].split()
+            if not first:
+                if ids or (local and row["evidence"]):
+                    raise StageError(f"{where}: tx_ids{' and evidence' if local else ''} belong on the trip's first leg only")
+                continue
+            if local and not ids:
+                raise StageError(f"{where}: a local drive must name the meals it rests on in tx_ids")
+            labels = []
+            for tx_id in ids:
+                tx = by_id.get(tx_id)
+                if not re.fullmatch(r"[0-9a-f]{12}", tx_id) or tx is None:
+                    raise StageError(f"{where}: tx_id {tx_id!r} is not a transaction in the data")
+                if tx_id in used:
+                    raise StageError(f"{where}: {tx_id} already backs {used[tx_id]}")
+                used[tx_id] = f"trip {row['trip']!r}"
+                if local and (tx["class"] != "biz-meals" or tx["direction"] != "out"):
+                    raise StageError(f"{where}: {tx_id} ({tx['counterparty']} {tx['amount']}) is no longer a biz-meals "
+                                     f"line; rerun 10-sources/tools/draft_local_trips.py")
+                labels.append(f"{tx['counterparty']} {-money(tx['amount'], tx_id)}")
+            if local and row["evidence"] != "; ".join(labels):
+                raise StageError(f"{where}: evidence {row['evidence']!r} is not the label of its tx_ids "
+                                 f"({'; '.join(labels)!r}); rerun 10-sources/tools/draft_local_trips.py")
 
 
 def load_trips():
@@ -332,14 +345,10 @@ def load_trips():
     for path in (MANUAL_TRIPS_FILE, MANUAL_LOCAL_TRIPS_FILE):
         if not path.exists():
             raise StageError(f"missing {path.relative_to(ROOT)}; its miles would silently drop out")
-        with open(path, newline="", encoding="utf-8") as fh:
-            reader = csv.DictReader(fh)
-            if reader.fieldnames != TRIP_COLUMNS:
-                raise StageError(f"{path.name}: columns must be {TRIP_COLUMNS}, got {reader.fieldnames}")
-            for row in reader:                                # blank lines between trips are skipped
-                if owner.setdefault(row["trip"], path.name) != path.name:
-                    raise StageError(f"{path.name} line {reader.line_num}: trip {row['trip']!r} is also in {owner[row['trip']]}")
-                legs.append((f"{path.name} line {reader.line_num}", row))
+        for line, row in stage40_table(path, TRIP_COLUMNS):      # ragged rows (a comma in an unquoted note) are an error
+            if owner.setdefault(row["trip"], path.name) != path.name:
+                raise StageError(f"{path.name} line {line}: trip {row['trip']!r} is also in {owner[row['trip']]}")
+            legs.append((f"{path.name} line {line}", row))
     for where, row in legs:
         try:
             when = date.fromisoformat(row["date"])
@@ -510,44 +519,50 @@ def check_home_shares(home_rows, areas):
                                  f"{share[person]:.6f}, the office area over the home's area in {MANUAL_HOME_OFFICE_FILE.name}")
 
 
-def whereabouts(trips):
-    """Two readings of {person: {day: {place}}} from the absences of manual-away.csv (flown trips
-    included) and the driven trips of manual-trips.csv, for every person with a share on a trip:
-    `away`, the days a person was certainly not at home (absences, and a trip's interior days: on the
-    day of leaving or returning one can still be home), which a drive from home or a local-venue meal
-    contradicts; and `travel`, every day a trip or absence touches, which a meal away from the local
-    venues must fall on."""
-    rows = [row for _, row in stage40_table(MANUAL_AWAY_FILE, AWAY_COLUMNS)]
+def spans_of(trips):
+    """Whereabouts spans (resolve/questions.py): the absences of manual-away.csv, and each driven trip
+    of manual-trips.csv for every person with a share on it. Also the days a driven trip touches (the
+    car was away) and the posting-lag days after every span."""
     try:
-        away, travel = load_away(rows), load_away(rows)
+        spans = absences([row for _, row in stage40_table(MANUAL_AWAY_FILE, AWAY_COLUMNS)])
     except ValueError as error:
         raise StageError(f"{MANUAL_AWAY_FILE.name}: {error}")
+    car_days = set()
     for trip, legs in trips.items():
         if legs[0]["_line"].startswith(MANUAL_LOCAL_TRIPS_FILE.name):
             continue
         first, last = min(l["_date"] for l in legs), max(l["_date"] for l in legs)
-        for p in PEOPLE:
-            if Decimal(legs[0][f"{p}_share"] or 0) > 0:
-                add_absence(travel, p, first, last, f"trip {trip}")
-                if last - first >= timedelta(days=2):
-                    add_absence(away, p, first + timedelta(days=1), last - timedelta(days=1), f"trip {trip}")
-    return away, travel
+        car_days |= set(days(first, last))
+        spans += [(p, first, last, f"trip {trip}", TRIPS_SOURCE) for p in PEOPLE if Decimal(legs[0][f"{p}_share"] or 0) > 0]
+    lag_days = {last + timedelta(days=n) for _, _, last, _, _ in spans for n in range(1, POSTING_LAG + 1)}
+    return spans, car_days, lag_days
 
 
-def inconsistencies(rows, by_id, trips, away, travel, receipts, venues):
+def inconsistencies(rows, by_id, trips, spans, away, travel, receipts, venues):
     """Contradictions between recorded facts, found from their keys, as open-question rows of kind
-    `inconsistency`. Whereabouts (manual-away.csv plus the driven trips, see whereabouts) against: a
-    local drive with a share for someone certainly away that day; a meal at a local venue (a
-    manual-venues.csv row) while a person it is filed for was certainly away; a meal away from the
-    local venues on a day no trip or absence of a person it is filed for touches; a meal split between
-    both while they travelled apart. Offsite-session parking needs a local drive that day to a venue in
-    the city the meter names, unless everyone it is filed for was travelling (trip parking). The same receipt document twice
-    (same name but for the date prefix and a __N suffix, same item label) on one transaction."""
+    `inconsistency`, plus the `travel-day` questions (severity 3). The whereabouts records against each
+    other: a person certainly away by one absence or trip and recorded elsewhere the same day. Whereabouts
+    (see spans_of) against: a local drive with a share for someone certainly away that day; a meal at a
+    local venue (a manual-venues.csv row) while a person it is filed for was certainly away; a meal away
+    from the local venues on a day no trip or absence of a person it is filed for touches; a meal split
+    between both while they travelled apart. A meal at a local venue on the day a person it is filed for
+    flew out or back (an absence's first or last day) is possible but a `travel-day` question to confirm
+    (a driven trip's first or last day needs none: the car left from or returned to home that day).
+    Offsite-session parking needs a local drive that day by the people it is filed for to a venue in
+    the city the meter names, unless everyone it is filed for was travelling (trip parking). The same
+    receipt document twice (same name but for the date prefix and a __N suffix, same item label) on
+    one transaction."""
     out = []
-    def add(file, key, amount, question):
-        out.append({"file": file, "key": key, "kind": "inconsistency", "at_stake": amount, "question": question})
+    def add(file, key, amount, question, kind="inconsistency"):
+        out.append({"file": file, "key": key, "kind": kind, "at_stake": amount, "question": question})
     def at(person, day):
         return f"{person} away at {' / '.join(sorted(places(away, person, day)))}"
+    for a, b in conflicts(spans):
+        miles = sum(int(l["miles"]) for x in (a, b) if x[3].startswith("trip ") for l in trips[x[3][5:]])
+        add(a[4] if a[4] == b[4] else f"{a[4]} and {b[4]}", f"{a[0]} {max(a[1], b[1])}",
+            miles * MILEAGE_RATE if miles else "",
+            f"{a[0]} is recorded at {a[3]!r} ({a[4]}, {a[1]} to {a[2]}) and at {b[3]!r} ({b[4]}, {b[1]} to {b[2]}) on the same "
+            f"day(s), one of them certainly away; fix the records")
     drives = defaultdict(list)                                     # day -> local drives (their legs)
     for trip, legs in trips.items():
         if not legs[0]["_line"].startswith(MANUAL_LOCAL_TRIPS_FILE.name):
@@ -564,6 +579,12 @@ def inconsistencies(rows, by_id, trips, away, travel, receipts, venues):
         if r["tx_id"] and r["date"]:
             receipt_dates.setdefault(r["tx_id"], date.fromisoformat(r["date"]))
     cities = sorted({v["_city"] for v in venues if v["_city"]}, key=len, reverse=True)
+    city_of = {f"{v['venue']}, {v['address']}": v["_city"] for v in venues}
+
+    def travelling(r, day):
+        """The people a local-venue meal is filed for who flew out or back that day (an absence's first or last
+        day, not certainly away); a driven trip's first or last day needs no question, the meal was on the way."""
+        return [p for p in sorted(holders(r)) if flown(travel, p, day) and not places(away, p, day)]
 
     def meal_problem(r, day):
         if day.year != TAX_YEAR:
@@ -591,22 +612,30 @@ def inconsistencies(rows, by_id, trips, away, travel, receipts, venues):
             # a bank line without a date of its own may trail the visit: flag only when every day it could be is wrong
             days = [day] if dated else [day - timedelta(days=n) for n in range(POSTING_LAG + 1)]
             problems = [meal_problem(r, d) for d in days]
+            label = f"{r['counterparty']} {-money(r['amount'], r['tx_id'])} on {day}{'' if dated else ' (bank date)'}"
             if all(problems):
+                add(RULES_FILE.name, r["tx_id"], abs(filed(r, "ruslan")) + abs(filed(r, "elisa")), f"{label}: {problems[0]}")
+            elif dated and day.year == TAX_YEAR and venue_for(r, venues) and (who := travelling(r, day)):
+                trips_of = ", ".join(f"{p} flew to or back from {' / '.join(sorted(flown(travel, p, day)))}" for p in who)
                 add(RULES_FILE.name, r["tx_id"], abs(filed(r, "ruslan")) + abs(filed(r, "elisa")),
-                    f"{r['counterparty']} {-money(r['amount'], r['tx_id'])} on {day}{'' if dated else ' (bank date)'}: {problems[0]}")
+                    f"{label}: a meal at the local venue {venue_for(r, venues)['venue']} on the day {trips_of} "
+                    f"({MANUAL_AWAY_FILE.name}); a session before leaving or after returning is possible: confirm it, "
+                    f"else decide the meal by rule", "travel-day")
         elif r["class"] == PARKING_CLASS and r["counterparty"] != TOLL_COUNTERPARTY:
             day, _ = visit_date(r, receipt_dates)
             who = holders(r)
             if who and all(places(travel, p, day) for p in who):
                 continue                                           # trip parking
             label = f"{r['counterparty']} {-money(r['amount'], r['tx_id'])} on {day} ({r['description'][:40]})"
-            if not drives.get(day):
+            # a drive counts for the meter only when everyone the meter is filed for has a share in it
+            own = [legs for legs in drives.get(day, []) if who <= {p for p in PEOPLE if Decimal(legs[0][f"{p}_share"] or 0) > 0}]
+            if not own:
                 add(RULES_FILE.name, r["tx_id"], abs(money(r["amount"], r["tx_id"])),
-                    f"{label}: parking claimed for an offsite session, but no local drive, trip or absence covers that day")
+                    f"{label}: parking claimed for an offsite session, but no local drive"
+                    f"{' of ' + ' and '.join(sorted(who)) if drives.get(day) else ''}, trip or absence covers that day")
                 continue
             named = [c for c in cities if c.upper() in r["description"].upper()]
-            went = {v["_city"] for legs in drives[day] for l in legs for e in (l["from"], l["to"])
-                    for v in venues if e.startswith(f"{v['venue']}, ") and v["_city"]}
+            went = {city_of[e] for legs in own for l in legs for e in (l["from"], l["to"]) if city_of.get(e)}
             if named and not set(named) & went:
                 add(RULES_FILE.name, r["tx_id"], abs(money(r["amount"], r["tx_id"])),
                     f"{label}: the meter is in {named[0]} but that day's drive went to {', '.join(sorted(went))}")
@@ -673,16 +702,23 @@ def open_questions(trips, loan_todo, rows, classes, found):
         if row["loan"] in loan_todo:
             out.append({"file": LOAN_INTEREST_FILE.name, "key": row["loan"], "kind": "loan",
                         "at_stake": Decimal(row["interest"] or 0), "question": row["note"]})
-    for _, row in stage40_table(RULES_FILE, RULE_PREDICATES + ["class", "ruslan_formula", "elisa_formula", "note"]):
-        if row["note"].upper().startswith("TODO"):
-            rule = {"predicates": [k for k in RULE_PREDICATES if row[k]], **{k: row[k] for k in RULE_PREDICATES}}
-            won = [r for r in rows if r["class_rule"] == stage40.describe(rule)]
-            business = classes[row["class"]]["kind"] in stage40.SHARE_KINDS
+    # the rows a draft rule decides, picked as stage 40 picks them (a linked child takes its class from its parent, not a rule)
+    try:
+        rules, index = stage40.load_rules(stage40.load_classes())
+        won = defaultdict(list)
+        for r in rows:
+            if r["class_rule"].split(" ")[0] not in stage40.RELATIONS and (rule := stage40.pick_rule(r, index)):
+                won[rule["line"]].append(r)
+    except stage40.StageError as error:
+        raise StageError(str(error))
+    for rule in rules:
+        if rule["todo"]:
+            business = classes[rule["class"]]["kind"] in stage40.SHARE_KINDS
             stake = sum((abs(filed(r, "ruslan")) + abs(filed(r, "elisa")) if business else abs(money(r["amount"], r["tx_id"]))
-                         for r in won), Decimal(0))
-            key = "; ".join(f"{k}={row[k]}" for k in RULE_PREDICATES if row[k])
+                         for r in won[rule["line"]]), Decimal(0))
+            key = "; ".join(f"{k}={rule[k]}" for k in RULE_PREDICATES if rule[k])
             out.append({"file": RULES_FILE.name, "key": key, "kind": "rule-draft", "at_stake": stake,
-                        "question": f"{row['class']}: {row['note']}"})
+                        "question": f"{rule['class']}: {rule['note']}"})
     for q in out:
         q["severity"] = SEVERITY.get(q["kind"], 3)
     out.sort(key=lambda q: (q["severity"], -(q["at_stake"] or 0), q["file"], q["key"]))
@@ -848,8 +884,17 @@ def main():
     venues = compile_venues([row for _, row in stage40_table(MANUAL_VENUES_FILE, VENUE_COLUMNS)])
     trips, outside, todo = load_trips()
     check_trip_tx_ids(rows)                                            # before the drive checks read a drive's meals
-    away, travel = whereabouts(trips)
-    check_local_venues(trips, away, by_id, venues)
+    spans, car_days, lag_days = spans_of(trips)
+    away, travel = whereabouts(spans)
+    receipt_dates = {}
+    for r in receipt_rows:
+        if r["tx_id"] and r["date"]:
+            receipt_dates.setdefault(r["tx_id"], date.fromisoformat(r["date"]))
+    by_date = read_csv(stage40.BY_DATE_FILE, CLASSIFIED_COLUMNS)       # the drafter's order: the day's meals in bank order
+    if {r["tx_id"] for r in by_date} != set(by_id):
+        raise StageError(f"{stage40.BY_DATE_FILE.name} and {CLASSIFIED_FILE.name} list different transactions; rerun stage 40")
+    sessions = session_meals(by_date, receipt_dates, venues, TAX_YEAR, car_days, lag_days)
+    check_local_drives(trips, sessions, venues, away, travel)
     by_trip, miles = [], {"ruslan": Decimal(0), "elisa": Decimal(0)}
     for trip, legs in trips.items():
         in_year = [l for l in legs if l["_date"].year == TAX_YEAR]
@@ -884,7 +929,7 @@ def main():
                                                 "other_miles": total_miles - whole_miles[p] - commuting, "total_miles": total_miles}
                                                for p in miles]))
     todo_trips = len(todo)
-    found = inconsistencies(rows, by_id, trips, away, travel, receipt_rows, venues) + missing
+    found = inconsistencies(rows, by_id, trips, spans, away, travel, receipt_rows, venues) + missing
     questions = open_questions(trips, loan_todo, rows, classes, found)
     written.append(write("open-questions", questions))
 
@@ -915,7 +960,7 @@ def main():
     log("Wrote " + ", ".join(str(p.relative_to(ROOT)) for p in written))
     pending = sum(1 for r in rows if not r["class"] or r["class"] == "unclear")
     open_venues = sum(1 for q in questions if q["file"] == MANUAL_VENUES_FILE.name)
-    found_n, manual_n = len(found) - len(missing), sum(1 for q in questions if q["file"] == MANUAL_OPEN_ITEMS_FILE.name)
+    found_n, manual_n = sum(1 for q in found if q["kind"] == "inconsistency"), sum(1 for q in questions if q["file"] == MANUAL_OPEN_ITEMS_FILE.name)
     if pending or todo_trips or loan_todo or nets or open_venues or found_n or manual_n:
         reasons = ([f"{found_n} inconsistenc{'y' if found_n == 1 else 'ies'} between recorded facts"] if found_n else []) \
                   + ([f"{manual_n} open item(s) in {MANUAL_OPEN_ITEMS_FILE.name}"] if manual_n else []) \

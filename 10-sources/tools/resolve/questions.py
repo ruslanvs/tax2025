@@ -13,9 +13,11 @@ fields carry their own proof:
   bank    only the card descriptor: never enough for an address.
 An explicit `question` reads `<kind>: <text>`; a derived one gets its kind from what is missing.
 
-Also here, shared by stage 50 and 10-sources/tools/draft_local_trips.py: who was away when
-(10-sources/shared/manual-away.csv), the day a transaction's visit took place, and whose session a
-day's meals describe, so the drafter and the checks cannot disagree.
+Also here, shared by stage 50 and 10-sources/tools/draft_local_trips.py, so the drafter and the
+checks cannot disagree: each person's whereabouts from the absences of 10-sources/shared/manual-away.csv
+and the driven trips of manual-trips.csv (whereabouts, conflicts), the day a transaction's visit took
+place (visit_date), which meals make a local session day and what drive the drafter writes for it
+(session_meals, session).
 """
 
 import re
@@ -36,6 +38,9 @@ DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 AWAY_COLUMNS = ["person", "from", "to", "where", "evidence", "note"]
 PEOPLE = ("ruslan", "elisa")
 DESCRIPTION_DATE = re.compile(r"(?:Purchase |\s)(\d\d)/(\d\d)(?:\s|$)")
+MEALS_CLASS = "biz-meals"
+SETTLED = "offsite session"                              # a drive's note when nothing is open
+STATE = re.compile(r"[A-Z]{2}")
 
 
 def venue_key(row):
@@ -77,13 +82,12 @@ def venue_question(row):
     return None
 
 
-def load_away(rows):
-    """Whereabouts: {person: {day: {place}}} from the rows of 10-sources/shared/manual-away.csv (person,
-    from, to, where, evidence, note): every absence from home, flown trips included, with the place
-    (people together write the same `where`) and the file under 10-sources that dates it. A day
-    without an entry means at home. Driven trips are added by add_absence. Raises ValueError on a
-    malformed row."""
-    where = {p: {} for p in PEOPLE}
+def absences(rows):
+    """The absences of 10-sources/shared/manual-away.csv (person, from, to, where, evidence, note) as
+    spans [(person, first, last, where, source)]: every absence from home, flown trips included, with
+    the place (people together write the same `where`) and the file under 10-sources that dates it. A
+    day without a span means at home. Raises ValueError on a malformed row."""
+    spans = []
     for row in rows:
         if row["person"] not in PEOPLE:
             raise ValueError(f"person must be one of {PEOPLE}, got {row['person']!r}")
@@ -97,16 +101,48 @@ def load_away(rows):
             raise ValueError(f"{row['person']} {row['from']}: where is required (the place, the same text for people together)")
         if not row["evidence"] or not (SOURCES / row["evidence"]).is_file():
             raise ValueError(f"{row['person']} {row['from']}: evidence must name a file under 10-sources, got {row['evidence']!r}")
-        add_absence(where, row["person"], first, last, row["where"])
-    return where
+        spans.append((row["person"], first, last, row["where"], AWAY_FILE))
+    return spans
 
 
-def add_absence(where, person, first, last, place):
-    """Mark `person` away at `place` from `first` to `last` inclusive."""
+AWAY_FILE, TRIPS_FILE = "manual-away.csv", "manual-trips.csv"     # the sources of a span
+
+
+def days(first, last):
+    """Every day from first to last inclusive."""
     day = first
     while day <= last:
-        where[person].setdefault(day, set()).add(place)
+        yield day
         day += timedelta(days=1)
+
+
+def whereabouts(spans):
+    """Two readings of {person: {day: {place}}} from the spans (absences, and the driven trips for the
+    people with a share on them, as `trip <id>`): `away`, the days a person was certainly not at home,
+    a span's interior days, since on the day of leaving or returning one can still be home; and
+    `travel`, every day a span touches."""
+    away, travel = {p: {} for p in PEOPLE}, {p: {} for p in PEOPLE}
+    for person, first, last, place, _ in spans:
+        for day in days(first, last):
+            travel[person].setdefault(day, set()).add(place)
+            if first < day < last:
+                away[person].setdefault(day, set()).add(place)
+    return away, travel
+
+
+def conflicts(spans):
+    """Pairs of one person's spans that contradict each other: a day certainly away by one of them
+    (interior) that the other also covers. Two spans that only share a boundary day (home from one
+    trip, off on the next) are fine."""
+    out = []
+    for i, a in enumerate(spans):
+        for b in spans[i + 1:]:
+            if a[0] != b[0]:
+                continue
+            first, last = max(a[1], b[1]), min(a[2], b[2])
+            if first <= last and (any(a[1] < d < a[2] for d in days(first, last)) or any(b[1] < d < b[2] for d in days(first, last))):
+                out.append((a, b))
+    return out
 
 
 def places(where, person, day):
@@ -114,9 +150,13 @@ def places(where, person, day):
     return where[person].get(day, set())
 
 
-def away_on(where, day):
-    """The people away from home on `day`."""
-    return {p for p in PEOPLE if places(where, p, day)}
+TRIP_PLACE = "trip "                                     # a driven trip's place is `trip <id>`; anything else is an absence
+
+
+def flown(where, person, day):
+    """The places of `day` the person reached without the car (the absences of manual-away.csv), so
+    a local drive that day is possible on the way out or back; on a driven trip's days the car was away."""
+    return {p for p in places(where, person, day) if not p.startswith(TRIP_PLACE)}
 
 
 def holders(row):
@@ -126,11 +166,13 @@ def holders(row):
 
 def compile_venues(rows):
     """Prepare manual-venues.csv rows for venue_for: the match regex and the city of the address
-    (`<street>, <city>, ...`)."""
+    (`<street>, <city>, <state>, ...`, the part before the two-letter state; a city-only address is
+    `<city>, <state>`)."""
     for v in rows:
         v["_re"] = re.compile(v["match"], re.I) if v["match"] else None
         parts = [p.strip() for p in v["address"].split(",")]
-        v["_city"] = parts[1] if len(parts) > 1 else ""
+        state = next((i for i, p in enumerate(parts) if STATE.fullmatch(p)), None)   # the city is the part before the state
+        v["_city"] = parts[state - 1] if state else (parts[1] if len(parts) > 1 else "")
     return rows
 
 
@@ -169,3 +211,62 @@ def session_people(meals):
     sets = {frozenset(holders(m)) for m in meals}
     people = set(next(iter(sets))) if len(sets) == 1 else None
     return people or None
+
+
+def session_meals(rows, receipt_dates, venues, year, car_days, lag_days):
+    """The biz-meals lines that make the local session days: {day: [meal rows in bank order]}. A line
+    counts when a venue row matches it (else it is a trip meal), its visit falls in `year`, and the car
+    was home: not a day a driven trip touches (`car_days`; a stop on the way out or back is a detour of
+    the trip's leg, not a drive of its own), nor, for a bank-account line without a date of its own,
+    the days just after a trip or absence (`lag_days`, the posting lag)."""
+    sessions = {}
+    for row in rows:
+        if row["class"] != MEALS_CLASS or row["direction"] != "out" or venue_for(row, venues) is None:
+            continue
+        day, dated = visit_date(row, receipt_dates)
+        if day.year != year or day in car_days or (not dated and day in lag_days):
+            continue
+        sessions.setdefault(day, []).append(row)
+    return sessions
+
+
+def session(day, meals, venues, away, travel):
+    """The local drive a session day gets, as the drafter writes it and stage 50 expects it: None when
+    nobody who could have held the session was home (every person the meals are filed for certainly
+    away; stage 50 lists the meals as inconsistencies), else a dict with `trip` (the id), `route`
+    (the venue rows to drive to, one per address, in bank order), `stops` (their labels), `note` and
+    `share` (0.5/0.5 when every meal is both people's or they disagree, 1 for one person's). The note
+    starts with TODO and says why when a venue of a meal has an open question, a person was certainly
+    away, a person was travelling (the day of leaving or returning, so a session is possible but to
+    confirm) or the meals disagree on whose session it was; else it reads SETTLED. Raises ValueError
+    on a malformed venue row."""
+    pairs = [(venue_for(m, venues), m) for m in meals]
+    stops, route, seen = [], [], set()
+    for venue, _ in pairs:
+        if venue["venue"] not in (s["venue"] for s in stops):          # back at a venue already visited: no new stop
+            stops.append(venue)
+            if venue["address"] not in seen:                          # venues at one address: one stop
+                route.append(venue)
+                seen.add(venue["address"])
+    people = session_people(meals)
+    could = people or set(PEOPLE)
+    gone = {p for p in could if places(away, p, day)}
+    if gone == could:
+        return None
+    travelling = {p for p in could - gone if flown(travel, p, day)}
+    at = lambda where, who: ", ".join(f"{p} at {' / '.join(sorted(places(where, p, day)))}" for p in sorted(who))
+    parts = []
+    todo = [f"{venue_key(v).rstrip('|')}: {q[1]}" for v, _ in pairs if (q := venue_question(v))]   # every charge's venue, not only the stops
+    if todo:
+        parts.append("venue " + "; ".join(dict.fromkeys(todo)))
+    if gone:
+        parts.append(f"away: {at(away, gone)} that day ({AWAY_FILE}); a session here is impossible for them, decide the day's meals by rule")
+    if travelling:
+        who = ", ".join(f"{p} at {' / '.join(sorted(flown(travel, p, day)))}" for p in sorted(travelling))
+        parts.append(f"travel: {who} that day, the day of leaving or returning ({AWAY_FILE}); a session here was possible, confirm it")
+    if people is None:
+        parts.append("shares: the day's meals split differently; whose session?")
+    return {"trip": f"{day.isoformat()} offsite: {' + '.join(s['venue'] for s in stops)}", "route": route,
+            "stops": [f"{s['venue']}, {s['address']}" for s in route],
+            "note": "TODO " + " | ".join(parts) if parts else SETTLED,
+            "share": {p: (f"{1 / len(people):g}" if p in people else "0") for p in PEOPLE} if people else {p: "0.5" for p in PEOPLE}}
